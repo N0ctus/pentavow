@@ -107,7 +107,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   // Pillar 3: Cross-Class Elemental Afflictions & Combos + Party Target
   const [elementalAffliction, setElementalAffliction] = useState<{
     element: ElementType;
-    type: 'CHILLED' | 'OILED';
+    type: 'CHILLED' | 'OILED' | 'CYCLONE' | 'SACRED_MARK';
     durationSec: number;
   } | null>(null);
   const [activeBurnTicks, setActiveBurnTicks] = useState<number>(0);
@@ -354,12 +354,32 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         setActiveBurnTicks(4);
         battle.combatLogs.push(`[COMBO] 🔥 Conflagration ignited! Target engulfed in flames!`);
         setElementalAffliction(null);
+      } else if (elementalAffliction.type === 'CYCLONE' && (element === 'WATER' || element === 'FIRE')) {
+        finalDmg = Math.floor(finalDmg * 1.6);
+        addPopup('SUPERCONDUCT! 🌪️ +60%', 'crit', 19, 30, 'WIND');
+        soundManager.playWeaknessHit();
+        setBossStagger(prev => Math.min(100, prev + 25));
+        battle.combatLogs.push(`[COMBO] 🌪️ Cyclone Burst unleashed! Gale force staggered defenses!`);
+        setElementalAffliction(null);
+      } else if (elementalAffliction.type === 'SACRED_MARK' && element === 'DARK') {
+        finalDmg = Math.floor(finalDmg * 1.5);
+        addPopup('DIVINE SMITE! ☀️ +50%', 'crit', 19, 30, 'LIGHT');
+        soundManager.playHeal();
+        const healAmt = Math.round(store.maxHp * 0.12);
+        gameActions.syncPlayerHp(store.currentHp + healAmt);
+        addPopup(`+${healAmt}`, 'heal', 76, 45);
+        battle.combatLogs.push(`[COMBO] ☀️ Divine Smite activated! Light resonance healed party for +${healAmt} HP!`);
+        setElementalAffliction(null);
       }
     } else {
       if (element === 'WATER') {
         setElementalAffliction({ element: 'WATER', type: 'CHILLED', durationSec: 6 });
       } else if (element === 'DARK') {
         setElementalAffliction({ element: 'DARK', type: 'OILED', durationSec: 6 });
+      } else if (element === 'WIND') {
+        setElementalAffliction({ element: 'WIND', type: 'CYCLONE', durationSec: 6 });
+      } else if (element === 'LIGHT') {
+        setElementalAffliction({ element: 'LIGHT', type: 'SACRED_MARK', durationSec: 6 });
       }
     }
 
@@ -533,7 +553,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const rawDmg = Math.max(5, Math.floor(offensivePower * elemMult * comboBonus * staggerBonus * (isCrit ? critMult : 1.0)));
     const dmg = applyDamageToEnemy(rawDmg, mainWeapon.element, isCrit, mainWeapon.category, true);
 
-    playerCombatant.threat += dmg * (playerCombatant.job === 'VANGUARD' ? 2.5 : 1.0);
+    const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
+    playerCombatant.threat += dmg * (isTankJob ? 2.5 : 1.0);
     const isWeak = elemMult > 1.2;
     const isResist = elemMult < 0.9;
     const popupType = isWeak ? 'weakness' : isResist ? 'resist' : isCrit ? 'crit' : 'damage';
@@ -637,7 +658,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             addPopup(hitDmg, popupType, 20 + (Math.random() - 0.5) * 5, 50 + (Math.random() - 0.5) * 5, weapon.element);
             executeAttackFeedback(weapon, 20, 50, elemMult, isCrit, true);
 
-            const threatMod = playerCombatant.job === 'VANGUARD' ? 2.5 : 1.0;
+            const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
+            const threatMod = isTankJob ? 2.5 : 1.0;
             playerCombatant.threat += hitDmg * threatMod;
           }, i * 120);
         }
@@ -707,7 +729,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         const rawDmg = Math.max(10, Math.floor((playerCombatant.atk + playerCombatant.matk * 0.7) * weapon.activeMultiplier * elemMult * comboBonus * staggerBonus * (isCrit ? critMult : 1.0)));
 
         const dmg = applyDamageToEnemy(rawDmg, weapon.element, isCrit, weapon.category, true);
-        const threatMod = playerCombatant.job === 'VANGUARD' ? 2.5 : 1.0;
+        const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
+        const threatMod = isTankJob ? 2.5 : 1.0;
         playerCombatant.threat += dmg * threatMod;
 
         const isWeak = elemMult > 1.2;
@@ -732,6 +755,34 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       }
     }
   }, [battle, battleResult, comboCount, isBossStaggered, getHunterCoords, addPopup, executeAttackFeedback, checkEnemyDefeated, applyDamageToEnemy, selectedAllyId, holyAuraTimer, store.player.weaponUpgrades, triggerShake]);
+
+  // Desktop Battle Keyboard Controls: 1-5 for Weapon Skills, Space for Guard/Parry
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const activeTag = document.activeElement?.tagName?.toLowerCase();
+      if (activeTag === 'input' || activeTag === 'textarea') return;
+
+      if (['1', '2', '3', '4', '5'].includes(e.key)) {
+        e.preventDefault();
+        const slotIdx = parseInt(e.key, 10) - 1;
+        const equippedIds = store.player.equippedWeaponIds || [];
+        const weaponId = equippedIds[slotIdx];
+        if (weaponId) {
+          triggerSkill(weaponId);
+        } else if (slotIdx === 0) {
+          triggerSkill('__unarmed__');
+        }
+      }
+
+      if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault();
+        executeReactionCounter();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [triggerSkill, executeReactionCounter, store.player.equippedWeaponIds]);
 
   // Main Combat Loop Tick (Runs every 100ms)
   useEffect(() => {
@@ -1255,9 +1306,19 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded border animate-pulse ${
               elementalAffliction.type === 'CHILLED'
                 ? 'bg-cyan-950/90 text-cyan-300 border-cyan-400'
-                : 'bg-purple-950/90 text-purple-300 border-purple-400'
+                : elementalAffliction.type === 'OILED'
+                ? 'bg-purple-950/90 text-purple-300 border-purple-400'
+                : elementalAffliction.type === 'CYCLONE'
+                ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400'
+                : 'bg-amber-950/90 text-amber-300 border-amber-400'
             }`}>
-              {elementalAffliction.type === 'CHILLED' ? '❄️ CHILLED (Weak to Greatblade)' : '💧 OILED (Weak to Fire)'}
+              {elementalAffliction.type === 'CHILLED'
+                ? '❄️ CHILLED (Weak to Greatblade/Wind)'
+                : elementalAffliction.type === 'OILED'
+                ? '💧 OILED (Weak to Fire)'
+                : elementalAffliction.type === 'CYCLONE'
+                ? '🌪️ CYCLONE (Weak to Water/Fire)'
+                : '☀️ SACRED (Weak to Dark)'}
             </span>
           )}
 
@@ -1706,7 +1767,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                     ? '⚡ PERFECT GUARD! TAP NOW! (0.4s)'
                     : battle.enemy.currentCast
                     ? `INCOMING: ${battle.enemy.currentCast.skillName} (${timeRemaining.toFixed(1)}s)`
-                    : 'READY'}
+                    : 'GUARD / PARRY'}
+                </span>
+                <span className="hidden sm:inline-block font-mono text-[8px] font-black bg-slate-950/80 border border-slate-700/80 px-1.5 py-0.2 rounded text-amber-300 ml-1">
+                  [SPACE]
                 </span>
               </button>
             );

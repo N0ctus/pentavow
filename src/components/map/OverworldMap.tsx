@@ -25,7 +25,7 @@ import {
   TILE_WALL,
   TILE_WATER,
 } from '../../utils/pmdTileEngine';
-import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users } from 'lucide-react';
+import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
 import { broadcastPresence, getCoopState, subscribeCoopState } from '../../services/coopMultiplayer';
 import { getAccountState } from '../../services/googleSyncService';
@@ -243,6 +243,41 @@ export const OverworldMap: React.FC = () => {
     setTimeout(() => {
       setSanctuaryNotice(prev => (prev === msg ? null : prev));
     }, 3200);
+  };
+
+  const [openedChests, setOpenedChests] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('pentavow_opened_chests') || '{}');
+    } catch {
+      return {};
+    }
+  });
+
+  const handleOpenChest = (chestId: string, goldReward = 350, shardReward = 75) => {
+    if (openedChests[chestId]) {
+      triggerNotice('📦 This celestial chest has already been looted!');
+      soundManager.playSample('common_4.wav', { volume: 0.4 });
+      return;
+    }
+    const next = { ...openedChests, [chestId]: true };
+    setOpenedChests(next);
+    try {
+      localStorage.setItem('pentavow_opened_chests', JSON.stringify(next));
+    } catch {}
+    soundManager.playSample('summon_star05.wav', { volume: 0.6 });
+    soundManager.playSample('sys_wing_get.wav', { volume: 0.6 });
+    gameActions.addRewards(goldReward, 200, shardReward);
+    triggerNotice(`🎉 DISCOVERED WILD CHEST! Claimed +${goldReward} Gold & +${shardReward} Astral Shards!`);
+  };
+
+  const [shrineActivated, setShrineActivated] = useState<boolean>(false);
+  const handleTouchShrine = () => {
+    soundManager.playSample('summon_stone_flash.wav', { volume: 0.6 });
+    soundManager.playSample('btl_cure1.wav', { volume: 0.6 });
+    gameActions.healPlayerFull();
+    setShrineActivated(true);
+    triggerNotice('✨ ANCIENT SHRINE ACTIVATED! Party HP fully restored & spirit infused with celestial vigor!');
+    setTimeout(() => setShrineActivated(false), 10000);
   };
 
   // Reset boss proximity reveal when changing realm/map
@@ -906,6 +941,59 @@ export const OverworldMap: React.FC = () => {
           <span className="text-[8px] font-black tracking-wider text-amber-300 uppercase bg-slate-950/90 border border-purple-400/80 px-2 py-0.2 rounded-full mt-1 shadow-lg z-10 group-hover:border-amber-400 transition-colors">
             6 Realms • 72 Maps
           </span>
+        </div>
+
+        {/* WILD EXPLORATION CHEST 1 (North-West Wild Plains) */}
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            handleOpenChest('chest_plains_1', 350, 75);
+          }}
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          style={{ left: '1240px', top: '1960px' }}
+        >
+          <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all ${
+            openedChests['chest_plains_1']
+              ? 'bg-slate-900/80 text-slate-400 border-slate-700'
+              : 'bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.85)] animate-bounce'
+          }`}>
+            <Package className="w-3 h-3" />
+            <span>{openedChests['chest_plains_1'] ? 'LOOTED CHEST' : 'WILD CHEST (Tap)'}</span>
+          </div>
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+            <div className={`w-10 h-10 rounded-lg flex items-center justify-center border-2 ${
+              openedChests['chest_plains_1']
+                ? 'bg-slate-950 border-slate-800 text-slate-600'
+                : 'bg-gradient-to-b from-amber-900 via-amber-800 to-amber-950 border-amber-400 text-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.6)]'
+            }`}>
+              <Package className={`w-6 h-6 ${openedChests['chest_plains_1'] ? 'opacity-40' : 'animate-pulse'}`} />
+            </div>
+          </div>
+        </div>
+
+        {/* ANCIENT SHRINE OF POWER (North-East Valley) */}
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            handleTouchShrine();
+          }}
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          style={{ left: '1650px', top: '2020px' }}
+        >
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-blue-900 to-indigo-950 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse">
+            <Zap className="w-3.5 h-3.5 text-cyan-300 fill-cyan-400" />
+            <span>ANCIENT SHRINE</span>
+            <span className="text-[7.5px] bg-cyan-500/30 text-cyan-300 px-1 py-0.2 rounded border border-cyan-400/40">Restore</span>
+          </div>
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+            <div className={`w-11 h-11 rounded-full flex items-center justify-center border-2 ${
+              shrineActivated
+                ? 'bg-cyan-500/30 border-cyan-300 text-cyan-100 shadow-[0_0_24px_rgba(6,182,212,1)] scale-110'
+                : 'bg-slate-950/90 border-cyan-500/70 text-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.5)]'
+            } transition-all`}>
+              <Zap className="w-6 h-6 animate-pulse" />
+            </div>
+          </div>
         </div>
 
         {/* ============================================================== */}

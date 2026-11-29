@@ -236,6 +236,9 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                       MAIN
                     </span>
                   )}
+                  <span className="hidden sm:inline-block font-mono text-[7px] font-black text-amber-300 bg-slate-950/80 border border-slate-700 px-1 rounded ml-0.5">
+                    [{slotIdx + 1}]
+                  </span>
                 </div>
 
                 {/* Role / Weakness Indicator */}
