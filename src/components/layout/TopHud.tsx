@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { JOB_DEFINITIONS, EXP_TABLE } from '../../data/jobs';
-import { Shield, Sparkles, Heart, Coins, Gem, Crosshair, Feather, Volume2, VolumeX, Settings, Edit2, Compass, Cloud, User, BookOpen, Monitor, Maximize2, Smartphone, Tv } from 'lucide-react';
+import { Shield, Sparkles, Heart, Coins, Gem, Crosshair, Feather, Volume2, VolumeX, Settings, Edit2, Compass, Cloud, User, BookOpen, Monitor, Maximize2, Smartphone, Tv, Trophy } from 'lucide-react';
 import { soundManager } from '../../utils/audioManager';
 import { getRealmById } from '../../data/realms';
 import { getAccountState, subscribeAccountState } from '../../services/googleSyncService';
@@ -13,6 +13,7 @@ const RealmTravelModal = lazy(() => import('../modals/RealmTravelModal').then(m 
 const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').then(m => ({ default: m.AccountChoiceModal })));
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
 const QuickGuideModal = lazy(() => import('../modals/QuickGuideModal').then(m => ({ default: m.QuickGuideModal })));
+const ColosseumModal = lazy(() => import('../modals/ColosseumModal').then(m => ({ default: m.ColosseumModal })));
 
 export const TopHud: React.FC = () => {
   const store = useGameStore();
@@ -31,6 +32,7 @@ export const TopHud: React.FC = () => {
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showCodexModal, setShowCodexModal] = useState(false);
   const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
+  const [showColosseumModal, setShowColosseumModal] = useState(false);
   const [acct, setAcct] = useState(getAccountState);
 
   useEffect(() => {
@@ -181,6 +183,18 @@ export const TopHud: React.FC = () => {
               )}
             </button>
 
+            {/* Colosseum Ranked 1v1 PvP Button */}
+            <button
+              onClick={() => {
+                soundManager.playUltimate();
+                setShowColosseumModal(true);
+              }}
+              title="Colosseum of the Five Vows (Ranked 1v1 PvP)"
+              className="p-1 rounded-full border bg-gradient-to-r from-amber-600 to-yellow-500 border-amber-300 text-slate-950 hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(245,158,11,0.6)] flex items-center justify-center animate-pulse"
+            >
+              <Trophy className="w-3 h-3 text-slate-950" />
+            </button>
+
             {/* Settings Button */}
             <button
               onClick={() => {
@@ -265,6 +279,7 @@ export const TopHud: React.FC = () => {
             }}
           />
         )}
+        {showColosseumModal && <ColosseumModal onClose={() => setShowColosseumModal(false)} />}
       </Suspense>
     </>
   );

@@ -315,6 +315,14 @@ function getInitialProfile(): PlayerProfile {
       isMinimized: false,
       isCompleted: false,
     },
+    pvpStats: {
+      elo: 1000,
+      wins: 0,
+      losses: 0,
+      honorCoins: 0,
+      rankTier: 'INITIATE',
+      matchHistory: [],
+    },
     x: 1452,
     y: 2628, // Spacious South Safe Haven courtyard spawn
   };
@@ -540,6 +548,16 @@ function loadInitialState(): GameState {
         }
         if (typeof parsed.player.tesseraShards !== 'number' || !Number.isFinite(parsed.player.tesseraShards)) {
           parsed.player.tesseraShards = 500;
+        }
+        if (!parsed.player.pvpStats) {
+          parsed.player.pvpStats = {
+            elo: 1000,
+            wins: 0,
+            losses: 0,
+            honorCoins: 0,
+            rankTier: 'INITIATE',
+            matchHistory: [],
+          };
         }
         if (typeof parsed.player.x !== 'number' || !Number.isFinite(parsed.player.x)) {
           parsed.player.x = 1452;
@@ -889,6 +907,51 @@ export const gameActions = {
     }
   },
 
+  recordPvpMatch(result: 'VICTORY' | 'DEFEAT', opponent: { name: string; job: JobType; elo: number }) {
+    if (!state.player.pvpStats) {
+      state.player.pvpStats = {
+        elo: 1000,
+        wins: 0,
+        losses: 0,
+        honorCoins: 0,
+        rankTier: 'INITIATE',
+        matchHistory: [],
+      };
+    }
+    const stats = state.player.pvpStats;
+    const eloDelta = result === 'VICTORY' ? 25 : -16;
+    stats.elo = Math.max(1000, stats.elo + eloDelta);
+    if (result === 'VICTORY') {
+      stats.wins += 1;
+      stats.honorCoins += 50;
+      gameActions.addNotification(`🏆 Colosseum Victory! +${eloDelta} ELO & +50 Honor Coins!`, 2200);
+    } else {
+      stats.losses += 1;
+      stats.honorCoins += 15;
+      gameActions.addNotification(`⚔️ Colosseum Defeat. ${eloDelta} ELO (+15 Honor Coins)`, 2000);
+    }
+
+    if (stats.elo >= 2000) stats.rankTier = 'GRANDMASTER';
+    else if (stats.elo >= 1800) stats.rankTier = 'SHOGUN';
+    else if (stats.elo >= 1600) stats.rankTier = 'DAIMYO';
+    else if (stats.elo >= 1400) stats.rankTier = 'RONIN';
+    else if (stats.elo >= 1200) stats.rankTier = 'BUSHI';
+    else stats.rankTier = 'INITIATE';
+
+    if (!stats.matchHistory) stats.matchHistory = [];
+    stats.matchHistory.unshift({
+      opponentName: opponent.name,
+      opponentJob: opponent.job,
+      result,
+      eloChange: eloDelta,
+      timestamp: Date.now(),
+    });
+    if (stats.matchHistory.length > 20) stats.matchHistory.pop();
+
+    saveState(true);
+    notify(true);
+  },
+
 
   addNotification(msg: string, durationMs: number = 1800) {
     state.dropInNotifications = [...state.dropInNotifications.slice(-2), msg];
@@ -1099,7 +1162,7 @@ export const gameActions = {
     let newExp = curProg.exp + exp;
     let newLevel = curProg.level;
 
-    while (newLevel < 50 && newExp >= EXP_TABLE[newLevel]) {
+    while (newLevel < MAX_JOB_LEVEL && newExp >= (EXP_TABLE[newLevel] || 999999)) {
       newExp -= EXP_TABLE[newLevel];
       newLevel += 1;
     }

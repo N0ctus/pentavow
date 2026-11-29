@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1795736910.1196592,
-    "seen": 1795737267.7701304,
-    "ast_hash": "ec082d7c6bee626175139a78cb1b903c",
+    "mtime": 1795989810.9198117,
+    "seen": 1795989911.32825,
+    "ast_hash": "06f285fea1f613304a916d5806b8232b",
     "semantic_hash": ""
   },
   "src/components/battle/AnimeElementalSlash.tsx": {
@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1795731409.3906667,
-    "seen": 1795737267.7701304,
-    "ast_hash": "7a92211a278328773eecdd65b4650d05",
+    "mtime": 1795995570.2384596,
+    "seen": 1795996017.6274087,
+    "ast_hash": "043507dbca3175a208e10b6410e8dab5",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -720,9 +720,9 @@
     "semantic_hash": ""
   },
   "src/components/common/NoviceGuideTracker.tsx": {
-    "mtime": 1795723154.809163,
-    "seen": 1795737267.7701304,
-    "ast_hash": "606ccb1ba4487e7342f81e914e46e210",
+    "mtime": 1795989718.2601337,
+    "seen": 1795989911.32825,
+    "ast_hash": "db137fe43248ba03b013874f039d2548",
     "semantic_hash": ""
   },
   "src/components/common/RealmPortal.tsx": {
@@ -738,21 +738,21 @@
     "semantic_hash": ""
   },
   "src/components/layout/BottomDock.tsx": {
-    "mtime": 1795736235.6260147,
-    "seen": 1795737267.7701304,
-    "ast_hash": "0a13925c55210c54360d7bef480aaba3",
+    "mtime": 1795993460.6066098,
+    "seen": 1795993859.0467298,
+    "ast_hash": "324b14e4b7eb2f4ad13985875aa67c75",
     "semantic_hash": ""
   },
   "src/components/layout/TopHud.tsx": {
-    "mtime": 1795736924.5819771,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c612145f6722a4d147f7d3c3cb655647",
+    "mtime": 1795995830.0894039,
+    "seen": 1795996017.6274087,
+    "ast_hash": "16eaa332505c54a15a553fc8a5f4d98e",
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1795736990.7463884,
-    "seen": 1795737267.7701304,
-    "ast_hash": "96d34804ba80b61a798b0b5c866ed5d3",
+    "mtime": 1795995922.8683767,
+    "seen": 1795996017.6274087,
+    "ast_hash": "d282d933cf04e59255172cad816b467c",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {
@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/SettingsModal.tsx": {
-    "mtime": 1795736955.245208,
-    "seen": 1795737267.7701304,
-    "ast_hash": "0d869b71c2dc8f0ef88a00e38bbef6e4",
+    "mtime": 1795989737.7097983,
+    "seen": 1795989911.32825,
+    "ast_hash": "eed58b7bbe652c0542ab6f5d79f06f64",
     "semantic_hash": ""
   },
   "src/data/battlegrounds.ts": {
@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "src/data/jobs.ts": {
-    "mtime": 1795185543.766704,
-    "seen": 1795737267.7701304,
-    "ast_hash": "2a137dd0ce8167b7c7bf6fa545a2744f",
+    "mtime": 1795995507.178468,
+    "seen": 1795996017.6274087,
+    "ast_hash": "f49a0ba0866ebedc4607f660bd58b74a",
     "semantic_hash": ""
   },
   "src/data/legendarySwords.ts": {
@@ -888,9 +888,9 @@
     "semantic_hash": ""
   },
   "src/data/mythicWeapons.ts": {
-    "mtime": 1795592931.46149,
-    "seen": 1795737267.7701304,
-    "ast_hash": "ecc864ea66bb33d31230150d54dcb752",
+    "mtime": 1795995547.401721,
+    "seen": 1795996017.6274087,
+    "ast_hash": "a2afe392a2a4f4c54cc6fadf1b3c66f4",
     "semantic_hash": ""
   },
   "src/data/noviceGuide.ts": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "src/data/quests.ts": {
-    "mtime": 1795616130.4781067,
-    "seen": 1795737267.7701304,
-    "ast_hash": "21f926942812cea9720588b48c3e054d",
+    "mtime": 1795995530.1130855,
+    "seen": 1795996017.6274087,
+    "ast_hash": "f325e65e0d942bd43813825c33b5bf8d",
     "semantic_hash": ""
   },
   "src/data/realms.ts": {
@@ -948,21 +948,21 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1795737008.0624368,
-    "seen": 1795737267.7701304,
-    "ast_hash": "b82bee83e9d3ac74463efe003dfa5dbb",
+    "mtime": 1795995680.648119,
+    "seen": 1795996017.6274087,
+    "ast_hash": "40ea777a4304af04c6108b0b1925f757",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
-    "mtime": 1795736701.7537155,
-    "seen": 1795737267.7701304,
-    "ast_hash": "6d642de92f6a6975c2456736d08fb7cc",
+    "mtime": 1795995609.3682196,
+    "seen": 1795996017.6274087,
+    "ast_hash": "43d58f8fb7d6d2998bacb7cddf3a4dca",
     "semantic_hash": ""
   },
   "src/utils/audioManager.ts": {
-    "mtime": 1795723879.095507,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5c731a10702b04ec7dffc3bd27e7ec88",
+    "mtime": 1795989851.6822524,
+    "seen": 1795989911.32825,
+    "ast_hash": "a17e307d337a6fd0f490792432ef10e0",
     "semantic_hash": ""
   },
   "src/utils/combatUtils.ts": {
@@ -19563,6 +19563,54 @@
     "mtime": 1795723857.2999976,
     "seen": 1795737267.7766662,
     "ast_hash": "092c973eab80f2446c906bbbad349024",
+    "semantic_hash": ""
+  },
+  "src/components/modals/QuickGuideModal.tsx": {
+    "mtime": 1795990174.0116765,
+    "seen": 1795990242.3268242,
+    "ast_hash": "45f5032591d938787a5f92152c963120",
+    "semantic_hash": ""
+  },
+  "public/map/prop_ancient_shrine.png": {
+    "mtime": 1795994909.9351802,
+    "seen": 1795995025.909762,
+    "ast_hash": "fc2fa545db8ea50fb0d1e0fd1ff05b38",
+    "semantic_hash": ""
+  },
+  "public/map/prop_chest_closed.png": {
+    "mtime": 1795994909.92205,
+    "seen": 1795995025.909762,
+    "ast_hash": "3e9c3f1efed00c2d4bc42ace1abb52a9",
+    "semantic_hash": ""
+  },
+  "public/map/prop_chest_open.png": {
+    "mtime": 1795994909.927087,
+    "seen": 1795995025.909762,
+    "ast_hash": "56acdaafb02b099c170418b534b6bbf9",
+    "semantic_hash": ""
+  },
+  "public/map/prop_bounty_board.png": {
+    "mtime": 1795994949.3229027,
+    "seen": 1795995025.909762,
+    "ast_hash": "2170e4a8302c469c3aa05614ea189fab",
+    "semantic_hash": ""
+  },
+  "public/map/prop_dojo_rack.png": {
+    "mtime": 1795994949.3330789,
+    "seen": 1795995025.909762,
+    "ast_hash": "fa2ef450966b66a36dad399110ed57e9",
+    "semantic_hash": ""
+  },
+  "public/map/prop_forge_anvil.png": {
+    "mtime": 1795994949.3301103,
+    "seen": 1795995025.909762,
+    "ast_hash": "13e3b4fb810be746af655a690d8eb9d6",
+    "semantic_hash": ""
+  },
+  "src/components/modals/ColosseumModal.tsx": {
+    "mtime": 1795995979.8565512,
+    "seen": 1795996017.6274087,
+    "ast_hash": "a1a183266d3586962032d31eceb2d6cb",
     "semantic_hash": ""
   },
   "package-lock.json": {

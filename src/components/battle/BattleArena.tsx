@@ -383,6 +383,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       }
     }
 
+    // Boss Armor Defense Mitigation (Ruptured to 0 during Stagger Break)
+    if (!isBossStaggeredRef.current) {
+      const enemyDef = battle.enemy.def || (battle.isBoss ? 450 : 80);
+      const defMitigation = 1000 / (1000 + enemyDef);
+      finalDmg = Math.max(1, Math.floor(finalDmg * defMitigation));
+    }
+
     battle.enemy.hp = Math.max(0, battle.enemy.hp - finalDmg);
 
     // Pillar 1: Accumulate Break damage during Break Phase (Safely tracked via ref + state outside updater)

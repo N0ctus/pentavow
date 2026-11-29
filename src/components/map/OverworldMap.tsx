@@ -25,7 +25,7 @@ import {
   TILE_WALL,
   TILE_WATER,
 } from '../../utils/pmdTileEngine';
-import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap } from 'lucide-react';
+import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap, Trophy } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
 import { broadcastPresence, getCoopState, subscribeCoopState } from '../../services/coopMultiplayer';
 import { getAccountState } from '../../services/googleSyncService';
@@ -39,6 +39,7 @@ const CoopModal = lazy(() => import('../modals/CoopModal').then(m => ({ default:
 const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').then(m => ({ default: m.AccountChoiceModal })));
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
 const QuickGuideModal = lazy(() => import('../modals/QuickGuideModal').then(m => ({ default: m.QuickGuideModal })));
+const ColosseumModal = lazy(() => import('../modals/ColosseumModal').then(m => ({ default: m.ColosseumModal })));
 import { NoviceGuideTracker } from '../common/NoviceGuideTracker';
 
 const PROP_IMAGE_MAP: Record<MapPropKind, string> = {
@@ -226,6 +227,7 @@ export const OverworldMap: React.FC = () => {
   const [showRealmModal, setShowRealmModal] = useState(false);
   const [showCodexModal, setShowCodexModal] = useState(false);
   const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
+  const [showColosseumModal, setShowColosseumModal] = useState(false);
   const [showSanctuaryQuickMenu, setShowSanctuaryQuickMenu] = useState(false);
   const [sanctuaryNotice, setSanctuaryNotice] = useState<string | null>(null);
   const [revealedBossId, setRevealedBossId] = useState<string | null>(null);
@@ -869,6 +871,34 @@ export const OverworldMap: React.FC = () => {
               src="/map/prop_forge_anvil.png"
               alt="Muramasa Anvil"
               className="w-14 h-11 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(249,115,22,0.6)] animate-pulse"
+              style={{ imageRendering: 'pixelated' }}
+            />
+          </div>
+        </div>
+
+        {/* STATION: COLOSSEUM OF THE FIVE VOWS (Ranked PvP Arena) */}
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            soundManager.playUltimate();
+            setShowColosseumModal(true);
+          }}
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          style={{ left: '1240px', top: '2475px' }}
+        >
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-yellow-500 border-2 border-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(245,158,11,0.9)] group-hover:scale-105 transition-transform animate-bounce">
+            <Trophy className="w-3.5 h-3.5 text-slate-950" />
+            <span>COLOSSEUM (PvP)</span>
+            <span className="text-[7.5px] bg-slate-950/80 text-amber-300 px-1 py-0.2 rounded border border-amber-400/40">Ranked</span>
+          </div>
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
+            <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
+              <SpriteRenderer job="BERSERKER" scale={1.02} />
+            </div>
+            <img
+              src="/map/prop_dojo_rack.png"
+              alt="Colosseum Stand"
+              className="w-12 h-12 object-contain pointer-events-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
               style={{ imageRendering: 'pixelated' }}
             />
           </div>
@@ -1525,6 +1555,7 @@ export const OverworldMap: React.FC = () => {
         {showAccountModal && (
           <AccountChoiceModal forceOpen={true} onClose={() => setShowAccountModal(false)} />
         )}
+        {showColosseumModal && <ColosseumModal onClose={() => setShowColosseumModal(false)} />}
         {showGachaModal && (
           <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex flex-col p-2 animate-fadeIn">
             <div className="flex justify-end p-1">

@@ -406,8 +406,50 @@ export interface PlayerProfile {
   defeatedRealmBosses?: Record<string, boolean>; // realmId -> true
   hasCompletedOnboarding?: boolean;
   noviceGuide?: NoviceGuideState;
+  pvpStats?: PvpProfileStats;
   x: number;
   y: number;
+}
+
+export type PvpRankTier = 'INITIATE' | 'BUSHI' | 'RONIN' | 'DAIMYO' | 'SHOGUN' | 'GRANDMASTER';
+
+export interface PvpProfileStats {
+  elo: number;
+  wins: number;
+  losses: number;
+  honorCoins: number;
+  rankTier: PvpRankTier;
+  matchHistory?: Array<{
+    opponentName: string;
+    opponentJob: JobType;
+    result: 'VICTORY' | 'DEFEAT';
+    eloChange: number;
+    timestamp: number;
+  }>;
+}
+
+export interface PvpCombatant {
+  id: string;
+  name: string;
+  hunterTag: string;
+  job: JobType;
+  skin?: string;
+  level: number;
+  elo: number;
+  hp: number;
+  maxHp: number;
+  stamina: number;
+  atk: number;
+  matk: number;
+  def: number;
+  mdef: number;
+  critRate: number;
+  equippedWeaponIds: string[];
+  cooldowns: Record<string, number>;
+  ether: Record<string, number>;
+  isGuarding?: boolean;
+  guardStaggerTimer?: number;
+  isAi?: boolean;
 }
 
 export interface NoviceGuideStep {

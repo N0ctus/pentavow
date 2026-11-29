@@ -530,7 +530,18 @@ export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
   }
 };
 
-export const EXP_TABLE: number[] = Array.from({ length: 51 }, (_, i) => {
-  if (i <= 1) return 100;
-  return Math.floor(100 * Math.pow(1.18, i - 1));
-});
+export const EXP_TABLE: number[] = [
+  0,      // Index 0 (unused)
+  350,    // Lv. 1 -> 2
+  850,    // Lv. 2 -> 3
+  1600,   // Lv. 3 -> 4
+  2800,   // Lv. 4 -> 5
+  4500,   // Lv. 5 -> 6
+  7000,   // Lv. 6 -> 7
+  10500,  // Lv. 7 -> 8
+  15500,  // Lv. 8 -> 9
+  22500,  // Lv. 9 -> 10 (Mastery)
+];
+for (let i = 11; i <= 50; i++) {
+  EXP_TABLE[i] = Math.floor(EXP_TABLE[i - 1] * 1.32);
+}
