@@ -115,7 +115,7 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
               className="px-1.5 py-0.5 rounded text-[9px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 flex items-center gap-1 transition-colors"
             >
               <BookOpen className="w-2.5 h-2.5" />
-              <span>Codex</span>
+              <span>Guide</span>
             </button>
 
             {/* Minimize / Expand Toggle */}

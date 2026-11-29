@@ -38,6 +38,7 @@ const RealmTravelModal = lazy(() => import('../modals/RealmTravelModal').then(m 
 const CoopModal = lazy(() => import('../modals/CoopModal').then(m => ({ default: m.CoopModal })));
 const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').then(m => ({ default: m.AccountChoiceModal })));
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
+const QuickGuideModal = lazy(() => import('../modals/QuickGuideModal').then(m => ({ default: m.QuickGuideModal })));
 import { NoviceGuideTracker } from '../common/NoviceGuideTracker';
 
 const PROP_IMAGE_MAP: Record<MapPropKind, string> = {
@@ -224,6 +225,7 @@ export const OverworldMap: React.FC = () => {
   const [showGachaModal, setShowGachaModal] = useState(false);
   const [showRealmModal, setShowRealmModal] = useState(false);
   const [showCodexModal, setShowCodexModal] = useState(false);
+  const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
   const [showSanctuaryQuickMenu, setShowSanctuaryQuickMenu] = useState(false);
   const [sanctuaryNotice, setSanctuaryNotice] = useState<string | null>(null);
   const [revealedBossId, setRevealedBossId] = useState<string | null>(null);
@@ -1381,7 +1383,7 @@ export const OverworldMap: React.FC = () => {
 
       {/* Novice Hunter's Guide Objective Tracker */}
       <div className="absolute bottom-2 left-2 right-2 z-20 pointer-events-none">
-        <NoviceGuideTracker onOpenCodex={() => setShowCodexModal(true)} />
+        <NoviceGuideTracker onOpenCodex={() => setShowQuickGuideModal(true)} />
       </div>
 
       {/* Vignette */}
@@ -1392,6 +1394,15 @@ export const OverworldMap: React.FC = () => {
         {showQuestModal && <QuestModal onClose={() => setShowQuestModal(false)} />}
         {showDungeonModal && <DungeonModal onClose={() => setShowDungeonModal(false)} />}
         {showRealmModal && <RealmTravelModal onClose={() => setShowRealmModal(false)} />}
+        {showQuickGuideModal && (
+          <QuickGuideModal
+            onClose={() => setShowQuickGuideModal(false)}
+            onOpenFullCodex={() => {
+              setShowQuickGuideModal(false);
+              setShowCodexModal(true);
+            }}
+          />
+        )}
         {showCodexModal && <HuntersCodexModal onClose={() => setShowCodexModal(false)} />}
         {showCoopModal && (
           <CoopModal

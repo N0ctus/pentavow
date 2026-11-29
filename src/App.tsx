@@ -6,6 +6,7 @@ import { OverworldMap } from './components/map/OverworldMap';
 import { BattleErrorBoundary } from './components/battle/BattleErrorBoundary';
 import { broadcastPresence } from './services/coopMultiplayer';
 import { getAccountState, subscribeAccountState } from './services/googleSyncService';
+import { soundManager } from './utils/audioManager';
 
 // Code-split heavy view branches and modal screens
 const BattleArena = lazy(() =>
@@ -46,6 +47,23 @@ export const App: React.FC = () => {
       setAccountChosen(getAccountState().chosen);
     });
   }, []);
+
+  // Dynamic Pokémon-Style BGM Manager for Maps, Haven, and Combat
+  useEffect(() => {
+    if (isBattle) {
+      const activeBattle = store.activeBattleId ? store.battles[store.activeBattleId] : null;
+      soundManager.playCombatBgm(activeBattle?.isBoss ?? false);
+    } else {
+      // In overworld: South courtyard (y >= 2350) is Haven sanctuary
+      const inHaven = (store.player.y ?? 2628) >= 2350;
+      soundManager.playRealmBgm(store.currentRealmId, inHaven);
+    }
+  }, [
+    isBattle,
+    store.currentRealmId,
+    store.activeBattleId,
+    Math.floor((store.player.y ?? 2628) / 500)
+  ]);
 
   // Broadcast local player state to P2P / Multi-Tab Co-op room
   useEffect(() => {

@@ -11,7 +11,7 @@ import { AttackArchetype } from './AnimeElementalSlash';
 import { WeaponStrikeVisual, WeaponStrikeData } from './WeaponStrikeVisual';
 import { BossStrikeVisual, BossStrikeData } from './BossStrikeVisual';
 import { SpriteCastHitEffect, SpriteCastHitProps } from './SpriteCastHitEffect';
-import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair } from 'lucide-react';
+import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair, HelpCircle, X } from 'lucide-react';
 import { WEAPON_MAP } from '../../data/weapons';
 import { ENEMY_TEMPLATES } from '../../data/enemies';
 import { soundManager } from '../../utils/audioManager';
@@ -67,6 +67,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const [hitstopActive, setHitstopActive] = useState(false);
   const [playerEmote, setPlayerEmote] = useState<string | null>(null);
   const [waveClearNotice, setWaveClearNotice] = useState<string | null>(null);
+  const [showTacticsSheet, setShowTacticsSheet] = useState(false);
+  const [showCombatTip, setShowCombatTip] = useState(() => {
+    try {
+      return localStorage.getItem('pentavow_combat_tip_dismissed') !== 'true';
+    } catch {
+      return true;
+    }
+  });
   const [ultimateCutIn, setUltimateCutIn] = useState<{ weaponName: string; skillName: string; element: ElementType } | null>(null);
   
   // Samkin-inspired Combat State: Combo Streaks & Boss Stance Break
@@ -1262,16 +1270,102 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           )}
         </div>
 
-        {/* Right: Hunter Party Counter */}
-        <div className="flex items-center space-x-2">
+        {/* Right: Hunter Party Counter & Quick Tactics Button */}
+        <div className="flex items-center space-x-1.5">
           <div className="flex items-center space-x-1 bg-blue-950/80 border border-blue-500/40 px-2 py-0.5 rounded-full shadow">
             <UserPlus className="w-3 h-3 text-cyan-400" />
             <span className="text-[10px] font-bold text-cyan-300">
               {battle.participants.length}/5
             </span>
           </div>
+
+          <button
+            onClick={() => {
+              soundManager.playClick();
+              setShowTacticsSheet(true);
+            }}
+            title="Combat Quick Guide"
+            className="p-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:text-amber-100 hover:bg-amber-500/30 transition-all active:scale-95 shadow-sm"
+          >
+            <HelpCircle className="w-3 h-3" />
+          </button>
         </div>
       </div>
+
+      {/* Quick In-Battle Tactics Cheat Sheet Modal */}
+      {showTacticsSheet && (
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 animate-fadeIn">
+          <div className="w-full max-w-[340px] bg-slate-900 border-2 border-amber-500/80 rounded-2xl p-4 shadow-2xl space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+              <span className="text-xs font-black text-amber-300 uppercase flex items-center gap-1.5">
+                <span>⚔️ Combat Tactics Guide</span>
+              </span>
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setShowTacticsSheet(false);
+                }}
+                className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="space-y-2 text-[10px] text-slate-300">
+              <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                <strong className="text-amber-300 block mb-0.5">1. Tap Cards to Attack</strong>
+                <span>Auto-strikes occur every 2s. Tap equipped weapon cards to trigger skills on separate cooldowns.</span>
+              </div>
+
+              <div className="p-2 rounded-lg bg-slate-950/70 border border-amber-500/30">
+                <strong className="text-amber-300 block mb-0.5">2. Exploit Weakness (+75% DMG)</strong>
+                <span className="font-mono text-cyan-300 block text-[9px] mb-0.5">Fire &gt; Wind &gt; Earth &gt; Thunder &gt; Water &gt; Fire</span>
+                <span>Current Enemy Weakness: <strong className="text-amber-400 uppercase">{bossWeakness}</strong></span>
+              </div>
+
+              <div className="p-2 rounded-lg bg-slate-950/70 border border-cyan-500/30">
+                <strong className="text-cyan-300 block mb-0.5">3. Tap [GUARD] to Parry</strong>
+                <span>Watch the enemy attack timer! Tap GUARD right before incoming strikes to block damage.</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                soundManager.playClick();
+                setShowTacticsSheet(false);
+              }}
+              className="w-full py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow transition-all active:scale-95"
+            >
+              Resume Battle
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* First-Time Battle Tip Banner */}
+      {showCombatTip && (
+        <div className="relative z-30 mx-3 mt-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-950/90 via-slate-900/95 to-amber-950/90 border border-amber-500/50 shadow-lg flex items-center justify-between animate-fadeIn text-[10px]">
+          <div className="flex items-center space-x-1.5 min-w-0 pr-1">
+            <span className="text-amber-400 font-bold shrink-0">💡 Quick Tip:</span>
+            <span className="text-slate-200 truncate">
+              Tap weapon cards below to strike! Match <strong className="text-amber-300">{bossWeakness}</strong> for <strong className="text-emerald-400">+75% DMG</strong>.
+            </span>
+          </div>
+          <button
+            onClick={() => {
+              soundManager.playClick();
+              setShowCombatTip(false);
+              try {
+                localStorage.setItem('pentavow_combat_tip_dismissed', 'true');
+              } catch {}
+            }}
+            className="p-0.5 text-slate-400 hover:text-white rounded shrink-0"
+            title="Dismiss Tip"
+          >
+            <X className="w-3 h-3" />
+          </button>
+        </div>
+      )}
 
       {/* Dynamic Combat Floating Combo Counter (Prominently centered in upper battlefield) */}
       {comboCount > 1 && (

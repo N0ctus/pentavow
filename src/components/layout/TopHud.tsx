@@ -12,6 +12,7 @@ const ProfileModal = lazy(() => import('../modals/ProfileModal').then(m => ({ de
 const RealmTravelModal = lazy(() => import('../modals/RealmTravelModal').then(m => ({ default: m.RealmTravelModal })));
 const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').then(m => ({ default: m.AccountChoiceModal })));
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
+const QuickGuideModal = lazy(() => import('../modals/QuickGuideModal').then(m => ({ default: m.QuickGuideModal })));
 
 export const TopHud: React.FC = () => {
   const store = useGameStore();
@@ -29,6 +30,7 @@ export const TopHud: React.FC = () => {
   const [showRealmModal, setShowRealmModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showCodexModal, setShowCodexModal] = useState(false);
+  const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
   const [acct, setAcct] = useState(getAccountState);
 
   useEffect(() => {
@@ -139,13 +141,13 @@ export const TopHud: React.FC = () => {
               {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
             </button>
 
-            {/* Hunter's Codex Guidebook Button */}
+            {/* Hunter's Quick Guide Button */}
             <button
               onClick={() => {
                 soundManager.playClick();
-                setShowCodexModal(true);
+                setShowQuickGuideModal(true);
               }}
-              title="Hunter's Codex (Game Guide & Mechanics)"
+              title="Hunter's Quick Guide (How to Play)"
               className="p-1 rounded-full border bg-amber-950/60 border-amber-500/50 text-amber-300 hover:text-amber-100 hover:bg-amber-900/60 transition-all active:scale-95 shadow-[0_0_8px_rgba(245,158,11,0.3)]"
             >
               <BookOpen className="w-3 h-3" />
@@ -254,6 +256,15 @@ export const TopHud: React.FC = () => {
         {showRealmModal && <RealmTravelModal onClose={() => setShowRealmModal(false)} />}
         {showAccountModal && <AccountChoiceModal forceOpen={true} onClose={() => setShowAccountModal(false)} />}
         {showCodexModal && <HuntersCodexModal onClose={() => setShowCodexModal(false)} />}
+        {showQuickGuideModal && (
+          <QuickGuideModal
+            onClose={() => setShowQuickGuideModal(false)}
+            onOpenFullCodex={() => {
+              setShowQuickGuideModal(false);
+              setShowCodexModal(true);
+            }}
+          />
+        )}
       </Suspense>
     </>
   );

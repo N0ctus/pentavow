@@ -1,41 +1,187 @@
-// Studio JRPG Audio Engine for Tessera_legacy
-// Powered by Fire Emblem Heroes (FEH) high-fidelity audio library with procedural Web Audio fallbacks
+// Studio JRPG Audio Engine for Pentavow (Tessera_legacy)
+// Features:
+// 1. Procedural 8-bit/16-bit Pokémon-style Chiptune BGM Engine with dedicated tracks for every realm, haven, and combat.
+// 2. High-fidelity Fire Emblem Heroes (FEH) studio sample loader with automatic fallback synthesis.
+// 3. Tamed, soft-filtered SFX bus with master dynamics compressor to eliminate harsh noise and loud distortion.
+// 4. Independent Master, SFX, and BGM volume controls with localStorage persistence and cross-fading.
+
 import { ElementType } from '../types/game';
+
+// MIDI note to frequency converter helper
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+function n(note: string, octave: number): number {
+  const semitone = NOTE_NAMES.indexOf(note);
+  if (semitone === -1) return 440;
+  const midi = 12 + octave * 12 + semitone;
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+// Chiptune Song Definition Pattern
+interface ChiptuneNote {
+  freq: number;
+  len: number; // in 16th notes (1 = 16th, 2 = 8th, 4 = quarter, etc.)
+}
+
+interface ChiptuneTrackDef {
+  bpm: number;
+  lead: (number | null)[]; // array of 16th-note frequencies (null = rest)
+  harmony?: (number | null)[];
+  bass: (number | null)[];
+  drums?: boolean;
+}
+
+export type BgmTrackKey =
+  | 'haven'
+  | 'meadow'
+  | 'volcano'
+  | 'water'
+  | 'peaks'
+  | 'desert'
+  | 'farplane'
+  | 'battle'
+  | 'boss';
 
 class SoundManager {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
-  private bgmGain: GainNode | null = null;
+
+  // Master Gain & Bus Structure
+  private masterGainNode: GainNode | null = null;
+  private sfxGainNode: GainNode | null = null;
+  private bgmGainNode: GainNode | null = null;
+  private compressorNode: DynamicsCompressorNode | null = null;
+
+  // Volumes (0.0 to 1.0)
+  private masterVol: number = 0.8;
+  private sfxVol: number = 0.55; // Calibrated for pleasant, non-noisy punch
+  private bgmVol: number = 0.65;
+
+  // BGM Player State
+  private currentTrackKey: BgmTrackKey | null = null;
   private isBgmPlaying: boolean = false;
-  private bgmInterval: number | null = null;
+  private bgmTimer: number | null = null;
+  private bgmStep: number = 0;
+  private bgmActiveNodes: Array<{ osc?: OscillatorNode; gain?: GainNode; source?: AudioBufferSourceNode }> = [];
 
   // Studio sample buffer cache
   private bufferCache: Map<string, AudioBuffer> = new Map();
   private pendingFetches: Map<string, Promise<AudioBuffer | null>> = new Map();
   private hasPreloadedCore: boolean = false;
 
+  // Track Definitions (Authentic Pokémon Red/Gold/Emerald inspired melodies)
+  private tracks: Record<BgmTrackKey, ChiptuneTrackDef>;
+
   constructor() {
-    // Check saved audio preference
-    const savedMute = localStorage.getItem('tessera_muted');
+    // Check saved audio preferences
+    const savedMute = localStorage.getItem('pentavow_muted') || localStorage.getItem('tessera_muted');
     this.isMuted = savedMute === 'true';
+
+    try {
+      const savedMaster = localStorage.getItem('pentavow_master_vol');
+      if (savedMaster) this.masterVol = Number(savedMaster) / 100;
+      const savedSfx = localStorage.getItem('pentavow_sfx_vol');
+      if (savedSfx) this.sfxVol = (Number(savedSfx) / 100) * 0.65; // Soft-scale SFX
+      const savedBgm = localStorage.getItem('pentavow_bgm_vol');
+      if (savedBgm) this.bgmVol = Number(savedBgm) / 100;
+    } catch {}
+
+    // Initialize the Pokémon Chiptune compositions
+    this.tracks = this.buildTracks();
+
+    // Attach first-interaction listener to unlock audio on mobile / strict autoplay browsers
+    if (typeof window !== 'undefined') {
+      const unlockAudio = () => {
+        this.initContext();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        window.removeEventListener('click', unlockAudio);
+        window.removeEventListener('keydown', unlockAudio);
+        window.removeEventListener('touchstart', unlockAudio);
+      };
+      window.addEventListener('click', unlockAudio, { passive: true });
+      window.addEventListener('keydown', unlockAudio, { passive: true });
+      window.addEventListener('touchstart', unlockAudio, { passive: true });
+    }
   }
 
+  // =========================================================
+  // AUDIO CONTEXT & BUS INITIALIZATION
+  // =========================================================
   private initContext() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
+
+        // Dynamics Compressor (Limiter) on master output to avoid clipping and harsh distortion
+        this.compressorNode = this.ctx.createDynamicsCompressor();
+        this.compressorNode.threshold.setValueAtTime(-12, this.ctx.currentTime);
+        this.compressorNode.knee.setValueAtTime(28, this.ctx.currentTime);
+        this.compressorNode.ratio.setValueAtTime(8, this.ctx.currentTime);
+        this.compressorNode.attack.setValueAtTime(0.003, this.ctx.currentTime);
+        this.compressorNode.release.setValueAtTime(0.2, this.ctx.currentTime);
+        this.compressorNode.connect(this.ctx.destination);
+
+        // Master Gain
+        this.masterGainNode = this.ctx.createGain();
+        this.masterGainNode.gain.setValueAtTime(this.isMuted ? 0 : this.masterVol, this.ctx.currentTime);
+        this.masterGainNode.connect(this.compressorNode);
+
+        // SFX Gain (tamed & balanced)
+        this.sfxGainNode = this.ctx.createGain();
+        this.sfxGainNode.gain.setValueAtTime(this.sfxVol, this.ctx.currentTime);
+        this.sfxGainNode.connect(this.masterGainNode);
+
+        // BGM Gain
+        this.bgmGainNode = this.ctx.createGain();
+        this.bgmGainNode.gain.setValueAtTime(this.bgmVol, this.ctx.currentTime);
+        this.bgmGainNode.connect(this.masterGainNode);
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
 
-    // Trigger preloading of core combat & UI audio upon first interaction
     if (!this.hasPreloadedCore) {
       this.hasPreloadedCore = true;
       this.preloadCoreSounds();
     }
+  }
+
+  // Set individual volumes from SettingsModal (0 to 100)
+  public setVolumes(master: number, sfx: number, bgm: number) {
+    this.masterVol = Math.max(0, Math.min(1, master / 100));
+    this.sfxVol = Math.max(0, Math.min(1, (sfx / 100) * 0.65)); // Tamed SFX scaling
+    this.bgmVol = Math.max(0, Math.min(1, bgm / 100));
+
+    try {
+      localStorage.setItem('pentavow_master_vol', String(master));
+      localStorage.setItem('pentavow_sfx_vol', String(sfx));
+      localStorage.setItem('pentavow_bgm_vol', String(bgm));
+    } catch {}
+
+    if (this.ctx && this.masterGainNode && this.sfxGainNode && this.bgmGainNode) {
+      const now = this.ctx.currentTime;
+      this.masterGainNode.gain.setValueAtTime(this.isMuted ? 0 : this.masterVol, now);
+      this.sfxGainNode.gain.setValueAtTime(this.sfxVol, now);
+      this.bgmGainNode.gain.setValueAtTime(this.bgmVol, now);
+    }
+  }
+
+  public toggleMute(): boolean {
+    this.isMuted = !this.isMuted;
+    localStorage.setItem('pentavow_muted', String(this.isMuted));
+    localStorage.setItem('tessera_muted', String(this.isMuted));
+
+    if (this.ctx && this.masterGainNode) {
+      this.masterGainNode.gain.setValueAtTime(this.isMuted ? 0 : this.masterVol, this.ctx.currentTime);
+    }
+    return this.isMuted;
+  }
+
+  public getMuted(): boolean {
+    return this.isMuted;
   }
 
   // Preload most common combat and UI sounds in background
@@ -44,13 +190,9 @@ class SoundManager {
       'sys_select1.wav',
       'test_swing1.wav',
       'test_swing2.wav',
-      'test_swing3.wav',
-      'test_swing4.wav',
       'battle_1.wav',
       'battle_2.wav',
-      'battle_4.wav',
       'btl_blow1.wav',
-      'btl_blow2.wav',
       'dmg_hundred_1.wav',
       'effect_fire01.wav',
       'effect_ice.wav',
@@ -58,7 +200,6 @@ class SoundManager {
       'effect_thunder01.wav',
       'effect_light01.wav',
       'effect_cure_fld.wav',
-      'effect_anticounter.wav',
       'effect_shield01.wav',
       'sys_warning.wav',
       'summon_star03.wav',
@@ -68,21 +209,13 @@ class SoundManager {
     coreList.forEach(name => this.loadSample(name));
   }
 
-  // Load and cache a studio sample (prefers fast lightweight MP3 with fallback to WAV)
+  // Load and cache a studio sample (MP3 with WAV fallback)
   public async loadSample(filename: string): Promise<AudioBuffer | null> {
     const resolvedName = filename.endsWith('.wav') ? filename.replace(/\.wav$/i, '.mp3') : filename;
-    if (this.bufferCache.has(filename)) {
-      return this.bufferCache.get(filename)!;
-    }
-    if (this.bufferCache.has(resolvedName)) {
-      return this.bufferCache.get(resolvedName)!;
-    }
-    if (this.pendingFetches.has(filename)) {
-      return this.pendingFetches.get(filename)!;
-    }
-    if (this.pendingFetches.has(resolvedName)) {
-      return this.pendingFetches.get(resolvedName)!;
-    }
+    if (this.bufferCache.has(filename)) return this.bufferCache.get(filename)!;
+    if (this.bufferCache.has(resolvedName)) return this.bufferCache.get(resolvedName)!;
+    if (this.pendingFetches.has(filename)) return this.pendingFetches.get(filename)!;
+    if (this.pendingFetches.has(resolvedName)) return this.pendingFetches.get(resolvedName)!;
 
     this.initContext();
     if (!this.ctx) return null;
@@ -99,7 +232,7 @@ class SoundManager {
         this.bufferCache.set(filename, audioBuffer);
         this.bufferCache.set(resolvedName, audioBuffer);
         return audioBuffer;
-      } catch (err) {
+      } catch {
         return null;
       } finally {
         this.pendingFetches.delete(filename);
@@ -112,7 +245,7 @@ class SoundManager {
     return promise;
   }
 
-  // Play an authentic studio sample with polyphony, volume scaling, and subtle pitch jitter
+  // Play studio sample through sfxGainNode with polyphony, soft scaling & pitch jitter
   public async playSample(
     filename: string,
     options: {
@@ -125,7 +258,7 @@ class SoundManager {
   ): Promise<void> {
     if (this.isMuted) return;
     this.initContext();
-    if (!this.ctx) {
+    if (!this.ctx || !this.sfxGainNode) {
       options.fallback?.();
       return;
     }
@@ -153,12 +286,18 @@ class SoundManager {
       const jitter = options.pitchJitter ? (Math.random() - 0.5) * options.pitchJitter : 0;
       source.playbackRate.setValueAtTime(Math.max(0.1, baseRate + jitter), this.ctx.currentTime);
 
+      // Low-pass filter to soften sharp harshness
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(8000, this.ctx.currentTime);
+
       const gain = this.ctx.createGain();
-      const vol = options.volume ?? 0.35;
+      const vol = (options.volume ?? 0.22) * 0.75; // Soft-attenuated volume
       gain.gain.setValueAtTime(vol, this.ctx.currentTime);
 
-      source.connect(gain);
-      gain.connect(this.ctx.destination);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.sfxGainNode);
 
       source.start();
     } catch {
@@ -166,76 +305,27 @@ class SoundManager {
     }
   }
 
-  public toggleMute(): boolean {
-    this.isMuted = !this.isMuted;
-    localStorage.setItem('tessera_muted', String(this.isMuted));
-    if (this.isMuted && this.isBgmPlaying) {
-      this.stopBgm();
-    }
-    return this.isMuted;
-  }
-
-  public getMuted(): boolean {
-    return this.isMuted;
-  }
-
-  public stopBgm() {
-    this.isBgmPlaying = false;
-    if (this.bgmInterval) {
-      clearInterval(this.bgmInterval);
-      this.bgmInterval = null;
-    }
-    if (this.bgmGain) {
-      this.bgmGain.gain.setValueAtTime(0, this.ctx?.currentTime || 0);
-    }
-  }
-
-  public startBgm() {
-    if (this.isMuted || this.isBgmPlaying) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.isBgmPlaying = true;
-
-    // Gentle ambient chiptune chord progression: C - Am - F - G
-    const chords = [
-      [261.63, 329.63, 392.00], // C
-      [220.00, 261.63, 329.63], // Am
-      [174.61, 220.00, 261.63], // F
-      [196.00, 246.94, 293.66], // G
-    ];
-    let step = 0;
-
-    this.bgmInterval = window.setInterval(() => {
-      if (this.isMuted || !this.isBgmPlaying) return;
-      const chord = chords[step % chords.length];
-      chord.forEach(f => {
-        this.playTone(f, 'sine', 1.8, 0.04);
-      });
-      step++;
-    }, 2000);
-  }
-
   // =========================================================
-  // SYNTHESIS FALLBACK UTILITIES
+  // TAMED SYNTHESIS FALLBACK UTILITIES (LESS NOISY & SMOOTH)
   // =========================================================
   private playTone(
     freq: number,
     type: OscillatorType,
     duration: number,
-    vol: number = 0.2,
+    vol: number = 0.12,
     pitchSlideTo?: number,
     applyJitter: boolean = true
   ) {
     if (this.isMuted) return;
     this.initContext();
-    if (!this.ctx) return;
+    if (!this.ctx || !this.sfxGainNode) return;
 
     try {
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
-      const jitterFactor = applyJitter ? 1 + (Math.random() - 0.5) * 0.07 : 1.0;
+      const jitterFactor = applyJitter ? 1 + (Math.random() - 0.5) * 0.04 : 1.0;
       const effectiveFreq = Math.max(20, freq * jitterFactor);
 
       osc.type = type;
@@ -245,25 +335,29 @@ class SoundManager {
         osc.frequency.exponentialRampToValueAtTime(Math.max(10, pitchSlideTo), now + duration);
       }
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+      // Smooth envelope with soft 0.015s attack to eliminate harsh clicks
+      const safeVol = Math.min(0.25, vol * 0.6);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(safeVol, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.sfxGainNode);
 
       osc.start(now);
       osc.stop(now + duration);
     } catch {}
   }
 
-  private playNoise(duration: number, vol: number = 0.2, filterFreq: number = 1000) {
+  // Tamed white/pink noise for impacts: Low-pass filtered below 1400Hz to avoid ear fatigue
+  private playNoise(duration: number, vol: number = 0.08, filterFreq: number = 1200) {
     if (this.isMuted) return;
     this.initContext();
-    if (!this.ctx) return;
+    if (!this.ctx || !this.sfxGainNode) return;
 
     try {
-      const bufferSize = this.ctx.sampleRate * duration;
+      const now = this.ctx.currentTime;
+      const bufferSize = Math.floor(this.ctx.sampleRate * Math.min(0.3, duration));
       const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
       const output = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
@@ -273,159 +367,593 @@ class SoundManager {
       const whiteNoise = this.ctx.createBufferSource();
       whiteNoise.buffer = buffer;
 
+      // Soft warm low-pass filter
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(filterFreq, this.ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(100, this.ctx.currentTime + duration);
+      filter.frequency.setValueAtTime(Math.min(1600, filterFreq), now);
+      filter.frequency.exponentialRampToValueAtTime(80, now + duration);
 
       const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+      const safeVol = Math.min(0.12, vol * 0.5);
+      gain.gain.setValueAtTime(safeVol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       whiteNoise.connect(filter);
       filter.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.sfxGainNode);
 
-      whiteNoise.start();
+      whiteNoise.start(now);
     } catch {}
   }
 
+  // =========================================================
+  // POKÉMON-STYLE PROCEDURAL CHIPTUNE BGM ENGINE
+  // =========================================================
+
+  // Build authentic looping Pokémon chiptune melodies for each map
+  private buildTracks(): Record<BgmTrackKey, ChiptuneTrackDef> {
+    // Frequencies helper
+    const G2 = n('G', 2), A2 = n('A', 2), B2 = n('B', 2);
+    const C3 = n('C', 3), D3 = n('D', 3), E3 = n('E', 3), F3 = n('F', 3), G3 = n('G', 3), A3 = n('A', 3), B3 = n('B', 3);
+    const C4 = n('C', 4), D4 = n('D', 4), E4 = n('E', 4), F4 = n('F', 4), G4 = n('G', 4), A4 = n('A', 4), B4 = n('B', 4);
+    const C5 = n('C', 5), D5 = n('D', 5), E5 = n('E', 5), F5 = n('F', 5), G5 = n('G', 5), A5 = n('A', 5), B5 = n('B', 5);
+    const C6 = n('C', 6), D6 = n('D', 6), E6 = n('E', 6), F6 = n('F', 6);
+    const Dp3 = n('D#', 3), Fp3 = n('F#', 3), Gp3 = n('G#', 3), Ap3 = n('A#', 3);
+    const Dp4 = n('D#', 4), Fp4 = n('F#', 4), Gp4 = n('G#', 4), Ap4 = n('A#', 4);
+    const Dp5 = n('D#', 5), Fp5 = n('F#', 5), Gp5 = n('G#', 5), Ap5 = n('A#', 5);
+    const Dp6 = n('D#', 6);
+
+    return {
+      // 1. HAVEN (Pallet Town / Littleroot style: Warm, peaceful, comforting)
+      haven: {
+        bpm: 104,
+        drums: true,
+        lead: [
+          E5, null, G5, null, C6, null, B5, null, A5, null, G5, null, E5, null, D5, null,
+          C5, null, E5, null, G5, null, A5, null, G5, null, E5, null, D5, null, null, null,
+          E5, null, G5, null, C6, null, D5, null, E5, null, F5, null, G5, null, E5, null,
+          D5, null, C5, null, D5, null, E5, null, C5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          C4, E4, G4, E4, C4, E4, G4, E4, F4, A4, C5, A4, C4, E4, G4, E4,
+          A3, C4, E4, C4, F4, A4, C5, A4, G3, B3, D4, B3, G3, B3, D4, B3,
+          C4, E4, G4, E4, E4, G4, B4, G4, F4, A4, C5, A4, C4, E4, G4, E4,
+          F4, A4, C5, A4, G3, B3, D4, B3, C4, E4, G4, E4, C4, null, null, null,
+        ],
+        bass: [
+          C3, null, G3, null, C3, null, G3, null, F3, null, C3, null, C3, null, G3, null,
+          A3, null, E3, null, F3, null, C3, null, G3, null, D3, null, G3, null, null, null,
+          C3, null, G3, null, E3, null, B3, null, F3, null, C3, null, C3, null, G3, null,
+          F3, null, C3, null, G3, null, D3, null, C3, null, G3, null, C3, null, null, null,
+        ],
+      },
+
+      // 2. MEADOW / Whispering Glade (Route 1 / Viridian Forest style: Bouncy, cheerful adventure)
+      meadow: {
+        bpm: 120,
+        drums: true,
+        lead: [
+          F5, null, A5, null, C6, null, A5, null, G5, null, F5, null, E5, null, G5, null,
+          D5, null, F5, null, A5, null, F5, null, E5, null, D5, null, C5, null, E5, null,
+          F5, null, F5, null, G5, null, A5, null, B4, null, C5, null, D5, null, E5, null,
+          F5, null, A5, null, G5, null, E5, null, F5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          A4, C5, F5, C5, A4, C5, F5, C5, C5, E5, G5, E5, C5, E5, G5, E5,
+          B4, D5, F5, D5, B4, D5, F5, D5, G4, C5, E5, C5, G4, C5, E5, C5,
+          A4, C5, F5, C5, C5, E5, G5, E5, D5, F5, A5, F5, C5, E5, G5, E5,
+          A4, C5, F5, C5, C5, E5, G5, E5, A4, C5, F5, C5, A4, null, null, null,
+        ],
+        bass: [
+          F3, null, C3, null, F3, null, C3, null, C3, null, G3, null, C3, null, G3, null,
+          D3, null, A3, null, D3, null, A3, null, C3, null, G3, null, C3, null, G3, null,
+          F3, null, C3, null, C3, null, G3, null, D3, null, A3, null, C3, null, G3, null,
+          F3, null, C3, null, C3, null, G3, null, F3, null, C3, null, F3, null, null, null,
+        ],
+      },
+
+      // 3. VOLCANO / Infernal Caldera (Cinnabar / Mt. Chimney style: Driving, energetic minor key)
+      volcano: {
+        bpm: 132,
+        drums: true,
+        lead: [
+          D5, null, D5, null, F5, null, G5, null, Gp5, null, G5, null, F5, null, D5, null,
+          C5, null, D5, null, F5, null, D5, null, C5, null, D5, null, F5, null, G5, null,
+          A5, null, A5, null, C6, null, A5, null, G5, null, F5, null, D5, null, F5, null,
+          G5, null, F5, null, D5, null, C5, null, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          F4, A4, D5, A4, F4, A4, D5, A4, G4, Ap4, D5, Ap4, F4, A4, D5, A4,
+          E4, G4, C5, G4, F4, A4, D5, A4, E4, G4, C5, G4, F4, A4, D5, A4,
+          F4, A4, D5, A4, A4, C5, E5, C5, G4, Ap4, D5, Ap4, F4, A4, D5, A4,
+          G4, Ap4, D5, Ap4, E4, G4, C5, G4, F4, A4, D5, A4, F4, null, null, null,
+        ],
+        bass: [
+          D3, D3, A3, D3, D3, D3, A3, D3, G3, G3, D3, G3, D3, D3, A3, D3,
+          C3, C3, G3, C3, D3, D3, A3, D3, C3, C3, G3, C3, D3, D3, A3, D3,
+          D3, D3, A3, D3, A3, A3, E3, A3, G3, G3, D3, G3, D3, D3, A3, D3,
+          G3, G3, D3, G3, C3, C3, G3, C3, D3, D3, A3, D3, D3, null, null, null,
+        ],
+      },
+
+      // 4. WATER / Sunken Abyss (Cerulean Gym / Underwater style: Tranquil, serene, flowing)
+      water: {
+        bpm: 100,
+        drums: false,
+        lead: [
+          A4, null, C5, null, E5, null, G5, null, F5, null, E5, null, D5, null, C5, null,
+          D5, null, F5, null, A5, null, G5, null, E5, null, D5, null, C5, null, null, null,
+          A4, null, C5, null, D5, null, E5, null, G5, null, A5, null, G5, null, E5, null,
+          D5, null, C5, null, D5, null, E5, null, A4, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          E4, A4, C5, A4, E4, A4, C5, A4, D4, F4, A4, F4, C4, E4, G4, E4,
+          D4, F4, A4, F4, D4, F4, A4, F4, C4, E4, G4, E4, C4, E4, G4, E4,
+          E4, A4, C5, A4, G4, B4, D5, B4, C4, E4, G4, E4, C4, E4, G4, E4,
+          D4, F4, A4, F4, E4, G4, B4, G4, E4, A4, C5, A4, E4, null, null, null,
+        ],
+        bass: [
+          A2, null, E3, null, A2, null, E3, null, D3, null, A2, null, C3, null, G2, null,
+          D3, null, A2, null, D3, null, A2, null, C3, null, G2, null, C3, null, G2, null,
+          A2, null, E3, null, G2, null, D3, null, C3, null, G2, null, C3, null, G2, null,
+          D3, null, A2, null, E3, null, B2, null, A2, null, E3, null, A2, null, null, null,
+        ],
+      },
+
+      // 5. PEAKS / Galebreak Crags (Mt. Coronet / Sky Pillar style: Heroic, sweeping winds)
+      peaks: {
+        bpm: 126,
+        drums: true,
+        lead: [
+          G5, null, B5, null, D6, null, C6, null, B5, null, A5, null, G5, null, Fp5, null,
+          E5, null, G5, null, B5, null, A5, null, Fp5, null, D5, null, E5, null, null, null,
+          G5, null, G5, null, A5, null, B5, null, C6, null, B5, null, A5, null, G5, null,
+          A5, null, B5, null, D6, null, B5, null, G5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          B4, D5, G5, D5, B4, D5, G5, D5, A4, C5, E5, C5, D5, Fp5, A5, Fp5,
+          G4, B4, E5, B4, G4, B4, E5, B4, D4, Fp4, A4, Fp4, G4, B4, E5, B4,
+          B4, D5, G5, D5, C5, E5, G5, E5, A4, C5, E5, C5, B4, D5, G5, D5,
+          C5, E5, A5, E5, D5, Fp5, A5, Fp5, B4, D5, G5, D5, B4, null, null, null,
+        ],
+        bass: [
+          G3, null, D3, null, G3, null, D3, null, A3, null, E3, null, D3, null, A3, null,
+          E3, null, B3, null, E3, null, B3, null, D3, null, A3, null, E3, null, B3, null,
+          G3, null, D3, null, C3, null, G3, null, A3, null, E3, null, G3, null, D3, null,
+          C3, null, G3, null, D3, null, A3, null, G3, null, D3, null, G3, null, null, null,
+        ],
+      },
+
+      // 6. DESERT / Golden Mirage Sands (Route 111 Desert style: Exotic, harmonic minor)
+      desert: {
+        bpm: 116,
+        drums: true,
+        lead: [
+          D5, null, Dp5, null, Fp5, null, G5, null, Fp5, null, Dp5, null, D5, null, C5, null,
+          D5, null, Fp5, null, A5, null, G5, null, Fp5, null, Dp5, null, D5, null, null, null,
+          Dp5, null, Dp5, null, Fp5, null, Dp5, null, D5, null, C5, null, Ap4, null, C5, null,
+          D5, null, Dp5, null, C5, null, Ap4, null, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          Fp4, A4, D5, A4, G4, Ap4, Dp5, Ap4, Fp4, A4, D5, A4, Dp4, Fp4, C5, Fp4,
+          Fp4, A4, D5, A4, Fp4, A4, D5, A4, G4, Ap4, Dp5, Ap4, Fp4, A4, D5, A4,
+          G4, Ap4, Dp5, Ap4, G4, Ap4, Dp5, Ap4, Fp4, A4, D5, A4, Dp4, Fp4, C5, Fp4,
+          Fp4, A4, D5, A4, Dp4, Fp4, C5, Fp4, Fp4, A4, D5, A4, Fp4, null, null, null,
+        ],
+        bass: [
+          D3, null, D3, null, Dp3, null, Dp3, null, D3, null, D3, null, C3, null, C3, null,
+          D3, null, D3, null, D3, null, D3, null, Dp3, null, Dp3, null, D3, null, D3, null,
+          Dp3, null, Dp3, null, Dp3, null, Dp3, null, D3, null, D3, null, C3, null, C3, null,
+          D3, null, D3, null, C3, null, C3, null, D3, null, D3, null, D3, null, null, null,
+        ],
+      },
+
+      // 7. FARPLANE / Celestial Nexus (Lavender Town / Spear Pillar style: Ethereal, mysterious)
+      farplane: {
+        bpm: 108,
+        drums: false,
+        lead: [
+          B5, null, G5, null, Fp5, null, D5, null, E5, null, G5, null, B5, null, D6, null,
+          C6, null, B5, null, A5, null, G5, null, Fp5, null, D5, null, E5, null, null, null,
+          G5, null, B5, null, E6, null, D6, null, B5, null, G5, null, A5, null, B5, null,
+          G5, null, E5, null, D5, null, Fp5, null, E5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          E4, G4, B4, G4, D4, Fp4, A4, Fp4, E4, G4, B4, G4, E4, G4, B4, G4,
+          A4, C5, E5, C5, G4, B4, D5, B4, D4, Fp4, A4, Fp4, E4, G4, B4, G4,
+          E4, G4, B4, G4, G4, B4, D5, B4, E4, G4, B4, G4, D4, Fp4, A4, Fp4,
+          C4, E4, G4, E4, D4, Fp4, A4, Fp4, E4, G4, B4, G4, E4, null, null, null,
+        ],
+        bass: [
+          E3, null, B2, null, D3, null, A2, null, E3, null, B2, null, E3, null, B2, null,
+          A2, null, E3, null, G2, null, D3, null, D3, null, A2, null, E3, null, B2, null,
+          E3, null, B2, null, G2, null, D3, null, E3, null, B2, null, D3, null, A2, null,
+          C3, null, G2, null, D3, null, A2, null, E3, null, B2, null, E3, null, null, null,
+        ],
+      },
+
+      // 8. BATTLE / Wild Monster Battle (Pokémon Wild Battle style: Driving 16th-note bass, bold pulse lead)
+      battle: {
+        bpm: 144,
+        drums: true,
+        lead: [
+          D5, D5, D5, F5, G5, G5, Gp5, A5, F5, F5, G5, F5, D5, null, C5, null,
+          D5, D5, F5, G5, A5, A5, C6, D6, C6, A5, G5, F5, G5, A5, F5, D5,
+          A5, null, G5, null, F5, null, D5, null, F5, G5, A5, G5, F5, D5, C5, null,
+          D5, F5, G5, A5, C6, A5, G5, F5, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          F4, A4, D5, A4, G4, Ap4, D5, Ap4, F4, A4, D5, A4, E4, G4, C5, G4,
+          F4, A4, D5, A4, A4, C5, E5, C5, F4, A4, D5, A4, G4, Ap4, D5, Ap4,
+          A4, C5, F5, C5, G4, B4, E5, B4, F4, A4, D5, A4, E4, G4, C5, G4,
+          F4, A4, D5, A4, G4, Ap4, D5, Ap4, F4, A4, D5, A4, F4, null, null, null,
+        ],
+        bass: [
+          D3, D3, D3, D3, G3, G3, G3, G3, F3, F3, F3, F3, C3, C3, C3, C3,
+          D3, D3, D3, D3, A3, A3, A3, A3, F3, F3, F3, F3, G3, G3, G3, G3,
+          F3, F3, F3, F3, E3, E3, E3, E3, D3, D3, D3, D3, C3, C3, C3, C3,
+          D3, D3, D3, D3, G3, G3, G3, G3, D3, D3, D3, D3, D3, null, null, null,
+        ],
+      },
+
+      // 9. BOSS / World Boss & Dungeon Boss (Pokémon Gym Leader / Champion style: Dramatic, intense showdown)
+      boss: {
+        bpm: 154,
+        drums: true,
+        lead: [
+          D5, F5, A5, D6, C6, Ap5, A5, G5, F5, G5, A5, F5, E5, F5, G5, E5,
+          D5, F5, A5, D6, F6, E6, D6, C6, D6, A5, F5, G5, A5, null, null, null,
+          A5, Ap5, C6, D6, Dp6, D6, C6, Ap5, A5, G5, F5, E5, D5, E5, F5, G5,
+          A5, D6, F6, E6, D6, C6, Ap5, A5, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          D4, F4, A4, F4, G4, Ap4, D5, Ap4, D4, F4, A4, F4, C4, E4, G4, E4,
+          D4, F4, A4, F4, A4, C5, E5, C5, D4, F4, A4, F4, A4, C5, E5, C5,
+          F4, A4, C5, A4, G4, Ap4, D5, Ap4, D4, F4, A4, F4, C4, E4, G4, E4,
+          F4, A4, D5, A4, G4, Ap4, D5, Ap4, D4, F4, A4, F4, D4, null, null, null,
+        ],
+        bass: [
+          D3, D3, D3, D3, G3, G3, G3, G3, D3, D3, D3, D3, C3, C3, C3, C3,
+          D3, D3, D3, D3, A3, A3, A3, A3, D3, D3, D3, D3, A3, A3, A3, A3,
+          F3, F3, F3, F3, G3, G3, G3, G3, D3, D3, D3, D3, C3, C3, C3, C3,
+          D3, D3, D3, D3, G3, G3, G3, G3, D3, D3, D3, D3, D3, null, null, null,
+        ],
+      },
+    };
+  }
+
+  // Helper to map current realm ID or location to a track key
+  public getTrackForRealm(realmId: string, inHaven: boolean = false): BgmTrackKey {
+    if (inHaven) return 'haven';
+    const clean = String(realmId).toLowerCase();
+    if (clean.includes('whispering') || clean.includes('glade') || clean.includes('dalnakya') || clean.includes('meadow')) {
+      return 'meadow';
+    }
+    if (clean.includes('infernal') || clean.includes('caldera') || clean.includes('golzas') || clean.includes('volcano')) {
+      return 'volcano';
+    }
+    if (clean.includes('sunken-abyss') || clean.includes('dorr') || clean.includes('lake') || clean.includes('abyss') || clean.includes('water')) {
+      return 'water';
+    }
+    if (clean.includes('galebreak') || clean.includes('crags') || clean.includes('peak') || clean.includes('heavensplit')) {
+      return 'peaks';
+    }
+    if (clean.includes('sands') || clean.includes('mirage') || clean.includes('desert')) {
+      return 'desert';
+    }
+    if (clean.includes('farplane') || clean.includes('celestial') || clean.includes('nexus') || clean.includes('tower')) {
+      return 'farplane';
+    }
+    return 'meadow';
+  }
+
+  // Play realm BGM (with safe debounce and smooth crossfade)
+  public playRealmBgm(realmId: string, inHaven: boolean = false) {
+    const track = this.getTrackForRealm(realmId, inHaven);
+    this.playTrack(track);
+  }
+
+  // Play combat BGM (standard wild encounter vs boss battle)
+  public playCombatBgm(isBoss: boolean = false) {
+    this.playTrack(isBoss ? 'boss' : 'battle');
+  }
+
+  // Main BGM Track Player with dynamic Web Audio 16th-note step sequencer
+  public playTrack(trackKey: BgmTrackKey) {
+    if (this.currentTrackKey === trackKey && this.isBgmPlaying) {
+      return;
+    }
+
+    this.initContext();
+    this.stopBgm();
+
+    this.currentTrackKey = trackKey;
+    this.isBgmPlaying = true;
+    this.bgmStep = 0;
+
+    const track = this.tracks[trackKey] || this.tracks.haven;
+    const stepDurationMs = (60 / track.bpm / 4) * 1000; // 16th note in ms
+
+    // Fade-in BGM Gain Node smoothly
+    if (this.ctx && this.bgmGainNode) {
+      const now = this.ctx.currentTime;
+      this.bgmGainNode.gain.cancelScheduledValues(now);
+      this.bgmGainNode.gain.setValueAtTime(0.001, now);
+      this.bgmGainNode.gain.linearRampToValueAtTime(this.bgmVol, now + 0.35);
+    }
+
+    const totalSteps = track.lead.length;
+
+    this.bgmTimer = window.setInterval(() => {
+      if (this.isMuted || !this.isBgmPlaying || !this.ctx || !this.bgmGainNode) return;
+
+      const step = this.bgmStep % totalSteps;
+      const stepDurationSec = stepDurationMs / 1000;
+      const now = this.ctx.currentTime;
+
+      // 1. LEAD CHANNEL (Authentic Square/Pulse Wave with gentle vibrato)
+      const leadFreq = track.lead[step];
+      if (leadFreq) {
+        this.playChiptuneNote(leadFreq, 'square', stepDurationSec * 1.6, 0.08, now, true);
+      }
+
+      // 2. HARMONY CHANNEL (Soft Triangle / Square arpeggios)
+      if (track.harmony) {
+        const harmFreq = track.harmony[step];
+        if (harmFreq) {
+          this.playChiptuneNote(harmFreq, 'triangle', stepDurationSec * 1.2, 0.05, now, false);
+        }
+      }
+
+      // 3. BASS CHANNEL (Deep Triangle bassline)
+      const bassFreq = track.bass[step];
+      if (bassFreq) {
+        this.playChiptuneNote(bassFreq, 'triangle', stepDurationSec * 1.8, 0.10, now, false);
+      }
+
+      // 4. DRUMS CHANNEL (Gentle noise hi-hat on off-beats, soft kick on quarter beats)
+      if (track.drums) {
+        if (step % 8 === 0 || step % 8 === 4) {
+          // Soft 8-bit kick drum (low sine frequency drop)
+          this.playChiptuneKick(now);
+        } else if (step % 4 === 2) {
+          // Soft 8-bit snare / hi-hat tick (muffled noise burst)
+          this.playChiptuneHat(now);
+        }
+      }
+
+      this.bgmStep++;
+    }, stepDurationMs);
+  }
+
+  // Play a single chiptune voice node
+  private playChiptuneNote(
+    freq: number,
+    type: OscillatorType,
+    duration: number,
+    vol: number,
+    startTime: number,
+    withVibrato: boolean = false
+  ) {
+    if (!this.ctx || !this.bgmGainNode) return;
+
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      // Add gentle authentic vibrato to sustained lead notes
+      if (withVibrato && duration > 0.18) {
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.frequency.setValueAtTime(5.5, startTime); // 5.5 Hz vibrato
+        lfoGain.gain.setValueAtTime(freq * 0.015, startTime); // subtle 1.5% pitch sway
+        lfo.connect(osc.frequency);
+        lfo.start(startTime + 0.06);
+        lfo.stop(startTime + duration);
+      }
+
+      // Game Boy style envelope: snappy attack, sustained body, quick decay
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(vol, startTime + 0.01);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.4, startTime + duration * 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(this.bgmGainNode);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    } catch {}
+  }
+
+  // Chiptune 8-bit Kick Drum
+  private playChiptuneKick(startTime: number) {
+    if (!this.ctx || !this.bgmGainNode) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(110, startTime);
+      osc.frequency.exponentialRampToValueAtTime(35, startTime + 0.09);
+
+      gain.gain.setValueAtTime(0.09, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.09);
+
+      osc.connect(gain);
+      gain.connect(this.bgmGainNode);
+      osc.start(startTime);
+      osc.stop(startTime + 0.1);
+    } catch {}
+  }
+
+  // Chiptune 8-bit Snare / Closed Hat
+  private playChiptuneHat(startTime: number) {
+    if (!this.ctx || !this.bgmGainNode) return;
+    try {
+      const bufferSize = Math.floor(this.ctx.sampleRate * 0.04);
+      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(2200, startTime);
+      filter.Q.setValueAtTime(1.5, startTime);
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.035, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.04);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.bgmGainNode);
+      noise.start(startTime);
+    } catch {}
+  }
+
+  // Stop BGM with smooth crossfade
+  public stopBgm() {
+    this.isBgmPlaying = false;
+    if (this.bgmTimer) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
+    if (this.ctx && this.bgmGainNode) {
+      const now = this.ctx.currentTime;
+      this.bgmGainNode.gain.cancelScheduledValues(now);
+      this.bgmGainNode.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+    }
+  }
+
+  // Legacy startBgm compatibility -> plays haven BGM
+  public startBgm() {
+    this.playRealmBgm('haven', true);
+  }
+
+  // =========================================================
+  // TACTILE WEB HAPTICS ENGINE
+  // =========================================================
+  public triggerHaptic(pattern: number | number[] = 15) {
+    try {
+      if (typeof window !== 'undefined' && 'navigator' in window && 'vibrate' in navigator) {
+        navigator.vibrate(pattern);
+      }
+    } catch {}
+  }
+
+  // =========================================================
+  // CALIBRATED COMBAT ACTIONS & HIT RESPONSES (LESS NOISY)
+  // =========================================================
+
   public playCritPulse() {
     this.playSample('dmg_hundred_1.wav', {
-      volume: 0.5,
+      volume: 0.24,
       pitchJitter: 0.04,
       fallback: () => {
-        this.playNoise(0.2, 0.55, 3000);
-        this.playTone(120, 'square', 0.25, 0.45, 30);
+        this.playNoise(0.12, 0.08, 1400);
+        this.playTone(120, 'square', 0.15, 0.12, 30);
       }
     });
   }
 
-  // =========================================================
-  // ELEMENTAL SPELL ATTACK SOUNDS (FEH STUDIO AUDIO)
-  // =========================================================
-
-  // 1. FIRE SPELL ATTACK
+  // Elemental Spells
   public playFireSpell(isCrit: boolean = false, isUlt: boolean = false, isSkill: boolean = false) {
     if (this.isMuted) return;
-    const vol = isUlt ? 0.6 : isSkill ? 0.5 : 0.42;
+    const vol = isUlt ? 0.28 : isSkill ? 0.24 : 0.20;
     const sample = isUlt ? 'effect_volganon.wav' : isCrit ? 'effect_blueflame.wav' : 'effect_fire01.wav';
-
     this.playSample(sample, {
       volume: vol,
       pitchJitter: 0.06,
       fallback: () => {
-        this.playNoise(0.3, 0.4, 2200);
-        this.playTone(180, 'sawtooth', 0.3, 0.35, 45);
+        this.playNoise(0.18, 0.09, 1200);
+        this.playTone(180, 'sawtooth', 0.18, 0.12, 45);
       }
     });
-
-    if (isCrit) {
-      this.playCritPulse();
-    }
+    if (isCrit) this.playCritPulse();
   }
 
-  // 2. WATER / ICE SPELL ATTACK
   public playWaterSpell(isCrit: boolean = false, isUlt: boolean = false, isSkill: boolean = false) {
     if (this.isMuted) return;
-    const vol = isUlt ? 0.6 : isSkill ? 0.5 : 0.42;
+    const vol = isUlt ? 0.28 : isSkill ? 0.24 : 0.20;
     const sample = isUlt ? 'effect_blizzard01.wav' : isCrit ? 'effect_icewall_break01.wav' : 'effect_ice.wav';
-
     this.playSample(sample, {
       volume: vol,
       pitchJitter: 0.05,
       fallback: () => {
-        this.playTone(1320, 'triangle', 0.25, 0.35, 440);
-        this.playNoise(0.2, 0.25, 3500);
+        this.playTone(1320, 'triangle', 0.18, 0.12, 440);
+        this.playNoise(0.12, 0.07, 1600);
       }
     });
-
-    if (isCrit) {
-      this.playCritPulse();
-    }
+    if (isCrit) this.playCritPulse();
   }
 
-  // 3. WIND SPELL ATTACK
   public playWindSpell(isCrit: boolean = false, isUlt: boolean = false, isSkill: boolean = false) {
     if (this.isMuted) return;
-    const vol = isUlt ? 0.6 : isSkill ? 0.5 : 0.42;
+    const vol = isUlt ? 0.28 : isSkill ? 0.24 : 0.20;
     const sample = isUlt ? 'effect_excalibur.wav' : isCrit ? 'effect_elwind.wav' : 'effect_wind.wav';
-
     this.playSample(sample, {
       volume: vol,
       pitchJitter: 0.06,
       fallback: () => {
-        this.playNoise(0.22, 0.35, 4200);
-        this.playTone(880, 'triangle', 0.2, 0.3, 1760);
+        this.playNoise(0.14, 0.08, 1500);
+        this.playTone(880, 'triangle', 0.15, 0.10, 1760);
       }
     });
-
-    if (isCrit) {
-      this.playCritPulse();
-    }
+    if (isCrit) this.playCritPulse();
   }
 
-  // 4. LIGHT / HOLY SPELL ATTACK
   public playLightSpell(isCrit: boolean = false, isUlt: boolean = false, isSkill: boolean = false) {
     if (this.isMuted) return;
-    const vol = isUlt ? 0.6 : isSkill ? 0.5 : 0.42;
+    const vol = isUlt ? 0.28 : isSkill ? 0.24 : 0.20;
     const sample = isUlt ? 'effect_saints.wav' : isCrit ? 'effect_aura.wav' : 'effect_light01.wav';
-
     this.playSample(sample, {
       volume: vol,
       pitchJitter: 0.04,
       fallback: () => {
-        this.playTone(987.77, 'sine', 0.35, 0.35, 1568);
-        this.playTone(1318.5, 'triangle', 0.25, 0.25);
+        this.playTone(987.77, 'sine', 0.20, 0.12, 1568);
+        this.playTone(1318.5, 'triangle', 0.15, 0.09);
       }
     });
-
-    if (isCrit) {
-      this.playCritPulse();
-    }
+    if (isCrit) this.playCritPulse();
   }
 
-  // 5. DARK / SHADOW SPELL ATTACK
   public playDarkSpell(isCrit: boolean = false, isUlt: boolean = false, isSkill: boolean = false) {
     if (this.isMuted) return;
-    const vol = isUlt ? 0.6 : isSkill ? 0.5 : 0.42;
+    const vol = isUlt ? 0.28 : isSkill ? 0.24 : 0.20;
     const sample = isUlt ? 'effect_hell.wav' : isCrit ? 'effect_ruin.wav' : 'effect_darkbreath.wav';
-
     this.playSample(sample, {
       volume: vol,
       pitchJitter: 0.05,
       fallback: () => {
-        this.playTone(95, 'sawtooth', 0.4, 0.4, 45);
-        this.playNoise(0.3, 0.35, 800);
+        this.playTone(95, 'sawtooth', 0.22, 0.14, 45);
+        this.playNoise(0.18, 0.08, 800);
       }
     });
-
-    if (isCrit) {
-      this.playCritPulse();
-    }
+    if (isCrit) this.playCritPulse();
   }
 
-  // 6. PHYSICAL SPELL ATTACK
   public playPhysicalSpell(isCrit: boolean = false, isUlt: boolean = false, isSkill: boolean = false) {
     if (this.isMuted) return;
-    const vol = isUlt ? 0.65 : isSkill ? 0.52 : 0.42;
+    const vol = isUlt ? 0.28 : isSkill ? 0.24 : 0.18;
     const swingSample = isUlt ? 'battle_6.wav' : isSkill ? 'battle_4.wav' : 'battle_1.wav';
-
     this.playSample(swingSample, {
       volume: vol,
       pitchJitter: 0.05,
       fallback: () => {
-        this.playNoise(0.15, 0.45, 4500);
-        this.playTone(180, 'sine', 0.2, 0.4, 45);
+        this.playNoise(0.10, 0.08, 1400);
+        this.playTone(180, 'sine', 0.12, 0.12, 45);
       }
     });
-
-    if (isCrit) {
-      this.playCritPulse();
-    }
+    if (isCrit) this.playCritPulse();
   }
 
-  // Central Router for Elemental Spell Attacks
   public playElementalSpellAttack(
     element: ElementType | string = 'PHYSICAL',
     isCrit: boolean = false,
@@ -452,7 +980,7 @@ class SoundManager {
         break;
       case 'THUNDER':
         this.playSample(isUlt ? 'effect_thoron.wav' : 'effect_thunder01.wav', {
-          volume: isUlt ? 0.6 : 0.45,
+          volume: isUlt ? 0.28 : 0.22,
           pitchJitter: 0.05,
           fallback: () => this.playFireSpell(isCrit, isUlt, isSkill)
         });
@@ -463,373 +991,326 @@ class SoundManager {
     }
   }
 
-  // Elemental Spell Invocation / Cast Start SFX (Triggered on hotbar card tap)
   public playElementalSpellCast(element: ElementType | string = 'FIRE') {
     if (this.isMuted) return;
     const elem = String(element).toUpperCase();
     switch (elem) {
       case 'FIRE':
-        this.playSample('effect_fire_start_fld.wav', { volume: 0.4, fallback: () => this.playNoise(0.2, 0.35, 1800) });
+        this.playSample('effect_fire_start_fld.wav', { volume: 0.18, fallback: () => this.playNoise(0.12, 0.07, 1200) });
         break;
       case 'WATER':
-        this.playSample('effect_blessing_water.wav', { volume: 0.4, fallback: () => this.playTone(1318.5, 'triangle', 0.28, 0.25, 1760) });
+        this.playSample('effect_blessing_water.wav', { volume: 0.18, fallback: () => this.playTone(1318.5, 'triangle', 0.15, 0.09, 1760) });
         break;
       case 'WIND':
-        this.playSample('effect_wind_start_fld.wav', { volume: 0.4, fallback: () => this.playNoise(0.15, 0.3, 3500) });
+        this.playSample('effect_wind_start_fld.wav', { volume: 0.18, fallback: () => this.playNoise(0.10, 0.07, 1500) });
         break;
       case 'LIGHT':
-        this.playSample('effect_light_start_fld.wav', { volume: 0.4, fallback: () => this.playTone(987.77, 'sine', 0.3, 0.22, 1318.5) });
+        this.playSample('effect_light_start_fld.wav', { volume: 0.18, fallback: () => this.playTone(987.77, 'sine', 0.15, 0.08, 1318.5) });
         break;
       case 'DARK':
-        this.playSample('effect_lopu.wav', { volume: 0.4, fallback: () => this.playTone(110, 'sawtooth', 0.35, 0.3, 55) });
+        this.playSample('effect_lopu.wav', { volume: 0.18, fallback: () => this.playTone(110, 'sawtooth', 0.18, 0.10, 55) });
         break;
       case 'THUNDER':
-        this.playSample('effect_thunder_start_fld.wav', { volume: 0.4, fallback: () => this.playTone(880, 'square', 0.2, 0.25) });
+        this.playSample('effect_thunder_start_fld.wav', { volume: 0.18, fallback: () => this.playTone(880, 'square', 0.12, 0.09) });
         break;
       default:
-        this.playSample('test_swing1.wav', { volume: 0.35, fallback: () => this.playTone(440, 'triangle', 0.2, 0.2, 880) });
+        this.playSample('test_swing1.wav', { volume: 0.16, fallback: () => this.playTone(440, 'triangle', 0.12, 0.08, 880) });
     }
   }
 
-  // =========================================================
-  // TACTILE WEB HAPTICS ENGINE
-  // =========================================================
-  public triggerHaptic(pattern: number | number[] = 15) {
-    try {
-      if (typeof window !== 'undefined' && 'navigator' in window && 'vibrate' in navigator) {
-        navigator.vibrate(pattern);
-      }
-    } catch {
-      // Graceful fallback for platforms/browsers with vibration permissions blocked
-    }
-  }
-
-  // =========================================================
-  // COMBAT ACTIONS & HIT RESPONSES
-  // =========================================================
-
-  // 1. Weapon Slash / Attack SFX
+  // Combat Actions
   public playSlash(element: string = 'PHYSICAL') {
     if (this.isMuted) return;
-    const swings = ['test_swing1.wav', 'test_swing2.wav', 'test_swing3.wav', 'test_swing4.wav', 'battle_swing_l_1.wav'];
+    const swings = ['test_swing1.wav', 'test_swing2.wav', 'test_swing3.wav', 'battle_swing_l_1.wav'];
     const chosenSwing = swings[Math.floor(Math.random() * swings.length)];
-
     this.playSample(chosenSwing, {
-      volume: 0.38,
+      volume: 0.18,
       pitchJitter: 0.08,
-      fallback: () => this.playNoise(0.12, 0.35, 3800)
+      fallback: () => this.playNoise(0.08, 0.07, 1500)
     });
-
     const elem = String(element).toUpperCase();
     if (elem !== 'PHYSICAL' && elem !== 'NONE') {
       setTimeout(() => this.playElementalSpellAttack(elem, false, false, false), 40);
     }
   }
 
-  // 2. Heavy Strike / Boss Impact
   public playHeavyBlow(element: string = 'PHYSICAL') {
     if (this.isMuted) return;
-    const heavySamples = ['battle_4.wav', 'battle_5.wav', 'battle_7.wav', 'btl_blow1.wav', 'btl_blow2.wav'];
+    const heavySamples = ['battle_4.wav', 'battle_5.wav', 'btl_blow1.wav', 'btl_blow2.wav'];
     const chosen = heavySamples[Math.floor(Math.random() * heavySamples.length)];
-
     this.playSample(chosen, {
-      volume: 0.48,
+      volume: 0.22,
       pitchJitter: 0.06,
       fallback: () => {
-        this.playNoise(0.2, 0.45, 1200);
-        this.playTone(110, 'sine', 0.25, 0.4, 45);
+        this.playNoise(0.14, 0.09, 1000);
+        this.playTone(110, 'sine', 0.18, 0.12, 45);
       }
     });
-
     const elem = String(element).toUpperCase();
     if (elem !== 'PHYSICAL' && elem !== 'NONE') {
       this.playElementalSpellAttack(elem, true, false, false);
     }
   }
 
-  // 3. Projectile Arrow Volley
   public playArrowVolley() {
     if (this.isMuted) return;
     this.playSample('battle_bow_shot1.wav', {
-      volume: 0.45,
+      volume: 0.20,
       pitchJitter: 0.06,
-      fallback: () => {
-        this.playTone(950, 'triangle', 0.12, 0.25, 2600);
-      }
+      fallback: () => this.playTone(950, 'triangle', 0.09, 0.09, 2200)
     });
   }
 
-  // 4. Elemental Weakness Shatter (Glass/barrier shatter)
   public playWeaknessHit() {
     if (this.isMuted) return;
     this.playSample('effect_icewall_break01.wav', {
-      volume: 0.48,
+      volume: 0.22,
       pitchJitter: 0.04,
       fallback: () => {
-        this.playTone(1760, 'triangle', 0.18, 0.25, 3520);
-        this.playNoise(0.08, 0.2, 4500);
+        this.playTone(1760, 'triangle', 0.12, 0.10, 3200);
+        this.playNoise(0.06, 0.06, 1800);
       }
     });
   }
 
-  // 5. Boss Enrage / Roar
   public playBossRoar() {
-    this.triggerHaptic([30, 40, 30]);
+    this.triggerHaptic([25, 30, 25]);
     if (this.isMuted) return;
     this.playSample('effect_dragon_change.wav', {
-      volume: 0.55,
+      volume: 0.25,
       fallback: () => {
         this.playSample('effect_roar_fld.wav', {
-          volume: 0.5,
-          fallback: () => this.playTone(75, 'sawtooth', 0.8, 0.45, 45)
+          volume: 0.22,
+          fallback: () => this.playTone(75, 'sawtooth', 0.5, 0.16, 45)
         });
       }
     });
   }
 
-  // 6. Boss Stance Break / Collapse
   public playBossBreak() {
-    this.triggerHaptic([45, 55, 65]);
+    this.triggerHaptic([35, 45, 55]);
     if (this.isMuted) return;
     this.playSample('effect_wall_break01.wav', {
-      volume: 0.52,
+      volume: 0.24,
       pitchJitter: 0.04,
       fallback: () => {
-        this.playNoise(0.35, 0.45, 800);
-        this.playTone(180, 'sawtooth', 0.4, 0.4, 30);
+        this.playNoise(0.18, 0.10, 800);
+        this.playTone(180, 'sawtooth', 0.25, 0.14, 30);
       }
     });
-    this.playSample('btl_dmf2.wav', { volume: 0.45, delayMs: 120 });
+    this.playSample('btl_dmf2.wav', { volume: 0.20, delayMs: 120 });
   }
 
-  // 7. Dynamic Combo Counter Progression
   public playComboTick(comboCount: number = 1) {
     if (this.isMuted) return;
-    const rate = Math.min(1.4, 1.0 + (comboCount * 0.015));
+    const rate = Math.min(1.3, 1.0 + (comboCount * 0.015));
     const sample = comboCount % 2 === 0 ? 'common_4.wav' : 'common_5.wav';
     this.playSample(sample, {
-      volume: 0.32,
+      volume: 0.14,
       playbackRate: rate,
-      fallback: () => this.playTone(660 + Math.min(comboCount * 25, 600), 'triangle', 0.06, 0.15)
+      fallback: () => this.playTone(660 + Math.min(comboCount * 25, 500), 'triangle', 0.05, 0.06)
     });
   }
 
-  // 8. Debuff Infliction
   public playDebuff() {
     if (this.isMuted) return;
     this.playSample('effect_orb_debuff.wav', {
-      volume: 0.4,
-      fallback: () => this.playTone(320, 'sawtooth', 0.25, 0.2, 120)
+      volume: 0.18,
+      fallback: () => this.playTone(320, 'sawtooth', 0.18, 0.08, 120)
     });
   }
 
-  // 9. Critical Hit
   public playCrit() {
     this.triggerHaptic(18);
     if (this.isMuted) return;
     const critSample = Math.random() < 0.5 ? 'dmg_hundred_1.wav' : 'dmg_hundred_2.wav';
     this.playSample(critSample, {
-      volume: 0.52,
+      volume: 0.24,
       pitchJitter: 0.05,
       fallback: () => {
-        this.playNoise(0.18, 0.5, 3000);
-        this.playTone(140, 'square', 0.22, 0.4, 40);
+        this.playNoise(0.10, 0.10, 1600);
+        this.playTone(140, 'square', 0.15, 0.12, 40);
       }
     });
   }
 
-  // 10. Perfect Guard / Parry
   public playParry() {
-    this.triggerHaptic([25, 35, 25]);
+    this.triggerHaptic([20, 25, 20]);
     if (this.isMuted) return;
     this.playSample('effect_anticounter.wav', {
-      volume: 0.55,
+      volume: 0.24,
       pitchJitter: 0.04,
       fallback: () => {
-        this.playTone(1760, 'triangle', 0.15, 0.35, 2400);
-        this.playTone(880, 'sine', 0.25, 0.3);
+        this.playTone(1760, 'triangle', 0.10, 0.12, 2400);
+        this.playTone(880, 'sine', 0.15, 0.10);
       }
     });
-    this.playSample('effect_shield01.wav', { volume: 0.38, delayMs: 60 });
+    this.playSample('effect_shield01.wav', { volume: 0.18, delayMs: 60 });
   }
 
-  // 11. Healing Spell
   public playHeal() {
     if (this.isMuted) return;
     this.playSample('effect_cure_fld.wav', {
-      volume: 0.48,
+      volume: 0.22,
       fallback: () => {
-        this.playTone(523.25, 'sine', 0.2, 0.25);
-        setTimeout(() => this.playTone(659.25, 'sine', 0.2, 0.25), 80);
+        this.playTone(523.25, 'sine', 0.15, 0.10);
+        setTimeout(() => this.playTone(659.25, 'sine', 0.15, 0.10), 70);
       }
     });
-    this.playSample('btl_cure1.wav', { volume: 0.4, delayMs: 140 });
+    this.playSample('btl_cure1.wav', { volume: 0.18, delayMs: 120 });
   }
 
-  // 12. Protective Shield Buff
   public playShield() {
     if (this.isMuted) return;
     this.playSample('effect_shield01.wav', {
-      volume: 0.48,
-      fallback: () => this.playTone(220, 'triangle', 0.3, 0.3, 880)
+      volume: 0.22,
+      fallback: () => this.playTone(220, 'triangle', 0.20, 0.10, 880)
     });
-    this.playSample('sys_powerup1.wav', { volume: 0.35, delayMs: 100 });
+    this.playSample('sys_powerup1.wav', { volume: 0.16, delayMs: 90 });
   }
 
-  // 13. Weapon Ultimate Skill Cast
   public playUltimate(element?: ElementType | string) {
     if (this.isMuted) return;
     this.playSample('summon_impact.wav', {
-      volume: 0.58,
-      fallback: () => this.playTone(95, 'sawtooth', 0.4, 0.28, 700)
+      volume: 0.26,
+      fallback: () => this.playTone(95, 'sawtooth', 0.25, 0.14, 600)
     });
 
     setTimeout(() => {
       if (element) {
         this.playElementalSpellAttack(element, true, true, false);
       } else {
-        this.playSample('battle_7.wav', { volume: 0.5 });
+        this.playSample('battle_7.wav', { volume: 0.24 });
       }
-    }, 280);
+    }, 240);
   }
 
-  // 14. Boss Telegraph Warning
   public playTelegraphWarning() {
     if (this.isMuted) return;
     this.playSample('sys_warning.wav', {
-      volume: 0.45,
+      volume: 0.20,
       fallback: () => {
-        [0, 140, 280].forEach(delay => {
-          setTimeout(() => this.playTone(660, 'square', 0.08, 0.2), delay);
+        [0, 120, 240].forEach(delay => {
+          setTimeout(() => this.playTone(660, 'square', 0.06, 0.08), delay);
         });
       }
     });
   }
 
-  // 15. Victory Fanfare (Celebratory FEH Stage Clear Fanfare!)
   public playVictory() {
-    this.triggerHaptic([30, 30, 60]);
+    this.triggerHaptic([25, 25, 50]);
     if (this.isMuted) return;
     this.playSample('sys_stageclear1.wav', {
-      volume: 0.55,
+      volume: 0.25,
       fallback: () => {
         const notes = [
-          { f: 523.25, d: 0.12 },
-          { f: 523.25, d: 0.12 },
-          { f: 659.25, d: 0.25 },
-          { f: 783.99, d: 0.2 },
-          { f: 1046.50, d: 0.5 },
+          { f: 523.25, d: 0.10 },
+          { f: 523.25, d: 0.10 },
+          { f: 659.25, d: 0.18 },
+          { f: 783.99, d: 0.16 },
+          { f: 1046.50, d: 0.35 },
         ];
         let time = 0;
         notes.forEach(n => {
-          setTimeout(() => this.playTone(n.f, 'triangle', n.d, 0.25), time);
-          time += n.d * 1000 + 30;
+          setTimeout(() => this.playTone(n.f, 'triangle', n.d, 0.12), time);
+          time += n.d * 1000 + 25;
         });
       }
     });
   }
 
-  // 16. Defeat Sound
   public playDefeat() {
     if (this.isMuted) return;
     this.playSample('btl_dead1.wav', {
-      volume: 0.45,
+      volume: 0.20,
       fallback: () => {
         [440, 415.3, 392, 349.23].forEach((f, i) => {
-          setTimeout(() => this.playTone(f, 'sawtooth', 0.35, 0.2, f * 0.85), i * 160);
+          setTimeout(() => this.playTone(f, 'sawtooth', 0.25, 0.10, f * 0.85), i * 140);
         });
       }
     });
-    this.playSample('sys_powerdown1.wav', { volume: 0.35, delayMs: 350 });
+    this.playSample('sys_powerdown1.wav', { volume: 0.16, delayMs: 300 });
   }
 
-  // 17. Mid-Battle Drop-In / Ally Join
   public playDropIn() {
     if (this.isMuted) return;
     this.playSample('sys_phase_player1.wav', {
-      volume: 0.45,
+      volume: 0.20,
       fallback: () => {
-        this.playTone(440, 'triangle', 0.15, 0.2);
-        setTimeout(() => this.playTone(554.37, 'triangle', 0.15, 0.22), 120);
-        setTimeout(() => this.playTone(659.25, 'triangle', 0.3, 0.25), 240);
+        this.playTone(440, 'triangle', 0.12, 0.10);
+        setTimeout(() => this.playTone(554.37, 'triangle', 0.12, 0.10), 100);
+        setTimeout(() => this.playTone(659.25, 'triangle', 0.20, 0.12), 200);
       }
     });
   }
 
-  // =========================================================
-  // GACHA & SUMMONING RITUAL (FEH CELESTIAL AUDIO)
-  // =========================================================
-
-  // 18. Astral Gacha Summon Spin
+  // Gacha Summoning
   public playGachaSpin() {
     if (this.isMuted) return;
     this.playSample('summon_herodic_ring.wav', {
-      volume: 0.5,
+      volume: 0.22,
       fallback: () => {
         for (let i = 0; i < 8; i++) {
-          setTimeout(() => this.playTone(350 + i * 90, 'sine', 0.1, 0.15), i * 90);
+          setTimeout(() => this.playTone(350 + i * 80, 'sine', 0.08, 0.08), i * 80);
         }
       }
     });
-    this.playSample('summon_orb01.wav', { volume: 0.45, delayMs: 250 });
+    this.playSample('summon_orb01.wav', { volume: 0.20, delayMs: 220 });
   }
 
-  // 19. Rarity-Specific Pull Reveal Jingle
   public playGachaRarity(rarity: 3 | 4 | 5 = 3) {
     if (this.isMuted) return;
     if (rarity === 5) {
       this.playGachaLegendary();
     } else if (rarity === 4) {
       this.playSample('summon_star04.wav', {
-        volume: 0.5,
+        volume: 0.24,
         fallback: () => this.playLevelUp()
       });
     } else {
       this.playSample('summon_star03.wav', {
-        volume: 0.45,
+        volume: 0.20,
         fallback: () => this.playClick()
       });
     }
   }
 
-  // 20. 5-Star Legendary Gacha Reveal Fanfare
   public playGachaLegendary() {
-    this.triggerHaptic([50, 60, 100]);
+    this.triggerHaptic([40, 50, 80]);
     if (this.isMuted) return;
-    this.playSample('summon_impact.wav', { volume: 0.55 });
+    this.playSample('summon_impact.wav', { volume: 0.26 });
     this.playSample('summon_star05.wav', {
-      volume: 0.6,
-      delayMs: 200,
+      volume: 0.28,
+      delayMs: 180,
       fallback: () => {
-        this.playNoise(0.3, 0.3, 2000);
+        this.playNoise(0.20, 0.10, 1600);
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          setTimeout(() => this.playTone(f, 'square', 0.25, 0.2), i * 140);
+          setTimeout(() => this.playTone(f, 'square', 0.18, 0.10), i * 120);
         });
       }
     });
   }
 
-  // 21. UI Navigation Click
+  // UI Sounds
   public playClick() {
     if (this.isMuted) return;
     this.playSample('sys_select1.wav', {
-      volume: 0.45,
-      pitchJitter: 0.05,
-      fallback: () => this.playTone(800, 'triangle', 0.04, 0.1, 400)
+      volume: 0.15,
+      pitchJitter: 0.04,
+      fallback: () => this.playTone(800, 'triangle', 0.03, 0.05, 400)
     });
   }
 
-  // 22. Level Up Jingle (FEH Glorious Harp & Trumpet Fanfare)
   public playLevelUp() {
     if (this.isMuted) return;
     this.playSample('jingle_lvup.wav', {
-      volume: 0.55,
+      volume: 0.25,
       fallback: () => {
         this.playSample('sys_levelup1.wav', {
-          volume: 0.5,
+          volume: 0.22,
           fallback: () => {
             [440, 554.37, 659.25, 880].forEach((f, i) => {
-              setTimeout(() => this.playTone(f, 'sine', 0.22, 0.25), i * 80);
+              setTimeout(() => this.playTone(f, 'sine', 0.15, 0.10), i * 70);
             });
           }
         });
@@ -837,42 +1318,38 @@ class SoundManager {
     });
   }
 
-  // 23. Overworld Footsteps (Muffled flat terrain)
   public playFootstep() {
     if (this.isMuted) return;
     const steps = ['fs_normal_flat_1.wav', 'fs_normal_flat_2.wav', 'fs_normal_flat_3.wav'];
     const chosen = steps[Math.floor(Math.random() * steps.length)];
     this.playSample(chosen, {
-      volume: 0.18,
-      pitchJitter: 0.1,
+      volume: 0.08,
+      pitchJitter: 0.08,
     });
   }
 
-  // 23b. Overworld Water Footsteps (Wading in river/pond)
   public playWaterFootstep() {
     if (this.isMuted) return;
     const steps = ['fs_normal_water_1.wav', 'fs_normal_water_2.wav', 'fs_normal_water_3.wav'];
     const chosen = steps[Math.floor(Math.random() * steps.length)];
     this.playSample(chosen, {
-      volume: 0.28,
-      pitchJitter: 0.12,
+      volume: 0.12,
+      pitchJitter: 0.10,
     });
   }
 
-  // 24. Shards / Feathers / Gold Loot Gain
   public playLootGain() {
     if (this.isMuted) return;
     this.playSample('sys_wing_get.wav', {
-      volume: 0.42,
-      fallback: () => this.playTone(1100, 'sine', 0.12, 0.2, 1600)
+      volume: 0.18,
+      fallback: () => this.playTone(1100, 'sine', 0.10, 0.08, 1500)
     });
   }
 
-  // 25. Quest / Mission Modal Open
   public playQuestOpen() {
     if (this.isMuted) return;
     this.playSample('sys_home_mission.wav', {
-      volume: 0.45,
+      volume: 0.20,
       fallback: () => this.playClick()
     });
   }

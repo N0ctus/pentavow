@@ -154,14 +154,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 min="0"
                 max="100"
                 value={masterVol}
-                onChange={e => setMasterVol(Number(e.target.value))}
+                onChange={e => {
+                  const val = Number(e.target.value);
+                  setMasterVol(val);
+                  soundManager.setVolumes(val, sfxVol, bgmVol);
+                }}
                 className="w-full accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-[10px] mb-1">
-                <span>SFX Volume</span>
+                <span>BGM (Pokemon-Style Music)</span>
+                <span className="font-mono text-amber-400">{bgmVol}%</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={bgmVol}
+                onChange={e => {
+                  const val = Number(e.target.value);
+                  setBgmVol(val);
+                  soundManager.setVolumes(masterVol, sfxVol, val);
+                }}
+                className="w-full accent-amber-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-[10px] mb-1">
+                <span>SFX Volume (Attacks & UI)</span>
                 <span className="font-mono text-cyan-400">{sfxVol}%</span>
               </div>
               <input
@@ -169,7 +192,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 min="0"
                 max="100"
                 value={sfxVol}
-                onChange={e => setSfxVol(Number(e.target.value))}
+                onChange={e => {
+                  const val = Number(e.target.value);
+                  setSfxVol(val);
+                  soundManager.setVolumes(masterVol, val, bgmVol);
+                }}
                 className="w-full accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
               />
             </div>

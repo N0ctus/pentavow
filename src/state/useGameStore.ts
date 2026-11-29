@@ -45,6 +45,7 @@ import {
   getPartitionedSaveKey,
   clearAllPentavowCookies,
 } from '../utils/cookiePersistence';
+import { soundManager } from '../utils/audioManager';
 
 const aiPaths = new Map<string, Array<{ x: number; y: number }>>();
 
@@ -654,7 +655,7 @@ function loadInitialState(): GameState {
           parsed.player.x = snap.tx * MAP_TILE_SIZE + 12;
           parsed.player.y = snap.ty * MAP_TILE_SIZE + 12;
         }
-        return {
+        const loadedState: GameState = {
           player: parsed.player,
           currentHp: maxHp,
           maxHp: maxHp,
@@ -670,6 +671,12 @@ function loadInitialState(): GameState {
           isInSafeHaven: true,
           dropInNotifications: [],
         };
+        soundManager.setVolumes(
+          parsed.player.settings.masterVolume ?? 80,
+          parsed.player.settings.sfxVolume ?? 85,
+          parsed.player.settings.bgmVolume ?? 65
+        );
+        return loadedState;
       }
     }
   } catch (e) {
@@ -1122,6 +1129,13 @@ export const gameActions = {
       ...state.player.settings,
       ...settings
     };
+    if (settings.masterVolume !== undefined || settings.sfxVolume !== undefined || settings.bgmVolume !== undefined) {
+      soundManager.setVolumes(
+        state.player.settings.masterVolume ?? 80,
+        state.player.settings.sfxVolume ?? 85,
+        state.player.settings.bgmVolume ?? 65
+      );
+    }
     if (settings.screenSize) {
       try {
         localStorage.setItem('pentavow_screen_mode', settings.screenSize);
