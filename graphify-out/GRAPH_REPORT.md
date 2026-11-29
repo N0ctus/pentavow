@@ -1,7 +1,7 @@
 # Graph Report - Tessera_legacy  (2026-11-30)
 
 ## Corpus Check
-- 173 files · ~222,310 words
+- 173 files · ~222,328 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .css 1)
 
@@ -165,10 +165,10 @@
   src/data/quests.ts → src/types/game.ts
 - `SettingsModal()` --calls--> `useGameStore()`  [EXTRACTED]
   src/components/modals/SettingsModal.tsx → src/state/useGameStore.ts
-- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
-- `BattleArena()` --calls--> `SpriteRenderer()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/SpriteRenderer.tsx
+- `OverworldMap()` --calls--> `AstralSummonsAltar()`  [EXTRACTED]
+  src/components/map/OverworldMap.tsx → src/components/common/AstralSummonsAltar.tsx
+- `OverworldMap()` --calls--> `ClassIcon()`  [EXTRACTED]
+  src/components/map/OverworldMap.tsx → src/components/common/ClassIcon.tsx
 
 ## Import Cycles
 - None detected.
@@ -702,15 +702,15 @@ Nodes (3): NoviceGuideTrackerProps, NOVICE_GUIDE_STEPS, NoviceGuideStep
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `BattleArena.tsx`, `coopMultiplayer.ts`, `package.json`, `RealmTravelModal.tsx`, `pmdTileEngine.ts`, `App.tsx`, `dependencies`, `TopHud.tsx`, `NoviceGuideTracker.tsx`, `useGameStore.ts`, `OverworldMap.tsx`, `googleSyncService.ts`, `GachaModal.tsx`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.116) - this node is a cross-community bridge._
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
 - **Should `react` be split into smaller, more focused modules?**
   _Cohesion score 0.11538461538461539 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `package.json`, `extract_all_portals.js`, `build_portal_spritesheets.js`, `make_progression_preview.js`, `measure_portal_bounds.js`, `test_all_elements_bounds.js`, `extract_arcane_transparent.js`, `analyze_portal_cycle.js`, `extract_portal_animations.js`, `decode_sequential.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07547169811320754 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.10768300060496068 - nodes in this community are weakly interconnected._
 - **Should `coopMultiplayer.ts` be split into smaller, more focused modules?**

@@ -955,19 +955,21 @@ export const OverworldMap: React.FC = () => {
           <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all ${
             openedChests['chest_plains_1']
               ? 'bg-slate-900/80 text-slate-400 border-slate-700'
-              : 'bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.85)] animate-bounce'
+              : 'bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 border-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.9)] animate-bounce'
           }`}>
             <Package className="w-3 h-3" />
-            <span>{openedChests['chest_plains_1'] ? 'LOOTED CHEST' : 'WILD CHEST (Tap)'}</span>
+            <span>{openedChests['chest_plains_1'] ? 'CLAIMED CHEST' : 'WILD CHEST (+350G, +75 Shards)'}</span>
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
-            <div className={`w-10 h-10 rounded-lg flex items-center justify-center border-2 ${
-              openedChests['chest_plains_1']
-                ? 'bg-slate-950 border-slate-800 text-slate-600'
-                : 'bg-gradient-to-b from-amber-900 via-amber-800 to-amber-950 border-amber-400 text-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.6)]'
-            }`}>
-              <Package className={`w-6 h-6 ${openedChests['chest_plains_1'] ? 'opacity-40' : 'animate-pulse'}`} />
-            </div>
+            <img
+              src={openedChests['chest_plains_1'] ? '/map/prop_chest_open.png' : '/map/prop_chest_closed.png'}
+              alt="Wild Treasure Chest"
+              className="w-14 h-14 object-contain pointer-events-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] filter"
+              style={{ imageRendering: 'pixelated' }}
+            />
+            {!openedChests['chest_plains_1'] && (
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping pointer-events-none" />
+            )}
           </div>
         </div>
 
@@ -983,16 +985,20 @@ export const OverworldMap: React.FC = () => {
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-blue-900 to-indigo-950 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse">
             <Zap className="w-3.5 h-3.5 text-cyan-300 fill-cyan-400" />
             <span>ANCIENT SHRINE</span>
-            <span className="text-[7.5px] bg-cyan-500/30 text-cyan-300 px-1 py-0.2 rounded border border-cyan-400/40">Restore</span>
+            <span className="text-[7.5px] bg-cyan-500/30 text-cyan-300 px-1 py-0.2 rounded border border-cyan-400/40">Full Heal & Empower</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
-            <div className={`w-11 h-11 rounded-full flex items-center justify-center border-2 ${
-              shrineActivated
-                ? 'bg-cyan-500/30 border-cyan-300 text-cyan-100 shadow-[0_0_24px_rgba(6,182,212,1)] scale-110'
-                : 'bg-slate-950/90 border-cyan-500/70 text-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.5)]'
-            } transition-all`}>
-              <Zap className="w-6 h-6 animate-pulse" />
-            </div>
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+            <img
+              src="/map/prop_ancient_shrine.png"
+              alt="Ancient Shrine of Power"
+              className={`w-20 h-20 object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)] transition-all ${
+                shrineActivated ? 'brightness-125 drop-shadow-[0_0_24px_rgba(6,182,212,1)] scale-110' : ''
+              }`}
+              style={{ imageRendering: 'pixelated' }}
+            />
+            {shrineActivated && (
+              <span className="absolute inset-0 bg-cyan-400/20 rounded-full blur-xl animate-pulse pointer-events-none" />
+            )}
           </div>
         </div>
 
