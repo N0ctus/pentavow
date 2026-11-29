@@ -832,7 +832,13 @@ export const OverworldMap: React.FC = () => {
             <span>⚔️ TRAIN BUSHIDO</span>
             <span className="text-[8px] bg-amber-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/40">Dojo</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
+            <img
+              src="/map/prop_dojo_rack.png"
+              alt="Dojo Weapon Stand"
+              className="w-12 h-12 object-contain pointer-events-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
+              style={{ imageRendering: 'pixelated' }}
+            />
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
               <SpriteRenderer job="WARRIOR" skin="warrior_saito" scale={1.02} />
             </div>
@@ -855,10 +861,16 @@ export const OverworldMap: React.FC = () => {
             <span>🔨 REFINE KATANAS</span>
             <span className="text-[8px] bg-orange-500/30 text-orange-300 px-1.5 py-0.2 rounded-full border border-orange-400/40">Forge</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(249, 115, 22, 0.9))' }}>
               <SpriteRenderer job="WARRIOR" skin="warrior_swordsmith" scale={1.02} />
             </div>
+            <img
+              src="/map/prop_forge_anvil.png"
+              alt="Muramasa Anvil"
+              className="w-14 h-11 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(249,115,22,0.6)] animate-pulse"
+              style={{ imageRendering: 'pixelated' }}
+            />
           </div>
         </div>
 
@@ -899,7 +911,13 @@ export const OverworldMap: React.FC = () => {
             <Scroll className="w-3 h-3 text-slate-950" />
             <span>BOUNTIES (!)</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
+            <img
+              src="/map/prop_bounty_board.png"
+              alt="Bounty Wanted Board"
+              className="w-12 h-14 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]"
+              style={{ imageRendering: 'pixelated' }}
+            />
             <div style={{ filter: 'drop-shadow(0 0 12px rgba(245, 158, 11, 0.85))' }}>
               <SpriteRenderer job="PRIEST" skin="priest_missionary" scale={0.92} />
             </div>

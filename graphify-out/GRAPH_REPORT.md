@@ -1,7 +1,7 @@
 # Graph Report - Tessera_legacy  (2026-11-30)
 
 ## Corpus Check
-- 173 files · ~222,328 words
+- 173 files · ~222,373 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .css 1)
 

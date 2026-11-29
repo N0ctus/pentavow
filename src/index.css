@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  /* Universal 16-Bit Pixel-Art Rendering Engine (Chromium, Firefox, Safari, WebKit) */
+  .pixel-art,
+  .pixelated,
+  img[style*="pixelated"],
+  canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+  }
+}
+
 @layer base {
   * {
     -webkit-tap-highlight-color: transparent;
