@@ -189,7 +189,7 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
                   <Flame className="w-4 h-4 text-amber-400" />
                   <span>Elemental Weakness: +75% Extra Damage</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] text-center font-mono font-bold text-slate-200">
+                <div className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 text-[8.5px] sm:text-[10px] text-center font-mono font-bold text-slate-200 tracking-tight whitespace-nowrap overflow-x-auto">
                   🔥 Fire &gt; 🍃 Wind &gt; 🪨 Earth &gt; ⚡ Thunder &gt; 💧 Water &gt; 🔥 Fire
                 </div>
                 <p className="text-[10px] text-slate-400">

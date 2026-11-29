@@ -1464,7 +1464,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
           {/* Boss Stance Break Gauge (GvcBossDown from Samkin) */}
           <div className="w-full mt-1 flex flex-col pointer-events-auto">
-            <div className="flex items-center justify-between text-[7.5px] text-slate-400 font-mono px-0.5">
+            <div className="flex items-center justify-between text-[7px] text-slate-400 font-mono px-1">
               <span>{isBossStaggered ? 'STAGGER VULNERABILITY' : 'STAGGER GAUGE'}</span>
               <span className={isBossStaggered ? 'text-cyan-300 font-black' : 'text-amber-400 font-bold'}>
                 {isBossStaggered ? 'STAGGERED!' : `${bossStagger}%`}
