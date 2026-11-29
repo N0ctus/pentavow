@@ -158,7 +158,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     setRoundTimer(45);
 
     // Initialize Player HP and Opponent HP with 4.5x normalized PvP curve
-    const playerBase = store.maxHp * 4.2;
+    const playerBase = Math.round(store.maxHp * 4.2);
     setPlayerMaxHp(playerBase);
     setPlayerHp(playerBase);
     setPlayerStamina(100);
@@ -549,7 +549,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       style={{ width: `${(oppHp / oppMaxHp) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-slate-400 mt-0.5">{oppHp} / {oppMaxHp}</span>
+                  <span className="text-[8px] font-mono text-slate-400 mt-0.5">{Math.round(oppHp)} / {Math.round(oppMaxHp)}</span>
                 </div>
 
                 <div className="relative">
@@ -595,7 +595,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       style={{ width: `${(playerHp / playerMaxHp) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-slate-400 mt-0.5">{playerHp} / {playerMaxHp}</span>
+                  <span className="text-[8px] font-mono text-slate-400 mt-0.5">{Math.round(playerHp)} / {Math.round(playerMaxHp)}</span>
                 </div>
 
                 <div className="relative">
