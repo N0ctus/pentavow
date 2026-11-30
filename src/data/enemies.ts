@@ -266,7 +266,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   // --- COMPATIBILITY MAPPINGS FOR STARTER ROAMERS ---
   'moss-slime': {
     id: 'moss-slime',
-    name: 'Frog Shinobi Keroro',
+    name: 'Verdant Moss Slime',
     element: 'WATER',
     maxHp: 1400,
     atk: 55,
@@ -292,7 +292,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   },
   'thorn-wolf': {
     id: 'thorn-wolf',
-    name: 'Shadowclaw Felicia',
+    name: 'Bramble Thorn Wolf',
     element: 'WIND',
     maxHp: 2400,
     atk: 95,
@@ -318,7 +318,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   },
   'gale-hawk': {
     id: 'gale-hawk',
-    name: 'Frost Yeti Sasquatch',
+    name: 'Zephyr Gale Hawk',
     element: 'WATER',
     maxHp: 2200,
     atk: 85,
@@ -646,7 +646,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   },
   'abyssal-stag': {
     id: 'guardian-seiryu',
-    name: 'Guardian Deity Seiryu',
+    name: 'Abyssal Horned Stag',
     element: 'DARK',
     maxHp: 50000,
     atk: 280,

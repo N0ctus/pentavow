@@ -200,6 +200,7 @@ export interface EnemyCombatant {
   matk: number;
   def: number;
   isBoss: boolean;
+  level?: number;
   size: number;
   spriteType: MonsterSpriteType;
   attackTimer: number;
@@ -244,6 +245,7 @@ export interface BattleInstance {
   enemyHp: number;
   enemyMaxHp: number;
   isBoss: boolean;
+  enemyLevel?: number;
   participants: Combatant[]; // Max 5
   mapX: number;
   mapY: number;
@@ -301,6 +303,7 @@ export interface OverworldEnemy {
   currentHp: number;
   maxHp: number;
   isBoss: boolean;
+  level?: number;
   isCornerGuardian?: boolean;
   respawnTimer?: number;
   battleInstanceId?: string;

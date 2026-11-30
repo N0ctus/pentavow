@@ -151,6 +151,7 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
       currentHp: bossTemplate.maxHp,
       maxHp: bossTemplate.maxHp,
       isBoss: true,
+      level: realm.recommendedLevel,
       spriteType: bossTemplate.spriteType
     }
   ];
@@ -164,6 +165,7 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
     const tmpl = ENEMY_TEMPLATES[templateId] || ENEMY_TEMPLATES['frog-keroro'];
     const isVanguardElite = idx >= 16;
     const hp = isVanguardElite ? Math.round(tmpl.maxHp * 1.65) : tmpl.maxHp;
+    const mobLevel = isVanguardElite ? Math.max(1, realm.recommendedLevel - 2) : Math.max(1, realm.recommendedLevel - 4);
     enemies.push({
       id: `mob-${realm.id}-${idx + 1}`,
       templateId: tmpl.id,
@@ -174,6 +176,7 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
       currentHp: hp,
       maxHp: hp,
       isBoss: false,
+      level: mobLevel,
       spriteType: tmpl.spriteType
     });
   });
@@ -193,6 +196,7 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
       currentHp: cornerHp,
       maxHp: cornerHp,
       isBoss: false,
+      level: realm.recommendedLevel,
       isCornerGuardian: true,
       spriteType: tmpl.spriteType,
     });
@@ -836,7 +840,7 @@ export function createAICombatant(ai: AIHunter): Combatant {
   };
 }
 
-export function createEnemyCombatant(templateId: string, currentHp?: number): EnemyCombatant {
+export function createEnemyCombatant(templateId: string, currentHp?: number, level?: number): EnemyCombatant {
   const tmpl = ENEMY_TEMPLATES[templateId] || ENEMY_TEMPLATES['moss-slime'];
   return {
     id: `enemy-${Date.now()}-${Math.random()}`,
@@ -849,6 +853,7 @@ export function createEnemyCombatant(templateId: string, currentHp?: number): En
     matk: tmpl.matk,
     def: tmpl.def,
     isBoss: tmpl.isBoss,
+    level,
     size: tmpl.size,
     spriteType: tmpl.spriteType,
     attackTimer: 0,
@@ -1523,10 +1528,11 @@ export const gameActions = {
     const dungeon = DUNGEONS.find(d => d.id === dungeonId) || DUNGEONS[0];
     const wave = dungeon.waves[0];
     const battleId = `dungeon-${Date.now()}`;
-    const enemyCombatant = createEnemyCombatant(wave.enemyTemplateId, wave.enemyHp);
+    const enemyCombatant = createEnemyCombatant(wave.enemyTemplateId, wave.enemyHp, dungeon.recommendedLevel);
     enemyCombatant.name = wave.enemyName;
     enemyCombatant.element = wave.enemyElement;
     enemyCombatant.isBoss = wave.isBoss;
+    enemyCombatant.level = dungeon.recommendedLevel;
     enemyCombatant.spriteType = wave.spriteType;
 
     const playerCombatant = createPlayerCombatant(state.player, state.currentHp);
@@ -1555,6 +1561,7 @@ export const gameActions = {
       enemyHp: wave.enemyHp,
       enemyMaxHp: wave.enemyHp,
       isBoss: wave.isBoss,
+      enemyLevel: dungeon.recommendedLevel,
       participants,
       mapX: 800,
       mapY: 200,
@@ -1643,7 +1650,9 @@ export const gameActions = {
     }
 
     const battleId = `battle-${Date.now()}`;
-    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp);
+    const mobLevel = enemy.level || (enemy.isBoss ? getRealmById(state.currentRealmId)?.recommendedLevel || 5 : 1);
+    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp, mobLevel);
+    enemyCombatant.level = mobLevel;
     if (enemy.isCornerGuardian) {
       enemyCombatant.name = enemy.name;
       enemyCombatant.atk = Math.round(enemyCombatant.atk * 1.45);
@@ -1661,6 +1670,7 @@ export const gameActions = {
       enemyMaxHp: enemy.maxHp,
       isBoss: enemy.isBoss,
       isCornerGuardian: Boolean(enemy.isCornerGuardian),
+      enemyLevel: mobLevel,
       participants: [playerCombatant],
       mapX: enemy.x,
       mapY: enemy.y,

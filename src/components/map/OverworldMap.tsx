@@ -1260,18 +1260,20 @@ export const OverworldMap: React.FC = () => {
                 </div>
               ) : enemy.isBoss ? (
                 revealedBossId === enemy.id ? (
-                  <div className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400 px-3 py-1 rounded-full text-[11px] whitespace-nowrap min-w-max select-none shadow-[0_0_20px_rgba(245,158,11,0.9)] z-20 animate-fadeIn">
+                  <div className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400 px-3 py-1 rounded-full text-[11px] whitespace-nowrap flex-nowrap shrink-0 select-none shadow-[0_0_20px_rgba(245,158,11,0.9)] z-20 animate-fadeIn">
                     <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                       {enemy.element}
                     </span>
-                    <span className="font-black text-amber-200 tracking-wide uppercase whitespace-nowrap leading-none">{enemy.name}</span>
+                    <span className="font-black text-amber-200 tracking-wide uppercase whitespace-nowrap leading-none">
+                      {enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim()}
+                    </span>
                   </div>
                 ) : (
                   <div className="mb-1 h-6 pointer-events-none" />
                 )
               ) : (
                 <div
-                  className={`mb-1 min-h-[20px] h-auto flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] shadow z-10 whitespace-nowrap min-w-max select-none ${
+                  className={`mb-1 min-h-[20px] h-auto flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] shadow z-10 whitespace-nowrap flex-nowrap shrink-0 select-none ${
                     enemy.isCornerGuardian
                       ? 'bg-gradient-to-r from-amber-950 via-yellow-900 to-amber-950 border-2 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.75)]'
                       : enemy.name.startsWith('Elite ')
@@ -1291,7 +1293,9 @@ export const OverworldMap: React.FC = () => {
                         : 'text-slate-100'
                     }`}
                   >
-                    {enemy.isCornerGuardian ? `👑 ${enemy.name}` : enemy.name}
+                    {enemy.isCornerGuardian
+                      ? `👑 ${enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim()}`
+                      : enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim()}
                   </span>
                 </div>
               )}

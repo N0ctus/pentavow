@@ -16,6 +16,7 @@ import { WEAPON_MAP } from '../../data/weapons';
 import { ENEMY_TEMPLATES } from '../../data/enemies';
 import { soundManager } from '../../utils/audioManager';
 import { getBattlegroundForCombat } from '../../data/battlegrounds';
+import { getRealmById } from '../../data/realms';
 import { getBigMapForRealm } from '../../data/bigMaps';
 import {
   broadcastBattleHeal,
@@ -388,6 +389,22 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       const enemyDef = battle.enemy.def || (battle.isBoss ? 450 : 80);
       const defMitigation = 1000 / (1000 + enemyDef);
       finalDmg = Math.max(1, Math.floor(finalDmg * defMitigation));
+    }
+
+    // Boss Level Disparity Mitigation: If boss is > 5 levels higher than player,
+    // player cannot win easily: attacks glance off hardened defenses (scaling 20% penalty per level over 5)
+    const playerLevel = store.player.jobs[store.player.currentJob]?.level || 1;
+    const enemyLevel = battle.enemy.level ?? battle.enemyLevel ?? (battle.isBoss ? (getRealmById(store.currentRealmId)?.recommendedLevel ?? 5) : 1);
+    const levelDiff = enemyLevel - playerLevel;
+    const isBossCombat = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian);
+
+    if (isBossCombat && levelDiff > 5) {
+      const levelGap = levelDiff - 5;
+      const disparityMultiplier = Math.max(0.12, Math.pow(0.80, levelGap));
+      finalDmg = Math.max(1, Math.floor(finalDmg * disparityMultiplier));
+      if (Math.random() < 0.28) {
+        addPopup(`GLANCING! -${Math.round((1 - disparityMultiplier) * 100)}%`, 'resist', 19, 26, 'DARK');
+      }
     }
 
     battle.enemy.hp = Math.max(0, battle.enemy.hp - finalDmg);
@@ -996,6 +1013,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       const enemy = battle.enemy;
       const tmpl = ENEMY_TEMPLATES[enemy.templateId] || ENEMY_TEMPLATES['moss-slime'];
 
+      const playerLvl = store.player.jobs[store.player.currentJob]?.level || 1;
+      const bLvl = battle.enemy.level ?? battle.enemyLevel ?? (battle.isBoss ? (getRealmById(store.currentRealmId)?.recommendedLevel ?? 5) : 1);
+      const lDiff = bLvl - playerLvl;
+      const isLethalBoss = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian) && lDiff > 5;
+      const bossDmgAmp = isLethalBoss ? (1.0 + (lDiff - 5) * 0.18) : 1.0;
+
       // If currently casting a telegraphed skill
       if (enemy.currentCast) {
         enemy.currentCast.elapsedSec += dt;
@@ -1017,12 +1040,18 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               if (defBuff) dmgRed += defBuff.value;
 
               let incomingDmg = Math.max(10, Math.floor((enemy.matk || 50) * (skill.multiplier || 1.5) * (1 - dmgRed)));
+              if (h.isPlayer && isLethalBoss) {
+                incomingDmg = Math.floor(incomingDmg * bossDmgAmp);
+              }
 
               // Perfect Guard / Evade Reaction mitigation
               if (h.isPlayer && isPlayerGuardedRef.current) {
                 incomingDmg = Math.max(1, Math.floor(incomingDmg * 0.10));
                 const c = getHunterCoords(h.id);
                 addPopup('GUARDED! -90%', 'shield', c.x - 2, c.y - 12, 'LIGHT');
+              } else if (h.isPlayer && isLethalBoss && Math.random() < 0.40) {
+                const c = getHunterCoords(h.id);
+                addPopup('CRUSHING BLOW! 💀', 'crit', c.x, c.y - 14, 'DARK');
               }
 
               h.hp = Math.max(0, h.hp - incomingDmg);
@@ -1041,12 +1070,18 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               if (defBuff) dmgRed += defBuff.value;
 
               let incomingDmg = Math.max(10, Math.floor((enemy.atk || 50) * (skill.multiplier || 1.5) * (1 - dmgRed)));
+              if (target.isPlayer && isLethalBoss) {
+                incomingDmg = Math.floor(incomingDmg * bossDmgAmp);
+              }
 
               // Perfect Guard / Evade Reaction mitigation
               if (target.isPlayer && isPlayerGuardedRef.current) {
                 incomingDmg = Math.max(1, Math.floor(incomingDmg * 0.10));
                 const c = getHunterCoords(target.id);
                 addPopup('GUARDED! -90%', 'guard', c.x, c.y - 8, 'LIGHT');
+              } else if (target.isPlayer && isLethalBoss && Math.random() < 0.40) {
+                const c = getHunterCoords(target.id);
+                addPopup('CRUSHING BLOW! 💀', 'crit', c.x, c.y - 14, 'DARK');
               }
 
               target.hp = Math.max(0, target.hp - incomingDmg);
@@ -1095,7 +1130,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               let dmgRed = target.job === 'VANGUARD' ? 0.20 : 0.0;
               const defBuff = (target.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
-              const dmg = Math.max(5, Math.floor((enemy.atk || 50) * (1 - dmgRed)));
+              let dmg = Math.max(5, Math.floor((enemy.atk || 50) * (1 - dmgRed)));
+              if (target.isPlayer && isLethalBoss) {
+                dmg = Math.floor(dmg * bossDmgAmp);
+              }
               target.hp = Math.max(0, target.hp - dmg);
               if (target.hp <= 0) target.isDead = true;
 
@@ -1529,6 +1567,25 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               {battle.enemy.hp.toLocaleString()} / {battle.enemy.maxHp.toLocaleString()}
             </span>
           </div>
+
+          {/* Level Disparity Danger Badge (If Boss has > 5 levels over player) */}
+          {(() => {
+            const pLvl = store.player.jobs[store.player.currentJob]?.level || 1;
+            const bLvl = battle.enemy.level ?? battle.enemyLevel ?? (battle.isBoss ? (getRealmById(store.currentRealmId)?.recommendedLevel ?? 5) : 1);
+            const lDiff = bLvl - pLvl;
+            const isBoss = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian);
+            if (!isBoss || lDiff <= 5) return null;
+            const penPct = Math.round((1 - Math.pow(0.80, lDiff - 5)) * 100);
+            return (
+              <div className="w-full mt-1 flex items-center justify-between bg-red-950/95 border border-red-500/80 px-2 py-0.5 rounded-lg text-[8px] font-black text-red-200 shadow-[0_0_12px_rgba(239,68,68,0.7)] animate-pulse pointer-events-auto">
+                <div className="flex items-center space-x-1">
+                  <span className="text-red-400">💀</span>
+                  <span>LETHAL LEVEL GAP (+{lDiff} Lvls)</span>
+                </div>
+                <span className="text-amber-300 font-mono">-{penPct}% Dmg Dealt</span>
+              </div>
+            );
+          })()}
 
           {/* Boss Stance Break Gauge (GvcBossDown from Samkin) */}
           <div className="w-full mt-1 flex flex-col pointer-events-auto">
