@@ -120,7 +120,8 @@ export function computeAutotileGrid(
   const result = new Array<AutotiledCell>(cols * rows);
 
   const getTile = (x: number, y: number): number => {
-    if (x < 0 || y < 0 || x >= cols || y >= rows) return TILE_WALL;
+    // Beyond map boundaries is endless deep animated water, allowing water borders to connect smoothly outward
+    if (x < 0 || y < 0 || x >= cols || y >= rows) return TILE_WATER;
     return grid[y * cols + x];
   };
 
@@ -198,11 +199,12 @@ export function isBoxWalkable(
 ): boolean {
   const maxPxW = cols * MAP_TILE_SIZE;
   const maxPxH = rows * MAP_TILE_SIZE;
+  const borderMargin = 3 * MAP_TILE_SIZE; // 72px margin keeps entities within the island shores
   if (
-    worldX - halfW < 24 ||
-    worldX + halfW > maxPxW - 24 ||
-    worldY - halfH < 24 ||
-    worldY + halfH > maxPxH - 24
+    worldX - halfW < borderMargin ||
+    worldX + halfW > maxPxW - borderMargin ||
+    worldY - halfH < borderMargin ||
+    worldY + halfH > maxPxH - borderMargin
   ) {
     return false;
   }
@@ -233,8 +235,9 @@ export function resolveEntityMove(
 ): { x: number; y: number } {
   const maxPxW = cols * MAP_TILE_SIZE;
   const maxPxH = rows * MAP_TILE_SIZE;
-  const cx = Math.max(32, Math.min(maxPxW - 32, nextX));
-  const cy = Math.max(32, Math.min(maxPxH - 32, nextY));
+  const borderMargin = 3 * MAP_TILE_SIZE + 4;
+  const cx = Math.max(borderMargin, Math.min(maxPxW - borderMargin, nextX));
+  const cy = Math.max(borderMargin, Math.min(maxPxH - borderMargin, nextY));
 
   const currentlyValid = isBoxWalkable(curX, curY, halfExtent, halfExtent, grid, cols, rows);
 

@@ -1068,6 +1068,20 @@ function buildBigMap(
   drawRoadOrBridge(14, 107, 35, 92, 1);
   drawRoadOrBridge(106, 107, 85, 92, 1);
 
+  // ------------------------------------------------------------------
+  // 2C. UNIVERSAL CONTINUOUS ANIMATED WATER BORDERS (Surrounding Every Map)
+  // ------------------------------------------------------------------
+  // In every map, the outer perimeter consists of continuous animated water (ocean/moat/lake shores)
+  const borderDepth = 3;
+  for (let x = 0; x < cols; x++) {
+    for (let y = 0; y < borderDepth; y++) set(x, y, TILE_WATER);
+    for (let y = rows - borderDepth; y < rows; y++) set(x, y, TILE_WATER);
+  }
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < borderDepth; x++) set(x, y, TILE_WATER);
+    for (let x = cols - borderDepth; x < cols; x++) set(x, y, TILE_WATER);
+  }
+
   const cornerSpawns = cornerTiles.map(([kx, ky]) => ({
     x: kx * ts + 12,
     y: ky * ts + 12,

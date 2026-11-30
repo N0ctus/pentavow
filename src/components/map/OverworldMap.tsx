@@ -228,7 +228,6 @@ export const OverworldMap: React.FC = () => {
   const [showCodexModal, setShowCodexModal] = useState(false);
   const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
   const [showColosseumModal, setShowColosseumModal] = useState(false);
-  const [showSanctuaryQuickMenu, setShowSanctuaryQuickMenu] = useState(false);
   const [sanctuaryNotice, setSanctuaryNotice] = useState<string | null>(null);
   const [revealedBossId, setRevealedBossId] = useState<string | null>(null);
   const [bossEncounterBanner, setBossEncounterBanner] = useState<{
@@ -1376,64 +1375,7 @@ export const OverworldMap: React.FC = () => {
               <span>Dungeons</span>
             </button>
           )}
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              soundManager.playClick();
-              setShowSanctuaryQuickMenu(prev => !prev);
-            }}
-            className="bg-slate-900/90 border border-emerald-500/70 text-emerald-300 text-[10px] font-bold px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(16,185,129,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Sanctuary</span>
-          </button>
         </div>
-
-        {showSanctuaryQuickMenu && (
-          <div className="bg-slate-950/95 border border-emerald-500/60 rounded-xl p-2 shadow-2xl backdrop-blur-md flex flex-col space-y-1 animate-fadeIn select-none">
-            <span className="text-[8px] font-bold text-emerald-400 uppercase tracking-wider px-1">Quick Travel & Hub</span>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                soundManager.playHeal();
-                setShowSanctuaryQuickMenu(false);
-                gameActions.setPlayerPosition(1452, 2628);
-                triggerNotice('🌸 Returned to Kamigawa Haven Sanctuary!');
-              }}
-              className="flex items-center space-x-1.5 px-2 py-1 rounded-lg text-[9px] font-bold text-slate-200 hover:bg-emerald-950/60 hover:text-emerald-300 transition-all text-left"
-            >
-              <Heart className="w-3 h-3 text-pink-400" />
-              <span>Recall to Haven</span>
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                soundManager.playClick();
-                gameActions.setActiveTab('EQUIP', 'FORGE');
-                setShowSanctuaryQuickMenu(false);
-              }}
-              className="flex items-center space-x-1.5 px-2 py-1 rounded-lg text-[9px] font-bold text-slate-200 hover:bg-orange-950/60 hover:text-orange-300 transition-all text-left"
-            >
-              <Hammer className="w-3 h-3 text-orange-400" />
-              <span>Muramasa Forge (Refine)</span>
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                soundManager.playClick();
-                gameActions.setActiveTab('JOBS');
-                setShowSanctuaryQuickMenu(false);
-              }}
-              className="flex items-center space-x-1.5 px-2 py-1 rounded-lg text-[9px] font-bold text-slate-200 hover:bg-amber-950/60 hover:text-amber-300 transition-all text-left"
-            >
-              <Award className="w-3 h-3 text-amber-400" />
-              <span>Bushido Dojo (Master Jobs)</span>
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Live Pixel Tilemap Radar Minimap */}
@@ -1495,20 +1437,6 @@ export const OverworldMap: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Realm & 72-Map World Atlas Travel Button */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          soundManager.playClick();
-          setShowRealmModal(true);
-        }}
-        className="absolute top-[138px] right-3 z-20 flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-amber-400/80 text-amber-300 font-bold text-xs shadow-[0_0_15px_rgba(245,158,11,0.35)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm"
-        title="Open 6 Realms & 72 Battleground Maps"
-      >
-        <MapIcon className="w-3.5 h-3.5 text-amber-400" />
-        <span className="max-w-[140px] truncate">{currentRealm.name}</span>
-      </button>
-
       {/* Floating Zero-Cost Co-op Party Room Button */}
       <button
         onClick={(e) => {
@@ -1516,7 +1444,7 @@ export const OverworldMap: React.FC = () => {
           soundManager.playClick();
           setShowCoopModal(true);
         }}
-        className="absolute top-[174px] right-3 z-20 flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm"
+        className="absolute top-[138px] right-3 z-20 flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm"
         title="Open Co-op Multiplayer Room"
       >
         <Users className="w-3 h-3 text-cyan-300" />

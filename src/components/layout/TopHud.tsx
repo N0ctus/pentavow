@@ -9,7 +9,6 @@ import { getAccountState, subscribeAccountState } from '../../services/googleSyn
 // Lazy-load header overlays
 const SettingsModal = lazy(() => import('../modals/SettingsModal').then(m => ({ default: m.SettingsModal })));
 const ProfileModal = lazy(() => import('../modals/ProfileModal').then(m => ({ default: m.ProfileModal })));
-const RealmTravelModal = lazy(() => import('../modals/RealmTravelModal').then(m => ({ default: m.RealmTravelModal })));
 const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').then(m => ({ default: m.AccountChoiceModal })));
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
 const QuickGuideModal = lazy(() => import('../modals/QuickGuideModal').then(m => ({ default: m.QuickGuideModal })));
@@ -28,7 +27,6 @@ export const TopHud: React.FC = () => {
   const [muted, setMuted] = useState(soundManager.getMuted());
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
-  const [showRealmModal, setShowRealmModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showCodexModal, setShowCodexModal] = useState(false);
   const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
@@ -267,7 +265,6 @@ export const TopHud: React.FC = () => {
       <Suspense fallback={null}>
         {showProfileModal && <ProfileModal onClose={() => setShowProfileModal(false)} />}
         {showSettingsModal && <SettingsModal onClose={() => setShowSettingsModal(false)} />}
-        {showRealmModal && <RealmTravelModal onClose={() => setShowRealmModal(false)} />}
         {showAccountModal && <AccountChoiceModal forceOpen={true} onClose={() => setShowAccountModal(false)} />}
         {showCodexModal && <HuntersCodexModal onClose={() => setShowCodexModal(false)} />}
         {showQuickGuideModal && (

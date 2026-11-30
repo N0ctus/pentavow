@@ -105,7 +105,15 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
                 const grow = pickGroundRow(cell, ts);
                 ctx.drawImage(atlasImg, cell.groundIdx * T, grow * T, T, T, dx, dy, T, T);
 
-                if (t === TILE_ROAD || t === TILE_COURTYARD) {
+                if (t === TILE_WATER || t === TILE_BRIDGE) {
+                  // Draw initial water frame 0 so water borders never blink before animation loop
+                  ctx.drawImage(atlasImg, cell.waterIdx * T, 6 * T, T, T, dx, dy, T, T);
+                  if (t === TILE_BRIDGE) {
+                    const bRow =
+                      cell.roadIdx === 4 && ts.groundAlt1Indices?.includes(4) && cell.altRoll < 200 ? 4 : 3;
+                    ctx.drawImage(atlasImg, cell.roadIdx * T, bRow * T, T, T, dx, dy, T, T);
+                  }
+                } else if (t === TILE_ROAD || t === TILE_COURTYARD) {
                   // Boss Route & Sanctuary floor uses this map's own native Tiles/ Ground & Alt patterns autotiled by roadIdx
                   let rRow = 3;
                   const alt1 = ts.groundAlt1Indices?.includes(cell.roadIdx);
@@ -185,8 +193,11 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
     const loop = (now: number) => {
       // Exact 60 FPS GBA frame clock (16.6667 ms per frame) regardless of display Hz
       const gbaFrames = Math.floor((now - startTime) / (1000 / 60));
-      const wf = Math.floor(gbaFrames / ts.waterSpeedFrames) % Math.max(1, ts.waterFrames);
-      const sf = ts.sparkleFrames > 0 ? Math.floor(gbaFrames / ts.sparkleSpeedFrames) % ts.sparkleFrames : 0;
+      const speed = Math.max(1, ts.waterSpeedFrames || 10);
+      const numFrames = Math.max(1, ts.waterFrames || 12);
+      const wf = Math.floor(gbaFrames / speed) % numFrames;
+      const sparkleSpeed = Math.max(1, ts.sparkleSpeedFrames || 8);
+      const sf = ts.sparkleFrames > 0 ? Math.floor(gbaFrames / sparkleSpeed) % ts.sparkleFrames : 0;
 
       if (wf !== lastWaterFrame || sf !== lastSparkleFrame) {
         lastWaterFrame = wf;
