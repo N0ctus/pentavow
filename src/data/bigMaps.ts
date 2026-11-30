@@ -117,6 +117,8 @@ export interface GeneratedBigMap {
   bossCoords: { x: number; y: number };
   spawnCoords: { x: number; y: number };
   dungeonCoords: { x: number; y: number };
+  chestCoords: { x: number; y: number };
+  shrineCoords: { x: number; y: number };
   zoneLabels: { text: string; x: number; y: number }[];
 }
 
@@ -1184,10 +1186,91 @@ function buildBigMap(
     addProp('LANTERN', cols - 24, 56, 28, 50);
   }
 
+  // ------------------------------------------------------------------
+  // 2D. GUARANTEED DRY-GROUND LANDMARK PLACEMENT (Wild Chest & Ancient Shrine)
+  //     Ensures the chest and the shrine are NEVER in water on ANY map!
+  // ------------------------------------------------------------------
+  // 1. Wild Exploration Treasure Chest (North-West Plains: tx ~51, ty ~81)
+  let chestTx = 51;
+  let chestTy = 81;
+  let foundChest = false;
+  for (let r = 0; r <= 18 && !foundChest; r++) {
+    for (let dy = -r; dy <= r && !foundChest; dy++) {
+      for (let dx = -r; dx <= r && !foundChest; dx++) {
+        const nx = chestTx + dx;
+        const ny = chestTy + dy;
+        if (nx >= 8 && nx <= cols - 8 && ny >= 18 && ny <= rows - 18) {
+          const t = get(nx, ny);
+          if (t === TILE_GROUND || t === TILE_ROAD || t === TILE_COURTYARD) {
+            let allDry = true;
+            for (let cy = -1; cy <= 1 && allDry; cy++) {
+              for (let cx = -1; cx <= 1 && allDry; cx++) {
+                if (get(nx + cx, ny + cy) === TILE_WATER) allDry = false;
+              }
+            }
+            if (allDry) {
+              chestTx = nx;
+              chestTy = ny;
+              foundChest = true;
+            }
+          }
+        }
+      }
+    }
+  }
+  // Enforce 3x3 dry ground footprint so chest is completely dry on all maps
+  for (let cy = -1; cy <= 1; cy++) {
+    for (let cx = -1; cx <= 1; cx++) {
+      if (get(chestTx + cx, chestTy + cy) === TILE_WATER || get(chestTx + cx, chestTy + cy) === TILE_WALL) {
+        set(chestTx + cx, chestTy + cy, TILE_GROUND);
+      }
+    }
+  }
+
+  // 2. Ancient Shrine of Power (North-East Valley: tx ~69, ty ~84)
+  let shrineTx = 69;
+  let shrineTy = 84;
+  let foundShrine = false;
+  for (let r = 0; r <= 18 && !foundShrine; r++) {
+    for (let dy = -r; dy <= r && !foundShrine; dy++) {
+      for (let dx = -r; dx <= r && !foundShrine; dx++) {
+        const nx = shrineTx + dx;
+        const ny = shrineTy + dy;
+        if (nx >= 8 && nx <= cols - 8 && ny >= 18 && ny <= rows - 18) {
+          const t = get(nx, ny);
+          if (t === TILE_GROUND || t === TILE_ROAD || t === TILE_COURTYARD) {
+            let allDry = true;
+            for (let cy = -1; cy <= 1 && allDry; cy++) {
+              for (let cx = -1; cx <= 1 && allDry; cx++) {
+                if (get(nx + cx, ny + cy) === TILE_WATER) allDry = false;
+              }
+            }
+            if (allDry) {
+              shrineTx = nx;
+              shrineTy = ny;
+              foundShrine = true;
+            }
+          }
+        }
+      }
+    }
+  }
+  // Enforce 3x3 dry courtyard stone dais footprint for ancient shrine
+  for (let cy = -1; cy <= 1; cy++) {
+    for (let cx = -1; cx <= 1; cx++) {
+      set(shrineTx + cx, shrineTy + cy, TILE_COURTYARD);
+    }
+  }
+
+  const chestCoords = { x: chestTx * ts + 12, y: chestTy * ts + 12 };
+  const shrineCoords = { x: shrineTx * ts + 12, y: shrineTy * ts + 12 };
+
   const palette = getTilesetBiomePalette(bg);
   const entityClearancePoints = [
     ...mobSpawns,
     ...cornerSpawns,
+    chestCoords,
+    shrineCoords,
     { x: cx * ts + 12, y: bossY * ts + 12 },
   ];
   const isClearOfEntities = (tileX: number, tileY: number, propW = 96, propH = 156) => {
@@ -1310,6 +1393,8 @@ function buildBigMap(
     bossCoords: { x: cx * ts + 12, y: bossY * ts + 12 },       // { x: 1452, y: 420 } - End of Map!
     spawnCoords: { x: cx * ts + 12, y: havenY * ts + 12 },     // { x: 1452, y: 2628 } - South Safe Haven!
     dungeonCoords: { x: cx * ts + 12, y: 6 * ts + 12 },        // { x: 1452, y: 156 } - Behind Boss at North Tip!
+    chestCoords,
+    shrineCoords,
     zoneLabels: [
       { text: (overrideName || bg.name).toUpperCase(), x: cx * ts + 12, y: (bossY + 8) * ts },
     ],

@@ -254,6 +254,45 @@ export const OverworldMap: React.FC = () => {
     }
   });
 
+  // Guaranteed dry-land positions for Chest and Shrine (ensures they are NEVER in the water on ANY map!)
+  const chestPos = useMemo(() => {
+    let px = bigMap.chestCoords?.x ?? 1240;
+    let py = bigMap.chestCoords?.y ?? 1960;
+    if (isPointInWater(px, py, bigMap)) {
+      const dry = findNearestWalkableTile(
+        Math.floor(px / MAP_TILE_SIZE),
+        Math.floor(py / MAP_TILE_SIZE),
+        bigMap.grid,
+        bigMap.cols,
+        bigMap.rows,
+        15,
+        true
+      );
+      px = dry.tx * MAP_TILE_SIZE + 12;
+      py = dry.ty * MAP_TILE_SIZE + 12;
+    }
+    return { x: px, y: py };
+  }, [bigMap]);
+
+  const shrinePos = useMemo(() => {
+    let px = bigMap.shrineCoords?.x ?? 1650;
+    let py = bigMap.shrineCoords?.y ?? 2020;
+    if (isPointInWater(px, py, bigMap)) {
+      const dry = findNearestWalkableTile(
+        Math.floor(px / MAP_TILE_SIZE),
+        Math.floor(py / MAP_TILE_SIZE),
+        bigMap.grid,
+        bigMap.cols,
+        bigMap.rows,
+        15,
+        true
+      );
+      px = dry.tx * MAP_TILE_SIZE + 12;
+      py = dry.ty * MAP_TILE_SIZE + 12;
+    }
+    return { x: px, y: py };
+  }, [bigMap]);
+
   const handleOpenChest = (chestId: string, goldReward = 350, shardReward = 75) => {
     if (openedChests[chestId]) {
       triggerNotice('📦 This celestial chest has already been looted!');
@@ -997,7 +1036,7 @@ export const OverworldMap: React.FC = () => {
             handleOpenChest('chest_plains_1', 350, 75);
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
-          style={{ left: '1240px', top: '1960px' }}
+          style={{ left: `${chestPos.x}px`, top: `${chestPos.y}px` }}
         >
           <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all ${
             openedChests['chest_plains_1']
@@ -1027,7 +1066,7 @@ export const OverworldMap: React.FC = () => {
             handleTouchShrine();
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
-          style={{ left: '1650px', top: '2020px' }}
+          style={{ left: `${shrinePos.x}px`, top: `${shrinePos.y}px` }}
         >
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-blue-900 to-indigo-950 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse">
             <Zap className="w-3.5 h-3.5 text-cyan-300 fill-cyan-400" />
