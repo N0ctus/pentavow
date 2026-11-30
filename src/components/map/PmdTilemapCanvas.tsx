@@ -181,7 +181,17 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
           ctx.drawImage(s.atlasImg!, cell.waterIdx * T, sparkleRow * T, T, T, dx, dy, T, T);
         }
 
-        // 4. Overlay map's own Tiles/ Ground causeway tile if Bridge over animated water
+        // 4. Shoreline wave crest foam shimmer for water border tiles (cell.waterIdx !== 0 indicates water border / coastline)
+        if (cell.waterIdx !== 0 && !isBridge) {
+          const wavePhase = (wf * 0.52 + x * 0.35 + y * 0.45) % Math.PI;
+          const shimmer = Math.sin(wavePhase);
+          if (shimmer > 0.55) {
+            ctx.fillStyle = `rgba(224, 247, 250, ${(shimmer - 0.55) * 0.5})`;
+            ctx.fillRect(dx, dy, T, T);
+          }
+        }
+
+        // 5. Overlay map's own Tiles/ Ground causeway tile if Bridge over animated water
         if (isBridge) {
           const bRow =
             cell.roadIdx === 4 && ts.groundAlt1Indices?.includes(4) && cell.altRoll < 200 ? 4 : 3;
@@ -191,12 +201,12 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
     };
 
     const loop = (now: number) => {
-      // Exact 60 FPS GBA frame clock (16.6667 ms per frame) regardless of display Hz
+      // Exact 60 FPS GBA frame clock (16.6667 ms per frame) with brisk water pacing (~100ms per frame)
       const gbaFrames = Math.floor((now - startTime) / (1000 / 60));
-      const speed = Math.max(1, ts.waterSpeedFrames || 10);
+      const speed = Math.max(1, Math.min(6, Math.round((ts.waterSpeedFrames || 10) * 0.6)));
       const numFrames = Math.max(1, ts.waterFrames || 12);
       const wf = Math.floor(gbaFrames / speed) % numFrames;
-      const sparkleSpeed = Math.max(1, ts.sparkleSpeedFrames || 8);
+      const sparkleSpeed = Math.max(1, Math.min(5, Math.round((ts.sparkleSpeedFrames || 8) * 0.6)));
       const sf = ts.sparkleFrames > 0 ? Math.floor(gbaFrames / sparkleSpeed) % ts.sparkleFrames : 0;
 
       if (wf !== lastWaterFrame || sf !== lastSparkleFrame) {
