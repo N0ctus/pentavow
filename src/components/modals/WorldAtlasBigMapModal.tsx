@@ -365,14 +365,14 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                       {/* Node Card */}
                       <div
-                        className={`relative px-3 py-2 rounded-2xl border-2 flex items-center space-x-2.5 shadow-2xl backdrop-blur-md transition-all ${
+                        className={`relative px-3 py-2 rounded-2xl border-2 flex items-center space-x-2.5 shadow-2xl backdrop-blur-md transition-all whitespace-nowrap min-w-max select-none ${
                           isSelected
                             ? `bg-slate-900 ${node.borderColor} shadow-[0_0_24px_rgba(251,191,36,0.6)] ring-2 ring-amber-400/40`
                             : `bg-slate-950/90 border-slate-700/80 hover:${node.borderColor}`
                         }`}
                       >
                         <div
-                          className="w-8 h-8 rounded-xl flex items-center justify-center border shadow-inner"
+                          className="w-8 h-8 rounded-xl flex items-center justify-center border shadow-inner shrink-0"
                           style={{
                             backgroundColor: `${node.color}25`,
                             borderColor: `${node.color}80`,
@@ -382,17 +382,17 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         </div>
 
                         <div className="flex flex-col">
-                          <div className="flex items-center space-x-1.5">
-                            <span className="text-xs font-black text-slate-100 group-hover:text-amber-300 transition-colors">
+                          <div className="flex items-center space-x-1.5 leading-none">
+                            <span className="text-xs font-black text-slate-100 group-hover:text-amber-300 transition-colors whitespace-nowrap">
                               {node.name}
                             </span>
                             {isCurrent && (
-                              <span className="text-[8px] font-black px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950">
+                              <span className="text-[8px] font-black px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 shrink-0">
                                 YOU
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center space-x-1.5 text-[9px] text-slate-400 font-mono">
+                          <div className="mt-1 flex items-center space-x-1.5 text-[9px] text-slate-400 font-mono whitespace-nowrap leading-none">
                             <span className="text-amber-400 font-bold">Lv. {node.level}</span>
                             <span>•</span>
                             <span className="text-slate-300">{realmGates.length} Gates</span>
