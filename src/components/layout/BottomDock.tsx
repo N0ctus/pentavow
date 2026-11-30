@@ -28,7 +28,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
           <button
             onClick={() => {
               soundManager.playClick();
-              gameActions.setActiveTab('MAP');
+              if (store.activeTab === 'MAP') {
+                window.dispatchEvent(new CustomEvent('open-world-atlas'));
+              } else {
+                gameActions.setActiveTab('MAP');
+              }
             }}
             className={`flex flex-col items-center justify-center flex-1 py-1.5 rounded-lg transition-all ${
               store.activeTab === 'MAP'
@@ -37,7 +41,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             }`}
           >
             <Map className="w-5 h-5 mb-1" />
-            <span className="text-[11px]">Map</span>
+            <span className="text-[11px]">{store.activeTab === 'MAP' ? 'Atlas [M]' : 'Map'}</span>
           </button>
 
           <button

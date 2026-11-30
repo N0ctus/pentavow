@@ -93,6 +93,7 @@ export interface AutotiledCell {
   groundIdx: number;
   waterIdx: number;
   roadIdx: number;
+  shoreMask: number; // For water: bitmask of adjacent land neighbors. For land: bitmask of adjacent water neighbors.
   altRoll: number; // deterministic 0..999
 }
 
@@ -127,10 +128,12 @@ export function computeAutotileGrid(
 
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
+      const curTile = grid[y * cols + x];
       let wallMask = 0;
       let groundMask = 0;
       let waterMask = 0;
       let roadMask = 0;
+      let shoreMask = 0;
 
       for (let b = 0; b < 8; b++) {
         const nx = x + NEIGHBOR_OFFSETS[b][0];
@@ -148,6 +151,15 @@ export function computeAutotileGrid(
 
         // Road & Sanctum route tiles connect cleanly to roads, courtyards, and bridges
         if (nt === TILE_ROAD || nt === TILE_COURTYARD || nt === TILE_BRIDGE) roadMask |= 1 << b;
+
+        // Shoreline connection mask:
+        // For water tiles: records where adjacent land (ground/wall/road) borders the water
+        // For land tiles: records where adjacent water borders the land
+        if (curTile === TILE_WATER || curTile === TILE_BRIDGE) {
+          if (nt !== TILE_WATER && nt !== TILE_BRIDGE) shoreMask |= 1 << b;
+        } else {
+          if (nt === TILE_WATER || nt === TILE_BRIDGE) shoreMask |= 1 << b;
+        }
       }
 
       // Deterministic pseudo-random roll per tile
@@ -158,6 +170,7 @@ export function computeAutotileGrid(
         groundIdx: lookup256[groundMask] ?? 0,
         waterIdx: lookup256[waterMask] ?? 0,
         roadIdx: lookup256[roadMask] ?? 0,
+        shoreMask,
         altRoll: h % 1000,
       };
     }

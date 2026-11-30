@@ -1114,7 +1114,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   },
   'boss-redulse-a': {
     id: 'boss-redulse-a',
-    name: 'Silver-Fang Warlord Red Ulse',
+    name: 'Silver-Fang Warlord Fenrir',
     element: 'WATER',
     maxHp: 102000,
     atk: 390,
@@ -1148,7 +1148,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   },
   'boss-redulse-b': {
     id: 'boss-redulse-b',
-    name: 'Blood-Moon Destroyer Red Ulse',
+    name: 'Blood-Moon Destroyer Fenrir',
     element: 'FIRE',
     maxHp: 118000,
     atk: 425,
@@ -1371,7 +1371,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
   },
   'gray-ulse': {
     id: 'gray-ulse',
-    name: 'Mossmane Lycan Ulse',
+    name: 'Mossmane Lycan',
     element: 'WIND',
     maxHp: 3500,
     atk: 148,

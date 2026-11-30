@@ -21,6 +21,145 @@ interface PmdTilemapCanvasProps {
   onTilesetColors?: (colors: { wall: string; ground: string; water: string }) => void;
 }
 
+/**
+ * Renders an authentic 16-bit JRPG animated shoreline bank border & wave crest.
+ * Replaces sharp horizontal/vertical cuts between land and water with organic earthen banks,
+ * water depth dropoffs, and lapping wave foam that oscillates rhythmically with the water frame.
+ */
+function drawShorelineBorder(
+  ctx: CanvasRenderingContext2D,
+  dx: number,
+  dy: number,
+  shoreMask: number,
+  wf: number,
+  x: number,
+  y: number,
+  T: number
+) {
+  if (!shoreMask) return;
+
+  const hasN = (shoreMask & (1 << 1)) !== 0; // Land is North
+  const hasS = (shoreMask & (1 << 6)) !== 0; // Land is South
+  const hasW = (shoreMask & (1 << 3)) !== 0; // Land is West
+  const hasE = (shoreMask & (1 << 4)) !== 0; // Land is East
+  const hasNW = (shoreMask & (1 << 0)) !== 0;
+  const hasNE = (shoreMask & (1 << 2)) !== 0;
+  const hasSW = (shoreMask & (1 << 5)) !== 0;
+  const hasSE = (shoreMask & (1 << 7)) !== 0;
+
+  const wave = Math.sin(wf * 0.52 + x * 0.42 + y * 0.38) * 0.5 + 0.5;
+  const pulseH = wave > 0.5 ? 1 : 0;
+
+  // 1. NORTH SHORELINE (Land directly above water - prominent cliff / earthen bank)
+  if (hasN) {
+    // Earthen embankment shadow / cliff edge
+    ctx.fillStyle = 'rgba(42, 28, 14, 0.85)';
+    ctx.fillRect(dx, dy, T, 2);
+    // Bank soil lip with organic dither
+    ctx.fillStyle = 'rgba(74, 52, 26, 0.70)';
+    ctx.fillRect(dx, dy + 2, T, 1);
+    // Animated wave foam crest
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.75 + wave * 0.22})`;
+    ctx.fillRect(dx, dy + 3, T, 1 + pulseH);
+    // Deep aqua shoreline shadow beneath foam
+    ctx.fillStyle = 'rgba(12, 65, 85, 0.48)';
+    ctx.fillRect(dx, dy + 4 + pulseH, T, 1);
+  }
+
+  // 2. SOUTH SHORELINE (Land directly below water)
+  if (hasS) {
+    // Deep aqua shoreline shadow
+    ctx.fillStyle = 'rgba(12, 65, 85, 0.45)';
+    ctx.fillRect(dx, dy + T - 5 - pulseH, T, 1);
+    // Wave foam crest
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.70 + wave * 0.22})`;
+    ctx.fillRect(dx, dy + T - 4 - pulseH, T, 1 + pulseH);
+    // Lower sand / bank lip
+    ctx.fillStyle = 'rgba(74, 52, 26, 0.55)';
+    ctx.fillRect(dx, dy + T - 2, T, 2);
+  }
+
+  // 3. WEST SHORELINE (Land directly to the left)
+  if (hasW) {
+    // Earthen embankment shadow
+    ctx.fillStyle = 'rgba(42, 28, 14, 0.80)';
+    ctx.fillRect(dx, dy, 2, T);
+    // Bank soil lip
+    ctx.fillStyle = 'rgba(74, 52, 26, 0.65)';
+    ctx.fillRect(dx + 2, dy, 1, T);
+    // Wave foam crest
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.72 + wave * 0.22})`;
+    ctx.fillRect(dx + 3, dy, 1 + pulseH, T);
+    // Aqua depth shadow
+    ctx.fillStyle = 'rgba(12, 65, 85, 0.42)';
+    ctx.fillRect(dx + 4 + pulseH, dy, 1, T);
+  }
+
+  // 4. EAST SHORELINE (Land directly to the right)
+  if (hasE) {
+    // Aqua depth shadow
+    ctx.fillStyle = 'rgba(12, 65, 85, 0.42)';
+    ctx.fillRect(dx + T - 5 - pulseH, dy, 1, T);
+    // Wave foam crest
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.72 + wave * 0.22})`;
+    ctx.fillRect(dx + T - 4 - pulseH, dy, 1 + pulseH, T);
+    // Bank soil lip
+    ctx.fillStyle = 'rgba(74, 52, 26, 0.65)';
+    ctx.fillRect(dx + T - 2, dy, 1, T);
+    // Earthen embankment shadow
+    ctx.fillStyle = 'rgba(42, 28, 14, 0.80)';
+    ctx.fillRect(dx + T - 1, dy, 1, T);
+  }
+
+  // 5. DIAGONAL CORNERS (when neither adjacent cardinal was land, or at corner junctures)
+  if (!hasN && !hasW && hasNW) {
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.68 + wave * 0.25})`;
+    ctx.fillRect(dx, dy, 3, 3);
+  }
+  if (!hasN && !hasE && hasNE) {
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.68 + wave * 0.25})`;
+    ctx.fillRect(dx + T - 3, dy, 3, 3);
+  }
+  if (!hasS && !hasW && hasSW) {
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.68 + wave * 0.25})`;
+    ctx.fillRect(dx, dy + T - 3, 3, 3);
+  }
+  if (!hasS && !hasE && hasSE) {
+    ctx.fillStyle = `rgba(224, 248, 255, ${0.68 + wave * 0.25})`;
+    ctx.fillRect(dx + T - 3, dy + T - 3, 3, 3);
+  }
+}
+
+function drawLandShoreFringe(
+  ctx: CanvasRenderingContext2D,
+  dx: number,
+  dy: number,
+  shoreMask: number,
+  T: number
+) {
+  if (!shoreMask) return;
+  // If water is below (South is water): draw subtle dithered grass/soil fringe at the bottom edge
+  if ((shoreMask & (1 << 6)) !== 0) {
+    ctx.fillStyle = 'rgba(54, 38, 18, 0.55)';
+    ctx.fillRect(dx, dy + T - 1, T, 1);
+  }
+  // If water is above (North is water):
+  if ((shoreMask & (1 << 1)) !== 0) {
+    ctx.fillStyle = 'rgba(54, 38, 18, 0.45)';
+    ctx.fillRect(dx, dy, T, 1);
+  }
+  // If water is to the right (East is water):
+  if ((shoreMask & (1 << 4)) !== 0) {
+    ctx.fillStyle = 'rgba(54, 38, 18, 0.50)';
+    ctx.fillRect(dx + T - 1, dy, 1, T);
+  }
+  // If water is to the left (West is water):
+  if ((shoreMask & (1 << 3)) !== 0) {
+    ctx.fillStyle = 'rgba(54, 38, 18, 0.50)';
+    ctx.fillRect(dx, dy, 1, T);
+  }
+}
+
 export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTilesetColors }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [readyVersion, setReadyVersion] = useState(0);
@@ -108,6 +247,9 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
                 if (t === TILE_WATER || t === TILE_BRIDGE) {
                   // Draw initial water frame 0 so water borders never blink before animation loop
                   ctx.drawImage(atlasImg, cell.waterIdx * T, 6 * T, T, T, dx, dy, T, T);
+                  if (cell.shoreMask && t !== TILE_BRIDGE) {
+                    drawShorelineBorder(ctx, dx, dy, cell.shoreMask, 0, x, y, T);
+                  }
                   if (t === TILE_BRIDGE) {
                     const bRow =
                       cell.roadIdx === 4 && ts.groundAlt1Indices?.includes(4) && cell.altRoll < 200 ? 4 : 3;
@@ -125,6 +267,9 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
                     rRow = 4;
                   }
                   ctx.drawImage(atlasImg, cell.roadIdx * T, rRow * T, T, T, dx, dy, T, T);
+                } else if (cell.shoreMask) {
+                  // Subtle earthen/grass fringe on land tiles bordering water
+                  drawLandShoreFringe(ctx, dx, dy, cell.shoreMask, T);
                 }
               }
             }
@@ -181,14 +326,9 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
           ctx.drawImage(s.atlasImg!, cell.waterIdx * T, sparkleRow * T, T, T, dx, dy, T, T);
         }
 
-        // 4. Shoreline wave crest foam shimmer for water border tiles (cell.waterIdx !== 0 indicates water border / coastline)
-        if (cell.waterIdx !== 0 && !isBridge) {
-          const wavePhase = (wf * 0.52 + x * 0.35 + y * 0.45) % Math.PI;
-          const shimmer = Math.sin(wavePhase);
-          if (shimmer > 0.55) {
-            ctx.fillStyle = `rgba(224, 247, 250, ${(shimmer - 0.55) * 0.5})`;
-            ctx.fillRect(dx, dy, T, T);
-          }
+        // 4. Authentic 16-bit JRPG animated shoreline bank border & lapping wave foam
+        if (cell.shoreMask && !isBridge) {
+          drawShorelineBorder(ctx, dx, dy, cell.shoreMask, wf, x, y, T);
         }
 
         // 5. Overlay map's own Tiles/ Ground causeway tile if Bridge over animated water

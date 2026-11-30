@@ -1007,14 +1007,14 @@ export const gameActions = {
   },
 
 
-  changeRealm(realmId: string) {
+  changeRealm(realmId: string, customCoords?: { x: number; y: number }) {
     const realm = getRealmById(realmId);
     if (!realm) return;
 
     state.currentRealmId = realm.id;
-    state.player.x = realm.spawnCoords.x;
-    state.player.y = realm.spawnCoords.y;
-    state.isInSafeHaven = true;
+    state.player.x = customCoords ? customCoords.x : realm.spawnCoords.x;
+    state.player.y = customCoords ? customCoords.y : realm.spawnCoords.y;
+    state.isInSafeHaven = customCoords ? false : true;
     state.currentHp = state.maxHp;
 
     // Reset overworld enemies to this realm's specific boss and mobs

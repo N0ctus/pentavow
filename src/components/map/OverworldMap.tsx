@@ -29,12 +29,13 @@ import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Loc
 import { getElementBgClass } from '../../utils/combatUtils';
 import { broadcastPresence, getCoopState, subscribeCoopState } from '../../services/coopMultiplayer';
 import { getAccountState } from '../../services/googleSyncService';
+import { getGatesForRealm, RealmGate } from '../../data/realmGates';
 
 // Lazy-load modal overlays
 const QuestModal = lazy(() => import('../modals/QuestModal').then(m => ({ default: m.QuestModal })));
 const DungeonModal = lazy(() => import('../modals/DungeonModal').then(m => ({ default: m.DungeonModal })));
 const GachaModal = lazy(() => import('../modals/GachaModal').then(m => ({ default: m.GachaModal })));
-const RealmTravelModal = lazy(() => import('../modals/RealmTravelModal').then(m => ({ default: m.RealmTravelModal })));
+const WorldAtlasBigMapModal = lazy(() => import('../modals/WorldAtlasBigMapModal').then(m => ({ default: m.WorldAtlasBigMapModal })));
 const CoopModal = lazy(() => import('../modals/CoopModal').then(m => ({ default: m.CoopModal })));
 const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').then(m => ({ default: m.AccountChoiceModal })));
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
@@ -371,6 +372,42 @@ export const OverworldMap: React.FC = () => {
     (store.enemies.find(e => e.isBoss && e.id === `mob-boss-${store.currentRealmId}`)?.currentHp ?? 1) <= 0
   );
 
+  // Directional Inter-Map Gate Network for Current Realm
+  const gates = useMemo(() => getGatesForRealm(store.currentRealmId), [store.currentRealmId]);
+  const lastGateWarpRef = useRef<number>(0);
+
+  const handleTraverseGate = (gate: RealmGate) => {
+    const now = Date.now();
+    if (now - lastGateWarpRef.current < 2500) return;
+    lastGateWarpRef.current = now;
+    soundManager.playSample('map_2.wav', { volume: 0.7 });
+    gameActions.changeRealm(gate.targetRealmId, gate.targetSpawnCoords);
+    const targetRealm = getRealmById(gate.targetRealmId);
+    triggerNotice(`⛩️ Traveling through ${gate.name} to ${targetRealm?.name || 'Next Realm'}!`);
+  };
+
+  // Keyboard shortcut 'M' and custom event to toggle World Atlas Modal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'TEXTAREA') return;
+      if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        soundManager.playSample('map_2.wav', { volume: 0.4 });
+        setShowRealmModal(prev => !prev);
+      }
+    };
+    const handleOpenAtlas = () => {
+      soundManager.playSample('map_2.wav', { volume: 0.5 });
+      setShowRealmModal(true);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('open-world-atlas', handleOpenAtlas);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('open-world-atlas', handleOpenAtlas);
+    };
+  }, []);
+
   // Render pixel-accurate minimap radar directly from bigMap.grid
   useEffect(() => {
     const cvs = radarCanvasRef.current;
@@ -567,12 +604,23 @@ export const OverworldMap: React.FC = () => {
         }
       }
 
+      // Check Proximity to Realm Directional Waygates (Walk through gate to travel)
+      const pPos = playerPosRef.current;
+      for (let gIdx = 0; gIdx < gates.length; gIdx++) {
+        const g = gates[gIdx];
+        const gDist = Math.hypot(g.x - pPos.x, g.y - pPos.y);
+        if (gDist < 52 && (now - lastGateWarpRef.current > 3500)) {
+          handleTraverseGate(g);
+          break;
+        }
+      }
+
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [bigMap]);
+  }, [bigMap, gates]);
 
   // Tick AI states
   useEffect(() => {
@@ -1089,6 +1137,86 @@ export const OverworldMap: React.FC = () => {
         </div>
 
         {/* ============================================================== */}
+        {/* PHYSICAL REALM WAYGATES (North, South, East, West Highways)   */}
+        {/* ============================================================== */}
+        {gates.map(gate => {
+          const targetRealm = getRealmById(gate.targetRealmId);
+          return (
+            <div
+              key={gate.id}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleTraverseGate(gate);
+              }}
+              className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+              style={{ left: `${gate.x}px`, top: `${gate.y}px` }}
+            >
+              {/* Overhead Gate Nameplate & Travel Prompt */}
+              <div
+                className="mb-1.5 flex flex-col items-center space-y-0.5 px-3 py-1 rounded-xl text-white shadow-2xl group-hover:scale-105 transition-transform"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.96))',
+                  border: `2px solid ${gate.accentColor}`,
+                  boxShadow: `0 0 20px ${gate.accentColor}80`,
+                }}
+              >
+                <div className="flex items-center space-x-1.5 whitespace-nowrap leading-none">
+                  <span className="text-[12px]">⛩️</span>
+                  <span className="font-black text-[10px] tracking-wider uppercase text-amber-200">
+                    {gate.name}
+                  </span>
+                  <span
+                    className="text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase"
+                    style={{
+                      backgroundColor: `${gate.accentColor}33`,
+                      color: gate.accentColor,
+                      border: `1px solid ${gate.accentColor}66`,
+                    }}
+                  >
+                    {gate.direction}
+                  </span>
+                </div>
+                <div className="flex items-center space-x-1 text-[8.5px] text-slate-300 font-medium whitespace-nowrap leading-none">
+                  <span>To {targetRealm?.name || 'Realm'}</span>
+                  <span className="text-amber-400 font-bold">• Lv.{gate.recommendedLevel}</span>
+                </div>
+                <span className="text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider group-hover:text-amber-300 animate-pulse">
+                  [ Walk or Click to Enter ]
+                </span>
+              </div>
+
+              {/* Physical Gate Structure: Torii Arch with Elemental Dimensional Vortex */}
+              <div className="relative w-24 h-24 flex items-center justify-center">
+                {/* Pulsing Backlight Vortex */}
+                <div
+                  className="absolute w-20 h-20 rounded-full blur-xl animate-pulse pointer-events-none"
+                  style={{ backgroundColor: `${gate.accentColor}55` }}
+                />
+
+                {/* Inner Swirling Elemental Portal Core */}
+                <div
+                  className="absolute w-12 h-16 rounded-full border-2 animate-spin pointer-events-none opacity-80"
+                  style={{
+                    borderColor: `${gate.accentColor}`,
+                    borderStyle: 'dashed',
+                    animationDuration: '6s',
+                    background: `radial-gradient(circle, ${gate.accentColor}88 0%, rgba(15,23,42,0.6) 80%)`,
+                  }}
+                />
+
+                {/* Shinto Torii Prop Sprite */}
+                <img
+                  src="/map/prop_torii.png"
+                  alt={gate.name}
+                  className="w-20 h-20 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+              </div>
+            </div>
+          );
+        })}
+
+        {/* ============================================================== */}
         {/* OVERWORLD ROAMING MONSTERS                                     */}
         {/* ============================================================== */}
         {store.enemies.map(enemy => {
@@ -1132,18 +1260,18 @@ export const OverworldMap: React.FC = () => {
                 </div>
               ) : enemy.isBoss ? (
                 revealedBossId === enemy.id ? (
-                  <div className="mb-1 h-6 flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400 px-3 rounded-full text-[11px] shadow-[0_0_20px_rgba(245,158,11,0.9)] z-20 animate-fadeIn">
-                    <span className={`text-[8px] font-bold px-1.5 py-0.2 rounded-full ${getElementBgClass(enemy.element)}`}>
+                  <div className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400 px-3 py-1 rounded-full text-[11px] whitespace-nowrap min-w-max select-none shadow-[0_0_20px_rgba(245,158,11,0.9)] z-20 animate-fadeIn">
+                    <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                       {enemy.element}
                     </span>
-                    <span className="font-black text-amber-200 tracking-wide uppercase">{enemy.name}</span>
+                    <span className="font-black text-amber-200 tracking-wide uppercase whitespace-nowrap leading-none">{enemy.name}</span>
                   </div>
                 ) : (
                   <div className="mb-1 h-6 pointer-events-none" />
                 )
               ) : (
                 <div
-                  className={`mb-1 h-5 flex items-center space-x-1 px-2 rounded-full text-[10px] shadow z-10 ${
+                  className={`mb-1 min-h-[20px] h-auto flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] shadow z-10 whitespace-nowrap min-w-max select-none ${
                     enemy.isCornerGuardian
                       ? 'bg-gradient-to-r from-amber-950 via-yellow-900 to-amber-950 border-2 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.75)]'
                       : enemy.name.startsWith('Elite ')
@@ -1151,11 +1279,11 @@ export const OverworldMap: React.FC = () => {
                       : 'bg-slate-900/90 border border-slate-700/80'
                   }`}
                 >
-                  <span className={`text-[8px] font-bold px-1.5 py-0.2 rounded-full ${getElementBgClass(enemy.element)}`}>
+                  <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                     {enemy.element}
                   </span>
                   <span
-                    className={`font-bold ${
+                    className={`font-bold whitespace-nowrap leading-none ${
                       enemy.isCornerGuardian
                         ? 'text-amber-300 font-black'
                         : enemy.name.startsWith('Elite ')
@@ -1417,8 +1545,15 @@ export const OverworldMap: React.FC = () => {
         </div>
       </div>
 
-      {/* Live Pixel Tilemap Radar Minimap */}
-      <div className="absolute top-3 right-3 w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 rounded-2xl p-1.5 shadow-2xl z-20 flex flex-col items-center select-none pointer-events-none">
+      {/* Live Pixel Tilemap Radar Minimap (Click to Open World Atlas Big Map) */}
+      <div
+        onClick={(e) => {
+          e.stopPropagation();
+          soundManager.playSample('map_2.wav', { volume: 0.5 });
+          setShowRealmModal(true);
+        }}
+        className="absolute top-3 right-3 w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-1.5 shadow-2xl z-20 flex flex-col items-center select-none cursor-pointer hover:scale-105 active:scale-95 transition-all group pointer-events-auto"
+      >
         <div className="w-full flex items-center justify-between text-[8px] text-amber-300 px-0.5 mb-0.5 font-bold">
           <div className="flex items-center space-x-1">
             <Compass className="w-2.5 h-2.5 text-amber-400" />
@@ -1426,9 +1561,12 @@ export const OverworldMap: React.FC = () => {
               {Math.round(player.x)},{Math.round(player.y)}
             </span>
           </div>
+          <span className="text-[7px] text-cyan-400 group-hover:text-amber-300 font-extrabold uppercase">
+            Map [M]
+          </span>
         </div>
 
-        <div className="relative w-full h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner">
+        <div className="relative w-full h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner pointer-events-none">
           <canvas
             ref={radarCanvasRef}
             width={MAP_GRID_COLS}
@@ -1436,6 +1574,20 @@ export const OverworldMap: React.FC = () => {
             className="w-full h-full object-fill"
             style={{ imageRendering: 'pixelated' }}
           />
+
+          {/* Radar Waygates */}
+          {gates.map(g => (
+            <div
+              key={`radar-gate-${g.id}`}
+              className="absolute w-2 h-2 rounded-full border border-white transform -translate-x-1/2 -translate-y-1/2 animate-pulse"
+              style={{
+                left: `${(g.x / mapSize) * 100}%`,
+                top: `${(g.y / mapSize) * 100}%`,
+                backgroundColor: g.accentColor,
+                boxShadow: `0 0 5px ${g.accentColor}`,
+              }}
+            />
+          ))}
 
           {store.enemies.map(e => (
             <div
@@ -1474,6 +1626,11 @@ export const OverworldMap: React.FC = () => {
             style={{ left: `${(player.x / mapSize) * 100}%`, top: `${(player.y / mapSize) * 100}%` }}
           />
         </div>
+
+        <div className="mt-1 flex items-center space-x-1 text-[8px] font-black text-amber-300 uppercase tracking-wider group-hover:text-amber-200 pointer-events-none">
+          <MapIcon className="w-2.5 h-2.5 text-amber-400" />
+          <span>World Atlas</span>
+        </div>
       </div>
 
       {/* Floating Zero-Cost Co-op Party Room Button */}
@@ -1502,7 +1659,7 @@ export const OverworldMap: React.FC = () => {
       <Suspense fallback={null}>
         {showQuestModal && <QuestModal onClose={() => setShowQuestModal(false)} />}
         {showDungeonModal && <DungeonModal onClose={() => setShowDungeonModal(false)} />}
-        {showRealmModal && <RealmTravelModal onClose={() => setShowRealmModal(false)} />}
+        {showRealmModal && <WorldAtlasBigMapModal onClose={() => setShowRealmModal(false)} />}
         {showQuickGuideModal && (
           <QuickGuideModal
             onClose={() => setShowQuickGuideModal(false)}

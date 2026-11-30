@@ -1071,6 +1071,23 @@ function buildBigMap(
   drawRoadOrBridge(106, 107, 85, 92, 1);
 
   // ------------------------------------------------------------------
+  // 2D. 4 CONTINENTAL HIGHWAY GATES (North, South, East, West Waygate Pads)
+  // ------------------------------------------------------------------
+  const gatePads: Array<[number, number]> = [
+    [60, 10],   // North Gate (1440, 240)
+    [60, 114],  // South Gate (1440, 2736)
+    [111, 60],  // East Gate  (2664, 1440)
+    [9, 60],    // West Gate  (216, 1440)
+  ];
+  gatePads.forEach(([gx, gy]) => {
+    fillRect(gx - 3, gy - 3, 7, 7, TILE_COURTYARD);
+  });
+  drawRoadOrBridge(60, 10, 60, bossY + 12, 1);
+  drawRoadOrBridge(60, 114, 60, havenY, 1);
+  drawRoadOrBridge(9, 60, 50, 60, 1);
+  drawRoadOrBridge(111, 60, 70, 60, 1);
+
+  // ------------------------------------------------------------------
   // 2C. UNIVERSAL CONTINUOUS ANIMATED WATER BORDERS (Surrounding Every Map)
   // ------------------------------------------------------------------
   // In every map, the outer perimeter consists of continuous animated water (ocean/moat/lake shores)

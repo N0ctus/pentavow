@@ -198,7 +198,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
     elementGlow: 'rgba(34, 197, 94, 0.85)'
   },
   boss_redulse_a: {
-    name: 'Silver-Fang Warlord Red Ulse',
+    name: 'Silver-Fang Warlord Fenrir',
     prefix: 'boss_redulse_a',
     folderPath: '/enemies/boss_redulse_a',
     idleCount: 4,
@@ -211,7 +211,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
     elementGlow: 'rgba(248, 113, 113, 0.85)'
   },
   boss_redulse_b: {
-    name: 'Blood-Moon Destroyer Red Ulse',
+    name: 'Blood-Moon Destroyer Fenrir',
     prefix: 'boss_redulse_b',
     folderPath: '/enemies/boss_redulse_b',
     idleCount: 4,
@@ -737,7 +737,7 @@ const ENEMY_CONFIGS: Record<string, EnemyConfig> = {
     auraColor: '#fde047'
   },
   enemy_gray_ulse: {
-    name: 'Mossmane Lycan Ulse',
+    name: 'Mossmane Lycan',
     folder: 'gray_ulse',
     idleCount: 4,
     attackCount: 8,

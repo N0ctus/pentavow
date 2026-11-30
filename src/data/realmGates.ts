@@ -1,0 +1,357 @@
+import { ElementType } from '../types/game';
+
+export type GateDirection = 'NORTH' | 'SOUTH' | 'EAST' | 'WEST' | 'NEXUS';
+
+export interface RealmGate {
+  id: string;
+  sourceRealmId: string;
+  name: string;
+  direction: GateDirection;
+  x: number; // world px on source map (0..2880)
+  y: number; // world px on source map (0..2880)
+  targetRealmId: string;
+  targetGateName: string;
+  targetSpawnCoords: { x: number; y: number };
+  element: ElementType;
+  recommendedLevel: number;
+  accentColor: string;
+  description: string;
+}
+
+/**
+ * Grand Continental Gate Network of Pentavow
+ * Defines the physical Gates placed on each realm's border highways,
+ * allowing seamless player traversal from map to map across the continent.
+ */
+export const REALM_GATES: Record<string, RealmGate[]> = {
+  // 1. Whispering Glade (Central Haven Continent · Lv. 5 · Wind/Nature)
+  'whispering-glade': [
+    {
+      id: 'gate-wg-north',
+      sourceRealmId: 'whispering-glade',
+      name: 'North Gale Gate',
+      direction: 'NORTH',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'galebreak-crags',
+      targetGateName: 'South Bastion Gate',
+      targetSpawnCoords: { x: 1440, y: 2600 },
+      element: 'WIND',
+      recommendedLevel: 35,
+      accentColor: '#34d399',
+      description: 'The ancient stone arches leading to the highland storm peaks of Galebreak Crags.',
+    },
+    {
+      id: 'gate-wg-east',
+      sourceRealmId: 'whispering-glade',
+      name: 'East Caldera Gate',
+      direction: 'EAST',
+      x: 2660,
+      y: 1440,
+      targetRealmId: 'infernal-caldera',
+      targetGateName: 'West Gorge Gate',
+      targetSpawnCoords: { x: 300, y: 1440 },
+      element: 'FIRE',
+      recommendedLevel: 15,
+      accentColor: '#f97316',
+      description: 'The volcanic basalt waygate bridging the green plains into the scorched canyons of Infernal Caldera.',
+    },
+    {
+      id: 'gate-wg-south',
+      sourceRealmId: 'whispering-glade',
+      name: 'South Tide Gate',
+      direction: 'SOUTH',
+      x: 1440,
+      y: 2740,
+      targetRealmId: 'sunken-abyss',
+      targetGateName: 'North Shore Gate',
+      targetSpawnCoords: { x: 1440, y: 320 },
+      element: 'WATER',
+      recommendedLevel: 25,
+      accentColor: '#38bdf8',
+      description: 'The sacred water gate over the southern lotus river descending into the Sunken Abyss.',
+    },
+    {
+      id: 'gate-wg-west',
+      sourceRealmId: 'whispering-glade',
+      name: 'West Mirage Gate',
+      direction: 'WEST',
+      x: 220,
+      y: 1440,
+      targetRealmId: 'sunken-sands',
+      targetGateName: 'East Dune Gate',
+      targetSpawnCoords: { x: 2580, y: 1440 },
+      element: 'LIGHT',
+      recommendedLevel: 45,
+      accentColor: '#fbbf24',
+      description: 'The golden sandstone pylons opening into the rolling dunes of Golden Mirage Sands.',
+    },
+  ],
+
+  // 2. Infernal Caldera (Eastern Volcano · Lv. 15 · Fire)
+  'infernal-caldera': [
+    {
+      id: 'gate-ic-west',
+      sourceRealmId: 'infernal-caldera',
+      name: 'West Glade Gate',
+      direction: 'WEST',
+      x: 220,
+      y: 1440,
+      targetRealmId: 'whispering-glade',
+      targetGateName: 'East Caldera Gate',
+      targetSpawnCoords: { x: 2580, y: 1440 },
+      element: 'WIND',
+      recommendedLevel: 5,
+      accentColor: '#34d399',
+      description: 'Return to the lush emerald plains and Kamigawa Sanctuary.',
+    },
+    {
+      id: 'gate-ic-north',
+      sourceRealmId: 'infernal-caldera',
+      name: 'North Storm Ridge Gate',
+      direction: 'NORTH',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'galebreak-crags',
+      targetGateName: 'East Ridge Gate',
+      targetSpawnCoords: { x: 2580, y: 1440 },
+      element: 'WIND',
+      recommendedLevel: 35,
+      accentColor: '#a855f7',
+      description: 'Ascend the thermal ridge updrafts toward Galebreak Crags.',
+    },
+    {
+      id: 'gate-ic-south',
+      sourceRealmId: 'infernal-caldera',
+      name: 'South Steam Strait Gate',
+      direction: 'SOUTH',
+      x: 1440,
+      y: 2740,
+      targetRealmId: 'sunken-abyss',
+      targetGateName: 'East Coral Gate',
+      targetSpawnCoords: { x: 2580, y: 1440 },
+      element: 'WATER',
+      recommendedLevel: 25,
+      accentColor: '#38bdf8',
+      description: 'Descent through cooling steam vents into the crystal waters of Sunken Abyss.',
+    },
+  ],
+
+  // 3. Sunken Abyss (Southern Water · Lv. 25 · Water)
+  'sunken-abyss': [
+    {
+      id: 'gate-sa-north',
+      sourceRealmId: 'sunken-abyss',
+      name: 'North Sanctuary Gate',
+      direction: 'NORTH',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'whispering-glade',
+      targetGateName: 'South Tide Gate',
+      targetSpawnCoords: { x: 1440, y: 2650 },
+      element: 'WIND',
+      recommendedLevel: 5,
+      accentColor: '#34d399',
+      description: 'Ascend the sacred lotus river into Kamigawa Sanctuary.',
+    },
+    {
+      id: 'gate-sa-east',
+      sourceRealmId: 'sunken-abyss',
+      name: 'East Magma Channel Gate',
+      direction: 'EAST',
+      x: 2660,
+      y: 1440,
+      targetRealmId: 'infernal-caldera',
+      targetGateName: 'South Steam Strait Gate',
+      targetSpawnCoords: { x: 1440, y: 2650 },
+      element: 'FIRE',
+      recommendedLevel: 15,
+      accentColor: '#f97316',
+      description: 'Cross the boiling sea channels into Infernal Caldera.',
+    },
+    {
+      id: 'gate-sa-west',
+      sourceRealmId: 'sunken-abyss',
+      name: 'West Mirage Oasis Gate',
+      direction: 'WEST',
+      x: 220,
+      y: 1440,
+      targetRealmId: 'sunken-sands',
+      targetGateName: 'South Oasis Gate',
+      targetSpawnCoords: { x: 1440, y: 2650 },
+      element: 'LIGHT',
+      recommendedLevel: 45,
+      accentColor: '#fbbf24',
+      description: 'Journey westward through the sunken oasis into Golden Mirage Sands.',
+    },
+  ],
+
+  // 4. Galebreak Crags (Northern Peaks · Lv. 35 · Wind/Thunder)
+  'galebreak-crags': [
+    {
+      id: 'gate-gc-south',
+      sourceRealmId: 'galebreak-crags',
+      name: 'South Haven Trail Gate',
+      direction: 'SOUTH',
+      x: 1440,
+      y: 2740,
+      targetRealmId: 'whispering-glade',
+      targetGateName: 'North Gale Gate',
+      targetSpawnCoords: { x: 1440, y: 320 },
+      element: 'WIND',
+      recommendedLevel: 5,
+      accentColor: '#34d399',
+      description: 'Descend the southern ridge back down into the Whispering Glade.',
+    },
+    {
+      id: 'gate-gc-east',
+      sourceRealmId: 'galebreak-crags',
+      name: 'East Ridge Descent Gate',
+      direction: 'EAST',
+      x: 2660,
+      y: 1440,
+      targetRealmId: 'infernal-caldera',
+      targetGateName: 'North Storm Ridge Gate',
+      targetSpawnCoords: { x: 1440, y: 320 },
+      element: 'FIRE',
+      recommendedLevel: 15,
+      accentColor: '#f97316',
+      description: 'Follow the eastern ridgeline into the canyons of Infernal Caldera.',
+    },
+    {
+      id: 'gate-gc-north',
+      sourceRealmId: 'galebreak-crags',
+      name: 'Apex Void Rift Gate',
+      direction: 'NEXUS',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'celestial-farplane',
+      targetGateName: 'Storm Nexus Portal',
+      targetSpawnCoords: { x: 1440, y: 2600 },
+      element: 'DARK',
+      recommendedLevel: 60,
+      accentColor: '#c084fc',
+      description: 'The swirling dimensional vortex at Heavensplit Summit ascending to The Farplane Nexus.',
+    },
+  ],
+
+  // 5. Golden Mirage Sands (Western Desert · Lv. 45 · Light)
+  'sunken-sands': [
+    {
+      id: 'gate-ss-east',
+      sourceRealmId: 'sunken-sands',
+      name: 'East Caravan Gate',
+      direction: 'EAST',
+      x: 2660,
+      y: 1440,
+      targetRealmId: 'whispering-glade',
+      targetGateName: 'West Mirage Gate',
+      targetSpawnCoords: { x: 300, y: 1440 },
+      element: 'WIND',
+      recommendedLevel: 5,
+      accentColor: '#34d399',
+      description: 'Return east across the desert borders to Whispering Glade.',
+    },
+    {
+      id: 'gate-ss-south',
+      sourceRealmId: 'sunken-sands',
+      name: 'South Oasis Trail Gate',
+      direction: 'SOUTH',
+      x: 1440,
+      y: 2740,
+      targetRealmId: 'sunken-abyss',
+      targetGateName: 'West Mirage Oasis Gate',
+      targetSpawnCoords: { x: 300, y: 1440 },
+      element: 'WATER',
+      recommendedLevel: 25,
+      accentColor: '#38bdf8',
+      description: 'Descend south into the crystal shores of Sunken Abyss.',
+    },
+    {
+      id: 'gate-ss-north',
+      sourceRealmId: 'sunken-sands',
+      name: 'Solar Pyramid Celestial Gate',
+      direction: 'NEXUS',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'celestial-farplane',
+      targetGateName: 'Solar Nexus Portal',
+      targetSpawnCoords: { x: 1440, y: 2600 },
+      element: 'DARK',
+      recommendedLevel: 60,
+      accentColor: '#c084fc',
+      description: 'The levitating sandstone monoliths opening a celestial rift to The Farplane Nexus.',
+    },
+  ],
+
+  // 6. The Farplane Nexus (Zenith Void Realm · Lv. 60 · Dark/Void)
+  'celestial-farplane': [
+    {
+      id: 'gate-cf-sanctuary',
+      sourceRealmId: 'celestial-farplane',
+      name: 'Sanctuary Return Rift',
+      direction: 'SOUTH',
+      x: 1440,
+      y: 2740,
+      targetRealmId: 'whispering-glade',
+      targetGateName: 'Kamigawa Sanctuary',
+      targetSpawnCoords: { x: 1452, y: 2500 },
+      element: 'WIND',
+      recommendedLevel: 5,
+      accentColor: '#34d399',
+      description: 'Descend through the primary astral mirror back to Kamigawa Sanctuary.',
+    },
+    {
+      id: 'gate-cf-galebreak',
+      sourceRealmId: 'celestial-farplane',
+      name: 'Storm Nexus Portal',
+      direction: 'NORTH',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'galebreak-crags',
+      targetGateName: 'Apex Void Rift Gate',
+      targetSpawnCoords: { x: 1440, y: 320 },
+      element: 'WIND',
+      recommendedLevel: 35,
+      accentColor: '#a855f7',
+      description: 'Return through the storm rift to Heavensplit Peaks.',
+    },
+    {
+      id: 'gate-cf-caldera',
+      sourceRealmId: 'celestial-farplane',
+      name: 'Infernal Nexus Portal',
+      direction: 'EAST',
+      x: 2660,
+      y: 1440,
+      targetRealmId: 'infernal-caldera',
+      targetGateName: 'Volcanic Peak Gate',
+      targetSpawnCoords: { x: 1440, y: 420 },
+      element: 'FIRE',
+      recommendedLevel: 15,
+      accentColor: '#f97316',
+      description: 'Descend through the molten mirror to Infernal Caldera.',
+    },
+    {
+      id: 'gate-cf-sands',
+      sourceRealmId: 'celestial-farplane',
+      name: 'Solar Nexus Portal',
+      direction: 'WEST',
+      x: 220,
+      y: 1440,
+      targetRealmId: 'sunken-sands',
+      targetGateName: 'Solar Pyramid Gate',
+      targetSpawnCoords: { x: 1440, y: 320 },
+      element: 'LIGHT',
+      recommendedLevel: 45,
+      accentColor: '#fbbf24',
+      description: 'Descend through the solar mirror to Golden Mirage Sands.',
+    },
+  ],
+};
+
+/**
+ * Returns the list of physical travel gates positioned on the given realm's map.
+ */
+export function getGatesForRealm(realmId: string): RealmGate[] {
+  return REALM_GATES[realmId] || REALM_GATES['whispering-glade'] || [];
+}
