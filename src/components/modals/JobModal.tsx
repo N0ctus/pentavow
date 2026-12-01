@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
-import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../../data/jobs';
+import { JOB_DEFINITIONS, EXP_TABLE, CLASS_MASTERY_LEVEL, MAX_JOB_LEVEL } from '../../data/jobs';
 import { WEAPON_MAP } from '../../data/weapons';
 import { MYTHIC_WEAPON_BY_JOB } from '../../data/mythicWeapons';
 import { JobType, ClassPath } from '../../types/game';
@@ -17,7 +17,7 @@ export const JobModal: React.FC = () => {
   const currentJob = player.currentJob;
   const currentProg = player.jobs[currentJob] || { level: 1, exp: 0 };
   const currentJobDef = JOB_DEFINITIONS[currentJob] || JOB_DEFINITIONS['WARRIOR'];
-  const isCurrentMastered = currentProg.level >= MAX_JOB_LEVEL;
+  const isCurrentMastered = currentProg.level >= CLASS_MASTERY_LEVEL;
 
   // Selected Path Tab ('MARTIAL' | 'ARCANE' | 'DIVINE')
   const [selectedPath, setSelectedPath] = useState<ClassPath>(currentJobDef.path || 'MARTIAL');
@@ -40,7 +40,7 @@ export const JobModal: React.FC = () => {
             <span>Class Evolution & Specializations</span>
           </h2>
           <p className="text-[10px] text-slate-400">
-            WoW-inspired classes with Japanese Samurai arts. Reach Lv. {MAX_JOB_LEVEL} (Max Level) to advance!
+            WoW-inspired classes with Japanese Samurai arts. Master at Lv. {CLASS_MASTERY_LEVEL} to advance, level up to Lv. {MAX_JOB_LEVEL}!
           </p>
         </div>
       </div>
@@ -64,13 +64,13 @@ export const JobModal: React.FC = () => {
                 ? 'bg-amber-500 text-slate-950 shadow-[0_0_8px_#f59e0b]'
                 : 'bg-rose-600 text-white'
             }`}>
-              {isCurrentMastered ? 'MASTERED (LV. 10)' : `LV. ${currentProg.level}/${MAX_JOB_LEVEL}`}
+              {isCurrentMastered ? `MASTERED (LV. ${currentProg.level})` : `LV. ${currentProg.level}/${CLASS_MASTERY_LEVEL}`}
             </span>
           </div>
           <p className="text-[10px] opacity-90 mt-0.5 leading-tight">
             {isCurrentMastered
-              ? 'Mastery Achieved! You may now freely evolve to advanced classes or branch into new paths.'
-              : `Cannot change class yet! Train your current class to Lv. ${MAX_JOB_LEVEL} to unlock Class Evolution.`}
+              ? 'Mastery Achieved! You may now freely evolve to advanced classes or keep leveling toward Lv. 70.'
+              : `Cannot change class yet! Train your current class to Lv. ${CLASS_MASTERY_LEVEL} to unlock Class Evolution.`}
           </p>
         </div>
       </div>
@@ -177,7 +177,7 @@ export const JobModal: React.FC = () => {
                 ) : !isCurrentMastered ? (
                   <button
                     disabled
-                    title={`Master current class at Lv. ${MAX_JOB_LEVEL} first`}
+                    title={`Master current class at Lv. ${CLASS_MASTERY_LEVEL} first`}
                     className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-slate-500 border border-slate-800 cursor-not-allowed flex items-center space-x-1 opacity-70"
                   >
                     <Lock className="w-3 h-3" />
@@ -337,12 +337,12 @@ export const JobModal: React.FC = () => {
                 {/* Permanent Passive at Level 10 */}
                 <div className="mt-2 flex items-center space-x-1">
                   <span className={`text-[8px] font-bold px-2 py-0.5 rounded border flex items-center space-x-1 ${
-                    progress.level >= MAX_JOB_LEVEL
+                    progress.level >= CLASS_MASTERY_LEVEL
                       ? 'bg-amber-950/80 border-amber-500/60 text-amber-300'
                       : 'bg-slate-950 border-slate-800 text-slate-500'
                   }`}>
-                    {progress.level >= MAX_JOB_LEVEL ? <Check className="w-2.5 h-2.5" /> : <Lock className="w-2.5 h-2.5" />}
-                    <span>Lv.{MAX_JOB_LEVEL} Mastery Bonus: {jobDef.unlockedLevelPassive(MAX_JOB_LEVEL)?.desc}</span>
+                    {progress.level >= CLASS_MASTERY_LEVEL ? <Check className="w-2.5 h-2.5" /> : <Lock className="w-2.5 h-2.5" />}
+                    <span>Lv.{CLASS_MASTERY_LEVEL} Mastery Bonus: {jobDef.unlockedLevelPassive(CLASS_MASTERY_LEVEL)?.desc}</span>
                   </span>
                 </div>
               </div>

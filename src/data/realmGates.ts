@@ -1,4 +1,4 @@
-import { ElementType } from '../types/game';
+import { ElementType, PlayerProfile } from '../types/game';
 import { ALL_BATTLEGROUNDS, BattlegroundDefinition } from './battlegrounds';
 
 export type GateDirection = 'NORTH' | 'SOUTH' | 'EAST' | 'WEST' | 'NEXUS';
@@ -191,18 +191,6 @@ const CORE_REALM_DEFS: Array<{
     provinceId: 'HEARTLAND',
   },
   {
-    id: 'galebreak-crags',
-    name: 'Galebreak Crags',
-    jpName: '裂風の断崖 - 天裂きの峰',
-    subtitle: 'Highland Summits & Storm Bastions',
-    element: 'WIND',
-    level: 35,
-    xPct: 50,
-    yPct: 16,
-    color: '#a855f7',
-    provinceId: 'HIGHLANDS',
-  },
-  {
     id: 'infernal-caldera',
     name: 'Infernal Caldera',
     jpName: '灼熱の渓谷 - ゴルザス',
@@ -225,6 +213,18 @@ const CORE_REALM_DEFS: Array<{
     yPct: 82,
     color: '#38bdf8',
     provinceId: 'ABYSS',
+  },
+  {
+    id: 'galebreak-crags',
+    name: 'Galebreak Crags',
+    jpName: '裂風の断崖 - 天裂きの峰',
+    subtitle: 'Highland Summits & Storm Bastions',
+    element: 'WIND',
+    level: 35,
+    xPct: 50,
+    yPct: 16,
+    color: '#a855f7',
+    provinceId: 'HIGHLANDS',
   },
   {
     id: 'sunken-sands',
@@ -253,272 +253,183 @@ const CORE_REALM_DEFS: Array<{
 ];
 
 /**
- * Handcrafted Grand Continental Gate Network for the 6 Core Realms.
- * Plus a 5th Frontier Nexus Gate connecting each Core Realm to its Province's 72 Realms Index trail.
+ * Level-Ordered Core Citadel Progression Chain:
+ * Whispering Glade (Lv. 1+ / Sanctuary) -> Infernal Caldera (Lv. 15) -> Sunken Abyss (Lv. 25)
+ * -> Galebreak Crags (Lv. 35) -> Golden Mirage Sands (Lv. 45) -> The Farplane Nexus (Lv. 60).
  */
 const CORE_REALM_GATES: Record<string, RealmGate[]> = {
-  // 1. Whispering Glade (Central Haven Continent · Lv. 5 · Wind/Nature)
+  // 1. Whispering Glade (Starter Sanctuary Hub · Lv. 1–14)
   'whispering-glade': [
-    {
-      id: 'gate-wg-north',
-      sourceRealmId: 'whispering-glade',
-      name: 'North Gale Gate',
-      direction: 'NORTH',
-      x: 1440,
-      y: 240,
-      targetRealmId: 'galebreak-crags',
-      targetGateName: 'South Bastion Gate',
-      targetSpawnCoords: { x: 1440, y: 2600 },
-      element: 'WIND',
-      recommendedLevel: 35,
-      accentColor: '#34d399',
-      description: 'The ancient stone arches leading to the highland storm peaks of Galebreak Crags.',
-    },
     {
       id: 'gate-wg-east',
       sourceRealmId: 'whispering-glade',
-      name: 'East Caldera Gate',
+      name: 'East Caldera Trial Gate',
       direction: 'EAST',
       x: 2660,
       y: 1440,
       targetRealmId: 'infernal-caldera',
-      targetGateName: 'West Gorge Gate',
-      targetSpawnCoords: { x: 300, y: 1440 },
+      targetGateName: 'West Glade Gate',
+      targetSpawnCoords: { x: 350, y: 1440 },
       element: 'FIRE',
       recommendedLevel: 15,
       accentColor: '#f97316',
-      description: 'The volcanic basalt waygate bridging the green plains into the scorched canyons of Infernal Caldera.',
-    },
-    {
-      id: 'gate-wg-south',
-      sourceRealmId: 'whispering-glade',
-      name: 'South Tide Gate',
-      direction: 'SOUTH',
-      x: 1440,
-      y: 2740,
-      targetRealmId: 'sunken-abyss',
-      targetGateName: 'North Shore Gate',
-      targetSpawnCoords: { x: 1440, y: 320 },
-      element: 'WATER',
-      recommendedLevel: 25,
-      accentColor: '#38bdf8',
-      description: 'The sacred water gate over the southern lotus river descending into the Sunken Abyss.',
-    },
-    {
-      id: 'gate-wg-west',
-      sourceRealmId: 'whispering-glade',
-      name: 'West Mirage Gate',
-      direction: 'WEST',
-      x: 220,
-      y: 1440,
-      targetRealmId: 'sunken-sands',
-      targetGateName: 'East Dune Gate',
-      targetSpawnCoords: { x: 2580, y: 1440 },
-      element: 'LIGHT',
-      recommendedLevel: 45,
-      accentColor: '#fbbf24',
-      description: 'The golden sandstone pylons opening into the rolling dunes of Golden Mirage Sands.',
+      description: 'Tier 2 Frontier (Requires Lv. 15): Cross into the volcanic canyons of Infernal Caldera.',
     },
   ],
 
-  // 2. Infernal Caldera (Eastern Volcano · Lv. 15 · Fire)
+  // 2. Infernal Caldera (Tier 2 Citadel · Lv. 15–24)
   'infernal-caldera': [
     {
       id: 'gate-ic-west',
       sourceRealmId: 'infernal-caldera',
-      name: 'West Glade Gate',
+      name: 'West Sanctuary Return Gate',
       direction: 'WEST',
       x: 220,
       y: 1440,
       targetRealmId: 'whispering-glade',
-      targetGateName: 'East Caldera Gate',
-      targetSpawnCoords: { x: 2580, y: 1440 },
+      targetGateName: 'East Caldera Trial Gate',
+      targetSpawnCoords: { x: 2530, y: 1440 },
       element: 'WIND',
-      recommendedLevel: 5,
+      recommendedLevel: 1,
       accentColor: '#34d399',
-      description: 'Return to the lush emerald plains and Kamigawa Sanctuary.',
-    },
-    {
-      id: 'gate-ic-north',
-      sourceRealmId: 'infernal-caldera',
-      name: 'North Storm Ridge Gate',
-      direction: 'NORTH',
-      x: 1440,
-      y: 240,
-      targetRealmId: 'galebreak-crags',
-      targetGateName: 'East Ridge Gate',
-      targetSpawnCoords: { x: 2580, y: 1440 },
-      element: 'WIND',
-      recommendedLevel: 35,
-      accentColor: '#a855f7',
-      description: 'Ascend the thermal ridge updrafts toward Galebreak Crags.',
+      description: 'Return to Whispering Glade & Kamigawa Sanctuary.',
     },
     {
       id: 'gate-ic-south',
       sourceRealmId: 'infernal-caldera',
-      name: 'South Steam Strait Gate',
+      name: 'South Abyssal Descent Gate',
       direction: 'SOUTH',
       x: 1440,
       y: 2740,
       targetRealmId: 'sunken-abyss',
-      targetGateName: 'East Coral Gate',
-      targetSpawnCoords: { x: 2580, y: 1440 },
+      targetGateName: 'East Caldera Return Gate',
+      targetSpawnCoords: { x: 2530, y: 1440 },
       element: 'WATER',
       recommendedLevel: 25,
       accentColor: '#38bdf8',
-      description: 'Descent through cooling steam vents into the crystal waters of Sunken Abyss.',
+      description: 'Tier 3 Frontier (Requires Lv. 25): Descend into the crystal depths of Sunken Abyss.',
     },
   ],
 
-  // 3. Sunken Abyss (Southern Water · Lv. 25 · Water)
+  // 3. Sunken Abyss (Tier 3 Citadel · Lv. 25–34)
   'sunken-abyss': [
-    {
-      id: 'gate-sa-north',
-      sourceRealmId: 'sunken-abyss',
-      name: 'North Sanctuary Gate',
-      direction: 'NORTH',
-      x: 1440,
-      y: 240,
-      targetRealmId: 'whispering-glade',
-      targetGateName: 'South Tide Gate',
-      targetSpawnCoords: { x: 1440, y: 2650 },
-      element: 'WIND',
-      recommendedLevel: 5,
-      accentColor: '#34d399',
-      description: 'Ascend the sacred lotus river into Kamigawa Sanctuary.',
-    },
     {
       id: 'gate-sa-east',
       sourceRealmId: 'sunken-abyss',
-      name: 'East Magma Channel Gate',
+      name: 'East Caldera Return Gate',
       direction: 'EAST',
       x: 2660,
       y: 1440,
       targetRealmId: 'infernal-caldera',
-      targetGateName: 'South Steam Strait Gate',
-      targetSpawnCoords: { x: 1440, y: 2650 },
+      targetGateName: 'South Abyssal Descent Gate',
+      targetSpawnCoords: { x: 1440, y: 2580 },
       element: 'FIRE',
       recommendedLevel: 15,
       accentColor: '#f97316',
-      description: 'Cross the boiling sea channels into Infernal Caldera.',
+      description: 'Return through the steam vents to Infernal Caldera.',
     },
     {
-      id: 'gate-sa-west',
+      id: 'gate-sa-north',
       sourceRealmId: 'sunken-abyss',
-      name: 'West Mirage Oasis Gate',
-      direction: 'WEST',
-      x: 220,
-      y: 1440,
-      targetRealmId: 'sunken-sands',
-      targetGateName: 'South Oasis Gate',
-      targetSpawnCoords: { x: 1440, y: 2650 },
-      element: 'LIGHT',
-      recommendedLevel: 45,
-      accentColor: '#fbbf24',
-      description: 'Journey westward through the sunken oasis into Golden Mirage Sands.',
+      name: 'North Stormbreak Ascent Gate',
+      direction: 'NORTH',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'galebreak-crags',
+      targetGateName: 'South Abyssal Return Gate',
+      targetSpawnCoords: { x: 1440, y: 2580 },
+      element: 'WIND',
+      recommendedLevel: 35,
+      accentColor: '#a855f7',
+      description: 'Tier 4 Frontier (Requires Lv. 35): Ascend the northern gales to Galebreak Crags.',
     },
   ],
 
-  // 4. Galebreak Crags (Northern Peaks · Lv. 35 · Wind/Thunder)
+  // 4. Galebreak Crags (Tier 4 Citadel · Lv. 35–44)
   'galebreak-crags': [
     {
       id: 'gate-gc-south',
       sourceRealmId: 'galebreak-crags',
-      name: 'South Haven Trail Gate',
-      direction: 'SOUTH',
-      x: 1440,
-      y: 2740,
-      targetRealmId: 'whispering-glade',
-      targetGateName: 'North Gale Gate',
-      targetSpawnCoords: { x: 1440, y: 320 },
-      element: 'WIND',
-      recommendedLevel: 5,
-      accentColor: '#34d399',
-      description: 'Descend the southern ridge back down into the Whispering Glade.',
-    },
-    {
-      id: 'gate-gc-east',
-      sourceRealmId: 'galebreak-crags',
-      name: 'East Ridge Descent Gate',
-      direction: 'EAST',
-      x: 2660,
-      y: 1440,
-      targetRealmId: 'infernal-caldera',
-      targetGateName: 'North Storm Ridge Gate',
-      targetSpawnCoords: { x: 1440, y: 320 },
-      element: 'FIRE',
-      recommendedLevel: 15,
-      accentColor: '#f97316',
-      description: 'Follow the eastern ridgeline into the canyons of Infernal Caldera.',
-    },
-    {
-      id: 'gate-gc-north',
-      sourceRealmId: 'galebreak-crags',
-      name: 'Apex Void Rift Gate',
-      direction: 'NEXUS',
-      x: 1440,
-      y: 240,
-      targetRealmId: 'celestial-farplane',
-      targetGateName: 'Storm Nexus Portal',
-      targetSpawnCoords: { x: 1440, y: 2600 },
-      element: 'DARK',
-      recommendedLevel: 60,
-      accentColor: '#c084fc',
-      description: 'The swirling dimensional vortex at Heavensplit Summit ascending to The Farplane Nexus.',
-    },
-  ],
-
-  // 5. Golden Mirage Sands (Western Desert · Lv. 45 · Light)
-  'sunken-sands': [
-    {
-      id: 'gate-ss-east',
-      sourceRealmId: 'sunken-sands',
-      name: 'East Caravan Gate',
-      direction: 'EAST',
-      x: 2660,
-      y: 1440,
-      targetRealmId: 'whispering-glade',
-      targetGateName: 'West Mirage Gate',
-      targetSpawnCoords: { x: 300, y: 1440 },
-      element: 'WIND',
-      recommendedLevel: 5,
-      accentColor: '#34d399',
-      description: 'Return east across the desert borders to Whispering Glade.',
-    },
-    {
-      id: 'gate-ss-south',
-      sourceRealmId: 'sunken-sands',
-      name: 'South Oasis Trail Gate',
+      name: 'South Abyssal Return Gate',
       direction: 'SOUTH',
       x: 1440,
       y: 2740,
       targetRealmId: 'sunken-abyss',
-      targetGateName: 'West Mirage Oasis Gate',
-      targetSpawnCoords: { x: 300, y: 1440 },
+      targetGateName: 'North Stormbreak Ascent Gate',
+      targetSpawnCoords: { x: 1440, y: 360 },
       element: 'WATER',
       recommendedLevel: 25,
       accentColor: '#38bdf8',
-      description: 'Descend south into the crystal shores of Sunken Abyss.',
+      description: 'Descend back to the crystal shores of Sunken Abyss.',
     },
     {
-      id: 'gate-ss-north',
-      sourceRealmId: 'sunken-sands',
-      name: 'Solar Pyramid Celestial Gate',
-      direction: 'NEXUS',
-      x: 1440,
-      y: 240,
-      targetRealmId: 'celestial-farplane',
-      targetGateName: 'Solar Nexus Portal',
-      targetSpawnCoords: { x: 1440, y: 2600 },
-      element: 'DARK',
-      recommendedLevel: 60,
-      accentColor: '#c084fc',
-      description: 'The levitating sandstone monoliths opening a celestial rift to The Farplane Nexus.',
+      id: 'gate-gc-west',
+      sourceRealmId: 'galebreak-crags',
+      name: 'West Mirage Summit Gate',
+      direction: 'WEST',
+      x: 220,
+      y: 1440,
+      targetRealmId: 'sunken-sands',
+      targetGateName: 'North Crags Return Gate',
+      targetSpawnCoords: { x: 1440, y: 360 },
+      element: 'LIGHT',
+      recommendedLevel: 45,
+      accentColor: '#fbbf24',
+      description: 'Tier 5 Frontier (Requires Lv. 45): Cross westward into Golden Mirage Sands.',
     },
   ],
 
-  // 6. The Farplane Nexus (Zenith Void Realm · Lv. 60 · Dark/Void)
+  // 5. Golden Mirage Sands (Tier 5 Citadel · Lv. 45–59)
+  'sunken-sands': [
+    {
+      id: 'gate-ss-north',
+      sourceRealmId: 'sunken-sands',
+      name: 'North Crags Return Gate',
+      direction: 'NORTH',
+      x: 1440,
+      y: 240,
+      targetRealmId: 'galebreak-crags',
+      targetGateName: 'West Mirage Summit Gate',
+      targetSpawnCoords: { x: 350, y: 1440 },
+      element: 'WIND',
+      recommendedLevel: 35,
+      accentColor: '#a855f7',
+      description: 'Return across the highlands to Galebreak Crags.',
+    },
+    {
+      id: 'gate-ss-east',
+      sourceRealmId: 'sunken-sands',
+      name: 'Solar Farplane Rift Gate',
+      direction: 'EAST',
+      x: 2660,
+      y: 1440,
+      targetRealmId: 'celestial-farplane',
+      targetGateName: 'West Mirage Return Portal',
+      targetSpawnCoords: { x: 350, y: 1440 },
+      element: 'DARK',
+      recommendedLevel: 60,
+      accentColor: '#c084fc',
+      description: 'Tier 6 Zenith (Requires Lv. 60): Enter the celestial rift to The Farplane Nexus.',
+    },
+  ],
+
+  // 6. The Farplane Nexus (Tier 6 Zenith · Lv. 60+)
   'celestial-farplane': [
+    {
+      id: 'gate-cf-west',
+      sourceRealmId: 'celestial-farplane',
+      name: 'West Mirage Return Portal',
+      direction: 'WEST',
+      x: 220,
+      y: 1440,
+      targetRealmId: 'sunken-sands',
+      targetGateName: 'Solar Farplane Rift Gate',
+      targetSpawnCoords: { x: 2530, y: 1440 },
+      element: 'LIGHT',
+      recommendedLevel: 45,
+      accentColor: '#fbbf24',
+      description: 'Descend through the solar mirror to Golden Mirage Sands.',
+    },
     {
       id: 'gate-cf-sanctuary',
       sourceRealmId: 'celestial-farplane',
@@ -530,54 +441,9 @@ const CORE_REALM_GATES: Record<string, RealmGate[]> = {
       targetGateName: 'Kamigawa Sanctuary',
       targetSpawnCoords: { x: 1452, y: 2500 },
       element: 'WIND',
-      recommendedLevel: 5,
+      recommendedLevel: 1,
       accentColor: '#34d399',
-      description: 'Descend through the primary astral mirror back to Kamigawa Sanctuary.',
-    },
-    {
-      id: 'gate-cf-galebreak',
-      sourceRealmId: 'celestial-farplane',
-      name: 'Storm Nexus Portal',
-      direction: 'NORTH',
-      x: 1440,
-      y: 240,
-      targetRealmId: 'galebreak-crags',
-      targetGateName: 'Apex Void Rift Gate',
-      targetSpawnCoords: { x: 1440, y: 320 },
-      element: 'WIND',
-      recommendedLevel: 35,
-      accentColor: '#a855f7',
-      description: 'Return through the storm rift to Heavensplit Peaks.',
-    },
-    {
-      id: 'gate-cf-caldera',
-      sourceRealmId: 'celestial-farplane',
-      name: 'Infernal Nexus Portal',
-      direction: 'EAST',
-      x: 2660,
-      y: 1440,
-      targetRealmId: 'infernal-caldera',
-      targetGateName: 'Volcanic Peak Gate',
-      targetSpawnCoords: { x: 1440, y: 420 },
-      element: 'FIRE',
-      recommendedLevel: 15,
-      accentColor: '#f97316',
-      description: 'Descend through the molten mirror to Infernal Caldera.',
-    },
-    {
-      id: 'gate-cf-sands',
-      sourceRealmId: 'celestial-farplane',
-      name: 'Solar Nexus Portal',
-      direction: 'WEST',
-      x: 220,
-      y: 1440,
-      targetRealmId: 'sunken-sands',
-      targetGateName: 'Solar Pyramid Gate',
-      targetSpawnCoords: { x: 1440, y: 320 },
-      element: 'LIGHT',
-      recommendedLevel: 45,
-      accentColor: '#fbbf24',
-      description: 'Descend through the solar mirror to Golden Mirage Sands.',
+      description: 'Return directly through the astral mirror to Whispering Glade Sanctuary.',
     },
   ],
 };
@@ -599,7 +465,7 @@ const PROVINCE_SLOTS: Record<ContinentProvinceId, Array<[number, number]>> = {
     [56, 21], [37, 15], [63, 15],
   ],
   CALDERA: [
-    [73, 39], // Volcano / Golzas Canyon right beside Infernal Caldera
+    [73, 39],
     [72, 22], [84, 18], [91, 25], [76, 30],
     [87, 33], [92, 42], [72, 50], [88, 52],
     [76, 58], [86, 59], [70, 32], [81, 24],
@@ -638,6 +504,15 @@ const OPPOSITE_DIR: Record<Exclude<GateDirection, 'NEXUS'>, Exclude<GateDirectio
   WEST: 'EAST',
 };
 
+function getTierAnchorForLevel(level: number): string {
+  if (level >= 60) return 'celestial-farplane';
+  if (level >= 45) return 'sunken-sands';
+  if (level >= 35) return 'galebreak-crags';
+  if (level >= 25) return 'sunken-abyss';
+  if (level >= 15) return 'infernal-caldera';
+  return 'whispering-glade';
+}
+
 function buildUnifiedContinentWorld() {
   const nodes: ContinentNode[] = CORE_REALM_DEFS.map(c => ({
     ...c,
@@ -662,7 +537,7 @@ function buildUnifiedContinentWorld() {
     provinceLists[prov].push(bg);
   });
 
-  // Sort each province's realms by level ascending so frontier progression flows naturally
+  // Sort each province ascending by level so paths always progress low -> high
   (Object.keys(provinceLists) as ContinentProvinceId[]).forEach(prov => {
     provinceLists[prov].sort((a, b) => a.recommendedLevel - b.recommendedLevel || a.name.localeCompare(b.name));
     const slots = PROVINCE_SLOTS[prov];
@@ -690,7 +565,6 @@ function buildUnifiedContinentWorld() {
     });
   });
 
-  // Build connected gate map for ALL realms (6 Core + All Battlegrounds)
   const gatesByRealm: Record<string, RealmGate[]> = {};
   Object.entries(CORE_REALM_GATES).forEach(([id, list]) => {
     gatesByRealm[id] = [...list];
@@ -705,9 +579,8 @@ function buildUnifiedContinentWorld() {
     highways.push({ from: a, to: b, color, kind });
   };
 
-  // Add existing Core Realm highways
   Object.values(CORE_REALM_GATES).flat().forEach(g => {
-    addHighway(g.sourceRealmId, g.targetRealmId, g.accentColor, g.direction === 'NEXUS' ? 'NEXUS' : 'CORE');
+    addHighway(g.sourceRealmId, g.targetRealmId, g.accentColor, 'CORE');
   });
 
   const addGate = (
@@ -724,7 +597,6 @@ function buildUnifiedContinentWorld() {
     if (!src || !tgt) return;
     if (!gatesByRealm[sourceId]) gatesByRealm[sourceId] = [];
 
-    // Avoid colliding on the same physical border pad on any map
     const existingGates = gatesByRealm[sourceId];
     if (existingGates.some(existing => existing.targetRealmId === targetId)) {
       addHighway(sourceId, targetId, tgt.color, kind);
@@ -746,7 +618,6 @@ function buildUnifiedContinentWorld() {
           finalX = PAD_COORDS[freeDir].x;
           finalY = PAD_COORDS[freeDir].y;
         } else {
-          // Offset along border if all 4 cardinal pads are occupied
           finalX = Math.min(2540, Math.max(340, finalX + existingGates.length * 160));
         }
       }
@@ -768,7 +639,7 @@ function buildUnifiedContinentWorld() {
       targetGateName: `${tgt.name} Gate`,
       targetSpawnCoords: targetSpawn,
       element: tgt.element,
-      recommendedLevel: tgt.level,
+      recommendedLevel: tgt.id === 'whispering-glade' ? 1 : tgt.level,
       accentColor: tgt.color,
       description: desc,
     };
@@ -777,55 +648,11 @@ function buildUnifiedContinentWorld() {
     addHighway(sourceId, targetId, tgt.color, kind);
   };
 
-  // 1. Connect each Province's realms into a continuous chain + Core Anchor link
+  // 1. Chain each province ascending by level + connect each world to its matching-level Core Tier Anchor
   CONTINENT_PROVINCES.forEach(prov => {
     const list = provinceLists[prov.id];
     if (list.length === 0) return;
 
-    const anchorId = prov.anchorRealmId;
-    const anchorNode = nodeMap.get(anchorId)!;
-
-    // Connect Core Realm -> first Battleground in its primary provinces (without colliding with existing Haven NPCs)
-    const firstBg = list[0];
-    const isPrimaryAnchor =
-      (anchorId === 'whispering-glade' && prov.id === 'HEARTLAND') ||
-      (anchorId === 'galebreak-crags' && prov.id === 'HIGHLANDS') ||
-      (anchorId === 'infernal-caldera' && prov.id === 'CALDERA') ||
-      (anchorId === 'sunken-abyss' && prov.id === 'ABYSS') ||
-      (anchorId === 'sunken-sands' && prov.id === 'MIRAGE') ||
-      (anchorId === 'celestial-farplane' && prov.id === 'FARPLANE');
-
-    if (isPrimaryAnchor) {
-      addGate(
-        anchorId,
-        firstBg.id,
-        'NEXUS',
-        `${prov.name} Trail Gate`,
-        `Step into the connected ${prov.name} frontier (${firstBg.name}).`,
-        'PROVINCE',
-        { x: 1680, y: 2600 }
-      );
-      addGate(
-        firstBg.id,
-        anchorId,
-        'SOUTH',
-        `Return to ${anchorNode.name}`,
-        `Travel back to the provincial citadel of ${anchorNode.name}.`,
-        'PROVINCE'
-      );
-    } else {
-      // Secondary provinces (WILDWOOD -> HEARTLAND frontier, SACRED -> ABYSS frontier)
-      addGate(
-        firstBg.id,
-        anchorId,
-        'SOUTH',
-        `Sanctuary Waygate (${anchorNode.name})`,
-        `Cross the regional highway back to ${anchorNode.name}.`,
-        'BRIDGE'
-      );
-    }
-
-    // Chain battlegrounds sequentially WEST <-> EAST across each province
     for (let i = 0; i < list.length; i++) {
       const cur = list[i];
       if (i > 0) {
@@ -835,7 +662,7 @@ function buildUnifiedContinentWorld() {
           prev.id,
           'WEST',
           `Westward: ${prev.name}`,
-          `Follow the western border road toward ${prev.name}.`,
+          `Follow the border road back to ${prev.name} (Lv. ${prev.recommendedLevel}).`,
           'PROVINCE'
         );
       }
@@ -846,55 +673,92 @@ function buildUnifiedContinentWorld() {
           next.id,
           'EAST',
           `Eastward: ${next.name}`,
-          `Advance along the eastern trail toward ${next.name}.`,
+          `Advance to ${next.name} (Requires Lv. ${next.recommendedLevel}).`,
           'PROVINCE'
         );
       }
 
-      // Connect mid-tier & frontier nodes back to their Core Anchor on NORTH/SOUTH if free
-      if (i > 0 && i % 3 === 0) {
-        const hasNorth = (gatesByRealm[cur.id] || []).some(g => g.direction === 'NORTH');
-        if (!hasNorth) {
-          addGate(
-            cur.id,
-            anchorId,
-            'NORTH',
-            `${anchorNode.name} Portal`,
-            `Direct leyline gate back to ${anchorNode.name}.`,
-            'BRIDGE'
-          );
-        }
+      // Connect every realm to its appropriate Level-Tier Core Citadel (never jumping upward unfairly!)
+      const tierAnchorId = getTierAnchorForLevel(cur.recommendedLevel);
+      const tierAnchor = nodeMap.get(tierAnchorId)!;
+      if (i === 0 || i % 3 === 0 || cur.recommendedLevel === tierAnchor.level) {
+        addGate(
+          cur.id,
+          tierAnchor.id,
+          'SOUTH',
+          `Citadel Gate: ${tierAnchor.name}`,
+          `Travel to ${tierAnchor.name} (Lv. ${tierAnchor.id === 'whispering-glade' ? 1 : tierAnchor.level}).`,
+          'BRIDGE'
+        );
       }
     }
   });
 
-  // 2. Cross-Province Ring Bridges so every province seamlessly borders its neighbors on the Continent
-  const provinceBridges: Array<[ContinentProvinceId, ContinentProvinceId, string]> = [
-    ['HEARTLAND', 'WILDWOOD', 'Wildwood Border Trail'],
-    ['WILDWOOD', 'HIGHLANDS', 'Highland Pass'],
-    ['HIGHLANDS', 'CALDERA', 'Obsidian Ridge Bridge'],
-    ['CALDERA', 'SACRED', 'Sacred Strait Ferry'],
-    ['SACRED', 'ABYSS', 'Tidal Shrine Causeway'],
-    ['ABYSS', 'MIRAGE', 'Oasis Caravan Route'],
-    ['MIRAGE', 'WILDWOOD', 'Canyon Timber Road'],
-    ['HEARTLAND', 'FARPLANE', 'Astral Leyline Gate'],
-    ['SACRED', 'FARPLANE', 'Crystal Spire Ascent'],
+  // 2. Connect each Core Citadel's NEXUS Frontier Gate to the lowest-level Index world in its Tier (>= Citadel Level)
+  const sortedIndexAll = [...ALL_BATTLEGROUNDS].sort(
+    (a, b) => a.recommendedLevel - b.recommendedLevel || a.name.localeCompare(b.name)
+  );
+
+  const coreTrailTargets: Array<{ coreId: string; minLv: number; label: string }> = [
+    { coreId: 'whispering-glade', minLv: 4, label: 'Heartland Trail Gate' },
+    { coreId: 'infernal-caldera', minLv: 15, label: 'Volcanic Frontier Gate' },
+    { coreId: 'sunken-abyss', minLv: 25, label: 'Abyssal Trail Gate' },
+    { coreId: 'galebreak-crags', minLv: 35, label: 'Highland Frontier Gate' },
+    { coreId: 'sunken-sands', minLv: 45, label: 'Mirage Frontier Gate' },
+    { coreId: 'celestial-farplane', minLv: 60, label: 'Zenith Outer Gate' },
   ];
 
-  provinceBridges.forEach(([pA, pB, label]) => {
-    const listA = provinceLists[pA];
-    const listB = provinceLists[pB];
-    if (!listA.length || !listB.length) return;
-    const nodeA = listA[listA.length - 1];
-    const nodeB = listB[0];
+  coreTrailTargets.forEach(({ coreId, minLv, label }) => {
+    const coreProv = nodeMap.get(coreId)!.provinceId;
+    const matchInProv =
+      provinceLists[coreProv].find(bg => bg.recommendedLevel >= minLv) ||
+      sortedIndexAll.find(bg => bg.recommendedLevel >= minLv);
+    if (!matchInProv) return;
 
-    const dirA: Exclude<GateDirection, 'NEXUS'> =
-      (gatesByRealm[nodeA.id] || []).some(g => g.direction === 'NORTH') ? 'EAST' : 'NORTH';
-    const dirB: Exclude<GateDirection, 'NEXUS'> =
-      (gatesByRealm[nodeB.id] || []).some(g => g.direction === 'SOUTH') ? 'WEST' : 'SOUTH';
+    addGate(
+      coreId,
+      matchInProv.id,
+      'NEXUS',
+      `${label}: ${matchInProv.name}`,
+      `Enter ${matchInProv.name} (Requires Lv. ${matchInProv.recommendedLevel}).`,
+      'PROVINCE',
+      { x: 1680, y: 2600 }
+    );
+    addGate(
+      matchInProv.id,
+      coreId,
+      'SOUTH',
+      `Return to ${nodeMap.get(coreId)!.name}`,
+      `Return to ${nodeMap.get(coreId)!.name}.`,
+      'PROVINCE'
+    );
+  });
 
-    addGate(nodeA.id, nodeB.id, dirA, `${label}: ${nodeB.name}`, `Cross-province highway to ${nodeB.name}.`, 'BRIDGE');
-    addGate(nodeB.id, nodeA.id, dirB, `${label}: ${nodeA.name}`, `Cross-province highway to ${nodeA.name}.`, 'BRIDGE');
+  // 3. Connect Tier-Boundary Index Worlds to the Next Core Citadel by Level
+  //    So progressing through Lv. 13-14 -> Infernal Caldera (15) -> ... -> Farplane (60) works seamlessly!
+  const tierTransitions: Array<{ fromMin: number; fromMax: number; targetCoreId: string; label: string }> = [
+    { fromMin: 11, fromMax: 14, targetCoreId: 'infernal-caldera', label: 'Tier 2 Ascent' },
+    { fromMin: 22, fromMax: 24, targetCoreId: 'sunken-abyss', label: 'Tier 3 Descent' },
+    { fromMin: 32, fromMax: 34, targetCoreId: 'galebreak-crags', label: 'Tier 4 Ridge Gate' },
+    { fromMin: 42, fromMax: 44, targetCoreId: 'sunken-sands', label: 'Tier 5 Caravan Gate' },
+    { fromMin: 52, fromMax: 59, targetCoreId: 'celestial-farplane', label: 'Tier 6 Astral Gate' },
+  ];
+
+  tierTransitions.forEach(({ fromMin, fromMax, targetCoreId, label }) => {
+    const coreNode = nodeMap.get(targetCoreId)!;
+    const candidates = sortedIndexAll.filter(
+      bg => bg.recommendedLevel >= fromMin && bg.recommendedLevel <= fromMax
+    );
+    const frontier = candidates[candidates.length - 1];
+    if (!frontier) return;
+    addGate(
+      frontier.id,
+      coreNode.id,
+      'NORTH',
+      `${label}: ${coreNode.name}`,
+      `Advance to ${coreNode.name} (Requires Lv. ${coreNode.level}).`,
+      'BRIDGE'
+    );
   });
 
   return {
@@ -911,8 +775,40 @@ export const CONTINENT_MAP_NODES: ContinentNode[] = UNIFIED_CONTINENT.nodes;
 export const CONTINENT_HIGHWAYS: ContinentHighway[] = UNIFIED_CONTINENT.highways;
 export const REALM_GATES: Record<string, RealmGate[]> = UNIFIED_CONTINENT.gatesByRealm;
 
+const REALM_REQUIRED_LEVEL_MAP = new Map<string, number>(
+  CONTINENT_MAP_NODES.map(n => [n.id, n.id === 'whispering-glade' ? 1 : n.level])
+);
+
 /**
- * Returns the list of physical travel gates positioned on any of the 79 connected continent realms.
+ * Computes the player's effective Hunter Level for realm progression:
+ * Uses the higher of active job level or cumulative levels gained across all trained classes,
+ * so mastering one class and switching to a fresh Lv. 1 evolution never re-locks maps.
+ */
+export function getEffectivePlayerLevel(player: Pick<PlayerProfile, 'currentJob' | 'jobs'>): number {
+  const activeLvl = player.jobs?.[player.currentJob]?.level || 1;
+  const totalGained = Object.values(player.jobs || {}).reduce(
+    (sum, prog) => sum + Math.max(0, (prog?.level || 1) - 1),
+    0
+  );
+  return Math.max(activeLvl, 1 + totalGained);
+}
+
+/**
+ * Minimum Hunter Level required to enter a given realm.
+ */
+export function getRealmRequiredLevel(realmId: string): number {
+  return REALM_REQUIRED_LEVEL_MAP.get(realmId) ?? 1;
+}
+
+/**
+ * Returns true if the player meets the level requirement to enter the given realm.
+ */
+export function isRealmUnlocked(realmId: string, playerLevel: number): boolean {
+  return playerLevel >= getRealmRequiredLevel(realmId);
+}
+
+/**
+ * Returns the list of physical travel gates positioned on any of the 78 connected continent realms.
  */
 export function getGatesForRealm(realmId: string): RealmGate[] {
   return REALM_GATES[realmId] || REALM_GATES['whispering-glade'] || [];

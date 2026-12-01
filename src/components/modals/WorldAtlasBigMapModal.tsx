@@ -9,6 +9,9 @@ import {
   ContinentNode,
   ContinentProvinceId,
   getGatesForRealm,
+  getEffectivePlayerLevel,
+  getRealmRequiredLevel,
+  isRealmUnlocked,
   RealmGate,
 } from '../../data/realmGates';
 import { ENEMY_TEMPLATES } from '../../data/enemies';
@@ -33,6 +36,7 @@ import {
   RotateCcw,
   CheckCircle2,
   Eye,
+  Lock,
 } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
 import { ElementType } from '../../types/game';
@@ -115,15 +119,41 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
   const bossTemplate = selectedRealm ? ENEMY_TEMPLATES[selectedRealm.bossTemplateId] : null;
   const isSelectedBossDefeated = Boolean(player.defeatedRealmBosses?.[selectedRealm.id]);
+  const playerLevel = useMemo(() => getEffectivePlayerLevel(player), [player]);
+  const selectedRequiredLevel = getRealmRequiredLevel(selectedRealm.id);
+  const isSelectedUnlocked = isRealmUnlocked(selectedRealm.id, playerLevel);
+  const [lockNotice, setLockNotice] = useState<string | null>(null);
+
+  const triggerLockNotice = (realmName: string, reqLv: number) => {
+    soundManager.playClick();
+    const msg = `🔒 Reach Lv. ${reqLv} to enter ${realmName} (Your Hunter Lv: ${playerLevel})`;
+    setLockNotice(msg);
+    gameActions.addNotification(msg, 2200);
+    setTimeout(() => {
+      setLockNotice(prev => (prev === msg ? null : prev));
+    }, 2800);
+  };
 
   const handleTravelToRealm = (realmId: string) => {
     if (realmId === currentRealmId) return;
+    const reqLv = getRealmRequiredLevel(realmId);
+    if (!isRealmUnlocked(realmId, playerLevel)) {
+      const target = getRealmById(realmId);
+      triggerLockNotice(target.name, reqLv);
+      return;
+    }
     soundManager.playUltimate();
     gameActions.changeRealm(realmId);
     onClose();
   };
 
   const handleWarpGate = (gate: RealmGate) => {
+    const reqLv = getRealmRequiredLevel(gate.targetRealmId);
+    if (!isRealmUnlocked(gate.targetRealmId, playerLevel)) {
+      const target = getRealmById(gate.targetRealmId);
+      triggerLockNotice(target.name, reqLv);
+      return;
+    }
     soundManager.playUltimate();
     if (onCrossGate) {
       onCrossGate(gate);
@@ -233,10 +263,19 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
                   {CONTINENT_MAP_NODES.length} Connected Realms
                 </span>
+                <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/40 font-mono">
+                  Hunter Lv. {playerLevel}
+                </span>
               </div>
-              <span className="text-[10px] text-slate-400">
-                All 6 Core Citadels & {ALL_BATTLEGROUNDS.length} Index Realms unified across {CONTINENT_HIGHWAYS.length} connected border highways
-              </span>
+              {lockNotice ? (
+                <span className="text-[10px] font-bold text-rose-300 animate-pulse">
+                  {lockNotice}
+                </span>
+              ) : (
+                <span className="text-[10px] text-slate-400">
+                  Level-ordered Continent Progression • Reach each realm&apos;s level to unlock travel
+                </span>
+              )}
             </div>
           </div>
 
@@ -454,6 +493,23 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     <line key={`lon-${x}`} x1={x} y1="0" x2={x} y2={SVG_H} stroke="#38bdf8" strokeOpacity="0.06" strokeWidth="1" />
                   ))}
 
+                  {/* Ocean wave ripples & sea chart accents */}
+                  <g className="pointer-events-none" opacity="0.22">
+                    {[
+                      [70, 120], [925, 110], [48, 330], [955, 390],
+                      [80, 620], [910, 640], [280, 58], [720, 58],
+                      [300, 675], [685, 675],
+                    ].map(([wx, wy], i) => (
+                      <path
+                        key={`ow-${i}`}
+                        d={`M ${wx - 14} ${wy} Q ${wx - 7} ${wy - 4} ${wx} ${wy} T ${wx + 14} ${wy}`}
+                        fill="none"
+                        stroke="#38bdf8"
+                        strokeWidth="1.2"
+                      />
+                    ))}
+                  </g>
+
                   {/* Pan & Zoom Transformed World Group */}
                   <g
                     transform={`translate(${SVG_W / 2}, ${SVG_H / 2}) scale(${zoom}) translate(${-SVG_W / 2 + pan.x}, ${-SVG_H / 2 + pan.y})`}
@@ -469,8 +525,15 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         strokeWidth="2"
                         strokeDasharray="6 6"
                       />
+                      <path
+                        d="M 200 156 C 325 82, 675 78, 825 158 C 920 230, 935 510, 860 612 C 748 672, 355 676, 218 602 C 102 534, 96 258, 200 156 Z"
+                        fill="none"
+                        stroke="#7dd3fc"
+                        strokeOpacity="0.1"
+                        strokeWidth="1.2"
+                      />
 
-                      {/* 8 Geographic Province Landmasses */}
+                      {/* 8 Geographic Province Landmasses + Handcrafted Biome Terrain Details */}
                       {CONTINENT_PROVINCES.map(prov => {
                         const cx = (prov.cx / 100) * SVG_W;
                         const cy = (prov.cy / 100) * SVG_H;
@@ -478,8 +541,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         const ry = (prov.ry / 100) * SVG_H;
                         const isProvActive = provinceFilter === prov.id;
                         const labelY =
-                          prov.id === 'ABYSS' || prov.id === 'SACRED'
-                            ? cy - ry + 13
+                          prov.id === 'ABYSS' || prov.id === 'SACRED' || prov.id === 'CALDERA'
+                            ? cy - ry + 14
                             : cy + ry - 8;
                         return (
                           <g key={prov.id}>
@@ -494,12 +557,99 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                               strokeOpacity={isProvActive ? 0.85 : 0.38}
                               strokeDasharray={prov.id === 'FARPLANE' ? '4 3' : undefined}
                             />
+
+                            {/* Biome Terrain Features */}
+                            {prov.id === 'HEARTLAND' && (
+                              <g opacity="0.34">
+                                <path d={`M ${cx - 110} ${cy + 25} Q ${cx - 25} ${cy - 35} ${cx + 95} ${cy + 15}`} fill="none" stroke="#38bdf8" strokeWidth="3" strokeOpacity="0.55" />
+                                {[[-85, -35], [-40, 35], [45, -40], [90, 28], [18, 45]].map(([dx, dy], ti) => (
+                                  <g key={`ht-${ti}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
+                                    <circle cx="0" cy="0" r="6.5" fill="#22c55e" />
+                                    <circle cx="4" cy="2" r="5" fill="#16a34a" />
+                                  </g>
+                                ))}
+                              </g>
+                            )}
+
+                            {prov.id === 'WILDWOOD' && (
+                              <g opacity="0.36">
+                                {[[-65, -28], [-20, -45], [35, -32], [-45, 22], [15, 26], [58, 12]].map(([dx, dy], ti) => (
+                                  <g key={`wt-${ti}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
+                                    <polygon points="0,-10 -7,4 7,4" fill="#22c55e" />
+                                    <polygon points="0,-5 -8,8 8,8" fill="#15803d" />
+                                  </g>
+                                ))}
+                              </g>
+                            )}
+
+                            {prov.id === 'HIGHLANDS' && (
+                              <g opacity="0.34">
+                                {[[-88, 12], [-45, -18], [0, -26], [48, -16], [86, 10]].map(([dx, dy], mi) => (
+                                  <g key={`mt-${mi}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
+                                    <polygon points="0,-16 -14,10 14,10" fill="#a855f7" />
+                                    <polygon points="0,-16 -5,-6 5,-6" fill="#e9d5ff" fillOpacity="0.7" />
+                                  </g>
+                                ))}
+                              </g>
+                            )}
+
+                            {prov.id === 'CALDERA' && (
+                              <g opacity="0.35">
+                                {[[-55, -70], [40, -90], [-40, 45], [52, 55], [10, -15]].map(([dx, dy], vi) => (
+                                  <g key={`vc-${vi}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
+                                    <polygon points="0,-14 -13,10 13,10" fill="#ef4444" />
+                                    <ellipse cx="0" cy="-12" rx="4" ry="1.8" fill="#fbbf24" />
+                                  </g>
+                                ))}
+                                <path d={`M ${cx - 50} ${cy - 20} Q ${cx} ${cy + 25} ${cx + 45} ${cy + 100}`} fill="none" stroke="#f97316" strokeWidth="2.5" strokeDasharray="4 3" />
+                              </g>
+                            )}
+
+                            {prov.id === 'ABYSS' && (
+                              <g opacity="0.32">
+                                {[[-82, -14], [-30, 24], [35, -18], [78, 22], [0, 36]].map(([dx, dy], ri) => (
+                                  <ellipse key={`rp-${ri}`} cx={cx + dx} cy={cy + dy} rx="18" ry="6" fill="none" stroke="#38bdf8" strokeWidth="1.4" />
+                                ))}
+                              </g>
+                            )}
+
+                            {prov.id === 'MIRAGE' && (
+                              <g opacity="0.34">
+                                {[[-46, -55], [24, -40], [-36, 48], [32, 65]].map(([dx, dy], di) => (
+                                  <path key={`dn-${di}`} d={`M ${cx + dx - 22} ${cy + dy} Q ${cx + dx} ${cy + dy - 12} ${cx + dx + 22} ${cy + dy}`} fill="none" stroke="#fbbf24" strokeWidth="2" />
+                                ))}
+                                <polygon points={`${cx - 32},${cy - 8} ${cx - 46},${cy + 12} ${cx - 18},${cy + 12}`} fill="#f59e0b" />
+                                <polygon points={`${cx + 38},${cy + 12} ${cx + 25},${cy + 28} ${cx + 51},${cy + 28}`} fill="#d97706" />
+                              </g>
+                            )}
+
+                            {prov.id === 'SACRED' && (
+                              <g opacity="0.34">
+                                {[[-52, -22], [45, -18], [0, 32]].map(([dx, dy], si) => (
+                                  <g key={`sc-${si}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
+                                    <line x1="-10" y1="-6" x2="10" y2="-6" stroke="#facc15" strokeWidth="2.2" />
+                                    <line x1="-7" y1="-2" x2="7" y2="-2" stroke="#facc15" strokeWidth="1.5" />
+                                    <line x1="-5" y1="-6" x2="-5" y2="8" stroke="#facc15" strokeWidth="1.8" />
+                                    <line x1="5" y1="-6" x2="5" y2="8" stroke="#facc15" strokeWidth="1.8" />
+                                  </g>
+                                ))}
+                              </g>
+                            )}
+
+                            {prov.id === 'FARPLANE' && (
+                              <g opacity="0.55">
+                                {[[-52, -16], [-18, -28], [26, -24], [58, -10], [-42, 16], [42, 18]].map(([dx, dy], fi) => (
+                                  <circle key={`fp-${fi}`} cx={cx + dx} cy={cy + dy} r={fi % 2 === 0 ? 2 : 1.3} fill="#f0abfc" />
+                                ))}
+                              </g>
+                            )}
+
                             <text
                               x={cx}
                               y={labelY}
                               textAnchor="middle"
                               fill={prov.color}
-                              fillOpacity="0.72"
+                              fillOpacity="0.78"
                               fontSize="9.5"
                               fontFamily="monospace"
                               fontWeight="bold"
@@ -580,6 +730,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       const isNeighbor = connectedTargetIds.has(node.id);
                       const isMatch = matchingContinentIds.has(node.id);
                       const isDefeated = Boolean(player.defeatedRealmBosses?.[node.id]);
+                      const isUnlocked = isRealmUnlocked(node.id, playerLevel);
 
                       const r = node.isCoreRealm
                         ? (isSelected ? 17 : 14)
@@ -589,7 +740,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         <g
                           key={node.id}
                           data-realm-node="true"
-                          style={{ cursor: 'pointer', opacity: isMatch ? 1 : 0.22 }}
+                          style={{ cursor: 'pointer', opacity: isMatch ? (isUnlocked ? 1 : 0.48) : 0.18 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             soundManager.playClick();
@@ -620,7 +771,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                               cy={cy}
                               r={r + 4}
                               fill="none"
-                              stroke={isSelected ? '#fbbf24' : node.color}
+                              stroke={isSelected ? '#fbbf24' : isUnlocked ? node.color : '#f43f5e'}
                               strokeWidth={isSelected ? 2.2 : 1.2}
                               strokeOpacity={isSelected ? 0.95 : 0.7}
                               filter="url(#nodeGlow)"
@@ -634,20 +785,21 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                             cy={cy}
                             r={r}
                             fill={isSelected ? '#1e293b' : '#09111f'}
-                            stroke={isSelected ? '#fbbf24' : node.color}
+                            stroke={isSelected ? '#fbbf24' : isUnlocked ? node.color : '#64748b'}
                             strokeWidth={node.isCoreRealm ? 2.4 : 1.6}
+                            strokeDasharray={isUnlocked ? undefined : '3 2'}
                             filter={node.isCoreRealm || isSelected ? 'url(#nodeGlow)' : undefined}
                           />
                           <circle
                             cx={cx}
                             cy={cy}
                             r={Math.max(2.5, r - 4)}
-                            fill={node.color}
-                            fillOpacity={node.isCoreRealm ? 0.65 : 0.55}
+                            fill={isUnlocked ? node.color : '#475569'}
+                            fillOpacity={isUnlocked ? (node.isCoreRealm ? 0.65 : 0.55) : 0.45}
                           />
 
-                          {/* Boss Defeated Green Pip */}
-                          {isDefeated && (
+                          {/* Boss Defeated Green Pip or Locked Rose Pip */}
+                          {isDefeated ? (
                             <circle
                               cx={cx + r * 0.72}
                               cy={cy - r * 0.72}
@@ -656,7 +808,16 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                               stroke="#052e16"
                               strokeWidth="1"
                             />
-                          )}
+                          ) : !isUnlocked ? (
+                            <circle
+                              cx={cx + r * 0.72}
+                              cy={cy - r * 0.72}
+                              r={2.8}
+                              fill="#f43f5e"
+                              stroke="#4c0519"
+                              strokeWidth="1"
+                            />
+                          ) : null}
                         </g>
                       );
                     })}
@@ -671,6 +832,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         const isHovered = node.id === hoveredRealmId;
                         const isNeighbor = connectedTargetIds.has(node.id);
                         const isMatch = matchingContinentIds.has(node.id);
+                        const isUnlocked = isRealmUnlocked(node.id, playerLevel);
+                        const reqLv = getRealmRequiredLevel(node.id);
                         const r = node.isCoreRealm
                           ? (isSelected ? 17 : 14)
                           : (isSelected ? 11 : isNeighbor ? 8.5 : 6.8);
@@ -687,8 +850,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         if (!showLabel) return null;
 
                         const shortName = node.name.length > 18 ? `${node.name.slice(0, 17)}…` : node.name;
-                        const labelText = `${isCurrent ? '★ ' : ''}${shortName} ·${node.level}`;
-                        const boxW = Math.min(138, labelText.length * 5.1 + 14);
+                        const labelText = `${isCurrent ? '★ ' : !isUnlocked ? '🔒 ' : ''}${shortName} ·${reqLv}`;
+                        const boxW = Math.min(146, labelText.length * 5.2 + 16);
 
                         return (
                           <g
@@ -702,9 +865,9 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                               width={boxW}
                               height={14}
                               rx={4}
-                              fill={isSelected ? '#fbbf24' : '#020617'}
+                              fill={isSelected ? '#fbbf24' : !isUnlocked ? '#1f0b14' : '#020617'}
                               fillOpacity={isSelected ? 0.96 : 0.88}
-                              stroke={isSelected ? '#fef08a' : node.color}
+                              stroke={isSelected ? '#fef08a' : !isUnlocked ? '#f43f5e' : node.color}
                               strokeWidth={0.9}
                               strokeOpacity={0.8}
                             />
@@ -712,7 +875,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                               x={0}
                               y={-3.5}
                               textAnchor="middle"
-                              fill={isSelected ? '#0f172a' : '#f8fafc'}
+                              fill={isSelected ? '#0f172a' : !isUnlocked ? '#fecdd3' : '#f8fafc'}
                               fontSize={node.isCoreRealm ? '8.2' : '7.4'}
                               fontFamily="monospace"
                               fontWeight="bold"
@@ -743,6 +906,17 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     </text>
                     <text x={SVG_W / 2} y="38" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
                       {CONTINENT_MAP_NODES.length} Connected Realms • {CONTINENT_HIGHWAYS.length} Gate Highways • Drag to Pan / Scroll to Zoom
+                    </text>
+                  </g>
+
+                  {/* Scale Bar */}
+                  <g transform={`translate(${SVG_W - 125}, 24)`} className="pointer-events-none">
+                    <line x1="0" y1="10" x2="96" y2="10" stroke="#94a3b8" strokeWidth="1.2" strokeOpacity="0.65" />
+                    <line x1="0" y1="5" x2="0" y2="15" stroke="#94a3b8" strokeWidth="1.2" strokeOpacity="0.65" />
+                    <line x1="48" y1="7" x2="48" y2="13" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.5" />
+                    <line x1="96" y1="5" x2="96" y2="15" stroke="#94a3b8" strokeWidth="1.2" strokeOpacity="0.65" />
+                    <text x="48" y="4" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
+                      1440 km
                     </text>
                   </g>
                 </svg>
@@ -864,25 +1038,34 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                     {selectedRealmGates.map((gate) => {
                       const targetRealm = getRealmById(gate.targetRealmId);
+                      const gateReqLv = getRealmRequiredLevel(gate.targetRealmId);
+                      const gateUnlocked = isRealmUnlocked(gate.targetRealmId, playerLevel);
                       return (
                         <div
                           key={gate.id}
-                          className="w-full text-left p-2 rounded-xl border border-slate-800 bg-slate-950 hover:border-amber-400 hover:bg-slate-900/90 transition-all group flex items-center justify-between gap-2"
+                          className={`w-full text-left p-2 rounded-xl border transition-all group flex items-center justify-between gap-2 ${
+                            gateUnlocked
+                              ? 'border-slate-800 bg-slate-950 hover:border-amber-400 hover:bg-slate-900/90'
+                              : 'border-rose-900/50 bg-slate-950/70 opacity-75'
+                          }`}
                         >
                           <div
                             onClick={() => handleWarpGate(gate)}
                             className="flex-1 flex flex-col cursor-pointer"
                           >
                             <div className="flex items-center space-x-1.5">
-                              <span className="text-xs font-black text-amber-300 group-hover:text-amber-200">
-                                {gate.name}
+                              <span className={`text-xs font-black ${gateUnlocked ? 'text-amber-300 group-hover:text-amber-200' : 'text-rose-300'}`}>
+                                {gateUnlocked ? gate.name : `🔒 ${gate.name}`}
                               </span>
                               <span className="text-[8px] font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300">
                                 {gate.direction}
                               </span>
                             </div>
                             <span className="text-[9px] text-slate-400">
-                              Leads to: <strong className="text-slate-200">{targetRealm.name}</strong> (Lv. {gate.recommendedLevel})
+                              Leads to: <strong className="text-slate-200">{targetRealm.name}</strong>{' '}
+                              <span className={gateUnlocked ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+                                (Req. Lv. {gateReqLv})
+                              </span>
                             </span>
                           </div>
 
@@ -899,10 +1082,15 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                             </button>
                             <button
                               onClick={() => handleWarpGate(gate)}
-                              className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center hover:bg-amber-500 hover:text-slate-950 transition-colors"
-                              title="Cross Gate Now"
+                              disabled={!gateUnlocked}
+                              className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
+                                gateUnlocked
+                                  ? 'bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-slate-950'
+                                  : 'bg-rose-950/60 text-rose-400 cursor-not-allowed'
+                              }`}
+                              title={gateUnlocked ? 'Cross Gate Now' : `Locked until Lv. ${gateReqLv}`}
                             >
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              {gateUnlocked ? <ArrowRight className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3" />}
                             </button>
                           </div>
                         </div>
@@ -919,6 +1107,14 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     <MapPin className="w-4 h-4" />
                     <span>CURRENTLY AT THIS REALM</span>
                   </div>
+                ) : !isSelectedUnlocked ? (
+                  <button
+                    disabled
+                    className="w-full py-2.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-300 text-xs font-black cursor-not-allowed flex items-center justify-center space-x-2"
+                  >
+                    <Lock className="w-4 h-4 text-rose-400" />
+                    <span>LOCKED · REQUIRES LV. {selectedRequiredLevel} (YOU: LV. {playerLevel})</span>
+                  </button>
                 ) : (
                   <button
                     onClick={() => handleTravelToRealm(selectedRealmId)}
@@ -972,13 +1168,17 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
               {filteredBattlegrounds.map((bg) => {
                 const isCurrent = bg.id === currentRealmId;
                 const bgGates = getGatesForRealm(bg.id);
+                const bgUnlocked = isRealmUnlocked(bg.id, playerLevel);
+                const bgReqLv = getRealmRequiredLevel(bg.id);
                 return (
                   <div
                     key={bg.id}
                     className={`p-3 rounded-2xl border transition-all group flex flex-col justify-between ${
                       isCurrent
                         ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
-                        : 'bg-slate-900/90 border-slate-800 hover:border-amber-400/80 hover:bg-slate-850'
+                        : bgUnlocked
+                          ? 'bg-slate-900/90 border-slate-800 hover:border-amber-400/80 hover:bg-slate-850'
+                          : 'bg-slate-950/80 border-rose-900/40 opacity-80'
                     }`}
                   >
                     <div>
@@ -986,8 +1186,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         <span className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${getElementBgClass(bg.element)}`}>
                           {bg.element} • {bg.category}
                         </span>
-                        <span className="text-[10px] font-mono font-bold text-amber-300">
-                          Lv. {bg.recommendedLevel}
+                        <span className={`text-[10px] font-mono font-bold ${bgUnlocked ? 'text-amber-300' : 'text-rose-400'}`}>
+                          {bgUnlocked ? `Lv. ${bgReqLv}` : `🔒 Lv. ${bgReqLv}`}
                         </span>
                       </div>
                       <h4 className="text-xs font-black text-slate-100 group-hover:text-amber-300 transition-colors">
@@ -1015,10 +1215,15 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         </button>
                         <button
                           onClick={() => handleTravelToRealm(bg.id)}
-                          className="text-[9px] font-black text-amber-400 hover:text-amber-300 flex items-center space-x-1"
+                          disabled={!bgUnlocked}
+                          className={`text-[9px] font-black flex items-center space-x-1 ${
+                            bgUnlocked
+                              ? 'text-amber-400 hover:text-amber-300'
+                              : 'text-rose-400 cursor-not-allowed'
+                          }`}
                         >
-                          <span>{isCurrent ? 'Current' : 'Warp'}</span>
-                          <ArrowRight className="w-2.5 h-2.5" />
+                          <span>{isCurrent ? 'Current' : bgUnlocked ? 'Warp' : `Req. Lv.${bgReqLv}`}</span>
+                          {bgUnlocked ? <ArrowRight className="w-2.5 h-2.5" /> : <Lock className="w-2.5 h-2.5" />}
                         </button>
                       </div>
                     </div>

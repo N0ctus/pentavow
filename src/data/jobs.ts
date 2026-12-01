@@ -1,6 +1,7 @@
 import { JobDefinition, JobType, WeaponCategory } from '../types/game';
 
-export const MAX_JOB_LEVEL = 10;
+export const CLASS_MASTERY_LEVEL = 10;
+export const MAX_JOB_LEVEL = 70;
 
 export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
   // ==============================================================
@@ -542,6 +543,6 @@ export const EXP_TABLE: number[] = [
   15500,  // Lv. 8 -> 9
   22500,  // Lv. 9 -> 10 (Mastery)
 ];
-for (let i = 11; i <= 50; i++) {
-  EXP_TABLE[i] = Math.floor(EXP_TABLE[i - 1] * 1.32);
+for (let i = 10; i <= MAX_JOB_LEVEL; i++) {
+  EXP_TABLE[i] = Math.floor(EXP_TABLE[i - 1] * 1.075 + 1500);
 }

@@ -6,8 +6,9 @@ import { ENEMY_TEMPLATES } from '../../data/enemies';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { RealmPortal } from '../common/RealmPortal';
 import { soundManager } from '../../utils/audioManager';
-import { X, Skull, MapPin, Navigation, Search, Map as MapIcon, Sparkles, ArrowUp, ArrowDown } from 'lucide-react';
+import { X, Skull, MapPin, Navigation, Search, Map as MapIcon, Sparkles, ArrowUp, ArrowDown, Lock } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
+import { getEffectivePlayerLevel, getRealmRequiredLevel, isRealmUnlocked } from '../../data/realmGates';
 
 interface RealmTravelModalProps {
   onClose: () => void;
@@ -20,6 +21,7 @@ const CATEGORIES: Array<'ALL' | BattlegroundDefinition['category']> = [
 export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) => {
   const store = useGameStore();
   const currentRealmId = store.currentRealmId;
+  const playerLevel = getEffectivePlayerLevel(store.player);
   const [activeTab, setActiveTab] = useState<'REALMS' | 'ATLAS72'>('REALMS');
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | BattlegroundDefinition['category']>('ALL');
@@ -27,6 +29,11 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
 
   const handleTravel = (targetId: string) => {
     if (targetId === currentRealmId) return;
+    if (!isRealmUnlocked(targetId, playerLevel)) {
+      soundManager.playClick();
+      gameActions.changeRealm(targetId);
+      return;
+    }
     soundManager.playUltimate();
     gameActions.changeRealm(targetId);
     onClose();
@@ -258,6 +265,14 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                           <MapPin className="w-3.5 h-3.5 text-amber-400" />
                           <span>You are currently in this realm</span>
                         </div>
+                      ) : !isRealmUnlocked(realm.id, playerLevel) ? (
+                        <button
+                          disabled
+                          className="w-full py-2 px-3 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-300 font-black text-xs uppercase tracking-wider cursor-not-allowed flex items-center justify-center space-x-1.5"
+                        >
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>Locked · Requires Lv. {getRealmRequiredLevel(realm.id)}</span>
+                        </button>
                       ) : (
                         <button
                           onClick={() => handleTravel(realm.id)}
@@ -311,15 +326,27 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                     </p>
                     <button
                       onClick={() => handleTravel(bg.id)}
-                      disabled={isCurrent}
+                      disabled={isCurrent || !isRealmUnlocked(bg.id, playerLevel)}
                       className={`w-full mt-1 py-1.5 px-3 rounded-lg text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all ${
                         isCurrent
                           ? 'bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 cursor-default'
-                          : 'bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 active:scale-95'
+                          : !isRealmUnlocked(bg.id, playerLevel)
+                            ? 'bg-rose-950/60 border border-rose-500/40 text-rose-300 cursor-not-allowed'
+                            : 'bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 active:scale-95'
                       }`}
                     >
-                      <Navigation className="w-3 h-3" />
-                      <span>{isCurrent ? 'Current Realm' : `Enter ${bg.name}`}</span>
+                      {!isCurrent && !isRealmUnlocked(bg.id, playerLevel) ? (
+                        <Lock className="w-3 h-3" />
+                      ) : (
+                        <Navigation className="w-3 h-3" />
+                      )}
+                      <span>
+                        {isCurrent
+                          ? 'Current Realm'
+                          : !isRealmUnlocked(bg.id, playerLevel)
+                            ? `Locked (Req. Lv.${getRealmRequiredLevel(bg.id)})`
+                            : `Enter ${bg.name}`}
+                      </span>
                     </button>
                   </div>
                 </div>

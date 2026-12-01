@@ -12,7 +12,8 @@ import {
 } from '../types/game';
 import { ALL_WEAPONS, WEAPON_MAP, STARTER_LOADOUTS } from '../data/weapons';
 import { MYTHIC_WEAPON_BY_JOB } from '../data/mythicWeapons';
-import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../data/jobs';
+import { JOB_DEFINITIONS, EXP_TABLE, CLASS_MASTERY_LEVEL, MAX_JOB_LEVEL } from '../data/jobs';
+import { getEffectivePlayerLevel, getRealmRequiredLevel, isRealmUnlocked } from '../data/realmGates';
 import { ENEMY_TEMPLATES } from '../data/enemies';
 import { DUNGEONS } from '../data/dungeons';
 import { NOVICE_GUIDE_STEPS } from '../data/noviceGuide';
@@ -1016,6 +1017,16 @@ export const gameActions = {
     const realm = getRealmById(realmId);
     if (!realm) return;
 
+    const playerLevel = getEffectivePlayerLevel(state.player);
+    const reqLevel = getRealmRequiredLevel(realm.id);
+    if (!isRealmUnlocked(realm.id, playerLevel)) {
+      gameActions.addNotification(
+        `🔒 Realm Locked! Reach Lv. ${reqLevel} to enter ${realm.name} (Your Lv: ${playerLevel}).`,
+        2400
+      );
+      return;
+    }
+
     state.currentRealmId = realm.id;
     state.player.x = customCoords ? customCoords.x : realm.spawnCoords.x;
     state.player.y = customCoords ? customCoords.y : realm.spawnCoords.y;
@@ -1084,9 +1095,9 @@ export const gameActions = {
       gameActions.addNotification(`Class Locked: Reach Lv. 5 in ${jobDef.name} before switching! (Current: Lv. ${currentLvl})`, 1800);
       return false;
     }
-    const isMastered = currentLvl >= MAX_JOB_LEVEL;
+    const isMastered = currentLvl >= CLASS_MASTERY_LEVEL;
     if (!isMastered) {
-      gameActions.addNotification(`Heads up: switching before Lv. ${MAX_JOB_LEVEL} resets the new class to Lv. 1 and drops mastery bonuses!`, 2500);
+      gameActions.addNotification(`Heads up: switching before Lv. ${CLASS_MASTERY_LEVEL} resets the new class to Lv. 1 and drops mastery bonuses!`, 2500);
     }
 
     state.player.currentJob = newJob;

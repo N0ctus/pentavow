@@ -29,7 +29,13 @@ import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Loc
 import { getElementBgClass } from '../../utils/combatUtils';
 import { broadcastPresence, getCoopState, subscribeCoopState } from '../../services/coopMultiplayer';
 import { getAccountState } from '../../services/googleSyncService';
-import { getGatesForRealm, RealmGate } from '../../data/realmGates';
+import {
+  getGatesForRealm,
+  getEffectivePlayerLevel,
+  getRealmRequiredLevel,
+  isRealmUnlocked,
+  RealmGate,
+} from '../../data/realmGates';
 
 // Lazy-load modal overlays
 const QuestModal = lazy(() => import('../modals/QuestModal').then(m => ({ default: m.QuestModal })));
@@ -383,6 +389,7 @@ export const OverworldMap: React.FC = () => {
   );
 
   // Directional Inter-Map Gate Network for Current Realm
+  const effectivePlayerLevel = getEffectivePlayerLevel(player);
   const gates = useMemo(() => getGatesForRealm(store.currentRealmId), [store.currentRealmId]);
   const lastGateWarpRef = useRef<number>(0);
 
@@ -390,9 +397,18 @@ export const OverworldMap: React.FC = () => {
     const now = Date.now();
     if (now - lastGateWarpRef.current < 2500) return;
     lastGateWarpRef.current = now;
+
+    const targetRealm = getRealmById(gate.targetRealmId);
+    const reqLvl = getRealmRequiredLevel(gate.targetRealmId);
+    const curLvl = getEffectivePlayerLevel(store.player);
+    if (!isRealmUnlocked(gate.targetRealmId, curLvl)) {
+      soundManager.playClick();
+      triggerNotice(`🔒 Gate Sealed! Reach Lv. ${reqLvl} to enter ${targetRealm?.name || 'Next Realm'} (Your Lv: ${curLvl}).`);
+      return;
+    }
+
     soundManager.playSample('map_2.wav', { volume: 0.7 });
     gameActions.changeRealm(gate.targetRealmId, gate.targetSpawnCoords);
-    const targetRealm = getRealmById(gate.targetRealmId);
     triggerNotice(`⛩️ Traveling through ${gate.name} to ${targetRealm?.name || 'Next Realm'}!`);
   };
 
@@ -541,7 +557,13 @@ export const OverworldMap: React.FC = () => {
       // Dash (Shift): 2.2x speed, drains stamina, recharges on release
       let vx = 0;
       let vy = 0;
-      const isShift = pressedKeysRef.current.has('shift');
+      const keys = pressedKeysRef.current;
+      if (keys.has('arrowup') || keys.has('w')) vy -= 1;
+      if (keys.has('arrowdown') || keys.has('s')) vy += 1;
+      if (keys.has('arrowleft') || keys.has('a')) vx -= 1;
+      if (keys.has('arrowright') || keys.has('d')) vx += 1;
+
+      const isShift = keys.has('shift');
       const dashStamina = dashStaminaRef.current;
       const nowDash = performance.now();
       let dashActive = false;
@@ -572,12 +594,6 @@ export const OverworldMap: React.FC = () => {
           setTimeout(() => setDashTrail(prev => prev.filter(f => f.id !== id)), 300);
         }
       }
-
-      const keys = pressedKeysRef.current;
-      if (keys.has('arrowup') || keys.has('w')) vy -= 1;
-      if (keys.has('arrowdown') || keys.has('s')) vy += 1;
-      if (keys.has('arrowleft') || keys.has('a')) vx -= 1;
-      if (keys.has('arrowright') || keys.has('d')) vx += 1;
 
       if (vx !== 0 || vy !== 0) {
         const len = Math.hypot(vx, vy);
@@ -1188,6 +1204,8 @@ export const OverworldMap: React.FC = () => {
         {/* ============================================================== */}
         {gates.map(gate => {
           const targetRealm = getRealmById(gate.targetRealmId);
+          const reqLevel = getRealmRequiredLevel(gate.targetRealmId);
+          const gateLocked = !isRealmUnlocked(gate.targetRealmId, effectivePlayerLevel);
           return (
             <div
               key={gate.id}
@@ -1203,13 +1221,13 @@ export const OverworldMap: React.FC = () => {
                 className="mb-1.5 flex flex-col items-center space-y-0.5 px-3 py-1 rounded-xl text-white shadow-2xl group-hover:scale-105 transition-transform"
                 style={{
                   background: 'linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.96))',
-                  border: `2px solid ${gate.accentColor}`,
-                  boxShadow: `0 0 20px ${gate.accentColor}80`,
+                  border: `2px solid ${gateLocked ? '#f43f5e' : gate.accentColor}`,
+                  boxShadow: `0 0 20px ${gateLocked ? 'rgba(244,63,94,0.45)' : `${gate.accentColor}80`}`,
                 }}
               >
                 <div className="flex items-center space-x-1.5 whitespace-nowrap leading-none">
-                  <span className="text-[12px]">⛩️</span>
-                  <span className="font-black text-[10px] tracking-wider uppercase text-amber-200">
+                  <span className="text-[12px]">{gateLocked ? '🔒' : '⛩️'}</span>
+                  <span className={`font-black text-[10px] tracking-wider uppercase ${gateLocked ? 'text-rose-200' : 'text-amber-200'}`}>
                     {gate.name}
                   </span>
                   <span
@@ -1225,11 +1243,19 @@ export const OverworldMap: React.FC = () => {
                 </div>
                 <div className="flex items-center space-x-1 text-[8.5px] text-slate-300 font-medium whitespace-nowrap leading-none">
                   <span>To {targetRealm?.name || 'Realm'}</span>
-                  <span className="text-amber-400 font-bold">• Lv.{gate.recommendedLevel}</span>
+                  <span className={`font-bold ${gateLocked ? 'text-rose-400' : 'text-amber-400'}`}>
+                    • Req. Lv.{reqLevel}
+                  </span>
                 </div>
-                <span className="text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider group-hover:text-amber-300 animate-pulse">
-                  [ Walk or Click to Enter ]
-                </span>
+                {gateLocked ? (
+                  <span className="text-[7.5px] text-rose-400 font-bold uppercase tracking-wider">
+                    [ Sealed Until Lv.{reqLevel} ]
+                  </span>
+                ) : (
+                  <span className="text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider group-hover:text-amber-300 animate-pulse">
+                    [ Walk or Click to Enter ]
+                  </span>
+                )}
               </div>
 
               {/* Physical Gate Structure: Torii Arch with Elemental Dimensional Vortex */}
