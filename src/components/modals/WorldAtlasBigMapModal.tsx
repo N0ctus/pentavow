@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { getRealmById } from '../../data/realms';
-import { ALL_BATTLEGROUNDS, BattlegroundDefinition } from '../../data/battlegrounds';
 import { drawPixelContinentMap, PIXEL_MAP_W, PIXEL_MAP_H } from '../../utils/pixelContinentRenderer';
 import {
   CONTINENT_PROVINCES,
@@ -24,7 +23,6 @@ import {
   MapPin,
   Navigation,
   Search,
-  Layers,
   ArrowRight,
   Flame,
   Droplets,
@@ -38,6 +36,9 @@ import {
   CheckCircle2,
   Eye,
   Lock,
+  ChevronUp,
+  ChevronDown,
+  Swords,
 } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
 import { ElementType } from '../../types/game';
@@ -74,12 +75,11 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
   const currentRealmId = store.currentRealmId;
   const player = store.player;
 
-  const [activeTab, setActiveTab] = useState<'CONTINENT' | 'INDEX72'>('CONTINENT');
   const [selectedRealmId, setSelectedRealmId] = useState<string>(currentRealmId);
   const [hoveredRealmId, setHoveredRealmId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<'ALL' | BattlegroundDefinition['category']>('ALL');
   const [provinceFilter, setProvinceFilter] = useState<'ALL' | 'CORE' | ContinentProvinceId>('ALL');
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState<boolean>(false);
 
   // Pan & Zoom state for the unified 79-realm Continent Map
   const [zoom, setZoom] = useState<number>(1);
@@ -91,14 +91,30 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     origX: 0,
     origY: 0,
   });
+  const touchStateRef = useRef<{
+    mode: 'none' | 'pan' | 'pinch';
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+    pinchDist: number;
+    pinchZoom: number;
+  }>({
+    mode: 'none',
+    startX: 0,
+    startY: 0,
+    origX: 0,
+    origY: 0,
+    pinchDist: 0,
+    pinchZoom: 1,
+  });
 
   const pixelCanvasRef = useRef<HTMLCanvasElement | null>(null);
   useEffect(() => {
-    if (activeTab !== 'CONTINENT') return;
     if (pixelCanvasRef.current) {
       drawPixelContinentMap(pixelCanvasRef.current);
     }
-  }, [activeTab]);
+  }, []);
 
   const nodeMap = useMemo(() => {
     return new Map<string, ContinentNode>(CONTINENT_MAP_NODES.map(n => [n.id, n]));
@@ -126,6 +142,13 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     return s;
   }, [selectedRealmId, selectedRealmGates]);
 
+  const currentRealmObj = useMemo(() => getRealmById(currentRealmId), [currentRealmId]);
+  const currentBossTemplate = currentRealmObj ? ENEMY_TEMPLATES[currentRealmObj.bossTemplateId] : null;
+  const isCurrentBossDefeated = Boolean(
+    player.defeatedRealmBosses?.[currentRealmId] ||
+    (store.enemies.find(e => e.isBoss && e.id === `mob-boss-${currentRealmId}`)?.currentHp ?? 1) <= 0
+  );
+
   const bossTemplate = selectedRealm ? ENEMY_TEMPLATES[selectedRealm.bossTemplateId] : null;
   const isSelectedBossDefeated = Boolean(player.defeatedRealmBosses?.[selectedRealm.id]);
   const playerLevel = useMemo(() => getEffectivePlayerLevel(player), [player]);
@@ -133,18 +156,30 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
   const isSelectedUnlocked = isRealmUnlocked(selectedRealm.id, playerLevel);
   const [lockNotice, setLockNotice] = useState<string | null>(null);
 
-  const triggerLockNotice = (realmName: string, reqLv: number) => {
+  const triggerNotice = (msg: string) => {
     soundManager.playClick();
-    const msg = `🔒 Reach Lv. ${reqLv} to enter ${realmName} (Your Hunter Lv: ${playerLevel})`;
     setLockNotice(msg);
-    gameActions.addNotification(msg, 2200);
+    gameActions.addNotification(msg, 2600);
     setTimeout(() => {
       setLockNotice(prev => (prev === msg ? null : prev));
-    }, 2800);
+    }, 3000);
+  };
+
+  const triggerBossSealNotice = () => {
+    const bossName = currentBossTemplate?.name || 'the Realm Boss';
+    triggerNotice(`⚔️ Map Sealed! Defeat ${bossName} in ${currentRealmObj.name} before leaving!`);
+  };
+
+  const triggerLockNotice = (realmName: string, reqLv: number) => {
+    triggerNotice(`🔒 Reach Lv. ${reqLv} to enter ${realmName} (Your Hunter Lv: ${playerLevel})`);
   };
 
   const handleTravelToRealm = (realmId: string) => {
     if (realmId === currentRealmId) return;
+    if (!isCurrentBossDefeated) {
+      triggerBossSealNotice();
+      return;
+    }
     const reqLv = getRealmRequiredLevel(realmId);
     if (!isRealmUnlocked(realmId, playerLevel)) {
       const target = getRealmById(realmId);
@@ -157,6 +192,10 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
   };
 
   const handleWarpGate = (gate: RealmGate) => {
+    if (!isCurrentBossDefeated) {
+      triggerBossSealNotice();
+      return;
+    }
     const reqLv = getRealmRequiredLevel(gate.targetRealmId);
     if (!isRealmUnlocked(gate.targetRealmId, playerLevel)) {
       const target = getRealmById(gate.targetRealmId);
@@ -177,7 +216,6 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     const node = nodeMap.get(realmId);
     setProvinceFilter('ALL');
     setSelectedRealmId(realmId);
-    setActiveTab('CONTINENT');
     if (node) {
       // Center pan on node in SVG coordinate space
       const offsetX = (50 - node.xPct) * 5;
@@ -209,20 +247,6 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     setPan({ x: 0, y: 0 });
     setProvinceFilter('ALL');
   };
-
-  const filteredBattlegrounds = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return ALL_BATTLEGROUNDS.filter(bg => {
-      if (categoryFilter !== 'ALL' && bg.category !== categoryFilter) return false;
-      if (!q) return true;
-      return (
-        bg.name.toLowerCase().includes(q) ||
-        bg.description.toLowerCase().includes(q) ||
-        bg.category.toLowerCase().includes(q) ||
-        bg.element.toLowerCase().includes(q)
-      );
-    });
-  }, [searchQuery, categoryFilter]);
 
   const matchingContinentIds = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -256,82 +280,41 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
   const hoveredNode = hoveredRealmId ? nodeMap.get(hoveredRealmId) : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/88 backdrop-blur-md animate-fadeIn select-none">
-      <div className="w-full max-w-6xl bg-slate-900 border-2 border-amber-500/70 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+    <div className="fixed inset-0 w-screen max-w-[100vw] overflow-hidden z-50 flex items-center justify-center p-1 sm:p-4 bg-slate-950/90 backdrop-blur-md animate-fadeIn select-none">
+      <div className="w-full max-w-[calc(100vw-8px)] sm:max-w-6xl min-w-0 bg-slate-900 border-2 border-amber-500/70 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[96vh] sm:h-auto sm:max-h-[95vh]">
         {/* Grand Header */}
-        <div className="relative px-4 py-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-500/40 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)]">
-              <Compass className="w-5 h-5 animate-spin-slow" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h2 className="text-sm sm:text-base font-black text-amber-300 tracking-wider uppercase font-mono">
-                  Pentavow Continental Atlas
-                </h2>
-                <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
-                  {CONTINENT_MAP_NODES.length} Connected Realms
-                </span>
-                <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/40 font-mono">
-                  Hunter Lv. {playerLevel}
-                </span>
+        <div className="relative min-w-0 px-3 py-2 sm:px-4 sm:py-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center justify-between sm:justify-start gap-2.5">
+            <div className="flex items-center space-x-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)] shrink-0">
+                <Compass className="w-4 h-4 sm:w-5 sm:h-5 animate-spin-slow" />
               </div>
-              {lockNotice ? (
-                <span className="text-[10px] font-bold text-rose-300 animate-pulse">
-                  {lockNotice}
-                </span>
-              ) : (
-                <span className="text-[10px] text-slate-400">
-                  Level-ordered Continent Progression • Reach each realm&apos;s level to unlock travel
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-2">
-            {/* Search Box */}
-            <div className="relative hidden sm:block w-52">
-              <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Find realm or element..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-2.5 py-1 bg-slate-950/90 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            {/* View Mode Switcher */}
-            <div className="bg-slate-950/80 border border-slate-700/80 rounded-xl p-0.5 flex">
-              <button
-                onClick={() => {
-                  soundManager.playClick();
-                  setActiveTab('CONTINENT');
-                }}
-                className={`px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center space-x-1.5 ${
-                  activeTab === 'CONTINENT'
-                    ? 'bg-amber-500 text-slate-950 shadow-md'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>Continent Map</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  soundManager.playClick();
-                  setActiveTab('INDEX72');
-                }}
-                className={`px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center space-x-1.5 ${
-                  activeTab === 'INDEX72'
-                    ? 'bg-amber-500 text-slate-950 shadow-md'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Realms Index ({ALL_BATTLEGROUNDS.length})</span>
-              </button>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <h2 className="text-xs sm:text-base font-black text-amber-300 tracking-wider uppercase font-mono truncate">
+                    Pentavow Continent Map
+                  </h2>
+                  <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/40 font-mono">
+                    Lv. {playerLevel}
+                  </span>
+                  {!isCurrentBossDefeated && (
+                    <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full bg-rose-950/90 text-rose-300 border border-rose-500/50">
+                      ⚔️ Slay Map Boss
+                    </span>
+                  )}
+                </div>
+                {lockNotice ? (
+                  <span className="text-[10px] font-bold text-rose-300 animate-pulse block truncate">
+                    {lockNotice}
+                  </span>
+                ) : (
+                  <span className="text-[9.5px] text-slate-400 block truncate">
+                    {isCurrentBossDefeated
+                      ? 'Tap a realm on the map or cross gates to travel'
+                      : `Defeat ${currentBossTemplate?.name || 'Map Boss'} to unseal travel`}
+                  </span>
+                )}
+              </div>
             </div>
 
             <button
@@ -339,102 +322,174 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 soundManager.playClick();
                 onClose();
               }}
-              className="p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors"
+              className="sm:hidden p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors touch-manipulation shrink-0"
+              aria-label="Close Map"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="flex items-center space-x-2">
+            {/* Search Box (Visible on Phone & Desktop) */}
+            <div className="relative flex-1 sm:w-56">
+              <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search realm or element..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-8 pr-2.5 py-1.5 sm:py-1 bg-slate-950/90 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+              />
+            </div>
+
+            <button
+              onClick={() => {
+                soundManager.playClick();
+                onClose();
+              }}
+              className="hidden sm:flex p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors"
+              aria-label="Close Map"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Modal Body */}
-        {activeTab === 'CONTINENT' ? (
-          <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-950">
-            {/* Unified Continent Map Area */}
-            <div className="flex-1 flex flex-col overflow-hidden border-b md:border-b-0 md:border-r border-slate-800">
-              {/* Province Quick-Filter Bar */}
-              <div className="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center gap-1">
-                <button
-                  onClick={() => {
-                    soundManager.playClick();
-                    focusProvince('ALL');
-                  }}
-                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all ${
-                    provinceFilter === 'ALL'
-                      ? 'bg-amber-500 text-slate-950 border-amber-400'
-                      : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  ALL ({CONTINENT_MAP_NODES.length})
-                </button>
-                <button
-                  onClick={() => {
-                    soundManager.playClick();
-                    focusProvince('CORE');
-                  }}
-                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all ${
-                    provinceFilter === 'CORE'
-                      ? 'bg-amber-500 text-slate-950 border-amber-400'
-                      : 'bg-slate-950 border-slate-700 text-amber-300/80 hover:text-amber-200'
-                  }`}
-                >
-                  6 Core Citadels
-                </button>
-                {CONTINENT_PROVINCES.map(prov => (
-                  <button
-                    key={prov.id}
-                    onClick={() => {
-                      soundManager.playClick();
-                      focusProvince(prov.id);
-                    }}
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all flex items-center space-x-1 ${
-                      provinceFilter === prov.id
-                        ? 'bg-slate-800 text-white border-amber-400'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: prov.color }} />
-                    <span>{prov.name}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Interactive Pan/Zoom 16-bit Pixel Art Continent Canvas + SVG Overlay */}
-              <div
-                className="relative flex-1 overflow-hidden bg-[#061325] min-h-[380px] sm:min-h-[480px] flex items-center justify-center cursor-grab active:cursor-grabbing"
-                onWheel={(e) => {
-                  e.preventDefault();
-                  const delta = e.deltaY < 0 ? 0.18 : -0.18;
-                  setZoom(z => Math.max(0.85, Math.min(2.8, Number((z + delta).toFixed(2)))));
+        {/* Pixel Art Continent Body */}
+        <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-950 min-h-0 min-w-0">
+          {/* Unified Continent Map Area */}
+          <div className="flex-1 flex flex-col overflow-hidden md:border-r border-slate-800 min-h-0 min-w-0">
+            {/* Province Quick-Filter Bar (Horizontally scrollable strip on phones without pushing width) */}
+            <div className="w-full max-w-full min-w-0 px-2.5 py-1.5 bg-slate-900/90 border-b border-slate-800 flex flex-nowrap md:flex-wrap items-center gap-1 overflow-x-auto no-scrollbar shrink-0">
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  focusProvince('ALL');
                 }}
-                onMouseDown={(e) => {
+                className={`px-2 py-1 sm:py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all touch-manipulation ${
+                  provinceFilter === 'ALL'
+                    ? 'bg-amber-500 text-slate-950 border-amber-400'
+                    : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                ALL ({CONTINENT_MAP_NODES.length})
+              </button>
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  focusProvince('CORE');
+                }}
+                className={`px-2 py-1 sm:py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all touch-manipulation ${
+                  provinceFilter === 'CORE'
+                    ? 'bg-amber-500 text-slate-950 border-amber-400'
+                    : 'bg-slate-950 border-slate-700 text-amber-300/80 hover:text-amber-200'
+                }`}
+              >
+                6 Citadels
+              </button>
+              {CONTINENT_PROVINCES.map(prov => (
+                <button
+                  key={prov.id}
+                  onClick={() => {
+                    soundManager.playClick();
+                    focusProvince(prov.id);
+                  }}
+                  className={`px-2 py-1 sm:py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all flex items-center space-x-1 touch-manipulation ${
+                    provinceFilter === prov.id
+                      ? 'bg-slate-800 text-white border-amber-400'
+                      : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: prov.color }} />
+                  <span>{prov.name}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Interactive Pan/Zoom (Mouse + 1-Finger Touch Pan + 2-Finger Pinch Zoom) */}
+            <div
+              className="relative flex-1 w-full min-w-0 min-h-[240px] sm:min-h-[460px] overflow-hidden bg-[#061325] flex items-center justify-center cursor-grab active:cursor-grabbing"
+              style={{ touchAction: 'none' }}
+              onWheel={(e) => {
+                e.preventDefault();
+                const delta = e.deltaY < 0 ? 0.18 : -0.18;
+                setZoom(z => Math.max(0.85, Math.min(2.8, Number((z + delta).toFixed(2)))));
+              }}
+              onMouseDown={(e) => {
+                if ((e.target as HTMLElement).closest('[data-realm-node="true"]')) return;
+                dragRef.current = {
+                  active: true,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  origX: pan.x,
+                  origY: pan.y,
+                };
+              }}
+              onMouseMove={(e) => {
+                if (!dragRef.current.active) return;
+                const dx = e.clientX - dragRef.current.startX;
+                const dy = e.clientY - dragRef.current.startY;
+                setPan({
+                  x: Math.max(-420, Math.min(420, dragRef.current.origX + dx / zoom)),
+                  y: Math.max(-320, Math.min(320, dragRef.current.origY + dy / zoom)),
+                });
+              }}
+              onMouseUp={() => {
+                dragRef.current.active = false;
+              }}
+              onMouseLeave={() => {
+                dragRef.current.active = false;
+              }}
+              onTouchStart={(e) => {
+                if (e.touches.length === 1) {
                   if ((e.target as HTMLElement).closest('[data-realm-node="true"]')) return;
-                  dragRef.current = {
-                    active: true,
-                    startX: e.clientX,
-                    startY: e.clientY,
+                  touchStateRef.current = {
+                    mode: 'pan',
+                    startX: e.touches[0].clientX,
+                    startY: e.touches[0].clientY,
                     origX: pan.x,
                     origY: pan.y,
+                    pinchDist: 0,
+                    pinchZoom: zoom,
                   };
-                }}
-                onMouseMove={(e) => {
-                  if (!dragRef.current.active) return;
-                  const dx = e.clientX - dragRef.current.startX;
-                  const dy = e.clientY - dragRef.current.startY;
+                } else if (e.touches.length === 2) {
+                  const dx = e.touches[0].clientX - e.touches[1].clientX;
+                  const dy = e.touches[0].clientY - e.touches[1].clientY;
+                  touchStateRef.current = {
+                    mode: 'pinch',
+                    startX: 0,
+                    startY: 0,
+                    origX: pan.x,
+                    origY: pan.y,
+                    pinchDist: Math.hypot(dx, dy) || 1,
+                    pinchZoom: zoom,
+                  };
+                }
+              }}
+              onTouchMove={(e) => {
+                const st = touchStateRef.current;
+                if (st.mode === 'pan' && e.touches.length === 1) {
+                  const dx = e.touches[0].clientX - st.startX;
+                  const dy = e.touches[0].clientY - st.startY;
                   setPan({
-                    x: Math.max(-420, Math.min(420, dragRef.current.origX + dx / zoom)),
-                    y: Math.max(-320, Math.min(320, dragRef.current.origY + dy / zoom)),
+                    x: Math.max(-420, Math.min(420, st.origX + dx / zoom)),
+                    y: Math.max(-320, Math.min(320, st.origY + dy / zoom)),
                   });
-                }}
-                onMouseUp={() => {
-                  dragRef.current.active = false;
-                }}
-                onMouseLeave={() => {
-                  dragRef.current.active = false;
-                }}
-              >
+                } else if (st.mode === 'pinch' && e.touches.length === 2) {
+                  const dx = e.touches[0].clientX - e.touches[1].clientX;
+                  const dy = e.touches[0].clientY - e.touches[1].clientY;
+                  const curDist = Math.hypot(dx, dy) || st.pinchDist;
+                  const ratio = curDist / Math.max(1, st.pinchDist);
+                  setZoom(Math.max(0.85, Math.min(2.8, Number((st.pinchZoom * ratio).toFixed(2)))));
+                }
+              }}
+              onTouchEnd={() => {
+                touchStateRef.current.mode = 'none';
+              }}
+            >
                 {/* Synchronized Pan & Zoom World Layer (250x180 Pixel Art Canvas + 1000x720 Interactive Vector Overlay) */}
                 <div
-                  className="relative w-full h-full max-w-full max-h-full aspect-[250/180]"
+                  className="relative w-full max-w-full max-h-full aspect-[250/180]"
                   style={{
                     transform: `scale(${zoom}) translate(${pan.x}px, ${pan.y}px)`,
                     transformOrigin: 'center center',
@@ -599,8 +654,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                           onMouseEnter={() => setHoveredRealmId(node.id)}
                           onMouseLeave={() => setHoveredRealmId(prev => (prev === node.id ? null : prev))}
                         >
-                          {/* Generous click hitbox */}
-                          <rect x={cx - Math.max(14, r + 5)} y={cy - Math.max(14, r + 5)} width={Math.max(28, (r + 5) * 2)} height={Math.max(28, (r + 5) * 2)} fill="transparent" />
+                          {/* Generous click & touch hitbox */}
+                          <rect x={cx - Math.max(18, r + 8)} y={cy - Math.max(18, r + 8)} width={Math.max(36, (r + 8) * 2)} height={Math.max(36, (r + 8) * 2)} fill="transparent" />
 
                           {/* Current Player Location Pixel Beacon Frame */}
                           {isCurrent && (
@@ -746,19 +801,19 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 </div>
 
                 {/* Fixed Pixel HUD Overlays (Compass Rose, Title, Scale Bar) */}
-                <div className="absolute top-2.5 left-3 z-20 pointer-events-none flex items-center space-x-2 bg-slate-950/85 border-2 border-amber-500/60 px-2.5 py-1 shadow-lg">
-                  <Compass className="w-4 h-4 text-amber-400" />
+                <div className="absolute top-2 left-2 sm:top-2.5 sm:left-3 z-20 pointer-events-none flex items-center space-x-1.5 sm:space-x-2 bg-slate-950/85 border border-amber-500/60 px-2 py-1 shadow-lg">
+                  <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
                   <div className="font-mono leading-none">
-                    <div className="text-[10px] font-black text-amber-300 tracking-widest uppercase">
-                      CONTINENT OF PENTAVOW (16-BIT)
+                    <div className="text-[9px] sm:text-[10px] font-black text-amber-300 tracking-wider uppercase">
+                      CONTINENT OF PENTAVOW
                     </div>
-                    <div className="text-[8.5px] text-slate-400 mt-0.5">
-                      {CONTINENT_MAP_NODES.length} Realms • {CONTINENT_HIGHWAYS.length} Gate Trails • Drag / Scroll
+                    <div className="text-[8px] sm:text-[8.5px] text-slate-400 mt-0.5 hidden sm:block">
+                      {CONTINENT_MAP_NODES.length} Realms • {CONTINENT_HIGHWAYS.length} Gate Trails • Drag / Pinch / Scroll
                     </div>
                   </div>
                 </div>
 
-                <div className="absolute top-2.5 right-3 z-20 pointer-events-none bg-slate-950/85 border border-slate-700 px-2 py-1 font-mono text-[8.5px] text-slate-300 flex flex-col items-center">
+                <div className="hidden sm:flex absolute top-2.5 right-3 z-20 pointer-events-none bg-slate-950/85 border border-slate-700 px-2 py-1 font-mono text-[8.5px] text-slate-300 flex-col items-center">
                   <span>1440 km</span>
                   <div className="w-16 h-1.5 border-x border-b border-amber-400/70 mt-0.5 flex">
                     <div className="w-1/2 bg-amber-400/70" />
@@ -767,27 +822,27 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 </div>
 
                 {/* Zoom & Reset Controls */}
-                <div className="absolute bottom-3 right-3 z-20 flex items-center space-x-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1 shadow-xl">
+                <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 flex items-center space-x-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1 shadow-xl">
                   <button
                     onClick={() => setZoom(z => Math.min(2.8, Number((z + 0.3).toFixed(2))))}
-                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors"
+                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors touch-manipulation"
                     title="Zoom In"
                   >
                     <ZoomIn className="w-4 h-4" />
                   </button>
-                  <span className="text-[10px] font-mono text-amber-300 px-1.5 font-bold">
+                  <span className="text-[10px] font-mono text-amber-300 px-1 font-bold">
                     {Math.round(zoom * 100)}%
                   </span>
                   <button
                     onClick={() => setZoom(z => Math.max(0.85, Number((z - 0.3).toFixed(2))))}
-                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors"
+                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors touch-manipulation"
                     title="Zoom Out"
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
                   <button
                     onClick={resetViewport}
-                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors border-l border-slate-700"
+                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors border-l border-slate-700 touch-manipulation"
                     title="Reset View"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -796,7 +851,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                 {/* Hover Quick Preview Pill */}
                 {hoveredNode && (
-                  <div className="absolute bottom-3 left-3 z-20 px-3 py-1.5 rounded-xl bg-slate-950/92 border border-amber-500/50 shadow-xl pointer-events-none flex items-center space-x-2">
+                  <div className="hidden sm:flex absolute bottom-3 left-3 z-20 px-3 py-1.5 rounded-xl bg-slate-950/92 border border-amber-500/50 shadow-xl pointer-events-none items-center space-x-2">
                     {getElementIcon(hoveredNode.element)}
                     <div>
                       <div className="text-[11px] font-black text-amber-200 leading-none">
@@ -811,9 +866,81 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
               </div>
             </div>
 
-            {/* Selected Realm Detail Sidebar */}
-            <div className="w-full md:w-80 bg-slate-900/95 flex flex-col justify-between p-4 border-t md:border-t-0 md:border-l border-slate-800 overflow-y-auto">
-              <div className="space-y-3.5">
+            {/* Mobile Collapsible Selected Realm Action Strip (< md) */}
+            <div className="md:hidden bg-slate-900/98 border-t border-slate-800 px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  setMobileDetailsOpen(o => !o);
+                }}
+                className="flex items-center space-x-2 min-w-0 text-left flex-1 touch-manipulation"
+              >
+                <div className="p-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 shrink-0">
+                  {mobileDetailsOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center space-x-1.5">
+                    {getElementIcon(selectedRealm.element, 'w-3 h-3 shrink-0')}
+                    <span className="text-xs font-black text-slate-100 truncate">{selectedRealm.name}</span>
+                  </div>
+                  <div className="text-[9px] text-slate-400 font-mono truncate">
+                    Rec. Lv.{selectedRealm.recommendedLevel} • {isSelectedBossDefeated ? 'Boss Slain ✓' : 'Boss Alive'} • Tap for Gates
+                  </div>
+                </div>
+              </button>
+
+              {selectedRealmId === currentRealmId ? (
+                <span className="px-2.5 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-500/50 text-emerald-300 text-[10px] font-black shrink-0">
+                  HERE
+                </span>
+              ) : !isCurrentBossDefeated ? (
+                <button
+                  type="button"
+                  onClick={triggerBossSealNotice}
+                  className="px-2.5 py-1.5 rounded-xl bg-rose-950/70 border border-rose-500/50 text-rose-300 text-[10px] font-black shrink-0 flex items-center space-x-1 touch-manipulation"
+                >
+                  <Swords className="w-3 h-3" />
+                  <span>Slay Boss</span>
+                </button>
+              ) : !isSelectedUnlocked ? (
+                <button
+                  type="button"
+                  onClick={() => triggerLockNotice(selectedRealm.name, selectedRequiredLevel)}
+                  className="px-2.5 py-1.5 rounded-xl bg-rose-950/70 border border-rose-500/50 text-rose-300 text-[10px] font-black shrink-0 flex items-center space-x-1 touch-manipulation"
+                >
+                  <Lock className="w-3 h-3" />
+                  <span>Lv.{selectedRequiredLevel}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleTravelToRealm(selectedRealmId)}
+                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[10px] font-black shrink-0 flex items-center space-x-1 shadow-lg touch-manipulation"
+                >
+                  <Navigation className="w-3 h-3" />
+                  <span>TRAVEL</span>
+                </button>
+              )}
+            </div>
+
+            {/* Selected Realm Detail Sidebar (Always open on Desktop; collapsible sheet on Mobile) */}
+            <div
+              className={`${
+                mobileDetailsOpen ? 'flex max-h-[42vh]' : 'hidden'
+              } md:flex md:max-h-none w-full md:w-80 bg-slate-900/95 flex-col justify-between p-3 sm:p-4 border-t md:border-t-0 md:border-l border-slate-800 overflow-y-auto shrink-0`}
+            >
+              <div className="space-y-3">
+                {/* Active Realm Exit Seal Banner */}
+                {!isCurrentBossDefeated && (
+                  <div className="rounded-xl border border-rose-500/50 bg-rose-950/50 px-2.5 py-2 flex items-start space-x-2">
+                    <Swords className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="text-[10px] text-rose-200 leading-snug">
+                      <span className="font-black block">Map Sealed Until Boss Slain</span>
+                      Defeat <strong className="text-amber-300">{currentBossTemplate?.name || 'the Realm Boss'}</strong> in {currentRealmObj.name} to unseal portals and gates.
+                    </div>
+                  </div>
+                )}
                 {/* Realm Header */}
                 <div className="relative rounded-2xl overflow-hidden border border-slate-700/80 p-3 bg-slate-950">
                   <div
@@ -885,11 +1012,12 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       const targetRealm = getRealmById(gate.targetRealmId);
                       const gateReqLv = getRealmRequiredLevel(gate.targetRealmId);
                       const gateUnlocked = isRealmUnlocked(gate.targetRealmId, playerLevel);
+                      const canCrossGate = isCurrentBossDefeated && gateUnlocked;
                       return (
                         <div
                           key={gate.id}
                           className={`w-full text-left p-2 rounded-xl border transition-all group flex items-center justify-between gap-2 ${
-                            gateUnlocked
+                            canCrossGate
                               ? 'border-slate-800 bg-slate-950 hover:border-amber-400 hover:bg-slate-900/90'
                               : 'border-rose-900/50 bg-slate-950/70 opacity-75'
                           }`}
@@ -899,8 +1027,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                             className="flex-1 flex flex-col cursor-pointer"
                           >
                             <div className="flex items-center space-x-1.5">
-                              <span className={`text-xs font-black ${gateUnlocked ? 'text-amber-300 group-hover:text-amber-200' : 'text-rose-300'}`}>
-                                {gateUnlocked ? gate.name : `🔒 ${gate.name}`}
+                              <span className={`text-xs font-black ${canCrossGate ? 'text-amber-300 group-hover:text-amber-200' : 'text-rose-300'}`}>
+                                {canCrossGate ? gate.name : `🔒 ${gate.name}`}
                               </span>
                               <span className="text-[8px] font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300">
                                 {gate.direction}
@@ -920,22 +1048,28 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                                 soundManager.playClick();
                                 focusNodeOnMap(gate.targetRealmId, Math.max(zoom, 1.45));
                               }}
-                              className="w-6 h-6 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-amber-300 flex items-center justify-center transition-colors"
+                              className="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-amber-300 flex items-center justify-center transition-colors touch-manipulation"
                               title="Inspect Destination on Map"
                             >
-                              <Eye className="w-3 h-3" />
+                              <Eye className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleWarpGate(gate)}
-                              disabled={!gateUnlocked}
-                              className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
-                                gateUnlocked
+                              disabled={!canCrossGate}
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors touch-manipulation ${
+                                canCrossGate
                                   ? 'bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-slate-950'
                                   : 'bg-rose-950/60 text-rose-400 cursor-not-allowed'
                               }`}
-                              title={gateUnlocked ? 'Cross Gate Now' : `Locked until Lv. ${gateReqLv}`}
+                              title={
+                                !isCurrentBossDefeated
+                                  ? `Defeat ${currentBossTemplate?.name || 'Map Boss'} first`
+                                  : gateUnlocked
+                                    ? 'Cross Gate Now'
+                                    : `Locked until Lv. ${gateReqLv}`
+                              }
                             >
-                              {gateUnlocked ? <ArrowRight className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3" />}
+                              {canCrossGate ? <ArrowRight className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3" />}
                             </button>
                           </div>
                         </div>
@@ -952,6 +1086,14 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     <MapPin className="w-4 h-4" />
                     <span>CURRENTLY AT THIS REALM</span>
                   </div>
+                ) : !isCurrentBossDefeated ? (
+                  <button
+                    onClick={triggerBossSealNotice}
+                    className="w-full py-2.5 rounded-xl bg-rose-950/70 border border-rose-500/60 text-rose-200 text-xs font-black flex items-center justify-center space-x-2 hover:bg-rose-900/70 transition-colors"
+                  >
+                    <Swords className="w-4 h-4 text-rose-400" />
+                    <span>DEFEAT {(currentBossTemplate?.name || 'MAP BOSS').toUpperCase()} FIRST</span>
+                  </button>
                 ) : !isSelectedUnlocked ? (
                   <button
                     disabled
@@ -972,112 +1114,6 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
               </div>
             </div>
           </div>
-        ) : (
-          /* Realms Index View */
-          <div className="flex-1 flex flex-col p-4 overflow-hidden bg-slate-950">
-            {/* Search & Filter Bar */}
-            <div className="flex flex-col sm:flex-row gap-2.5 mb-3">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder={`Search ${ALL_BATTLEGROUNDS.length} connected worlds by name, description, element...`}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
-                />
-              </div>
-
-              <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">
-                {(['ALL', 'PLAINS', 'FOREST', 'WATER', 'MOUNTAIN', 'VOLCANO', 'DESERT', 'SACRED', 'COSMIC', 'FORTRESS'] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => {
-                      soundManager.playClick();
-                      setCategoryFilter(cat);
-                    }}
-                    className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold border transition-all shrink-0 ${
-                      categoryFilter === cat
-                        ? 'bg-amber-500 text-slate-950 border-amber-400 font-black'
-                        : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Grid of Connected Index Worlds */}
-            <div className="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pr-1">
-              {filteredBattlegrounds.map((bg) => {
-                const isCurrent = bg.id === currentRealmId;
-                const bgGates = getGatesForRealm(bg.id);
-                const bgUnlocked = isRealmUnlocked(bg.id, playerLevel);
-                const bgReqLv = getRealmRequiredLevel(bg.id);
-                return (
-                  <div
-                    key={bg.id}
-                    className={`p-3 rounded-2xl border transition-all group flex flex-col justify-between ${
-                      isCurrent
-                        ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
-                        : bgUnlocked
-                          ? 'bg-slate-900/90 border-slate-800 hover:border-amber-400/80 hover:bg-slate-850'
-                          : 'bg-slate-950/80 border-rose-900/40 opacity-80'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${getElementBgClass(bg.element)}`}>
-                          {bg.element} • {bg.category}
-                        </span>
-                        <span className={`text-[10px] font-mono font-bold ${bgUnlocked ? 'text-amber-300' : 'text-rose-400'}`}>
-                          {bgUnlocked ? `Lv. ${bgReqLv}` : `🔒 Lv. ${bgReqLv}`}
-                        </span>
-                      </div>
-                      <h4 className="text-xs font-black text-slate-100 group-hover:text-amber-300 transition-colors">
-                        {bg.name}
-                      </h4>
-                      <p className="text-[9px] text-slate-400 line-clamp-2 mt-1">
-                        {bg.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                      <span className="text-[8px] text-slate-400 font-mono">
-                        ⛩️ {bgGates.length} Connected Gates
-                      </span>
-                      <div className="flex items-center space-x-2">
-                        <button
-                          onClick={() => {
-                            soundManager.playClick();
-                            focusNodeOnMap(bg.id, 1.75);
-                          }}
-                          className="text-[9px] font-bold text-cyan-300 hover:text-cyan-200 flex items-center space-x-1"
-                        >
-                          <Compass className="w-2.5 h-2.5" />
-                          <span>Map</span>
-                        </button>
-                        <button
-                          onClick={() => handleTravelToRealm(bg.id)}
-                          disabled={!bgUnlocked}
-                          className={`text-[9px] font-black flex items-center space-x-1 ${
-                            bgUnlocked
-                              ? 'text-amber-400 hover:text-amber-300'
-                              : 'text-rose-400 cursor-not-allowed'
-                          }`}
-                        >
-                          <span>{isCurrent ? 'Current' : bgUnlocked ? 'Warp' : `Req. Lv.${bgReqLv}`}</span>
-                          {bgUnlocked ? <ArrowRight className="w-2.5 h-2.5" /> : <Lock className="w-2.5 h-2.5" />}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -333,7 +333,7 @@ const CORE_REALM_GATES: Record<string, RealmGate[]> = {
       sourceRealmId: 'sunken-abyss',
       name: 'North Stormbreak Ascent Gate',
       direction: 'NORTH',
-      x: 1440,
+      x: 1776,
       y: 240,
       targetRealmId: 'galebreak-crags',
       targetGateName: 'South Abyssal Return Gate',
@@ -356,7 +356,7 @@ const CORE_REALM_GATES: Record<string, RealmGate[]> = {
       y: 2740,
       targetRealmId: 'sunken-abyss',
       targetGateName: 'North Stormbreak Ascent Gate',
-      targetSpawnCoords: { x: 1440, y: 360 },
+      targetSpawnCoords: { x: 1776, y: 360 },
       element: 'WATER',
       recommendedLevel: 25,
       accentColor: '#38bdf8',
@@ -371,7 +371,7 @@ const CORE_REALM_GATES: Record<string, RealmGate[]> = {
       y: 1440,
       targetRealmId: 'sunken-sands',
       targetGateName: 'North Crags Return Gate',
-      targetSpawnCoords: { x: 1440, y: 360 },
+      targetSpawnCoords: { x: 1776, y: 360 },
       element: 'LIGHT',
       recommendedLevel: 45,
       accentColor: '#fbbf24',
@@ -386,7 +386,7 @@ const CORE_REALM_GATES: Record<string, RealmGate[]> = {
       sourceRealmId: 'sunken-sands',
       name: 'North Crags Return Gate',
       direction: 'NORTH',
-      x: 1440,
+      x: 1776,
       y: 240,
       targetRealmId: 'galebreak-crags',
       targetGateName: 'West Mirage Summit Gate',
@@ -491,7 +491,7 @@ const PROVINCE_SLOTS: Record<ContinentProvinceId, Array<[number, number]>> = {
 };
 
 const PAD_COORDS: Record<Exclude<GateDirection, 'NEXUS'>, { x: number; y: number; spawn: { x: number; y: number } }> = {
-  NORTH: { x: 1440, y: 240, spawn: { x: 1440, y: 360 } },
+  NORTH: { x: 1776, y: 240, spawn: { x: 1776, y: 360 } },
   SOUTH: { x: 1440, y: 2740, spawn: { x: 1440, y: 2580 } },
   EAST: { x: 2660, y: 1440, spawn: { x: 2530, y: 1440 } },
   WEST: { x: 220, y: 1440, spawn: { x: 350, y: 1440 } },
@@ -604,7 +604,7 @@ function buildUnifiedContinentWorld() {
     }
 
     const basePad = direction === 'NEXUS'
-      ? { x: 1680, y: 2600, spawn: { x: 1680, y: 2510 } }
+      ? { x: 1660, y: 2595, spawn: { x: 1660, y: 2505 } }
       : PAD_COORDS[direction];
     let finalDir = direction;
     let finalX = customPos ? customPos.x : basePad.x;
@@ -625,7 +625,7 @@ function buildUnifiedContinentWorld() {
 
     const opp = finalDir === 'NEXUS' ? 'SOUTH' : OPPOSITE_DIR[finalDir];
     const targetSpawn = tgt.isCoreRealm
-      ? (finalDir === 'NEXUS' ? { x: 1680, y: 2510 } : PAD_COORDS[opp].spawn)
+      ? (finalDir === 'NEXUS' ? { x: 1660, y: 2505 } : PAD_COORDS[opp].spawn)
       : PAD_COORDS[opp].spawn;
 
     const gate: RealmGate = {
@@ -722,7 +722,7 @@ function buildUnifiedContinentWorld() {
       `${label}: ${matchInProv.name}`,
       `Enter ${matchInProv.name} (Requires Lv. ${matchInProv.recommendedLevel}).`,
       'PROVINCE',
-      { x: 1680, y: 2600 }
+      { x: 1660, y: 2595 }
     );
     addGate(
       matchInProv.id,

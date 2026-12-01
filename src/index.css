@@ -23,10 +23,13 @@
     -webkit-user-select: none;
   }
 
+  html,
   body {
     background-color: #020617;
     margin: 0;
     padding: 0;
+    width: 100%;
+    max-width: 100vw;
     overflow: hidden;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }

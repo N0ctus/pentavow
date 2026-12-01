@@ -728,8 +728,8 @@ function loadInitialState(): GameState {
 
 // Helpers to create combatants
 export function createPlayerCombatant(profile: PlayerProfile, currentHp: number): Combatant {
-  const jobDef = JOB_DEFINITIONS[profile.currentJob];
-  const level = profile.jobs[profile.currentJob].level;
+  const jobDef = JOB_DEFINITIONS[profile.currentJob] || JOB_DEFINITIONS['WARRIOR'];
+  const level = Math.max(1, profile.jobs?.[profile.currentJob]?.level || 1);
   
   let atk = jobDef.baseAtk + (level - 1) * 8;
   let matk = jobDef.baseMatk + (level - 1) * 8;
@@ -737,7 +737,7 @@ export function createPlayerCombatant(profile: PlayerProfile, currentHp: number)
   let mdef = jobDef.baseMdef + (level - 1) * 6;
   let critRate = jobDef.baseCrit;
 
-  const equippedWeapons = profile.equippedWeaponIds
+  const equippedWeapons = (profile.equippedWeaponIds || [])
     .map(id => WEAPON_MAP[id])
     .filter(Boolean);
 
@@ -799,15 +799,15 @@ export function createPlayerCombatant(profile: PlayerProfile, currentHp: number)
 }
 
 export function createAICombatant(ai: AIHunter): Combatant {
-  const jobDef = JOB_DEFINITIONS[ai.job];
-  const level = ai.level;
+  const jobDef = JOB_DEFINITIONS[ai.job] || JOB_DEFINITIONS['WARRIOR'];
+  const level = Math.max(1, ai.level || 1);
   const maxHp = jobDef.baseHp + (level - 1) * 55;
   const atk = jobDef.baseAtk + (level - 1) * 7;
   const matk = jobDef.baseMatk + (level - 1) * 7;
   const def = jobDef.baseDef + (level - 1) * 5;
   const mdef = jobDef.baseMdef + (level - 1) * 5;
 
-  const equippedWeapons = ai.equippedWeaponIds
+  const equippedWeapons = (ai.equippedWeaponIds || [])
     .map(id => WEAPON_MAP[id])
     .filter(Boolean);
 
@@ -1017,14 +1017,27 @@ export const gameActions = {
     const realm = getRealmById(realmId);
     if (!realm) return;
 
-    const playerLevel = getEffectivePlayerLevel(state.player);
-    const reqLevel = getRealmRequiredLevel(realm.id);
-    if (!isRealmUnlocked(realm.id, playerLevel)) {
-      gameActions.addNotification(
-        `🔒 Realm Locked! Reach Lv. ${reqLevel} to enter ${realm.name} (Your Lv: ${playerLevel}).`,
-        2400
-      );
-      return;
+    if (realm.id !== state.currentRealmId) {
+      const currentBossDefeated = Boolean(state.player.defeatedRealmBosses?.[state.currentRealmId]);
+      if (!currentBossDefeated) {
+        const curRealm = getRealmById(state.currentRealmId);
+        const curBossName = ENEMY_TEMPLATES[curRealm.bossTemplateId]?.name || 'Realm Boss';
+        gameActions.addNotification(
+          `⚔️ Map Sealed! Defeat ${curBossName} in ${curRealm.name} before leaving!`,
+          2600
+        );
+        return;
+      }
+
+      const playerLevel = getEffectivePlayerLevel(state.player);
+      const reqLevel = getRealmRequiredLevel(realm.id);
+      if (!isRealmUnlocked(realm.id, playerLevel)) {
+        gameActions.addNotification(
+          `🔒 Realm Locked! Reach Lv. ${reqLevel} to enter ${realm.name} (Your Lv: ${playerLevel}).`,
+          2400
+        );
+        return;
+      }
     }
 
     state.currentRealmId = realm.id;
@@ -1712,16 +1725,20 @@ export const gameActions = {
     const battle = state.battles[battleId];
     if (!battle || !battle.active) return;
 
+    if (!Array.isArray(battle.participants)) battle.participants = [];
+    if (!Array.isArray(battle.combatLogs)) battle.combatLogs = [];
+
     // Check if player already in
-    const already = battle.participants.some(p => p.isPlayer);
+    const already = battle.participants.some(p => p && p.isPlayer);
     if (!already && battle.participants.length < 5) {
       const playerCombatant = createPlayerCombatant(state.player, state.currentHp);
       battle.participants.push(playerCombatant);
 
-      if (battle.enemy.isBoss) {
-        const prevRatio = battle.enemy.hp / battle.enemy.maxHp;
+      if (battle.enemy && battle.enemy.isBoss) {
+        const prevMax = Math.max(1, battle.enemy.maxHp || 1);
+        const prevRatio = Math.max(0.05, Math.min(1, (battle.enemy.hp || prevMax) / prevMax));
         const tmpl = ENEMY_TEMPLATES[battle.enemy.templateId];
-        const baseHp = tmpl ? tmpl.maxHp : battle.enemy.maxHp;
+        const baseHp = tmpl ? tmpl.maxHp : prevMax;
         battle.enemy.maxHp = getScaledBossHp(baseHp, battle.participants.length);
         battle.enemy.hp = Math.max(1, Math.round(battle.enemy.maxHp * prevRatio));
         battle.enemyMaxHp = battle.enemy.maxHp;
@@ -1729,6 +1746,9 @@ export const gameActions = {
       }
 
       battle.combatLogs.push(`>> ${playerCombatant.name} joined the fray! (${battle.participants.length}/5)`);
+      if (battle.combatLogs.length > 80) {
+        battle.combatLogs.splice(0, battle.combatLogs.length - 80);
+      }
     }
 
     state.activeBattleId = battleId;
@@ -1750,7 +1770,8 @@ export const gameActions = {
     }
 
     const battleId = `battle-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
-    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp);
+    const mobLevel = enemy.level || (enemy.isBoss ? getRealmById(state.currentRealmId)?.recommendedLevel || 5 : 1);
+    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp, mobLevel);
     const aiCombatant = createAICombatant(ai);
     const bg = getBattlegroundForCombat(state.currentRealmId, enemy.isBoss, enemy.element);
 
@@ -1762,6 +1783,7 @@ export const gameActions = {
       enemyHp: enemy.currentHp,
       enemyMaxHp: enemy.maxHp,
       isBoss: enemy.isBoss,
+      enemyLevel: mobLevel,
       participants: [aiCombatant],
       mapX: enemy.x,
       mapY: enemy.y,
@@ -1783,18 +1805,22 @@ export const gameActions = {
   aiJoinBattle(aiId: string, battleId: string) {
     const ai = state.aiHunters.find(h => h.id === aiId);
     const battle = state.battles[battleId];
-    if (!ai || !battle || !battle.active || battle.participants.length >= 5) return;
-    if (battle.participants.some(p => p.id === ai.id)) return;
+    if (!ai || !battle || !battle.active) return;
+    if (!Array.isArray(battle.participants)) battle.participants = [];
+    if (!Array.isArray(battle.combatLogs)) battle.combatLogs = [];
+    if (battle.participants.length >= 5) return;
+    if (battle.participants.some(p => p && p.id === ai.id)) return;
 
     const aiCombatant = createAICombatant(ai);
     battle.participants.push(aiCombatant);
     ai.state = 'IN_BATTLE';
     ai.currentBattleId = battleId;
 
-    if (battle.enemy.isBoss) {
-      const prevRatio = battle.enemy.hp / battle.enemy.maxHp;
+    if (battle.enemy && battle.enemy.isBoss) {
+      const prevMax = Math.max(1, battle.enemy.maxHp || 1);
+      const prevRatio = Math.max(0.05, Math.min(1, (battle.enemy.hp || prevMax) / prevMax));
       const tmpl = ENEMY_TEMPLATES[battle.enemy.templateId];
-      const baseHp = tmpl ? tmpl.maxHp : battle.enemy.maxHp;
+      const baseHp = tmpl ? tmpl.maxHp : prevMax;
       battle.enemy.maxHp = getScaledBossHp(baseHp, battle.participants.length);
       battle.enemy.hp = Math.max(1, Math.round(battle.enemy.maxHp * prevRatio));
       battle.enemyMaxHp = battle.enemy.maxHp;
@@ -1802,6 +1828,9 @@ export const gameActions = {
     }
 
     battle.combatLogs.push(`>> Hunter ${ai.name} dropped into battle! (${battle.participants.length}/5)`);
+    if (battle.combatLogs.length > 80) {
+      battle.combatLogs.splice(0, battle.combatLogs.length - 80);
+    }
 
     // Show drop-in toast notification (auto-deleted after 1.8s)
     gameActions.addNotification(`Ally ${ai.name} (${ai.job}) joined the battle!`, 1800);

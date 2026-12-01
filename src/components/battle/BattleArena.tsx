@@ -80,7 +80,24 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   
   // Samkin-inspired Combat State: Combo Streaks & Boss Stance Break
   const [comboCount, setComboCount] = useState<number>(0);
+  const comboCountRef = useRef<number>(0);
+  comboCountRef.current = comboCount;
   const comboTimerRef = useRef<number>(0);
+  const isMountedRef = useRef<boolean>(true);
+  const battleResultRef = useRef<'VICTORY' | 'DEFEAT' | null>(null);
+  battleResultRef.current = battleResult;
+  const aiHuntersRef = useRef(store.aiHunters);
+  aiHuntersRef.current = store.aiHunters;
+  const autoBattleRef = useRef(store.autoBattle);
+  autoBattleRef.current = store.autoBattle;
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
   const [bossStagger, setBossStagger] = useState<number>(0); // 0 to 100
   const bossStaggerRef = useRef<number>(0);
   const [isBossStaggered, setIsBossStaggered] = useState<boolean>(false);
@@ -168,14 +185,18 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     }, timeoutMs);
   }, []);
 
-  // Check victory or advance dungeon wave
+  // Check victory or advance dungeon wave (guarded against double-trigger on simultaneous bot/co-op hits)
   const checkEnemyDefeated = useCallback(() => {
-    if (battle?.isDungeon && battle.currentWave && battle.totalWaves && battle.currentWave < battle.totalWaves) {
+    if (!isMountedRef.current || !battle || !battle.active || battleResultRef.current) return;
+    if (battle.isDungeon && battle.currentWave && battle.totalWaves && battle.currentWave < battle.totalWaves) {
       soundManager.playHeal();
       setWaveClearNotice(`WAVE ${battle.currentWave} CLEARED! +30% Party HP`);
-      setTimeout(() => setWaveClearNotice(null), 1800);
+      setTimeout(() => {
+        if (isMountedRef.current) setWaveClearNotice(null);
+      }, 1800);
       gameActions.advanceDungeonWave(battle.id);
     } else {
+      battleResultRef.current = 'VICTORY';
       soundManager.playVictory();
       setBattleResult('VICTORY');
     }
@@ -669,6 +690,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
         for (let i = 0; i < hits; i++) {
           setTimeout(() => {
+            if (!isMountedRef.current || !battle.active || battleResultRef.current || battle.enemy.hp <= 0) return;
             const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
             const isCrit = Math.random() < (playerCombatant.critRate + 0.25 + holyCrit);
             const critMult = 1.75 + perks.critDamageBonus;
@@ -769,6 +791,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         // Refinement Milestone Perk +10: Awakened Double-Strike
         if (perks.awakenedDoubleStrike && Math.random() < 0.15) {
           setTimeout(() => {
+            if (!isMountedRef.current || !battle.active || battleResultRef.current || battle.enemy.hp <= 0) return;
             const echoDmg = Math.floor(dmg * 0.7);
             applyDamageToEnemy(echoDmg, weapon.element, true, weapon.category);
             addPopup(`⚡ ECHO: ${echoDmg}`, 'crit', 20, 46, weapon.element);
@@ -881,9 +904,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       // 1. Tick Drop-In mechanism for AI Allies
       dropInTimerRef.current += dt;
-      if (dropInTimerRef.current >= 4.5 && battle.participants.length < 5) {
+      if (dropInTimerRef.current >= 4.5 && (battle.participants || []).length < 5) {
         dropInTimerRef.current = 0;
-        const freeAI = store.aiHunters.find(h => h.state !== 'IN_BATTLE');
+        const freeAI = (aiHuntersRef.current || []).find(h => h && h.state !== 'IN_BATTLE');
         if (freeAI) {
           gameActions.aiJoinBattle(freeAI.id, battle.id);
           soundManager.playDropIn();
@@ -923,7 +946,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         if (hunter.autoAttackTimer >= attackInterval) {
           hunter.autoAttackTimer = 0;
           const elemMult = getElementalMultiplier(mainWeapon.element, battle.enemy.element || 'FIRE', hunter.job);
-          const comboBonus = 1.0 + Math.min(0.30, comboCount * 0.01);
+          const comboBonus = 1.0 + Math.min(0.30, comboCountRef.current * 0.01);
           const staggerBonus = isBossStaggeredRef.current ? 2.0 : 1.0;
 
           // Shadowblade hits twice per passive
@@ -957,7 +980,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         }
 
         // Auto-Battle for Player OR Autonomous behavior for AI
-        if ((hunter.isPlayer && store.autoBattle) || (!hunter.isPlayer)) {
+        if ((hunter.isPlayer && autoBattleRef.current) || (!hunter.isPlayer)) {
           (hunter.equippedWeapons || []).forEach(w => {
             if (!w) return;
             const eth = hunter.ether[w.id] || 0;
@@ -1150,6 +1173,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         }
       }
 
+      // Cap combat log growth during multi-ally fights
+      if (battle.combatLogs && battle.combatLogs.length > 80) {
+        battle.combatLogs.splice(0, battle.combatLogs.length - 80);
+      }
+
       // Sync live player battle HP with TopHud bar every combat tick
       const playerPart = (battle.participants || []).find(p => p && p.isPlayer);
       if (playerPart) {
@@ -1158,7 +1186,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     }, 100);
 
     return () => clearInterval(interval);
-  }, [battle, battleResult, comboCount, store.autoBattle, store.aiHunters, triggerSkill, addPopup, executeAttackFeedback, executeBossAttackOnHunter, getHunterCoords, checkEnemyDefeated]);
+  }, [battle?.id, battle?.active, battleResult, triggerSkill, addPopup, executeAttackFeedback, executeBossAttackOnHunter, getHunterCoords, checkEnemyDefeated]);
 
   // Listen for live P2P / Multi-Tab Co-op teammate hits, heals & emotes
   useEffect(() => {
@@ -1669,13 +1697,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
         {/* Right Side: Player + AI Allies Formation (60% width) */}
         <div className="w-[60%] flex flex-col items-end space-y-2.5 pr-1">
-          {battle.participants.map((hunter, idx) => {
+          {(battle.participants || []).map((hunter, idx) => {
+            if (!hunter) return null;
             const isHighestThreat =
               !hunter.isDead &&
               hunter.threat > 0 &&
-              battle.participants.filter(p => !p.isDead).every(p => hunter.threat >= p.threat);
+              (battle.participants || []).filter(p => p && !p.isDead).every(p => (hunter.threat || 0) >= (p.threat || 0));
 
-            const hpPct = Math.max(0, Math.min(100, (hunter.hp / hunter.maxHp) * 100));
+            const hpPct = Math.max(0, Math.min(100, ((hunter.hp || 0) / Math.max(1, hunter.maxHp || 1)) * 100));
 
             const isTargeted = selectedAllyId === hunter.id;
 

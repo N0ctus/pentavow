@@ -398,9 +398,20 @@ export const OverworldMap: React.FC = () => {
     if (now - lastGateWarpRef.current < 2500) return;
     lastGateWarpRef.current = now;
 
+    const latestState = gameActions.getState();
+    const curRealmBossDead = Boolean(
+      latestState.player.defeatedRealmBosses?.[latestState.currentRealmId] ||
+      (latestState.enemies.find(e => e.isBoss && e.id === `mob-boss-${latestState.currentRealmId}`)?.currentHp ?? 1) <= 0
+    );
+    if (!curRealmBossDead) {
+      soundManager.playDebuff();
+      triggerNotice(`⚔️ Gate Sealed! Defeat ${bossTemplate?.name || 'the Map Boss'} in ${currentRealm?.name || 'this map'} before leaving!`);
+      return;
+    }
+
     const targetRealm = getRealmById(gate.targetRealmId);
     const reqLvl = getRealmRequiredLevel(gate.targetRealmId);
-    const curLvl = getEffectivePlayerLevel(store.player);
+    const curLvl = getEffectivePlayerLevel(latestState.player);
     if (!isRealmUnlocked(gate.targetRealmId, curLvl)) {
       soundManager.playClick();
       triggerNotice(`🔒 Gate Sealed! Reach Lv. ${reqLvl} to enter ${targetRealm?.name || 'Next Realm'} (Your Lv: ${curLvl}).`);
@@ -854,16 +865,16 @@ export const OverworldMap: React.FC = () => {
               soundManager.playSample('map_7.wav', { volume: 0.5 });
               setShowDungeonModal(true);
             }}
-            className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+            className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
             style={{ left: '1452px', top: '156px' }}
           >
-            <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-2 border-amber-400 text-amber-200 px-3.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_20px_rgba(245,158,11,0.85)] group-hover:scale-105 transition-transform animate-pulse z-30">
-              <Castle className="w-3.5 h-3.5 text-amber-300" />
-              <span>⚔️ CELESTIAL TORII DUNGEON (3 Waves)</span>
+            <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-2 border-amber-400 text-amber-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_20px_rgba(245,158,11,0.85)] group-hover:scale-105 transition-transform animate-pulse z-30 whitespace-nowrap">
+              <Castle className="w-3.5 h-3.5 text-amber-300 pointer-events-none" />
+              <span>⚔️ CELESTIAL TORII DUNGEON</span>
               <span className="text-[8px] bg-red-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/50">ENTER</span>
             </div>
 
-            <div className="relative w-[220px] h-[190px] flex items-center justify-center">
+            <div className="relative w-[192px] h-[184px] flex items-center justify-center">
               <div className="absolute bottom-8 left-4 flex flex-col items-center pointer-events-none">
                 <div className="absolute top-2 w-8 h-8 rounded-full bg-amber-500/30 blur-sm pointer-events-none animate-pulse" />
                 <img src="/map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain" style={{ imageRendering: 'pixelated' }} />
@@ -908,15 +919,15 @@ export const OverworldMap: React.FC = () => {
               soundManager.playDebuff();
               triggerNotice(`🔒 CELESTIAL DUNGEON SEALED: Slay the North End World Boss to unlock!`);
             }}
-            className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 opacity-85 hover:opacity-100 transition-opacity"
+            className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 opacity-85 hover:opacity-100 transition-opacity touch-manipulation select-none"
             style={{ left: '1452px', top: '156px' }}
           >
-            <div className="mb-1 flex items-center space-x-1.5 bg-slate-950/95 border-2 border-red-900 text-red-300 px-3 py-0.5 rounded-full text-[9px] font-bold shadow-[0_0_15px_rgba(239,68,68,0.5)] z-30">
-              <Lock className="w-3 h-3 text-red-400" />
-              <span>🔒 CELESTIAL DUNGEON SEALED (Slay Map Boss)</span>
+            <div className="mb-1 flex items-center space-x-1.5 bg-slate-950/95 border-2 border-red-900 text-red-300 px-3 py-0.5 rounded-full text-[9px] font-bold shadow-[0_0_15px_rgba(239,68,68,0.5)] z-30 whitespace-nowrap">
+              <Lock className="w-3 h-3 text-red-400 pointer-events-none" />
+              <span>🔒 DUNGEON SEALED (Slay Map Boss)</span>
             </div>
 
-            <div className="relative w-[220px] h-[190px] flex items-center justify-center">
+            <div className="relative w-[192px] h-[184px] flex items-center justify-center">
               <div className="absolute bottom-8 left-4 flex flex-col items-center pointer-events-none opacity-60">
                 <img src="/map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain grayscale" style={{ imageRendering: 'pixelated' }} />
               </div>
@@ -952,15 +963,15 @@ export const OverworldMap: React.FC = () => {
             soundManager.playHeal();
             triggerNotice('🌸 SANCTUARY BLESSING: Full HP & MP Restored! You feel revitalized.');
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1452px', top: '2545px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 border-2 border-emerald-400 text-emerald-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(16,185,129,0.85)] group-hover:scale-105 transition-transform animate-pulse">
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 border-2 border-emerald-400 text-emerald-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(16,185,129,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
             <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-400" />
             <span>🌸 SANCTUARY MIKO</span>
             <span className="text-[8px] bg-emerald-500/30 text-emerald-300 px-1.5 py-0.2 rounded-full border border-emerald-400/40">Full Heal</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform pointer-events-none">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(52, 211, 153, 0.9))' }}>
               <SpriteRenderer job="PRIEST" skin="archmage_miko" scale={1.05} />
             </div>
@@ -975,10 +986,10 @@ export const OverworldMap: React.FC = () => {
             triggerNotice('⚔️ BUSHIDO DOJO: Enter martial training to master your skills!');
             setTimeout(() => gameActions.setActiveTab('JOBS'), 350);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1030px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-amber-950 to-slate-900 border-2 border-amber-400 text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(245,158,11,0.8)] group-hover:scale-105 transition-transform">
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-amber-950 to-slate-900 border-2 border-amber-400 text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(245,158,11,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Swords className="w-3.5 h-3.5 text-amber-300" />
             <span>⚔️ TRAIN BUSHIDO</span>
             <span className="text-[8px] bg-amber-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/40">Dojo</span>
@@ -1004,10 +1015,10 @@ export const OverworldMap: React.FC = () => {
             triggerNotice('🔨 MURAMASA FORGE: Refine blades & awaken Milestone Perks!');
             setTimeout(() => gameActions.setActiveTab('EQUIP', 'FORGE'), 350);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1874px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-orange-950 via-amber-950 to-slate-900 border-2 border-orange-400 text-orange-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(249,115,22,0.8)] group-hover:scale-105 transition-transform">
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-orange-950 via-amber-950 to-slate-900 border-2 border-orange-400 text-orange-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(249,115,22,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Hammer className="w-3.5 h-3.5 text-orange-400" />
             <span>🔨 REFINE KATANAS</span>
             <span className="text-[8px] bg-orange-500/30 text-orange-300 px-1.5 py-0.2 rounded-full border border-orange-400/40">Forge</span>
@@ -1032,10 +1043,10 @@ export const OverworldMap: React.FC = () => {
             soundManager.playUltimate();
             setShowColosseumModal(true);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1240px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-yellow-500 border-2 border-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(245,158,11,0.9)] group-hover:scale-105 transition-transform animate-bounce">
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-yellow-500 border-2 border-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(245,158,11,0.9)] group-hover:scale-105 transition-transform animate-bounce whitespace-nowrap pointer-events-none">
             <Trophy className="w-3.5 h-3.5 text-slate-950" />
             <span>COLOSSEUM (PvP)</span>
             <span className="text-[7.5px] bg-slate-950/80 text-amber-300 px-1 py-0.2 rounded border border-amber-400/40">Ranked</span>
@@ -1061,10 +1072,10 @@ export const OverworldMap: React.FC = () => {
             triggerNotice('👑 GRANDMASTER SENSEI: Unlock 12 Advanced Feudal Class Specializations!');
             setTimeout(() => gameActions.setActiveTab('JOBS'), 350);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1452px', top: '2395px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 border-2 border-purple-400 text-purple-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-transform">
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 border-2 border-purple-400 text-purple-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Award className="w-3.5 h-3.5 text-purple-300" />
             <span>👑 MASTER CLASSES</span>
             <span className="text-[8px] bg-purple-500/30 text-purple-300 px-1.5 py-0.2 rounded-full border border-purple-400/40">Evolution</span>
@@ -1083,11 +1094,11 @@ export const OverworldMap: React.FC = () => {
             soundManager.playQuestOpen();
             setShowQuestModal(true);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1030px', top: '2725px' }}
         >
-          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-amber-500 to-yellow-400 border border-amber-200 text-slate-950 px-2.5 py-0.5 rounded-full text-[9px] font-black shadow-[0_0_15px_rgba(245,158,11,0.9)] animate-bounce">
-            <Scroll className="w-3 h-3 text-slate-950" />
+          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-amber-500 to-yellow-400 border border-amber-200 text-slate-950 px-2.5 py-0.5 rounded-full text-[9px] font-black shadow-[0_0_15px_rgba(245,158,11,0.9)] animate-bounce whitespace-nowrap">
+            <Scroll className="w-3 h-3 text-slate-950 pointer-events-none" />
             <span>BOUNTIES (!)</span>
           </div>
           <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
@@ -1097,27 +1108,27 @@ export const OverworldMap: React.FC = () => {
               className="w-12 h-14 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]"
               style={{ imageRendering: 'pixelated' }}
             />
-            <div style={{ filter: 'drop-shadow(0 0 12px rgba(245, 158, 11, 0.85))' }}>
+            <div className="pointer-events-none" style={{ filter: 'drop-shadow(0 0 12px rgba(245, 158, 11, 0.85))' }}>
               <SpriteRenderer job="PRIEST" skin="priest_missionary" scale={0.92} />
             </div>
           </div>
         </div>
 
-        {/* LANDMARK 4: ASTRAL SUMMONING ALTAR (South-Center Haven) */}
+        {/* LANDMARK 4: ASTRAL SUMMONING ALTAR (South-West-Center Haven — clear of South Gate) */}
         <div
           onClick={(e) => {
             e.stopPropagation();
             soundManager.playSample('summon_stone_flash.wav', { volume: 0.5 });
             setShowGachaModal(true);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
-          style={{ left: '1452px', top: '2745px' }}
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
+          style={{ left: '1205px', top: '2725px' }}
         >
-          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-red-600 via-amber-500 to-purple-600 border border-amber-300 text-white px-3 py-0.5 rounded-full text-[9px] font-black shadow-[0_0_16px_rgba(245,158,11,0.9)] animate-bounce group-hover:scale-105 transition-transform">
-            <Sparkles className="w-3 h-3 text-amber-200" />
-            <span>ASTRAL SUMMON ALTAR</span>
+          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-red-600 via-amber-500 to-purple-600 border border-amber-300 text-white px-2.5 py-0.5 rounded-full text-[9px] font-black shadow-[0_0_16px_rgba(245,158,11,0.9)] animate-bounce group-hover:scale-105 transition-transform whitespace-nowrap">
+            <Sparkles className="w-3 h-3 text-amber-200 pointer-events-none" />
+            <span>SUMMON ALTAR</span>
           </div>
-          <AstralSummonsAltar size={96} interactive={true} showRiftAura={true} showParticles={true} />
+          <AstralSummonsAltar size={92} interactive={true} showRiftAura={true} showParticles={true} />
         </div>
 
         {/* LANDMARK 5: REALM DIMENSIONAL PORTAL (South-East Haven Wing) */}
@@ -1127,16 +1138,16 @@ export const OverworldMap: React.FC = () => {
             soundManager.playSample('map_2.wav', { volume: 0.5 });
             setShowRealmModal(true);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1874px', top: '2725px' }}
         >
-          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-purple-900 via-indigo-900 to-amber-900 border-2 border-purple-400 text-amber-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(168,85,247,0.9)] group-hover:scale-105 transition-transform animate-pulse">
-            <Compass className="w-3.5 h-3.5 text-amber-300 animate-spin" style={{ animationDuration: '10s' }} />
-            <span>REALM PORTAL (Travel)</span>
+          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-purple-900 via-indigo-900 to-amber-900 border-2 border-purple-400 text-amber-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(168,85,247,0.9)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap">
+            <Compass className="w-3.5 h-3.5 text-amber-300 animate-spin pointer-events-none" style={{ animationDuration: '10s' }} />
+            <span>CONTINENT ATLAS</span>
           </div>
           <RealmPortal size="sm" interactive={true} showRiftAura={true} showParticles={true} showRealmOrbs={true} />
-          <span className="text-[8px] font-black tracking-wider text-amber-300 uppercase bg-slate-950/90 border border-purple-400/80 px-2 py-0.2 rounded-full mt-1 shadow-lg z-10 group-hover:border-amber-400 transition-colors">
-            78 Connected Realms
+          <span className="text-[8px] font-black tracking-wider text-amber-300 uppercase bg-slate-950/90 border border-purple-400/80 px-2 py-0.2 rounded-full mt-1 shadow-lg z-10 group-hover:border-amber-400 transition-colors pointer-events-none">
+            World Map
           </span>
         </div>
 
@@ -1146,10 +1157,10 @@ export const OverworldMap: React.FC = () => {
             e.stopPropagation();
             handleOpenChest('chest_plains_1', 350, 75);
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: `${chestPos.x}px`, top: `${chestPos.y}px` }}
         >
-          <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all ${
+          <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all whitespace-nowrap pointer-events-none ${
             openedChests['chest_plains_1']
               ? 'bg-slate-900/80 text-slate-400 border-slate-700'
               : 'bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 border-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.9)] animate-bounce'
@@ -1176,10 +1187,10 @@ export const OverworldMap: React.FC = () => {
             e.stopPropagation();
             handleTouchShrine();
           }}
-          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: `${shrinePos.x}px`, top: `${shrinePos.y}px` }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-blue-900 to-indigo-950 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse">
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-blue-900 to-indigo-950 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
             <Zap className="w-3.5 h-3.5 text-cyan-300 fill-cyan-400" />
             <span>ANCIENT SHRINE</span>
             <span className="text-[7.5px] bg-cyan-500/30 text-cyan-300 px-1 py-0.2 rounded border border-cyan-400/40">Full Heal & Empower</span>
@@ -1205,7 +1216,9 @@ export const OverworldMap: React.FC = () => {
         {gates.map(gate => {
           const targetRealm = getRealmById(gate.targetRealmId);
           const reqLevel = getRealmRequiredLevel(gate.targetRealmId);
-          const gateLocked = !isRealmUnlocked(gate.targetRealmId, effectivePlayerLevel);
+          const bossLocked = !isBossDefeatedForRealm;
+          const levelLocked = !isRealmUnlocked(gate.targetRealmId, effectivePlayerLevel);
+          const gateLocked = bossLocked || levelLocked;
           return (
             <div
               key={gate.id}
@@ -1213,12 +1226,12 @@ export const OverworldMap: React.FC = () => {
                 e.stopPropagation();
                 handleTraverseGate(gate);
               }}
-              className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
+              className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
               style={{ left: `${gate.x}px`, top: `${gate.y}px` }}
             >
               {/* Overhead Gate Nameplate & Travel Prompt */}
               <div
-                className="mb-1.5 flex flex-col items-center space-y-0.5 px-3 py-1 rounded-xl text-white shadow-2xl group-hover:scale-105 transition-transform"
+                className="mb-1 flex flex-col items-center space-y-0.5 px-2.5 py-1 rounded-xl text-white shadow-2xl group-hover:scale-105 transition-transform"
                 style={{
                   background: 'linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.96))',
                   border: `2px solid ${gateLocked ? '#f43f5e' : gate.accentColor}`,
@@ -1243,11 +1256,15 @@ export const OverworldMap: React.FC = () => {
                 </div>
                 <div className="flex items-center space-x-1 text-[8.5px] text-slate-300 font-medium whitespace-nowrap leading-none">
                   <span>To {targetRealm?.name || 'Realm'}</span>
-                  <span className={`font-bold ${gateLocked ? 'text-rose-400' : 'text-amber-400'}`}>
+                  <span className={`font-bold ${levelLocked ? 'text-rose-400' : 'text-amber-400'}`}>
                     • Req. Lv.{reqLevel}
                   </span>
                 </div>
-                {gateLocked ? (
+                {bossLocked ? (
+                  <span className="text-[7.5px] text-rose-400 font-bold uppercase tracking-wider">
+                    [ Slay Map Boss to Unseal ]
+                  </span>
+                ) : levelLocked ? (
                   <span className="text-[7.5px] text-rose-400 font-bold uppercase tracking-wider">
                     [ Sealed Until Lv.{reqLevel} ]
                   </span>
@@ -1259,16 +1276,16 @@ export const OverworldMap: React.FC = () => {
               </div>
 
               {/* Physical Gate Structure: Torii Arch with Elemental Dimensional Vortex */}
-              <div className="relative w-24 h-24 flex items-center justify-center">
+              <div className="relative w-20 h-20 flex items-center justify-center">
                 {/* Pulsing Backlight Vortex */}
                 <div
-                  className="absolute w-20 h-20 rounded-full blur-xl animate-pulse pointer-events-none"
+                  className="absolute w-16 h-16 rounded-full blur-xl animate-pulse pointer-events-none"
                   style={{ backgroundColor: `${gate.accentColor}55` }}
                 />
 
                 {/* Inner Swirling Elemental Portal Core */}
                 <div
-                  className="absolute w-12 h-16 rounded-full border-2 animate-spin pointer-events-none opacity-80"
+                  className="absolute w-11 h-14 rounded-full border-2 animate-spin pointer-events-none opacity-80"
                   style={{
                     borderColor: `${gate.accentColor}`,
                     borderStyle: 'dashed',
@@ -1281,7 +1298,9 @@ export const OverworldMap: React.FC = () => {
                 <img
                   src="/map/prop_torii.png"
                   alt={gate.name}
-                  className="w-20 h-20 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform"
+                  className={`w-16 h-16 object-contain pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform ${
+                    bossLocked ? 'grayscale opacity-75' : ''
+                  }`}
                   style={{ imageRendering: 'pixelated' }}
                 />
               </div>
@@ -1415,7 +1434,12 @@ export const OverworldMap: React.FC = () => {
                   onClick={e => {
                     e.stopPropagation();
                     soundManager.playClick();
-                    gameActions.startPlayerBattle(peer.activeEnemyId!);
+                    const target = store.enemies.find(en => en.id === peer.activeEnemyId && en.currentHp > 0);
+                    if (!target) {
+                      triggerNotice(`${peer.name}'s battle has already ended!`);
+                      return;
+                    }
+                    gameActions.startPlayerBattle(target.id);
                   }}
                   className="mb-1 bg-rose-600/95 hover:bg-rose-500 border border-amber-300 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase shadow-lg flex items-center gap-1 animate-pulse cursor-pointer"
                 >
@@ -1660,12 +1684,12 @@ export const OverworldMap: React.FC = () => {
           soundManager.playSample('map_2.wav', { volume: 0.5 });
           setShowRealmModal(true);
         }}
-        className="absolute top-3 right-3 w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-1.5 shadow-2xl z-20 flex flex-col items-center select-none cursor-pointer hover:scale-105 active:scale-95 transition-all group pointer-events-auto"
+        className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-24 sm:w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-1 sm:p-1.5 shadow-2xl z-20 flex flex-col items-center select-none cursor-pointer hover:scale-105 active:scale-95 transition-all group pointer-events-auto touch-manipulation"
       >
         <div className="w-full flex items-center justify-between text-[8px] text-amber-300 px-0.5 mb-0.5 font-bold">
           <div className="flex items-center space-x-1">
             <Compass className="w-2.5 h-2.5 text-amber-400" />
-            <span className="font-mono text-[7px] text-amber-200">
+            <span className="font-mono text-[7px] text-amber-200 hidden sm:inline">
               {Math.round(player.x)},{Math.round(player.y)}
             </span>
           </div>
@@ -1674,7 +1698,7 @@ export const OverworldMap: React.FC = () => {
           </span>
         </div>
 
-        <div className="relative w-full h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner pointer-events-none">
+        <div className="relative w-full h-[72px] sm:h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner pointer-events-none">
           <canvas
             ref={radarCanvasRef}
             width={MAP_GRID_COLS}
@@ -1748,7 +1772,7 @@ export const OverworldMap: React.FC = () => {
           soundManager.playClick();
           setShowCoopModal(true);
         }}
-        className="absolute top-[138px] right-3 z-20 flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm"
+        className="absolute top-[130px] sm:top-[160px] right-2.5 sm:right-3 z-20 flex items-center space-x-1 px-2 sm:px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
         title="Open Co-op Multiplayer Room"
       >
         <Users className="w-3 h-3 text-cyan-300" />

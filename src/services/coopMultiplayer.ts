@@ -120,16 +120,49 @@ function notifyCoop() {
   stateListeners.forEach(fn => fn());
 }
 
-function handleIncomingPresence(peer: RemotePeerState) {
-  if (!peer || !peer.peerId || peer.peerId === state.localPeerId) return;
-  state = {
-    ...state,
-    peers: {
-      ...state.peers,
-      [peer.peerId]: { ...peer, lastSeen: Date.now() },
-    },
-  };
-  notifyCoop();
+const VALID_JOBS = new Set<string>([
+  'WARRIOR', 'GUARDIAN', 'BERSERKER', 'ROGUE', 'ASSASSIN', 'HUNTER',
+  'MAGE', 'ARCHMAGE', 'WARLOCK', 'DEATH_KNIGHT', 'DEMON_HUNTER',
+  'PRIEST', 'PALADIN', 'DRUID', 'SHAMAN', 'MONK', 'EVOKER',
+  'VANGUARD', 'SPELLWEAVER', 'LIGHTBEARER', 'SHADOWBLADE',
+]);
+
+function handleIncomingPresence(raw: RemotePeerState) {
+  try {
+    if (!raw || typeof raw.peerId !== 'string' || !raw.peerId || raw.peerId === state.localPeerId) return;
+    const safeJob = (typeof raw.job === 'string' && VALID_JOBS.has(raw.job) ? raw.job : 'WARRIOR') as JobType;
+    const safeMaxHp = Number.isFinite(raw.maxHp) && raw.maxHp > 0 ? Math.round(raw.maxHp) : 1000;
+    const safeHp = Number.isFinite(raw.hp) && raw.hp >= 0 ? Math.min(safeMaxHp, Math.round(raw.hp)) : safeMaxHp;
+    const peer: RemotePeerState = {
+      peerId: raw.peerId.slice(0, 48),
+      name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 28) : 'Hunter',
+      hunterTag: typeof raw.hunterTag === 'string' ? raw.hunterTag.slice(0, 12) : undefined,
+      title: typeof raw.title === 'string' ? raw.title.slice(0, 32) : 'Hunter',
+      job: safeJob,
+      skin: typeof raw.skin === 'string' ? raw.skin.slice(0, 40) : undefined,
+      level: Number.isFinite(raw.level) && raw.level >= 1 ? Math.round(raw.level) : 1,
+      realmId: typeof raw.realmId === 'string' && raw.realmId ? raw.realmId : 'whispering-glade',
+      x: Number.isFinite(raw.x) ? Math.max(0, Math.min(2880, raw.x)) : 1452,
+      y: Number.isFinite(raw.y) ? Math.max(0, Math.min(2880, raw.y)) : 2628,
+      isWalking: Boolean(raw.isWalking),
+      facingLeft: Boolean(raw.facingLeft),
+      authMode: raw.authMode || 'guest',
+      activeEnemyId: typeof raw.activeEnemyId === 'string' ? raw.activeEnemyId : null,
+      hp: safeHp,
+      maxHp: safeMaxHp,
+      lastSeen: Date.now(),
+    };
+    state = {
+      ...state,
+      peers: {
+        ...state.peers,
+        [peer.peerId]: peer,
+      },
+    };
+    notifyCoop();
+  } catch {
+    // Ignore malformed peer presence packet
+  }
 }
 
 function handleIncomingLeave(peerId: string) {

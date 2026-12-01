@@ -1071,21 +1071,29 @@ function buildBigMap(
   drawRoadOrBridge(106, 107, 85, 92, 1);
 
   // ------------------------------------------------------------------
-  // 2D. 4 CONTINENTAL HIGHWAY GATES (North, South, East, West Waygate Pads)
+  // 2D. 5 CONTINENTAL HIGHWAY GATES (North, South, East, West & Nexus Pads)
   // ------------------------------------------------------------------
   const gatePads: Array<[number, number]> = [
-    [60, 10],   // North Gate (1440, 240)
-    [60, 114],  // South Gate (1440, 2736)
+    [74, 10],   // North Gate (1776, 240) - clear of Celestial Torii (1452, 156)
+    [60, 114],  // South Gate (1440, 2736) - clear of Summon Altar (1240, 2725)
     [111, 60],  // East Gate  (2664, 1440)
     [9, 60],    // West Gate  (216, 1440)
+    [69, 108],  // Nexus Trail Gate (1660, 2595)
   ];
   gatePads.forEach(([gx, gy]) => {
     fillRect(gx - 3, gy - 3, 7, 7, TILE_COURTYARD);
   });
-  drawRoadOrBridge(60, 10, 60, bossY + 12, 1);
+  drawRoadOrBridge(74, 10, 74, 16, 1);
+  drawRoadOrBridge(60, 16, 74, 16, 1);
+  drawRoadOrBridge(60, 16, 60, bossY + 12, 1);
   drawRoadOrBridge(60, 114, 60, havenY, 1);
   drawRoadOrBridge(9, 60, 50, 60, 1);
   drawRoadOrBridge(111, 60, 70, 60, 1);
+  drawRoadOrBridge(69, 108, 69, havenY, 1);
+  const gateWorldPads = gatePads.map(([gx, gy]) => ({
+    x: gx * ts + 12,
+    y: gy * ts + 12,
+  }));
 
   // ------------------------------------------------------------------
   // 2C. UNIVERSAL CONTINUOUS ANIMATED WATER BORDERS (Surrounding Every Map)
@@ -1137,7 +1145,8 @@ function buildBigMap(
               const wx = nx * ts + 12;
               const wy = ny * ts + 12;
               const tooCloseToOther = mobSpawns.some(m => Math.hypot(m.x - wx, m.y - wy) < 180);
-              if (!tooCloseToOther && Math.hypot(nx - cx, ny - bossY) > 7) {
+              const tooCloseToGate = gateWorldPads.some(gp => Math.hypot(gp.x - wx, gp.y - wy) < 220);
+              if (!tooCloseToOther && !tooCloseToGate && Math.hypot(nx - cx, ny - bossY) > 7) {
                 found = { x: wx, y: wy };
               }
             }
@@ -1178,7 +1187,7 @@ function buildBigMap(
 
   // Boss Sanctum perimeter beacons at North End
   const pillarCoords = [
-    [50, 11], [70, 11],
+    [50, 14], [67, 14],
     [50, 22], [70, 22],
   ];
   for (let pi = 0; pi < pillarCoords.length; pi++) {
@@ -1286,18 +1295,28 @@ function buildBigMap(
   const entityClearancePoints = [
     ...mobSpawns,
     ...cornerSpawns,
+    ...gateWorldPads,
     chestCoords,
     shrineCoords,
     { x: cx * ts + 12, y: bossY * ts + 12 },
+    { x: 1452, y: 156 },  // Celestial Torii Dungeon
+    { x: 1452, y: 2545 }, // Sanctuary Miko
+    { x: 1030, y: 2475 }, // Bushido Dojo
+    { x: 1874, y: 2475 }, // Muramasa Forge
+    { x: 1240, y: 2475 }, // Colosseum
+    { x: 1452, y: 2395 }, // Master Classes
+    { x: 1030, y: 2725 }, // Bounties
+    { x: 1205, y: 2725 }, // Astral Summon Altar
+    { x: 1874, y: 2725 }, // Realm Dimensional Portal
   ];
   const isClearOfEntities = (tileX: number, tileY: number, propW = 96, propH = 156) => {
     const px = tileX * ts + 12;
     const py = tileY * ts + 20;
     return !entityClearancePoints.some(
       pt =>
-        Math.abs(pt.x - px) < propW / 2 + 56 &&
-        pt.y >= py - propH - 48 &&
-        pt.y <= py + 44
+        Math.abs(pt.x - px) < propW / 2 + 84 &&
+        pt.y >= py - propH - 64 &&
+        pt.y <= py + 64
     );
   };
 

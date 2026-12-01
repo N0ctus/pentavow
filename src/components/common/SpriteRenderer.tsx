@@ -1047,9 +1047,11 @@ const AnimatedEnemySprite: React.FC<{
 // AUTHENTIC ANIME CLASS CHARACTER SPRITE COMPONENT
 // Source: FE caracters (Senran no Samurai Kingdom / Hakuoki)
 // -------------------------------------------------------------
+const preloadedSkinFolders = new Set<string>();
+
 const normalizeJobKey = (job?: JobType | string): string => {
   if (!job) return 'warrior';
-  const j = job.toLowerCase();
+  const j = String(job).toLowerCase();
   if (j === 'vanguard') return 'warrior';
   if (j === 'spellweaver') return 'mage';
   if (j === 'lightbearer') return 'priest';
@@ -1080,7 +1082,7 @@ const AnimatedCharacterSprite: React.FC<{
   className = '',
   name
 }) => {
-  const skinFolder = skin ? skin.toLowerCase() : normalizeJobKey(job);
+  const skinFolder = skin ? String(skin).toLowerCase() : normalizeJobKey(job);
 
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const isIdle = action === 'idle';
@@ -1088,8 +1090,10 @@ const AnimatedCharacterSprite: React.FC<{
   const intervalMs = isAttacking ? 110 : isWalking ? 110 : 200;
   const buildSrc = (f: number) => `/characters/${skinFolder}/${action}_${f}.png`;
 
-  // Preload walk frames smoothly so stride swaps never flicker
+  // Preload walk frames once per skin folder without triggering mid-navigation aborts
   useEffect(() => {
+    if (preloadedSkinFolders.has(skinFolder)) return;
+    preloadedSkinFolders.add(skinFolder);
     for (let i = 0; i < 4; i++) {
       const preload = new Image();
       preload.src = `/characters/${skinFolder}/run_${i}.png`;
