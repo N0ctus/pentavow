@@ -1879,8 +1879,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               {(battle.isBoss || battle.isCornerGuardian || battle.isDungeon) && (
                 <div className="w-full mb-4 px-3 py-1.5 rounded-xl bg-amber-950/60 border border-amber-400/70 text-[10px] font-black text-amber-200 tracking-wide">
                   {battle.isCornerGuardian
-                    ? '👑 Guaranteed 5★ Corner Guardian Sword Loot!'
-                    : '🏆 Guaranteed 5★ World Boss Sword Loot!'}
+                    ? '👑 Guardian Loot Odds: 5★ 6% • 4★ 15% • 3★ 20% • 2★ 14%'
+                    : battle.isDungeon
+                      ? '🏰 Dungeon Loot Odds: 5★ 12% • 4★ 22% • 3★ 26% • 2★ 15%'
+                      : '🏆 Boss Loot Odds: 5★ 8% • 4★ 18% • 3★ 24% • 2★ 15%'}
                 </div>
               )}
 

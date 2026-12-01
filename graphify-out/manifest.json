@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796027136.249146,
-    "seen": 1796028009.8866575,
-    "ast_hash": "c30282887756553c57c8951cf533c103",
+    "mtime": 1796153375.0970962,
+    "seen": 1796153581.561497,
+    "ast_hash": "5423c43958ecdd508cba67774c7fb413",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -948,9 +948,9 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796152611.3589163,
-    "seen": 1796152850.847009,
-    "ast_hash": "9c128850f82c895cfdf45a601d35a9a9",
+    "mtime": 1796153371.8289387,
+    "seen": 1796153581.561497,
+    "ast_hash": "fd31c32cb0625d426d0fc96d1d03b00b",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -19608,9 +19608,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/WorldAtlasBigMapModal.tsx": {
-    "mtime": 1796152770.0568786,
-    "seen": 1796152850.847009,
-    "ast_hash": "32502445ccd77a0932ba7f15e2868939",
+    "mtime": 1796153527.2192233,
+    "seen": 1796153581.561497,
+    "ast_hash": "64742a72cb306ba0c631c3c22f2d181b",
     "semantic_hash": ""
   },
   "src/data/realmGates.ts": {
@@ -19623,6 +19623,12 @@
     "mtime": 1796028577.8420417,
     "seen": 1796028662.9672303,
     "ast_hash": "2f80318a7724784ef980f7b2c2e8393e",
+    "semantic_hash": ""
+  },
+  "src/utils/pixelContinentRenderer.ts": {
+    "mtime": 1796153423.7581465,
+    "seen": 1796153581.561497,
+    "ast_hash": "d0681120c76384966784c45ef6e3e5b1",
     "semantic_hash": ""
   },
   "package-lock.json": {

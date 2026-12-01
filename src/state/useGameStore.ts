@@ -1882,7 +1882,29 @@ export const gameActions = {
           }
         };
 
-        // Unlock Celestial Dungeon + Grant 5★ Boss Legendary Sword Drop on Hard Bosses / Dungeons
+        // Helper: picks an unowned class-matched (or general) farm weapon for a target star rarity (1★..4★)
+        const pickWeaponByStar = (targetRarity: 1 | 2 | 3 | 4, preferClass = true): Weapon | null => {
+          const farmPoolAll = ALL_WEAPONS.filter(
+            w =>
+              !w.isMythic &&
+              !QUEST_LOCKED_WEAPON_ID_SET.has(w.id) &&
+              w.rewardSource !== 'BOSS_DROP' &&
+              w.rewardSource !== 'CORNER_DROP' &&
+              w.rarity === targetRarity
+          );
+          const unownedClassPool = farmPoolAll.filter(w => !ownedIds.has(w.id) && allowedCats.includes(w.category));
+          const unownedAnyPool = farmPoolAll.filter(w => !ownedIds.has(w.id));
+          const pool =
+            unownedClassPool.length > 0 && (preferClass || Math.random() < 0.65)
+              ? unownedClassPool
+              : unownedAnyPool.length > 0
+              ? unownedAnyPool
+              : farmPoolAll;
+          if (pool.length === 0) return null;
+          return pool[Math.floor(Math.random() * pool.length)];
+        };
+
+        // Unlock Celestial Dungeon + Star-Tiered Boss Loot Table (5★ is rare, 4★/3★/2★ scale by star rarity)
         if (tmpl.isBoss || battle.isBoss || enemy?.isBoss || battle.isDungeon) {
           if (!battle.isDungeon) {
             if (!state.player.defeatedRealmBosses) {
@@ -1891,62 +1913,82 @@ export const gameActions = {
             state.player.defeatedRealmBosses[state.currentRealmId] = true;
           }
 
-          const bossPoolUnowned = ALL_WEAPONS.filter(
-            w => w.rarity === 5 && w.rewardSource === 'BOSS_DROP' && !ownedIds.has(w.id)
-          );
-          const bossPool = bossPoolUnowned.length > 0
-            ? bossPoolUnowned
-            : ALL_WEAPONS.filter(w => w.rarity === 5 && w.rewardSource === 'BOSS_DROP');
-          if (bossPool.length > 0) {
-            const loot = bossPool[Math.floor(Math.random() * bossPool.length)];
-            awardLootWeapon(loot, '🏆 5★ BOSS LOOT', 150, 500);
+          const roll = Math.random();
+          const fiveStarRate = battle.isDungeon ? 0.12 : 0.08;
+          const fourStarRate = battle.isDungeon ? 0.22 : 0.18;
+          const threeStarRate = battle.isDungeon ? 0.26 : 0.24;
+          const twoStarRate = 0.15;
+
+          if (roll < fiveStarRate) {
+            const bossPoolUnowned = ALL_WEAPONS.filter(
+              w => w.rarity === 5 && w.rewardSource === 'BOSS_DROP' && !ownedIds.has(w.id)
+            );
+            const bossPool = bossPoolUnowned.length > 0
+              ? bossPoolUnowned
+              : ALL_WEAPONS.filter(w => w.rarity === 5 && w.rewardSource === 'BOSS_DROP');
+            if (bossPool.length > 0) {
+              const loot = bossPool[Math.floor(Math.random() * bossPool.length)];
+              awardLootWeapon(loot, '🏆 5★ RARE BOSS LOOT', 150, 500);
+            }
+          } else if (roll < fiveStarRate + fourStarRate) {
+            const loot = pickWeaponByStar(4, false);
+            if (loot) awardLootWeapon(loot, '⚔️ 4★ BOSS LOOT', 100, 380);
+          } else if (roll < fiveStarRate + fourStarRate + threeStarRate) {
+            const loot = pickWeaponByStar(3, false);
+            if (loot) awardLootWeapon(loot, '🗡️ 3★ BOSS LOOT', 65, 260);
+          } else if (roll < fiveStarRate + fourStarRate + threeStarRate + twoStarRate) {
+            const loot = pickWeaponByStar(2, false);
+            if (loot) awardLootWeapon(loot, '🗡️ 2★ BOSS LOOT', 40, 180);
           } else {
-            gameActions.addNotification(`⚔️ ${tmpl.name} Slayed! Celestial Dungeon Unlocked!`, 2000);
+            gameActions.addNotification(
+              battle.isDungeon
+                ? `🏰 Dungeon Cleared! (${tmpl.name} dropped no weapon this run)`
+                : `⚔️ ${tmpl.name} Slayed! (No weapon dropped — hunt again for 5★ loot)`,
+              2200
+            );
           }
         } else if (battle.isCornerGuardian || enemy?.isCornerGuardian) {
-          // Corner Guardians at the 4 corners of the map award exclusive 5★ Corner Swords!
+          // Corner Guardians: rare 6% 5★ Corner Sword, 15% 4★, 20% 3★, 14% 2★
           this.addRewards(600, 450, 60);
-          const cornerPoolUnowned = ALL_WEAPONS.filter(
-            w => w.rarity === 5 && w.rewardSource === 'CORNER_DROP' && !ownedIds.has(w.id)
-          );
-          const cornerPool = cornerPoolUnowned.length > 0
-            ? cornerPoolUnowned
-            : ALL_WEAPONS.filter(w => w.rarity === 5 && w.rewardSource === 'CORNER_DROP');
-          if (cornerPool.length > 0) {
-            const loot = cornerPool[Math.floor(Math.random() * cornerPool.length)];
-            awardLootWeapon(loot, '👑 5★ CORNER LOOT', 120, 400);
+          const roll = Math.random();
+          if (roll < 0.06) {
+            const cornerPoolUnowned = ALL_WEAPONS.filter(
+              w => w.rarity === 5 && w.rewardSource === 'CORNER_DROP' && !ownedIds.has(w.id)
+            );
+            const cornerPool = cornerPoolUnowned.length > 0
+              ? cornerPoolUnowned
+              : ALL_WEAPONS.filter(w => w.rarity === 5 && w.rewardSource === 'CORNER_DROP');
+            if (cornerPool.length > 0) {
+              const loot = cornerPool[Math.floor(Math.random() * cornerPool.length)];
+              awardLootWeapon(loot, '👑 5★ CORNER LOOT', 120, 400);
+            }
+          } else if (roll < 0.21) {
+            const loot = pickWeaponByStar(4, false);
+            if (loot) awardLootWeapon(loot, '👑 4★ GUARDIAN LOOT', 90, 320);
+          } else if (roll < 0.41) {
+            const loot = pickWeaponByStar(3, false);
+            if (loot) awardLootWeapon(loot, '👑 3★ GUARDIAN LOOT', 60, 220);
+          } else if (roll < 0.55) {
+            const loot = pickWeaponByStar(2, false);
+            if (loot) awardLootWeapon(loot, '👑 2★ GUARDIAN LOOT', 35, 140);
+          } else {
+            gameActions.addNotification(`👑 Corner Guardian ${tmpl.name} defeated! (No weapon drop)`, 2000);
           }
         } else {
-          // Regular & Elite Field Monsters drop 1★-4★ farmable weapons!
+          // Regular & Elite Field Monsters drop 1★-4★ weapons scaled down by star tier
           const isElite = Boolean(enemy?.name.startsWith('Elite '));
           const needsFirstGear = state.player.inventory.length < 2;
-          const dropChance = needsFirstGear ? 1.0 : isElite ? 0.7 : 0.45;
+          const dropChance = needsFirstGear ? 1.0 : isElite ? 0.4 : 0.22;
           if (Math.random() < dropChance) {
             const roll = Math.random();
             const targetRarity: 1 | 2 | 3 | 4 = needsFirstGear
               ? roll < 0.65 ? 1 : 2
               : isElite
-              ? roll < 0.35 ? 2 : roll < 0.8 ? 3 : 4
-              : roll < 0.5 ? 1 : roll < 0.85 ? 2 : 3;
+              ? roll < 0.45 ? 2 : roll < 0.87 ? 3 : 4
+              : roll < 0.58 ? 1 : roll < 0.90 ? 2 : 3;
 
-            const farmPoolAll = ALL_WEAPONS.filter(
-              w =>
-                !w.isMythic &&
-                !QUEST_LOCKED_WEAPON_ID_SET.has(w.id) &&
-                w.rewardSource !== 'BOSS_DROP' &&
-                w.rewardSource !== 'CORNER_DROP' &&
-                w.rarity === targetRarity
-            );
-            const unownedClassPool = farmPoolAll.filter(w => !ownedIds.has(w.id) && allowedCats.includes(w.category));
-            const unownedAnyPool = farmPoolAll.filter(w => !ownedIds.has(w.id));
-            const pool =
-              unownedClassPool.length > 0 && (needsFirstGear || Math.random() < 0.65)
-                ? unownedClassPool
-                : unownedAnyPool.length > 0
-                ? unownedAnyPool
-                : farmPoolAll;
-            if (pool.length > 0) {
-              const loot = pool[Math.floor(Math.random() * pool.length)];
+            const loot = pickWeaponByStar(targetRarity, needsFirstGear);
+            if (loot) {
               awardLootWeapon(loot, isElite ? '⚔️ ELITE DROP' : '🗡️ WEAPON DROP', loot.rarity * 25, loot.rarity * 120);
             }
           }

@@ -1,7 +1,8 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { getRealmById } from '../../data/realms';
 import { ALL_BATTLEGROUNDS, BattlegroundDefinition } from '../../data/battlegrounds';
+import { drawPixelContinentMap, PIXEL_MAP_W, PIXEL_MAP_H } from '../../utils/pixelContinentRenderer';
 import {
   CONTINENT_PROVINCES,
   CONTINENT_MAP_NODES,
@@ -90,6 +91,14 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     origX: 0,
     origY: 0,
   });
+
+  const pixelCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    if (activeTab !== 'CONTINENT') return;
+    if (pixelCanvasRef.current) {
+      drawPixelContinentMap(pixelCanvasRef.current);
+    }
+  }, [activeTab]);
 
   const nodeMap = useMemo(() => {
     return new Map<string, ContinentNode>(CONTINENT_MAP_NODES.map(n => [n.id, n]));
@@ -389,9 +398,9 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 ))}
               </div>
 
-              {/* Interactive Pan/Zoom SVG Canvas */}
+              {/* Interactive Pan/Zoom 16-bit Pixel Art Continent Canvas + SVG Overlay */}
               <div
-                className="relative flex-1 overflow-hidden bg-[#040e1a] min-h-[380px] sm:min-h-[480px] cursor-grab active:cursor-grabbing"
+                className="relative flex-1 overflow-hidden bg-[#061325] min-h-[380px] sm:min-h-[480px] flex items-center justify-center cursor-grab active:cursor-grabbing"
                 onWheel={(e) => {
                   e.preventDefault();
                   const delta = e.deltaY < 0 ? 0.18 : -0.18;
@@ -423,117 +432,39 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   dragRef.current.active = false;
                 }}
               >
-                <svg
-                  viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-                  className="w-full h-full select-none"
-                  preserveAspectRatio="xMidYMid meet"
+                {/* Synchronized Pan & Zoom World Layer (250x180 Pixel Art Canvas + 1000x720 Interactive Vector Overlay) */}
+                <div
+                  className="relative w-full h-full max-w-full max-h-full aspect-[250/180]"
+                  style={{
+                    transform: `scale(${zoom}) translate(${pan.x}px, ${pan.y}px)`,
+                    transformOrigin: 'center center',
+                  }}
                 >
-                  <defs>
-                    <radialGradient id="oceanGrad" cx="50%" cy="52%" r="72%">
-                      <stop offset="0%" stopColor="#0e2c4d" />
-                      <stop offset="58%" stopColor="#07182b" />
-                      <stop offset="100%" stopColor="#030a14" />
-                    </radialGradient>
-                    <radialGradient id="biomeHEARTLAND" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#166534" stopOpacity="0.88" />
-                      <stop offset="100%" stopColor="#052e16" stopOpacity="0.65" />
-                    </radialGradient>
-                    <radialGradient id="biomeWILDWOOD" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#14532d" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#064e3b" stopOpacity="0.62" />
-                    </radialGradient>
-                    <radialGradient id="biomeHIGHLANDS" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0.65" />
-                    </radialGradient>
-                    <radialGradient id="biomeCALDERA" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#7c2d12" stopOpacity="0.88" />
-                      <stop offset="100%" stopColor="#431407" stopOpacity="0.68" />
-                    </radialGradient>
-                    <radialGradient id="biomeABYSS" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#0c4a6e" stopOpacity="0.88" />
-                      <stop offset="100%" stopColor="#082f49" stopOpacity="0.65" />
-                    </radialGradient>
-                    <radialGradient id="biomeMIRAGE" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#78350f" stopOpacity="0.88" />
-                      <stop offset="100%" stopColor="#451a03" stopOpacity="0.68" />
-                    </radialGradient>
-                    <radialGradient id="biomeSACRED" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#713f12" stopOpacity="0.82" />
-                      <stop offset="100%" stopColor="#1e293b" stopOpacity="0.65" />
-                    </radialGradient>
-                    <radialGradient id="biomeFARPLANE" cx="50%" cy="50%" r="60%">
-                      <stop offset="0%" stopColor="#581c87" stopOpacity="0.92" />
-                      <stop offset="100%" stopColor="#2e1065" stopOpacity="0.72" />
-                    </radialGradient>
-                    <filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%">
-                      <feGaussianBlur stdDeviation="4" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                    <filter id="routeGlow" x="-40%" y="-40%" width="180%" height="180%">
-                      <feGaussianBlur stdDeviation="3" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                  </defs>
+                  <canvas
+                    ref={pixelCanvasRef}
+                    width={PIXEL_MAP_W}
+                    height={PIXEL_MAP_H}
+                    className="w-full h-full block pointer-events-none select-none"
+                    style={{ imageRendering: 'pixelated' }}
+                  />
 
-                  {/* Deep Ocean Backdrop */}
-                  <rect width={SVG_W} height={SVG_H} fill="url(#oceanGrad)" />
-
-                  {/* Latitude & Longitude Chart Lines */}
-                  {[120, 240, 360, 480, 600].map(y => (
-                    <line key={`lat-${y}`} x1="0" y1={y} x2={SVG_W} y2={y} stroke="#38bdf8" strokeOpacity="0.06" strokeWidth="1" />
-                  ))}
-                  {[125, 250, 375, 500, 625, 750, 875].map(x => (
-                    <line key={`lon-${x}`} x1={x} y1="0" x2={x} y2={SVG_H} stroke="#38bdf8" strokeOpacity="0.06" strokeWidth="1" />
-                  ))}
-
-                  {/* Ocean wave ripples & sea chart accents */}
-                  <g className="pointer-events-none" opacity="0.22">
-                    {[
-                      [70, 120], [925, 110], [48, 330], [955, 390],
-                      [80, 620], [910, 640], [280, 58], [720, 58],
-                      [300, 675], [685, 675],
-                    ].map(([wx, wy], i) => (
-                      <path
-                        key={`ow-${i}`}
-                        d={`M ${wx - 14} ${wy} Q ${wx - 7} ${wy - 4} ${wx} ${wy} T ${wx + 14} ${wy}`}
-                        fill="none"
-                        stroke="#38bdf8"
-                        strokeWidth="1.2"
-                      />
-                    ))}
-                  </g>
-
-                  {/* Pan & Zoom Transformed World Group */}
-                  <g
-                    transform={`translate(${SVG_W / 2}, ${SVG_H / 2}) scale(${zoom}) translate(${-SVG_W / 2 + pan.x}, ${-SVG_H / 2 + pan.y})`}
+                  <svg
+                    viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+                    className="absolute inset-0 w-full h-full select-none"
+                    preserveAspectRatio="none"
                   >
-                    {/* Unified Continental Shelf Underlay connecting all provinces */}
-                    <g className="pointer-events-none">
-                      <path
-                        d="M 180 140 C 310 60, 690 55, 845 140 C 950 220, 965 530, 880 635 C 760 700, 340 705, 195 625 C 75 550, 70 250, 180 140 Z"
-                        fill="#0b1f33"
-                        fillOpacity="0.55"
-                        stroke="#38bdf8"
-                        strokeOpacity="0.18"
-                        strokeWidth="2"
-                        strokeDasharray="6 6"
-                      />
-                      <path
-                        d="M 200 156 C 325 82, 675 78, 825 158 C 920 230, 935 510, 860 612 C 748 672, 355 676, 218 602 C 102 534, 96 258, 200 156 Z"
-                        fill="none"
-                        stroke="#7dd3fc"
-                        strokeOpacity="0.1"
-                        strokeWidth="1.2"
-                      />
+                    <defs>
+                      <filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
 
-                      {/* 8 Geographic Province Landmasses + Handcrafted Biome Terrain Details */}
+                    {/* Province Borders & Labels */}
+                    <g className="pointer-events-none">
                       {CONTINENT_PROVINCES.map(prov => {
                         const cx = (prov.cx / 100) * SVG_W;
                         const cy = (prov.cy / 100) * SVG_H;
@@ -546,114 +477,39 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                             : cy + ry - 8;
                         return (
                           <g key={prov.id}>
-                            <ellipse
-                              cx={cx}
-                              cy={cy}
-                              rx={rx}
-                              ry={ry}
-                              fill={`url(#biome${prov.id})`}
+                            {isProvActive && (
+                              <ellipse
+                                cx={cx}
+                                cy={cy}
+                                rx={rx}
+                                ry={ry}
+                                fill="none"
+                                stroke={prov.color}
+                                strokeWidth={2.5}
+                                strokeDasharray="6 4"
+                                strokeOpacity={0.9}
+                              />
+                            )}
+                            <rect
+                              x={cx - (prov.name.length * 6.5 + 14) / 2}
+                              y={labelY - 10}
+                              width={prov.name.length * 6.5 + 14}
+                              height={13}
+                              fill="#020617"
+                              fillOpacity={0.78}
                               stroke={prov.color}
-                              strokeWidth={isProvActive ? 2.4 : 1.2}
-                              strokeOpacity={isProvActive ? 0.85 : 0.38}
-                              strokeDasharray={prov.id === 'FARPLANE' ? '4 3' : undefined}
+                              strokeWidth={1}
+                              strokeOpacity={0.55}
                             />
-
-                            {/* Biome Terrain Features */}
-                            {prov.id === 'HEARTLAND' && (
-                              <g opacity="0.34">
-                                <path d={`M ${cx - 110} ${cy + 25} Q ${cx - 25} ${cy - 35} ${cx + 95} ${cy + 15}`} fill="none" stroke="#38bdf8" strokeWidth="3" strokeOpacity="0.55" />
-                                {[[-85, -35], [-40, 35], [45, -40], [90, 28], [18, 45]].map(([dx, dy], ti) => (
-                                  <g key={`ht-${ti}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
-                                    <circle cx="0" cy="0" r="6.5" fill="#22c55e" />
-                                    <circle cx="4" cy="2" r="5" fill="#16a34a" />
-                                  </g>
-                                ))}
-                              </g>
-                            )}
-
-                            {prov.id === 'WILDWOOD' && (
-                              <g opacity="0.36">
-                                {[[-65, -28], [-20, -45], [35, -32], [-45, 22], [15, 26], [58, 12]].map(([dx, dy], ti) => (
-                                  <g key={`wt-${ti}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
-                                    <polygon points="0,-10 -7,4 7,4" fill="#22c55e" />
-                                    <polygon points="0,-5 -8,8 8,8" fill="#15803d" />
-                                  </g>
-                                ))}
-                              </g>
-                            )}
-
-                            {prov.id === 'HIGHLANDS' && (
-                              <g opacity="0.34">
-                                {[[-88, 12], [-45, -18], [0, -26], [48, -16], [86, 10]].map(([dx, dy], mi) => (
-                                  <g key={`mt-${mi}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
-                                    <polygon points="0,-16 -14,10 14,10" fill="#a855f7" />
-                                    <polygon points="0,-16 -5,-6 5,-6" fill="#e9d5ff" fillOpacity="0.7" />
-                                  </g>
-                                ))}
-                              </g>
-                            )}
-
-                            {prov.id === 'CALDERA' && (
-                              <g opacity="0.35">
-                                {[[-55, -70], [40, -90], [-40, 45], [52, 55], [10, -15]].map(([dx, dy], vi) => (
-                                  <g key={`vc-${vi}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
-                                    <polygon points="0,-14 -13,10 13,10" fill="#ef4444" />
-                                    <ellipse cx="0" cy="-12" rx="4" ry="1.8" fill="#fbbf24" />
-                                  </g>
-                                ))}
-                                <path d={`M ${cx - 50} ${cy - 20} Q ${cx} ${cy + 25} ${cx + 45} ${cy + 100}`} fill="none" stroke="#f97316" strokeWidth="2.5" strokeDasharray="4 3" />
-                              </g>
-                            )}
-
-                            {prov.id === 'ABYSS' && (
-                              <g opacity="0.32">
-                                {[[-82, -14], [-30, 24], [35, -18], [78, 22], [0, 36]].map(([dx, dy], ri) => (
-                                  <ellipse key={`rp-${ri}`} cx={cx + dx} cy={cy + dy} rx="18" ry="6" fill="none" stroke="#38bdf8" strokeWidth="1.4" />
-                                ))}
-                              </g>
-                            )}
-
-                            {prov.id === 'MIRAGE' && (
-                              <g opacity="0.34">
-                                {[[-46, -55], [24, -40], [-36, 48], [32, 65]].map(([dx, dy], di) => (
-                                  <path key={`dn-${di}`} d={`M ${cx + dx - 22} ${cy + dy} Q ${cx + dx} ${cy + dy - 12} ${cx + dx + 22} ${cy + dy}`} fill="none" stroke="#fbbf24" strokeWidth="2" />
-                                ))}
-                                <polygon points={`${cx - 32},${cy - 8} ${cx - 46},${cy + 12} ${cx - 18},${cy + 12}`} fill="#f59e0b" />
-                                <polygon points={`${cx + 38},${cy + 12} ${cx + 25},${cy + 28} ${cx + 51},${cy + 28}`} fill="#d97706" />
-                              </g>
-                            )}
-
-                            {prov.id === 'SACRED' && (
-                              <g opacity="0.34">
-                                {[[-52, -22], [45, -18], [0, 32]].map(([dx, dy], si) => (
-                                  <g key={`sc-${si}`} transform={`translate(${cx + dx}, ${cy + dy})`}>
-                                    <line x1="-10" y1="-6" x2="10" y2="-6" stroke="#facc15" strokeWidth="2.2" />
-                                    <line x1="-7" y1="-2" x2="7" y2="-2" stroke="#facc15" strokeWidth="1.5" />
-                                    <line x1="-5" y1="-6" x2="-5" y2="8" stroke="#facc15" strokeWidth="1.8" />
-                                    <line x1="5" y1="-6" x2="5" y2="8" stroke="#facc15" strokeWidth="1.8" />
-                                  </g>
-                                ))}
-                              </g>
-                            )}
-
-                            {prov.id === 'FARPLANE' && (
-                              <g opacity="0.55">
-                                {[[-52, -16], [-18, -28], [26, -24], [58, -10], [-42, 16], [42, 18]].map(([dx, dy], fi) => (
-                                  <circle key={`fp-${fi}`} cx={cx + dx} cy={cy + dy} r={fi % 2 === 0 ? 2 : 1.3} fill="#f0abfc" />
-                                ))}
-                              </g>
-                            )}
-
                             <text
                               x={cx}
                               y={labelY}
                               textAnchor="middle"
                               fill={prov.color}
-                              fillOpacity="0.78"
-                              fontSize="9.5"
+                              fontSize="9"
                               fontFamily="monospace"
                               fontWeight="bold"
-                              letterSpacing="1.5"
+                              letterSpacing="1.4"
                             >
                               {prov.name.toUpperCase()}
                             </text>
@@ -661,7 +517,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         );
                       })}
 
-                      {/* Connected Border Gate Highways (All 78 Realms) */}
+                      {/* Connected Border Gate Highways (Criss-Cross Pixel Paths & Active Glow) */}
                       {CONTINENT_HIGHWAYS.map((route, idx) => {
                         const n1 = nodeMap.get(route.from);
                         const n2 = nodeMap.get(route.to);
@@ -676,42 +532,32 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                         return (
                           <g key={`hw-${idx}`}>
-                            {(isSelectedEdge || isHoveredEdge) && (
-                              <path
-                                d={d}
-                                fill="none"
-                                stroke={route.color}
-                                strokeWidth={5}
-                                strokeOpacity={0.28}
-                                filter="url(#routeGlow)"
-                              />
-                            )}
                             <path
                               d={d}
                               fill="none"
                               stroke={route.color}
                               strokeWidth={
                                 isSelectedEdge || isHoveredEdge
-                                  ? 2.4
+                                  ? 2.8
                                   : route.kind === 'CORE'
-                                    ? 1.5
-                                    : 0.95
+                                    ? 1.6
+                                    : 0.9
                               }
                               strokeOpacity={
                                 isSelectedEdge || isHoveredEdge
                                   ? 0.95
                                   : route.kind === 'CORE'
-                                    ? 0.45
+                                    ? 0.5
                                     : 0.28
                               }
-                              strokeDasharray={isSelectedEdge || route.kind === 'CORE' ? '7 4' : '3 4'}
+                              strokeDasharray={isSelectedEdge || route.kind === 'CORE' ? '6 4' : '3 5'}
                             >
                               {(isSelectedEdge || isHoveredEdge) && (
                                 <animate
                                   attributeName="stroke-dashoffset"
-                                  from="22"
+                                  from="20"
                                   to="0"
-                                  dur="1.1s"
+                                  dur="1s"
                                   repeatCount="indefinite"
                                 />
                               )}
@@ -721,7 +567,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       })}
                     </g>
 
-                    {/* Pass 1: Interactive Realm Nodes (Circles + generous hit target) */}
+                    {/* Pass 1: 16-bit Pixel-Framed Realm Node Medallions */}
                     {CONTINENT_MAP_NODES.map(node => {
                       const cx = (node.xPct / 100) * SVG_W;
                       const cy = (node.yPct / 100) * SVG_H;
@@ -733,14 +579,14 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       const isUnlocked = isRealmUnlocked(node.id, playerLevel);
 
                       const r = node.isCoreRealm
-                        ? (isSelected ? 17 : 14)
-                        : (isSelected ? 11 : isNeighbor ? 8.5 : 6.8);
+                        ? (isSelected ? 16 : 13)
+                        : (isSelected ? 11 : isNeighbor ? 8.5 : 6.5);
 
                       return (
                         <g
                           key={node.id}
                           data-realm-node="true"
-                          style={{ cursor: 'pointer', opacity: isMatch ? (isUnlocked ? 1 : 0.48) : 0.18 }}
+                          style={{ cursor: 'pointer', opacity: isMatch ? (isUnlocked ? 1 : 0.56) : 0.2 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             soundManager.playClick();
@@ -753,76 +599,88 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                           onMouseEnter={() => setHoveredRealmId(node.id)}
                           onMouseLeave={() => setHoveredRealmId(prev => (prev === node.id ? null : prev))}
                         >
-                          {/* Transparent hit target so every node is effortlessly clickable */}
-                          <circle cx={cx} cy={cy} r={Math.max(14, r + 5)} fill="transparent" />
+                          {/* Generous click hitbox */}
+                          <rect x={cx - Math.max(14, r + 5)} y={cy - Math.max(14, r + 5)} width={Math.max(28, (r + 5) * 2)} height={Math.max(28, (r + 5) * 2)} fill="transparent" />
 
-                          {/* Current Player Location Pulse */}
+                          {/* Current Player Location Pixel Beacon Frame */}
                           {isCurrent && (
-                            <circle cx={cx} cy={cy} r={r + 8} fill="none" stroke="#fbbf24" strokeWidth="2" className="pointer-events-none">
-                              <animate attributeName="r" values={`${r + 4};${r + 14};${r + 4}`} dur="2s" repeatCount="indefinite" />
-                              <animate attributeName="stroke-opacity" values="0.9;0.1;0.9" dur="2s" repeatCount="indefinite" />
-                            </circle>
+                            <rect
+                              x={cx - (r + 7)}
+                              y={cy - (r + 7)}
+                              width={(r + 7) * 2}
+                              height={(r + 7) * 2}
+                              fill="none"
+                              stroke="#fbbf24"
+                              strokeWidth="2.5"
+                              className="pointer-events-none"
+                            >
+                              <animate attributeName="stroke-opacity" values="0.95;0.2;0.95" dur="1.4s" repeatCount="indefinite" />
+                            </rect>
                           )}
 
-                          {/* Selected or Neighbor Highlight Ring */}
+                          {/* Selected or Neighbor Pixel Selection Bracket */}
                           {(isSelected || isNeighbor) && (
-                            <circle
-                              cx={cx}
-                              cy={cy}
-                              r={r + 4}
+                            <rect
+                              x={cx - (r + 4)}
+                              y={cy - (r + 4)}
+                              width={(r + 4) * 2}
+                              height={(r + 4) * 2}
                               fill="none"
                               stroke={isSelected ? '#fbbf24' : isUnlocked ? node.color : '#f43f5e'}
-                              strokeWidth={isSelected ? 2.2 : 1.2}
-                              strokeOpacity={isSelected ? 0.95 : 0.7}
+                              strokeWidth={isSelected ? 2.4 : 1.4}
+                              strokeOpacity={0.92}
                               filter="url(#nodeGlow)"
                               className="pointer-events-none"
                             />
                           )}
 
-                          {/* Node Jewel / Citadel Circle */}
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r={r}
+                          {/* 16-bit Pixel Tile Node Frame */}
+                          <rect
+                            x={cx - r}
+                            y={cy - r}
+                            width={r * 2}
+                            height={r * 2}
                             fill={isSelected ? '#1e293b' : '#09111f'}
                             stroke={isSelected ? '#fbbf24' : isUnlocked ? node.color : '#64748b'}
-                            strokeWidth={node.isCoreRealm ? 2.4 : 1.6}
-                            strokeDasharray={isUnlocked ? undefined : '3 2'}
-                            filter={node.isCoreRealm || isSelected ? 'url(#nodeGlow)' : undefined}
+                            strokeWidth={node.isCoreRealm ? 2.6 : 1.8}
+                            strokeDasharray={isUnlocked ? undefined : '4 2'}
                           />
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r={Math.max(2.5, r - 4)}
+                          <rect
+                            x={cx - Math.max(2.5, r - 4)}
+                            y={cy - Math.max(2.5, r - 4)}
+                            width={Math.max(5, (r - 4) * 2)}
+                            height={Math.max(5, (r - 4) * 2)}
                             fill={isUnlocked ? node.color : '#475569'}
-                            fillOpacity={isUnlocked ? (node.isCoreRealm ? 0.65 : 0.55) : 0.45}
+                            fillOpacity={isUnlocked ? 0.78 : 0.45}
                           />
 
                           {/* Boss Defeated Green Pip or Locked Rose Pip */}
                           {isDefeated ? (
-                            <circle
-                              cx={cx + r * 0.72}
-                              cy={cy - r * 0.72}
-                              r={3.2}
+                            <rect
+                              x={cx + r - 3}
+                              y={cy - r - 3}
+                              width={6}
+                              height={6}
                               fill="#22c55e"
                               stroke="#052e16"
-                              strokeWidth="1"
+                              strokeWidth="1.2"
                             />
                           ) : !isUnlocked ? (
-                            <circle
-                              cx={cx + r * 0.72}
-                              cy={cy - r * 0.72}
-                              r={2.8}
+                            <rect
+                              x={cx + r - 2.5}
+                              y={cy - r - 2.5}
+                              width={5.5}
+                              height={5.5}
                               fill="#f43f5e"
                               stroke="#4c0519"
-                              strokeWidth="1"
+                              strokeWidth="1.2"
                             />
                           ) : null}
                         </g>
                       );
                     })}
 
-                    {/* Pass 2: Floating Realm Labels rendered cleanly above all nodes */}
+                    {/* Pass 2: Floating Pixel Nameplates */}
                     <g className="pointer-events-none">
                       {CONTINENT_MAP_NODES.map(node => {
                         const cx = (node.xPct / 100) * SVG_W;
@@ -835,8 +693,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         const isUnlocked = isRealmUnlocked(node.id, playerLevel);
                         const reqLv = getRealmRequiredLevel(node.id);
                         const r = node.isCoreRealm
-                          ? (isSelected ? 17 : 14)
-                          : (isSelected ? 11 : isNeighbor ? 8.5 : 6.8);
+                          ? (isSelected ? 16 : 13)
+                          : (isSelected ? 11 : isNeighbor ? 8.5 : 6.5);
 
                         const showLabel =
                           node.isCoreRealm ||
@@ -851,7 +709,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                         const shortName = node.name.length > 18 ? `${node.name.slice(0, 17)}…` : node.name;
                         const labelText = `${isCurrent ? '★ ' : !isUnlocked ? '🔒 ' : ''}${shortName} ·${reqLv}`;
-                        const boxW = Math.min(146, labelText.length * 5.2 + 16);
+                        const boxW = Math.min(148, labelText.length * 5.2 + 16);
 
                         return (
                           <g
@@ -864,12 +722,10 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                               y={-13}
                               width={boxW}
                               height={14}
-                              rx={4}
                               fill={isSelected ? '#fbbf24' : !isUnlocked ? '#1f0b14' : '#020617'}
-                              fillOpacity={isSelected ? 0.96 : 0.88}
+                              fillOpacity={isSelected ? 0.96 : 0.92}
                               stroke={isSelected ? '#fef08a' : !isUnlocked ? '#f43f5e' : node.color}
-                              strokeWidth={0.9}
-                              strokeOpacity={0.8}
+                              strokeWidth={1.1}
                             />
                             <text
                               x={0}
@@ -886,40 +742,29 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                         );
                       })}
                     </g>
-                  </g>
+                  </svg>
+                </div>
 
-                  {/* HUD Overlay: Compass Rose */}
-                  <g transform="translate(36, 40)" className="pointer-events-none">
-                    <circle cx="0" cy="0" r="16" fill="#09111f" fillOpacity="0.88" stroke="#fbbf24" strokeOpacity="0.55" />
-                    <text x="0" y="-19" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="bold">N</text>
-                    <text x="0" y="26" textAnchor="middle" fill="#94a3b8" fontSize="8">S</text>
-                    <text x="22" y="3" textAnchor="middle" fill="#94a3b8" fontSize="8">E</text>
-                    <text x="-22" y="3" textAnchor="middle" fill="#94a3b8" fontSize="8">W</text>
-                    <polygon points="0,-12 3,0 0,3 -3,0" fill="#fbbf24" opacity="0.85" />
-                    <polygon points="0,12 3,0 0,-3 -3,0" fill="#64748b" opacity="0.7" />
-                  </g>
+                {/* Fixed Pixel HUD Overlays (Compass Rose, Title, Scale Bar) */}
+                <div className="absolute top-2.5 left-3 z-20 pointer-events-none flex items-center space-x-2 bg-slate-950/85 border-2 border-amber-500/60 px-2.5 py-1 shadow-lg">
+                  <Compass className="w-4 h-4 text-amber-400" />
+                  <div className="font-mono leading-none">
+                    <div className="text-[10px] font-black text-amber-300 tracking-widest uppercase">
+                      CONTINENT OF PENTAVOW (16-BIT)
+                    </div>
+                    <div className="text-[8.5px] text-slate-400 mt-0.5">
+                      {CONTINENT_MAP_NODES.length} Realms • {CONTINENT_HIGHWAYS.length} Gate Trails • Drag / Scroll
+                    </div>
+                  </div>
+                </div>
 
-                  {/* Map Title Banner */}
-                  <g className="pointer-events-none">
-                    <text x={SVG_W / 2} y="24" textAnchor="middle" fill="#fbbf24" fontSize="13" fontFamily="monospace" fontWeight="bold" letterSpacing="4">
-                      CONTINENT OF PENTAVOW
-                    </text>
-                    <text x={SVG_W / 2} y="38" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-                      {CONTINENT_MAP_NODES.length} Connected Realms • {CONTINENT_HIGHWAYS.length} Gate Highways • Drag to Pan / Scroll to Zoom
-                    </text>
-                  </g>
-
-                  {/* Scale Bar */}
-                  <g transform={`translate(${SVG_W - 125}, 24)`} className="pointer-events-none">
-                    <line x1="0" y1="10" x2="96" y2="10" stroke="#94a3b8" strokeWidth="1.2" strokeOpacity="0.65" />
-                    <line x1="0" y1="5" x2="0" y2="15" stroke="#94a3b8" strokeWidth="1.2" strokeOpacity="0.65" />
-                    <line x1="48" y1="7" x2="48" y2="13" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.5" />
-                    <line x1="96" y1="5" x2="96" y2="15" stroke="#94a3b8" strokeWidth="1.2" strokeOpacity="0.65" />
-                    <text x="48" y="4" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
-                      1440 km
-                    </text>
-                  </g>
-                </svg>
+                <div className="absolute top-2.5 right-3 z-20 pointer-events-none bg-slate-950/85 border border-slate-700 px-2 py-1 font-mono text-[8.5px] text-slate-300 flex flex-col items-center">
+                  <span>1440 km</span>
+                  <div className="w-16 h-1.5 border-x border-b border-amber-400/70 mt-0.5 flex">
+                    <div className="w-1/2 bg-amber-400/70" />
+                    <div className="w-1/2 bg-slate-700" />
+                  </div>
+                </div>
 
                 {/* Zoom & Reset Controls */}
                 <div className="absolute bottom-3 right-3 z-20 flex items-center space-x-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1 shadow-xl">
