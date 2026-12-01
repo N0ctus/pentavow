@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { useGameStore, gameActions } from '../../state/useGameStore';
+import { useGameStore, gameActions, calculatePlayerStats } from '../../state/useGameStore';
 import { soundManager } from '../../utils/audioManager';
-import { JOB_DEFINITIONS, EXP_TABLE } from '../../data/jobs';
+import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../../data/jobs';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { ClassIcon } from '../common/ClassIcon';
 import { User, Edit2, Check, X, Shield, Swords, Sparkles, Heart, Award } from 'lucide-react';
@@ -16,8 +16,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
   const currentJob = player.currentJob;
   const jobDef = JOB_DEFINITIONS[currentJob];
   const jobProgress = player.jobs[currentJob] || { level: 1, exp: 0 };
-  const maxExpForLevel = EXP_TABLE[jobProgress.level] || 100;
-  const expPercent = Math.min(100, Math.floor((jobProgress.exp / maxExpForLevel) * 100));
+  const isMaxLevel = jobProgress.level >= MAX_JOB_LEVEL;
+  const maxExpForLevel = isMaxLevel ? 1 : (EXP_TABLE[jobProgress.level] || 100);
+  const expPercent = isMaxLevel ? 100 : Math.min(100, Math.floor((jobProgress.exp / maxExpForLevel) * 100));
+  const computedStats = calculatePlayerStats(player);
 
   const [isEditingName, setIsEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(player.name);
@@ -183,16 +185,16 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
               <Heart className="w-3 h-3 text-rose-400" />
               <div className="flex flex-col">
                 <span className="text-slate-400 text-[8px]">Max Health</span>
-                <span className="font-bold text-slate-200">{store.maxHp.toLocaleString()} HP</span>
+                <span className="font-bold text-slate-200">{computedStats.maxHp.toLocaleString()} HP</span>
               </div>
             </div>
 
             <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
               <Swords className="w-3 h-3 text-amber-400" />
               <div className="flex flex-col">
-                <span className="text-slate-400 text-[8px]">Base Attack</span>
+                <span className="text-slate-400 text-[8px]">Total Attack</span>
                 <span className="font-bold text-slate-200">
-                  {jobDef.baseAtk + (jobProgress.level - 1) * 8} ATK
+                  {computedStats.atk.toLocaleString()} ATK
                 </span>
               </div>
             </div>
@@ -202,7 +204,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
               <div className="flex flex-col">
                 <span className="text-slate-400 text-[8px]">Magic Attack</span>
                 <span className="font-bold text-slate-200">
-                  {jobDef.baseMatk + (jobProgress.level - 1) * 8} MATK
+                  {computedStats.matk.toLocaleString()} MATK
                 </span>
               </div>
             </div>
@@ -210,9 +212,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
               <Shield className="w-3 h-3 text-blue-400" />
               <div className="flex flex-col">
-                <span className="text-slate-400 text-[8px]">Physical Def</span>
+                <span className="text-slate-400 text-[8px]">Physical / Magic Def</span>
                 <span className="font-bold text-slate-200">
-                  {jobDef.baseDef + (jobProgress.level - 1) * 6} DEF
+                  {computedStats.def} / {computedStats.mdef}
                 </span>
               </div>
             </div>
@@ -221,9 +223,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
           {/* EXP Progress */}
           <div className="mt-1">
             <div className="flex justify-between text-[8px] text-slate-400 mb-0.5">
-              <span>Class Mastery Experience</span>
+              <span>Class Mastery Experience (Crit: {Math.round(computedStats.critRate * 100)}%)</span>
               <span className="font-mono text-amber-400">
-                {jobProgress.exp} / {maxExpForLevel} EXP ({expPercent}%)
+                {isMaxLevel ? `MAX LEVEL (${MAX_JOB_LEVEL})` : `${jobProgress.exp} / ${maxExpForLevel} EXP (${expPercent}%)`}
               </span>
             </div>
             <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">

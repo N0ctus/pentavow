@@ -31,6 +31,12 @@ interface BattleArenaProps {
   battleId: string;
 }
 
+/** Diminishing-returns armor/resistance mitigation so level-scaled DEF & MDEF protect hunters cleanly in battle. */
+function computeDefMitigation(defStat: number): number {
+  const safeDef = Math.max(0, defStat || 0);
+  return Math.min(0.6, safeDef / (safeDef + 450));
+}
+
 function getUnarmedFallbackWeapon(job: string): Weapon {
   const isMage = job === 'MAGE' || job === 'ARCHMAGE' || job === 'WARLOCK' || job === 'SPELLWEAVER';
   const isPriest = job === 'PRIEST' || job === 'PALADIN' || job === 'DRUID' || job === 'SHAMAN' || job === 'EVOKER' || job === 'LIGHTBEARER';
@@ -1061,8 +1067,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               let dmgRed = h.job === 'VANGUARD' ? 0.20 : 0.0;
               const defBuff = (h.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
+              const statMit = computeDefMitigation(h.mdef || 0);
 
-              let incomingDmg = Math.max(10, Math.floor((enemy.matk || 50) * (skill.multiplier || 1.5) * (1 - dmgRed)));
+              let incomingDmg = Math.max(
+                10,
+                Math.floor((enemy.matk || 50) * (skill.multiplier || 1.5) * (1 - statMit) * Math.max(0.15, 1 - dmgRed))
+              );
               if (h.isPlayer && isLethalBoss) {
                 incomingDmg = Math.floor(incomingDmg * bossDmgAmp);
               }
@@ -1091,8 +1101,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               let dmgRed = target.job === 'VANGUARD' ? 0.20 : 0.0;
               const defBuff = (target.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
+              const statMit = computeDefMitigation(target.def || 0);
 
-              let incomingDmg = Math.max(10, Math.floor((enemy.atk || 50) * (skill.multiplier || 1.5) * (1 - dmgRed)));
+              let incomingDmg = Math.max(
+                10,
+                Math.floor((enemy.atk || 50) * (skill.multiplier || 1.5) * (1 - statMit) * Math.max(0.15, 1 - dmgRed))
+              );
               if (target.isPlayer && isLethalBoss) {
                 incomingDmg = Math.floor(incomingDmg * bossDmgAmp);
               }
@@ -1153,7 +1167,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               let dmgRed = target.job === 'VANGUARD' ? 0.20 : 0.0;
               const defBuff = (target.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
-              let dmg = Math.max(5, Math.floor((enemy.atk || 50) * (1 - dmgRed)));
+              const statMit = computeDefMitigation(target.def || 0);
+              let dmg = Math.max(
+                5,
+                Math.floor((enemy.atk || 50) * (1 - statMit) * Math.max(0.15, 1 - dmgRed))
+              );
               if (target.isPlayer && isLethalBoss) {
                 dmg = Math.floor(dmg * bossDmgAmp);
               }

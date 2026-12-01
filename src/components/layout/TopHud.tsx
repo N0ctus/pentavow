@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
-import { JOB_DEFINITIONS, EXP_TABLE } from '../../data/jobs';
+import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../../data/jobs';
 import { Shield, Sparkles, Heart, Coins, Gem, Crosshair, Feather, Volume2, VolumeX, Settings, Edit2, Compass, Cloud, User, BookOpen, Monitor, Maximize2, Smartphone, Tv, Trophy } from 'lucide-react';
 import { soundManager } from '../../utils/audioManager';
 import { getRealmById } from '../../data/realms';
@@ -21,8 +21,9 @@ export const TopHud: React.FC = () => {
   const currentJob = player.currentJob;
   const jobDef = JOB_DEFINITIONS[currentJob] || JOB_DEFINITIONS['WARRIOR'];
   const jobProgress = player.jobs[currentJob] || { level: 1, exp: 0 };
-  const maxExpForLevel = EXP_TABLE[jobProgress.level] || 100;
-  const expPercent = Math.min(100, Math.floor((jobProgress.exp / maxExpForLevel) * 100));
+  const isMaxLevel = jobProgress.level >= MAX_JOB_LEVEL;
+  const maxExpForLevel = isMaxLevel ? 1 : (EXP_TABLE[jobProgress.level] || 100);
+  const expPercent = isMaxLevel ? 100 : Math.min(100, Math.floor((jobProgress.exp / maxExpForLevel) * 100));
   const hpPercent = Math.max(0, Math.min(100, Math.floor((store.currentHp / store.maxHp) * 100)));
   const [muted, setMuted] = useState(soundManager.getMuted());
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -254,7 +255,7 @@ export const TopHud: React.FC = () => {
                 <span>EXP</span>
               </span>
               <span className="font-mono tracking-tight font-bold text-cyan-100">
-                {expPercent}%
+                {isMaxLevel ? 'MAX' : `${expPercent}%`}
               </span>
             </div>
           </div>

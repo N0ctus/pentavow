@@ -1,5 +1,6 @@
 import { ElementType, PlayerProfile } from '../types/game';
 import { ALL_BATTLEGROUNDS, BattlegroundDefinition } from './battlegrounds';
+import { MAX_JOB_LEVEL } from './jobs';
 
 export type GateDirection = 'NORTH' | 'SOUTH' | 'EAST' | 'WEST' | 'NEXUS';
 
@@ -785,12 +786,12 @@ const REALM_REQUIRED_LEVEL_MAP = new Map<string, number>(
  * so mastering one class and switching to a fresh Lv. 1 evolution never re-locks maps.
  */
 export function getEffectivePlayerLevel(player: Pick<PlayerProfile, 'currentJob' | 'jobs'>): number {
-  const activeLvl = player.jobs?.[player.currentJob]?.level || 1;
+  const activeLvl = Math.min(MAX_JOB_LEVEL, Math.max(1, player.jobs?.[player.currentJob]?.level || 1));
   const totalGained = Object.values(player.jobs || {}).reduce(
-    (sum, prog) => sum + Math.max(0, (prog?.level || 1) - 1),
+    (sum, prog) => sum + Math.max(0, Math.min(MAX_JOB_LEVEL, prog?.level || 1) - 1),
     0
   );
-  return Math.max(activeLvl, 1 + totalGained);
+  return Math.min(MAX_JOB_LEVEL, Math.max(activeLvl, 1 + totalGained));
 }
 
 /**

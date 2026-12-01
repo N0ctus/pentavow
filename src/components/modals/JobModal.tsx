@@ -69,7 +69,7 @@ export const JobModal: React.FC = () => {
           </div>
           <p className="text-[10px] opacity-90 mt-0.5 leading-tight">
             {isCurrentMastered
-              ? 'Mastery Achieved! You may now freely evolve to advanced classes or keep leveling toward Lv. 70.'
+              ? `Mastery Achieved! You may now freely evolve to advanced classes or keep leveling toward Lv. ${MAX_JOB_LEVEL}.`
               : `Cannot change class yet! Train your current class to Lv. ${CLASS_MASTERY_LEVEL} to unlock Class Evolution.`}
           </p>
         </div>
@@ -106,8 +106,9 @@ export const JobModal: React.FC = () => {
           const jobDef = JOB_DEFINITIONS[jobType];
           const progress = player.jobs[jobType] || { level: 1, exp: 0 };
           const isSelected = currentJob === jobType;
-          const maxExp = EXP_TABLE[progress.level] || 100;
-          const expPercent = Math.min(100, Math.floor((progress.exp / maxExp) * 100));
+          const isJobMaxed = progress.level >= MAX_JOB_LEVEL;
+          const maxExp = isJobMaxed ? 1 : (EXP_TABLE[progress.level] || 100);
+          const expPercent = isJobMaxed ? 100 : Math.min(100, Math.floor((progress.exp / maxExp) * 100));
           const legWeapon = jobDef.legendaryWeaponId ? WEAPON_MAP[jobDef.legendaryWeaponId] : null;
           const mythicWeapon = MYTHIC_WEAPON_BY_JOB[jobType] || null;
           const ownsMythic = Boolean(mythicWeapon && player.inventory.some(w => w.id === mythicWeapon.id));
@@ -265,7 +266,7 @@ export const JobModal: React.FC = () => {
               <div className="mt-2">
                 <div className="flex justify-between text-[9px] text-slate-400 mb-0.5 font-mono">
                   <span>CLASS EXP</span>
-                  <span>{progress.exp} / {maxExp}</span>
+                  <span>{isJobMaxed ? `MAX LV. ${MAX_JOB_LEVEL}` : `${progress.exp} / ${maxExp}`}</span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                   <div className="h-full bg-gradient-to-r from-amber-500 to-yellow-300" style={{ width: `${expPercent}%` }} />

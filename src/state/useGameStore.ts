@@ -413,23 +413,77 @@ function notify(immediateSave = false) {
   saveState(immediateSave);
 }
 
-function calculateMaxHp(profile: PlayerProfile): number {
-  const jobDef = JOB_DEFINITIONS[profile.currentJob] || JOB_DEFINITIONS['WARRIOR'];
-  const level = profile.jobs[profile.currentJob]?.level || 1;
-  let hp = jobDef.baseHp + (level - 1) * 65;
+export interface ComputedPlayerStats {
+  level: number;
+  maxHp: number;
+  atk: number;
+  matk: number;
+  def: number;
+  mdef: number;
+  critRate: number;
+}
 
-  // Add passive bonuses from all jobs
-  Object.entries(profile.jobs).forEach(([jType, prog]) => {
-    const def = JOB_DEFINITIONS[jType as JobType];
-    if (def && def.unlockedLevelPassive) {
-      const p = def.unlockedLevelPassive(prog.level);
-      if (p && p.stat === 'Max HP') {
-        hp = Math.floor(hp * (1 + p.bonus / 100));
+/**
+ * Single source of truth for level-scaled player stats (Max Lv. 60),
+ * incorporating job growth, equipped weapon bonuses, upgrade scaling, and job passives.
+ */
+export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStats {
+  const jobDef = JOB_DEFINITIONS[profile.currentJob] || JOB_DEFINITIONS['WARRIOR'];
+  const level = Math.max(1, Math.min(MAX_JOB_LEVEL, profile.jobs?.[profile.currentJob]?.level || 1));
+  const lvlDelta = level - 1;
+
+  const hpScale = 1 + lvlDelta * 0.05;
+  const offScale = 1 + lvlDelta * 0.045;
+  const defScale = 1 + lvlDelta * 0.04;
+
+  let maxHp = Math.round(jobDef.baseHp * hpScale + lvlDelta * 85);
+  let atk = Math.round(jobDef.baseAtk * offScale + lvlDelta * 6);
+  let matk = Math.round(jobDef.baseMatk * offScale + lvlDelta * 6);
+  let def = Math.round(jobDef.baseDef * defScale + lvlDelta * 5);
+  let mdef = Math.round(jobDef.baseMdef * defScale + lvlDelta * 5);
+  let critRate = Math.min(0.85, jobDef.baseCrit + lvlDelta * 0.0025);
+
+  const equippedWeapons = (profile.equippedWeaponIds || [])
+    .map(id => WEAPON_MAP[id])
+    .filter(Boolean);
+
+  equippedWeapons.forEach(w => {
+    const upg = profile.weaponUpgrades?.[w.id] || 0;
+    const statMult = 0.4 + upg * 0.06 + lvlDelta * 0.01;
+    atk += Math.floor(w.baseAtk * statMult);
+    matk += Math.floor(w.baseMatk * statMult);
+    if (w.critBonus) critRate += w.critBonus * 0.1;
+    if (upg >= 5) critRate += 0.03;
+  });
+
+  Object.entries(profile.jobs || {}).forEach(([jType, prog]) => {
+    const defItem = JOB_DEFINITIONS[jType as JobType];
+    if (defItem && defItem.unlockedLevelPassive) {
+      const p = defItem.unlockedLevelPassive(Math.min(MAX_JOB_LEVEL, prog?.level || 1));
+      if (p) {
+        if (p.stat === 'Max HP') maxHp = Math.floor(maxHp * (1 + p.bonus / 100));
+        if (p.stat === 'ATK') atk = Math.floor(atk * (1 + p.bonus / 100));
+        if (p.stat === 'MATK') matk = Math.floor(matk * (1 + p.bonus / 100));
+        if (p.stat === 'DEF') def = Math.floor(def * (1 + p.bonus / 100));
+        if (p.stat === 'MDEF') mdef = Math.floor(mdef * (1 + p.bonus / 100));
+        if (p.stat === 'Crit Rate') critRate += p.bonus / 100;
       }
     }
   });
 
-  return hp;
+  return {
+    level,
+    maxHp: Math.max(100, maxHp),
+    atk: Math.max(10, atk),
+    matk: Math.max(10, matk),
+    def: Math.max(10, def),
+    mdef: Math.max(10, mdef),
+    critRate: Math.min(0.9, Math.max(0.01, critRate)),
+  };
+}
+
+function calculateMaxHp(profile: PlayerProfile): number {
+  return calculatePlayerStats(profile).maxHp;
 }
 
 function loadInitialState(): GameState {
@@ -635,8 +689,15 @@ function loadInitialState(): GameState {
           'VANGUARD', 'SPELLWEAVER', 'LIGHTBEARER', 'SHADOWBLADE'
         ];
         allJobKeys.forEach(jk => {
-          if (!parsed.player.jobs[jk]) {
+          const existing = parsed.player.jobs[jk];
+          if (!existing) {
             parsed.player.jobs[jk] = { level: 1, exp: 0 };
+          } else {
+            const clampedLv = Math.max(1, Math.min(MAX_JOB_LEVEL, Math.floor(existing.level || 1)));
+            parsed.player.jobs[jk] = {
+              level: clampedLv,
+              exp: clampedLv >= MAX_JOB_LEVEL ? 0 : Math.max(0, Math.floor(existing.exp || 0)),
+            };
           }
         });
         if (parsed.player.currentJob === 'VANGUARD' || !parsed.player.currentJob) {
@@ -728,45 +789,10 @@ function loadInitialState(): GameState {
 
 // Helpers to create combatants
 export function createPlayerCombatant(profile: PlayerProfile, currentHp: number): Combatant {
-  const jobDef = JOB_DEFINITIONS[profile.currentJob] || JOB_DEFINITIONS['WARRIOR'];
-  const level = Math.max(1, profile.jobs?.[profile.currentJob]?.level || 1);
-  
-  let atk = jobDef.baseAtk + (level - 1) * 8;
-  let matk = jobDef.baseMatk + (level - 1) * 8;
-  let def = jobDef.baseDef + (level - 1) * 6;
-  let mdef = jobDef.baseMdef + (level - 1) * 6;
-  let critRate = jobDef.baseCrit;
-
+  const stats = calculatePlayerStats(profile);
   const equippedWeapons = (profile.equippedWeaponIds || [])
     .map(id => WEAPON_MAP[id])
     .filter(Boolean);
-
-  // Add stats from equipped weapons & upgrade levels
-  equippedWeapons.forEach(w => {
-    const upg = profile.weaponUpgrades[w.id] || 0;
-    const statMult = 0.4 + upg * 0.06; // scales with enhancement
-    atk += Math.floor(w.baseAtk * statMult);
-    matk += Math.floor(w.baseMatk * statMult);
-    if (w.critBonus) critRate += w.critBonus * 0.1;
-    if (upg >= 5) critRate += 0.03; // +5 Refined Edge bonus
-  });
-
-  // Check passive bonuses from all jobs
-  Object.entries(profile.jobs).forEach(([jType, prog]) => {
-    const jDef = JOB_DEFINITIONS[jType as JobType];
-    if (jDef && jDef.unlockedLevelPassive) {
-      const p = jDef.unlockedLevelPassive(prog.level);
-      if (p) {
-        if (p.stat === 'ATK') atk = Math.floor(atk * (1 + p.bonus / 100));
-        if (p.stat === 'MATK') matk = Math.floor(matk * (1 + p.bonus / 100));
-        if (p.stat === 'DEF') def = Math.floor(def * (1 + p.bonus / 100));
-        if (p.stat === 'MDEF') mdef = Math.floor(mdef * (1 + p.bonus / 100));
-        if (p.stat === 'Crit Rate') critRate += p.bonus / 100;
-      }
-    }
-  });
-
-  const maxHp = calculateMaxHp(profile);
 
   const cooldowns: Record<string, number> = {};
   const ether: Record<string, number> = {};
@@ -780,13 +806,13 @@ export function createPlayerCombatant(profile: PlayerProfile, currentHp: number)
     name: profile.name,
     isPlayer: true,
     job: profile.currentJob,
-    hp: currentHp,
-    maxHp: maxHp,
-    atk,
-    matk,
-    def,
-    mdef,
-    critRate,
+    hp: Math.max(0, Math.min(stats.maxHp, currentHp)),
+    maxHp: stats.maxHp,
+    atk: stats.atk,
+    matk: stats.matk,
+    def: stats.def,
+    mdef: stats.mdef,
+    critRate: stats.critRate,
     threat: 0,
     equippedWeapons,
     cooldowns,
@@ -800,12 +826,14 @@ export function createPlayerCombatant(profile: PlayerProfile, currentHp: number)
 
 export function createAICombatant(ai: AIHunter): Combatant {
   const jobDef = JOB_DEFINITIONS[ai.job] || JOB_DEFINITIONS['WARRIOR'];
-  const level = Math.max(1, ai.level || 1);
-  const maxHp = jobDef.baseHp + (level - 1) * 55;
-  const atk = jobDef.baseAtk + (level - 1) * 7;
-  const matk = jobDef.baseMatk + (level - 1) * 7;
-  const def = jobDef.baseDef + (level - 1) * 5;
-  const mdef = jobDef.baseMdef + (level - 1) * 5;
+  const level = Math.max(1, Math.min(MAX_JOB_LEVEL, ai.level || 1));
+  const lvlDelta = level - 1;
+  const maxHp = Math.round(jobDef.baseHp * (1 + lvlDelta * 0.045) + lvlDelta * 75);
+  const atk = Math.round(jobDef.baseAtk * (1 + lvlDelta * 0.04) + lvlDelta * 5);
+  const matk = Math.round(jobDef.baseMatk * (1 + lvlDelta * 0.04) + lvlDelta * 5);
+  const def = Math.round(jobDef.baseDef * (1 + lvlDelta * 0.035) + lvlDelta * 4);
+  const mdef = Math.round(jobDef.baseMdef * (1 + lvlDelta * 0.035) + lvlDelta * 4);
+  const critRate = Math.min(0.75, jobDef.baseCrit + lvlDelta * 0.002);
 
   const equippedWeapons = (ai.equippedWeaponIds || [])
     .map(id => WEAPON_MAP[id])
@@ -829,7 +857,7 @@ export function createAICombatant(ai: AIHunter): Combatant {
     matk,
     def,
     mdef,
-    critRate: jobDef.baseCrit,
+    critRate,
     threat: 0,
     equippedWeapons,
     cooldowns,
@@ -1194,14 +1222,19 @@ export const gameActions = {
     state.player.gold += gold;
     state.player.tesseraShards += shards;
 
-    // Award EXP to current job
-    const curProg = state.player.jobs[state.player.currentJob];
-    let newExp = curProg.exp + exp;
-    let newLevel = curProg.level;
+    // Award EXP to current job (capped strictly at MAX_JOB_LEVEL = 60)
+    const curProg = state.player.jobs[state.player.currentJob] || { level: 1, exp: 0 };
+    const startLevel = Math.min(MAX_JOB_LEVEL, Math.max(1, curProg.level || 1));
+    let newExp = startLevel >= MAX_JOB_LEVEL ? 0 : Math.max(0, (curProg.exp || 0) + exp);
+    let newLevel = startLevel;
 
     while (newLevel < MAX_JOB_LEVEL && newExp >= (EXP_TABLE[newLevel] || 999999)) {
       newExp -= EXP_TABLE[newLevel];
       newLevel += 1;
+    }
+    if (newLevel >= MAX_JOB_LEVEL) {
+      newLevel = MAX_JOB_LEVEL;
+      newExp = 0;
     }
 
     state.player.jobs[state.player.currentJob] = {
@@ -1209,8 +1242,22 @@ export const gameActions = {
       exp: newExp
     };
 
-    state.maxHp = calculateMaxHp(state.player);
-    state.currentHp = Math.min(state.currentHp + Math.floor(exp * 2), state.maxHp);
+    const prevMaxHp = state.maxHp;
+    const stats = calculatePlayerStats(state.player);
+    state.maxHp = stats.maxHp;
+    if (newLevel > startLevel) {
+      const hpGain = Math.max(0, state.maxHp - prevMaxHp);
+      state.currentHp = state.maxHp;
+      const curJobName = JOB_DEFINITIONS[state.player.currentJob]?.name || state.player.currentJob;
+      gameActions.addNotification(
+        newLevel >= MAX_JOB_LEVEL
+          ? `👑 MAX LEVEL! ${curJobName} reached Lv. ${MAX_JOB_LEVEL}! (${stats.maxHp.toLocaleString()} HP, ${stats.atk} ATK, ${stats.def} DEF)`
+          : `✨ LEVEL UP! ${curJobName} Lv. ${newLevel} (+${hpGain} HP · ${stats.atk} ATK · ${stats.def} DEF)`,
+        3000
+      );
+    } else {
+      state.currentHp = Math.min(state.currentHp + Math.floor(exp * 2), state.maxHp);
+    }
     notify();
   },
 

@@ -1,7 +1,7 @@
 import { JobDefinition, JobType, WeaponCategory } from '../types/game';
 
 export const CLASS_MASTERY_LEVEL = 10;
-export const MAX_JOB_LEVEL = 70;
+export const MAX_JOB_LEVEL = 60;
 
 export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
   // ==============================================================

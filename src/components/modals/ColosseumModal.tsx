@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useGameStore, gameActions } from '../../state/useGameStore';
+import { useGameStore, gameActions, calculatePlayerStats } from '../../state/useGameStore';
 import { JobType, ElementType, PvpCombatant, PvpRankTier, Weapon } from '../../types/game';
 import { WEAPON_MAP } from '../../data/weapons';
-import { JOB_DEFINITIONS } from '../../data/jobs';
+import { JOB_DEFINITIONS, MAX_JOB_LEVEL } from '../../data/jobs';
 import { soundManager } from '../../utils/audioManager';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
@@ -112,7 +112,9 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     const weaponPool = allWeaponIds.filter(id => jobDef.allowedWeapons?.includes(WEAPON_MAP[id].category) || Math.random() < 0.3);
     const chosenWeapons = (weaponPool.length >= 3 ? weaponPool : allWeaponIds).slice(0, 4);
 
-    const baseHp = (jobDef.baseHp + 250) * 4.4;
+    const oppLevel = Math.max(1, Math.min(MAX_JOB_LEVEL, Math.floor(oppElo / 180)));
+    const oppDelta = oppLevel - 1;
+    const baseHp = (jobDef.baseHp * (1 + oppDelta * 0.045) + oppDelta * 75 + 250) * 3.8;
     const maxHp = Math.round(baseHp);
 
     return {
@@ -120,16 +122,16 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
       name,
       hunterTag: tag,
       job,
-      level: Math.max(1, Math.min(10, Math.floor(oppElo / 180))),
+      level: oppLevel,
       elo: oppElo,
       hp: maxHp,
       maxHp: maxHp,
       stamina: 100,
-      atk: Math.round(jobDef.baseAtk * 1.1 + (oppElo - 1000) * 0.08),
-      matk: Math.round(jobDef.baseMatk * 1.1 + (oppElo - 1000) * 0.08),
-      def: Math.round(jobDef.baseDef * 1.2),
-      mdef: Math.round(jobDef.baseMdef * 1.2),
-      critRate: 0.12,
+      atk: Math.round((jobDef.baseAtk * (1 + oppDelta * 0.04) + oppDelta * 5) * 1.1 + (oppElo - 1000) * 0.08),
+      matk: Math.round((jobDef.baseMatk * (1 + oppDelta * 0.04) + oppDelta * 5) * 1.1 + (oppElo - 1000) * 0.08),
+      def: Math.round((jobDef.baseDef * (1 + oppDelta * 0.035) + oppDelta * 4) * 1.2),
+      mdef: Math.round((jobDef.baseMdef * (1 + oppDelta * 0.035) + oppDelta * 4) * 1.2),
+      critRate: Math.min(0.5, 0.12 + oppDelta * 0.002),
       equippedWeaponIds: chosenWeapons,
       cooldowns: {},
       ether: {},
@@ -205,11 +207,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
       soundManager.playSlash(weapon.element);
     }
 
-    // Damage calculation with 0.38x PvP dampening
+    // Damage calculation with 0.38x PvP dampening using full level-scaled stats
+    const playerStats = calculatePlayerStats(store.player);
     const mult = isUlt ? weapon.ultimateMultiplier : weapon.activeMultiplier;
-    const isCrit = Math.random() < 0.25;
-    const baseRaw = (store.player.jobs[store.player.currentJob].level * 22 + weapon.baseAtk * 1.3) * mult;
-    let finalDmg = Math.floor(baseRaw * 0.38);
+    const isCrit = Math.random() < playerStats.critRate;
+    const baseRaw = ((playerStats.atk + playerStats.matk) * 0.55 + weapon.baseAtk * 1.3) * mult;
+    let finalDmg = Math.floor(baseRaw * (isCrit ? 1.45 : 1) * 0.38);
 
     // Opponent guard mitigation
     if (oppIsGuarding) {

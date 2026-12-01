@@ -1025,7 +1025,7 @@ export const ALL_BATTLEGROUNDS: BattlegroundDefinition[] = [
     propTheme: 'DEAD_WASTELAND',
     weatherEffect: 'VOID_STARS',
     accentColor: '#9333ea',
-    recommendedLevel: 62,
+    recommendedLevel: 60,
     seed: 153
   },
   // 54
