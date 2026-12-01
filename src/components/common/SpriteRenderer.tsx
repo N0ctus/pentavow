@@ -1,5 +1,86 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { JobType, ElementType, Hairstyle, EyeStyle, MonsterSpriteType } from '../../types/game';
+
+// ============================================================================
+// SHARED SPRITE ANIMATION TICKER
+// One requestAnimationFrame loop drives every animated sprite.
+// Replaces per-sprite setInterval + React setState (which caused N re-renders
+// per frame and spiked RAM/CPU on mobile browsers, leading to crashes).
+// Frames are applied imperatively via refs — zero React reconciliation per frame.
+// Pauses when the tab is hidden to save battery/RAM.
+// ============================================================================
+type TickCb = (dt: number) => void;
+const tickers = new Set<TickCb>();
+let rafId = 0;
+let lastTick = 0;
+
+function runTick(now: number) {
+  const dt = Math.min(40, now - lastTick);
+  lastTick = now;
+  for (const cb of tickers) cb(dt);
+  rafId = requestAnimationFrame(runTick);
+}
+
+function startTicker() {
+  if (typeof window === 'undefined') return;
+  if (!rafId) {
+    lastTick = performance.now();
+    rafId = requestAnimationFrame(runTick);
+  }
+}
+function stopTicker() {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+}
+
+if (typeof window !== 'undefined') {
+  startTicker();
+  const onVis = () => (document.hidden ? stopTicker() : startTicker());
+  document.addEventListener('visibilitychange', onVis, { passive: true });
+  window.addEventListener('blur', stopTicker, { passive: true });
+  window.addEventListener('focus', startTicker, { passive: true });
+}
+
+// Hook: drives an image src imperatively on a shared ticker.
+// Returns a ref to attach to the image; no React re-render happens per frame.
+export function useSpriteDriver(
+  frameCount: number,
+  intervalMs: number,
+  getSrc: (frame: number) => string,
+  active = true,
+): React.RefObject<HTMLImageElement> {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const frame = useRef(0);
+  const accum = useRef(0);
+  const getSrcRef = useRef(getSrc);
+  getSrcRef.current = getSrc;
+
+  useEffect(() => {
+    if (!active || frameCount <= 0) return undefined;
+    let acc = accum.current;
+    let f = frame.current;
+    const cb = (dt: number) => {
+      acc += dt;
+      while (acc >= intervalMs) {
+        acc -= intervalMs;
+        f = (f + 1) % frameCount;
+      }
+      accum.current = acc;
+      frame.current = f;
+      const el = imgRef.current;
+      if (el) el.src = getSrcRef.current(f);
+    };
+    tickers.add(cb);
+    startTicker();
+    const el = imgRef.current;
+    if (el) el.src = getSrcRef.current(f);
+    return () => {
+      tickers.delete(cb);
+      if (tickers.size === 0) stopTicker();
+    };
+  }, [active, frameCount, intervalMs]);
+
+  return imgRef;
+}
 
 // -------------------------------------------------------------
 // AUTHENTIC ANIME BOSS SPRITE DATA & ANIMATION CONTROLLER
@@ -234,25 +315,16 @@ const AnimatedBossSprite: React.FC<{
   className?: string;
 }> = ({ bossType, scale = 1, isDead = false, isAttacking = false, isEnraged = false, className = '' }) => {
   const config = BOSS_CONFIGS[bossType] || BOSS_CONFIGS.boss_seiryu;
-  const [frameIndex, setFrameIndex] = useState(0);
-
-  useEffect(() => {
-    if (isDead) return;
-    const maxFrames = isAttacking ? config.attackCount : config.idleCount;
-    const intervalMs = isAttacking ? 150 : isEnraged ? 130 : 190;
-
-    const timer = setInterval(() => {
-      setFrameIndex(prev => (prev + 1) % maxFrames);
-    }, intervalMs);
-
-    return () => clearInterval(timer);
-  }, [isAttacking, isEnraged, isDead, config]);
 
   const action = isAttacking ? 'attack' : 'idle';
-  const currentFrame = frameIndex % (isAttacking ? config.attackCount : config.idleCount);
-  const imageSrc = config.folderPath
-    ? `${config.folderPath}/${action}_${currentFrame}.png`
-    : `/bosses/${config.prefix}_${action}_${currentFrame}.png`;
+  const frameCount = isAttacking ? config.attackCount : config.idleCount;
+  const intervalMs = isAttacking ? 150 : isEnraged ? 130 : 190;
+  const buildSrc = (f: number) =>
+    config.folderPath
+      ? `${config.folderPath}/${action}_${f}.png`
+      : `/bosses/${config.prefix}_${action}_${f}.png`;
+
+  const bossImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead);
 
   const glowColor = isEnraged ? config.enragedAura : config.auraColor;
   const renderWidth = Math.round(config.width * config.renderScale * scale);
@@ -299,10 +371,12 @@ const AnimatedBossSprite: React.FC<{
 
       {/* Authentic Pixel Sprite Frame (Grounded on contact shadow, no vertical jump) */}
       <img
-        src={imageSrc}
+        ref={bossImg}
+        src={buildSrc(0)}
         alt={config.name}
         width={renderWidth}
         height={renderHeight}
+        decoding="async"
         className={`object-contain object-bottom ${
           isAttacking ? 'filter brightness-115' : ''
         }`}
@@ -910,26 +984,14 @@ const AnimatedEnemySprite: React.FC<{
   className = ''
 }) => {
   const config = ENEMY_CONFIGS[enemyType] || ENEMY_CONFIGS.enemy_sasquatch;
-  const [frameIndex, setFrameIndex] = useState(0);
 
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
-  const maxFrames = isAttacking ? config.attackCount : isWalking ? config.runCount : config.idleCount;
+  const frameCount = isAttacking ? config.attackCount : isWalking ? config.runCount : config.idleCount;
   const intervalMs = isAttacking ? 120 : isWalking ? 140 : 200;
+  const buildSrc = (f: number) => `/enemies/${config.folder}/${action}_${f}.png`;
 
-  useEffect(() => {
-    setFrameIndex(0);
-  }, [action]);
+  const enemyImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead);
 
-  useEffect(() => {
-    if (isDead) return;
-    const timer = setInterval(() => {
-      setFrameIndex(prev => (prev + 1) % maxFrames);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [action, maxFrames, intervalMs, isDead]);
-
-  const currentFrame = frameIndex % maxFrames;
-  const imageSrc = `/enemies/${config.folder}/${action}_${currentFrame}.png`;
   const renderWidth = Math.round(config.width * config.renderScale * scale);
   const renderHeight = Math.round(config.height * config.renderScale * scale);
 
@@ -961,17 +1023,20 @@ const AnimatedEnemySprite: React.FC<{
 
       {/* Authentic Pixel Enemy Frame with vertical attack leap */}
       <img
-        src={imageSrc}
+        ref={enemyImg}
+        src={buildSrc(0)}
         alt={config.name}
         width={renderWidth}
         height={renderHeight}
+        decoding="async"
+        loading="lazy"
         className={`object-contain ${
           isAttacking ? 'scale-110 filter brightness-115 -translate-y-1.5' : !isDead ? 'animate-enemy-bob' : ''
         }`}
         style={{
           imageRendering: 'pixelated',
           transform: mirrored ? 'scaleX(-1)' : undefined,
-          filter: `drop-shadow(0 0 6px ${config.auraColor})`
+          filter: `drop-shadow(0 0 4px ${config.auraColor})`
         }}
       />
     </div>
@@ -1016,12 +1081,12 @@ const AnimatedCharacterSprite: React.FC<{
   name
 }) => {
   const skinFolder = skin ? skin.toLowerCase() : normalizeJobKey(job);
-  const [frameIndex, setFrameIndex] = useState(0);
 
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const isIdle = action === 'idle';
-  const maxFrames = isAttacking ? 5 : isWalking ? 4 : 1;
+  const frameCount = isAttacking ? 5 : isWalking ? 4 : 1;
   const intervalMs = isAttacking ? 110 : isWalking ? 110 : 200;
+  const buildSrc = (f: number) => `/characters/${skinFolder}/${action}_${f}.png`;
 
   // Preload walk frames smoothly so stride swaps never flicker
   useEffect(() => {
@@ -1031,21 +1096,10 @@ const AnimatedCharacterSprite: React.FC<{
     }
   }, [skinFolder]);
 
-  // Reset frame when switching actions (e.g. run -> idle, attack -> idle)
-  useEffect(() => {
-    setFrameIndex(0);
-  }, [action]);
+  const charImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead && !isIdle);
 
-  useEffect(() => {
-    if (isDead || isIdle) return;
-    const timer = setInterval(() => {
-      setFrameIndex(prev => (prev + 1) % maxFrames);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [action, maxFrames, intervalMs, isDead, isIdle]);
-
-  const currentFrame = isIdle ? 0 : (frameIndex % maxFrames);
-  const imageSrc = `/characters/${skinFolder}/${action}_${currentFrame}.png`;
+  const currentFrame = isIdle ? 0 : 0;
+  const imageSrc = buildSrc(currentFrame);
 
   const baseW = 116;
   const baseH = 115;
@@ -1084,10 +1138,12 @@ const AnimatedCharacterSprite: React.FC<{
         style={{ transformOrigin: 'bottom center' }}
       >
         <img
+          ref={charImg}
           src={imageSrc}
           alt={name || String(job)}
           width={renderW}
           height={renderH}
+          decoding="async"
           className={`object-contain ${
             isAttacking ? 'scale-110 filter brightness-115 -translate-y-1.5' : 'translate-y-0'
           }`}

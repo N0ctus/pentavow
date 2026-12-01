@@ -689,7 +689,7 @@ function loadInitialState(): GameState {
           battles: {},
           aiHunters: INITIAL_AI_HUNTERS,
           enemies: generateRealmEnemies(realmId),
-          autoBattle: true,
+          autoBattle: false,
           isInSafeHaven: true,
           dropInNotifications: [],
         };
@@ -719,11 +719,11 @@ function loadInitialState(): GameState {
     battles: {},
     aiHunters: INITIAL_AI_HUNTERS,
     enemies: INITIAL_ENEMIES,
-    autoBattle: true,
-    isInSafeHaven: true,
-    dropInNotifications: [],
-  };
-}
+          autoBattle: false,
+          isInSafeHaven: true,
+          dropInNotifications: [],
+        };
+      }
 
 // Helpers to create combatants
 export function createPlayerCombatant(profile: PlayerProfile, currentHp: number): Combatant {
@@ -1075,20 +1075,28 @@ export const gameActions = {
   switchJob(newJob: JobType): boolean {
     if (state.player.currentJob === newJob) return true;
 
-    // Enforce Class Mastery rule: player cannot change class until current class reaches MAX_JOB_LEVEL (Lv. 10)
+    // Class Mastery rule: switching before mastering (Lv. 10) resets the new job to Lv. 1
+    // and carries no mastery bonus; hard lock below Lv. 5.
     const currentProg = state.player.jobs[state.player.currentJob];
     const currentLvl = currentProg ? currentProg.level : 1;
-    if (currentLvl < MAX_JOB_LEVEL) {
-      gameActions.addNotification(`Class Locked: Master current class at Lv. ${MAX_JOB_LEVEL} to switch! (Current: Lv. ${currentLvl})`, 1800);
+    const jobDef = JOB_DEFINITIONS[newJob] || JOB_DEFINITIONS['WARRIOR'];
+    if (currentLvl < 5) {
+      gameActions.addNotification(`Class Locked: Reach Lv. 5 in ${jobDef.name} before switching! (Current: Lv. ${currentLvl})`, 1800);
       return false;
+    }
+    const isMastered = currentLvl >= MAX_JOB_LEVEL;
+    if (!isMastered) {
+      gameActions.addNotification(`Heads up: switching before Lv. ${MAX_JOB_LEVEL} resets the new class to Lv. 1 and drops mastery bonuses!`, 2500);
     }
 
     state.player.currentJob = newJob;
-    if (!state.player.jobs[newJob]) {
+    if (!isMastered) {
+      // Switching before mastery resets the new job to Lv. 1
+      state.player.jobs[newJob] = { level: 1, exp: 0 };
+    } else if (!state.player.jobs[newJob]) {
       state.player.jobs[newJob] = { level: 1, exp: 0 };
     }
 
-    const jobDef = JOB_DEFINITIONS[newJob] || JOB_DEFINITIONS['WARRIOR'];
     const allowed = jobDef.allowedWeapons;
     const ownedIds = new Set(state.player.inventory.map(w => w.id));
 

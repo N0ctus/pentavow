@@ -144,6 +144,12 @@ interface FootstepFx {
   kind: 'DUST' | 'WATER' | 'LAVA';
 }
 
+interface DashTrailFx {
+  id: number;
+  x: number;
+  y: number;
+}
+
 export const OverworldMap: React.FC = () => {
   const store = useGameStore();
   const player = store.player;
@@ -162,6 +168,10 @@ export const OverworldMap: React.FC = () => {
   const playerPosRef = useRef<{ x: number; y: number }>({ x: player.x, y: player.y });
   playerPosRef.current = { x: player.x, y: player.y };
   const lastCoopPushRef = useRef<number>(0);
+  const dashStaminaRef = useRef<number>(100);
+  const dashCooldownRef = useRef<number>(0);
+  const [dashTrail, setDashTrail] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const lastDashTrailRef = useRef<number>(0);
   const [coopState, setCoopState] = useState(getCoopState);
   const [showCoopModal, setShowCoopModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
@@ -470,7 +480,7 @@ export const OverworldMap: React.FC = () => {
 
   // Track held keyboard keys cleanly (WASD / Arrows) for smooth 60fps movement
   useEffect(() => {
-    const moveKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D']);
+    const moveKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D', 'Shift']);
     const onKeyDown = (e: KeyboardEvent) => {
       if (moveKeys.has(e.key)) {
         pressedKeysRef.current.add(e.key.toLowerCase());
@@ -528,8 +538,41 @@ export const OverworldMap: React.FC = () => {
       const inWater = isPointInWater(cur.x, cur.y, bigMap);
       const baseSpeed = inWater ? 74 : 185; // px/sec
 
+      // Dash (Shift): 2.2x speed, drains stamina, recharges on release
       let vx = 0;
       let vy = 0;
+      const isShift = pressedKeysRef.current.has('shift');
+      const dashStamina = dashStaminaRef.current;
+      const nowDash = performance.now();
+      let dashActive = false;
+      let speedMult = 1;
+
+      if (dashCooldownRef.current > 0) {
+        dashCooldownRef.current = Math.max(0, dashCooldownRef.current - dt);
+      } else if (dashStamina < 100) {
+        dashStaminaRef.current = Math.min(100, dashStamina + 22 * dt);
+      }
+
+      if (isShift && (vx !== 0 || vy !== 0) && dashStamina >= 20 && dashCooldownRef.current === 0) {
+        dashActive = true;
+        speedMult = 2.2;
+        dashStaminaRef.current = Math.max(0, dashStamina - 45 * dt);
+        if (dashStaminaRef.current <= 0 || dashStamina < 20) {
+          dashCooldownRef.current = 1.2;
+          dashStaminaRef.current = 0;
+        }
+      }
+
+      // Dash trail particles
+      if (dashActive) {
+        if (nowDash - lastDashTrailRef.current > 45) {
+          lastDashTrailRef.current = nowDash;
+          const id = Math.round(nowDash * 100 + Math.random() * 99);
+          setDashTrail(prev => [...prev.slice(-10), { id, x: cur.x, y: cur.y }]);
+          setTimeout(() => setDashTrail(prev => prev.filter(f => f.id !== id)), 300);
+        }
+      }
+
       const keys = pressedKeysRef.current;
       if (keys.has('arrowup') || keys.has('w')) vy -= 1;
       if (keys.has('arrowdown') || keys.has('s')) vy += 1;
@@ -538,7 +581,7 @@ export const OverworldMap: React.FC = () => {
 
       if (vx !== 0 || vy !== 0) {
         const len = Math.hypot(vx, vy);
-        const stepDist = baseSpeed * dt;
+        const stepDist = baseSpeed * speedMult * dt;
         const nx = cur.x + (vx / len) * stepDist;
         const ny = cur.y + (vy / len) * stepDist;
         if (vx < 0) setPlayerFacingLeft(true);
@@ -559,7 +602,7 @@ export const OverworldMap: React.FC = () => {
         const dx = wp.x - cur.x;
         const dy = wp.y - cur.y;
         const dist = Math.hypot(dx, dy);
-        const stepDist = baseSpeed * dt;
+        const stepDist = baseSpeed * speedMult * dt;
 
         if (dist <= stepDist || dist < 2.5) {
           const next = resolveWalkableMove(cur.x, cur.y, wp.x, wp.y, bigMap);
@@ -758,7 +801,11 @@ export const OverworldMap: React.FC = () => {
             <div className="flex justify-center -mt-1">
               <div className="bg-emerald-950/90 border border-emerald-400/80 px-3.5 py-0.5 rounded-full text-emerald-200 font-black text-[10px] shadow flex items-center space-x-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-300 animate-spin" />
-                <span>KAMIGAWA SANCTUARY</span>
+                <span>
+                  {store.currentRealmId === 'whispering-glade'
+                    ? 'KAMIGAWA SANCTUARY'
+                    : `${currentRealm.name.toUpperCase()} SANCTUARY`}
+                </span>
               </div>
             </div>
 
@@ -1073,7 +1120,7 @@ export const OverworldMap: React.FC = () => {
           </div>
           <RealmPortal size="sm" interactive={true} showRiftAura={true} showParticles={true} showRealmOrbs={true} />
           <span className="text-[8px] font-black tracking-wider text-amber-300 uppercase bg-slate-950/90 border border-purple-400/80 px-2 py-0.2 rounded-full mt-1 shadow-lg z-10 group-hover:border-amber-400 transition-colors">
-            6 Realms • 72 Maps
+            78 Connected Realms
           </span>
         </div>
 
@@ -1426,6 +1473,21 @@ export const OverworldMap: React.FC = () => {
           />
         ))}
 
+        {/* DASH TRAIL PARTICLES */}
+        {dashTrail.map(fx => (
+          <div
+            key={fx.id}
+            className="absolute pointer-events-none z-16 rounded-full animate-pulse"
+            style={{
+              left: `${fx.x - 6}px`,
+              top: `${fx.y - 6}px`,
+              width: '12px',
+              height: '12px',
+              background: 'radial-gradient(circle, rgba(245,158,11,0.55) 0%, transparent 70%)',
+            }}
+          />
+        ))}
+
         {/* ============================================================== */}
         {/* PLAYER CHARACTER (Anchored at feet / ground contact point)     */}
         {/* ============================================================== */}
@@ -1451,6 +1513,22 @@ export const OverworldMap: React.FC = () => {
               [ {player.customization.title} ]
             </span>
           )}
+          {dashCooldownRef.current > 0 || dashStaminaRef.current < 100 ? (
+            <div className="mb-0.5 w-16 h-1 bg-slate-950/60 border border-slate-700 rounded-full overflow-hidden shadow-inner relative flex items-center">
+              <div
+                className="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.6)]"
+                style={{
+                  width: `${dashCooldownRef.current > 0 ? 0 : dashStaminaRef.current}%`,
+                  transition: 'width 0.1s linear',
+                }}
+              />
+              {dashCooldownRef.current > 0 && (
+                <span className="absolute inset-0 flex items-center justify-center text-[7px] font-black text-slate-950 uppercase tracking-wider">
+                  DASH
+                </span>
+              )}
+            </div>
+          ) : null}
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-amber-950 via-slate-900 to-amber-950 border-2 border-amber-400 px-2.5 py-0.5 rounded-full text-[10px] shadow-[0_0_12px_rgba(245,158,11,0.7)]">
             <ClassIcon job={player.currentJob} size="xs" showTooltip={false} />
             <span className="font-black text-amber-300">{player.name}</span>

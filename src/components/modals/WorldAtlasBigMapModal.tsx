@@ -1,8 +1,16 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
-import { REALMS, RealmDefinition } from '../../data/realms';
+import { getRealmById } from '../../data/realms';
 import { ALL_BATTLEGROUNDS, BattlegroundDefinition } from '../../data/battlegrounds';
-import { REALM_GATES, getGatesForRealm, RealmGate } from '../../data/realmGates';
+import {
+  CONTINENT_PROVINCES,
+  CONTINENT_MAP_NODES,
+  CONTINENT_HIGHWAYS,
+  ContinentNode,
+  ContinentProvinceId,
+  getGatesForRealm,
+  RealmGate,
+} from '../../data/realmGates';
 import { ENEMY_TEMPLATES } from '../../data/enemies';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { soundManager } from '../../utils/audioManager';
@@ -12,138 +20,46 @@ import {
   MapPin,
   Navigation,
   Search,
-  Sparkles,
   Layers,
   ArrowRight,
   Flame,
   Droplets,
   Wind,
-  Zap,
   Sun,
   Moon,
-  Shield,
   Skull,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  CheckCircle2,
+  Eye,
 } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
+import { ElementType } from '../../types/game';
 
 interface WorldAtlasBigMapModalProps {
   onClose: () => void;
   onCrossGate?: (gate: RealmGate) => void;
 }
 
-interface ContinentalRealmNode {
-  id: string;
-  name: string;
-  jpName: string;
-  subtitle: string;
-  element: 'WIND' | 'FIRE' | 'WATER' | 'LIGHT' | 'DARK';
-  level: number;
-  xPct: number; // percentage in continent map (0..100)
-  yPct: number; // percentage in continent map (0..100)
-  color: string;
-  bgGradient: string;
-  borderColor: string;
-  icon: React.ReactNode;
+const SVG_W = 1000;
+const SVG_H = 720;
+
+function getElementIcon(element: ElementType, sizeClass = 'w-3.5 h-3.5') {
+  switch (element) {
+    case 'FIRE':
+      return <Flame className={`${sizeClass} text-orange-400`} />;
+    case 'WATER':
+      return <Droplets className={`${sizeClass} text-cyan-400`} />;
+    case 'LIGHT':
+      return <Sun className={`${sizeClass} text-amber-400`} />;
+    case 'DARK':
+      return <Moon className={`${sizeClass} text-fuchsia-400`} />;
+    case 'WIND':
+    default:
+      return <Wind className={`${sizeClass} text-emerald-400`} />;
+  }
 }
-
-const CONTINENT_NODES: ContinentalRealmNode[] = [
-  {
-    id: 'whispering-glade',
-    name: 'Whispering Glade',
-    jpName: '翠緑の林 - 大地の神殿',
-    subtitle: 'Emerald Plains & Kamigawa Sanctuary',
-    element: 'WIND',
-    level: 5,
-    xPct: 50,
-    yPct: 52,
-    color: '#34d399',
-    bgGradient: 'from-emerald-950/90 via-slate-900 to-emerald-950/90',
-    borderColor: 'border-emerald-400',
-    icon: <Wind className="w-4 h-4 text-emerald-400" />,
-  },
-  {
-    id: 'galebreak-crags',
-    name: 'Galebreak Crags',
-    jpName: '裂風の断崖 - 天裂きの峰',
-    subtitle: 'Highland Summits & Storm Bastions',
-    element: 'WIND',
-    level: 35,
-    xPct: 50,
-    yPct: 18,
-    color: '#a855f7',
-    bgGradient: 'from-purple-950/90 via-slate-900 to-indigo-950/90',
-    borderColor: 'border-purple-400',
-    icon: <Zap className="w-4 h-4 text-purple-400" />,
-  },
-  {
-    id: 'infernal-caldera',
-    name: 'Infernal Caldera',
-    jpName: '灼熱の渓谷 - ゴルザス',
-    subtitle: 'Volcanic Canyons & Molten Basalt',
-    element: 'FIRE',
-    level: 15,
-    xPct: 82,
-    yPct: 52,
-    color: '#f97316',
-    bgGradient: 'from-red-950/90 via-slate-900 to-orange-950/90',
-    borderColor: 'border-orange-400',
-    icon: <Flame className="w-4 h-4 text-orange-400" />,
-  },
-  {
-    id: 'sunken-abyss',
-    name: 'Sunken Abyss',
-    jpName: '蒼海の湖畔 - ドール湖',
-    subtitle: 'Lake Dorr & Sunken Caverns',
-    element: 'WATER',
-    level: 25,
-    xPct: 50,
-    yPct: 84,
-    color: '#38bdf8',
-    bgGradient: 'from-cyan-950/90 via-slate-900 to-blue-950/90',
-    borderColor: 'border-cyan-400',
-    icon: <Droplets className="w-4 h-4 text-cyan-400" />,
-  },
-  {
-    id: 'sunken-sands',
-    name: 'Golden Mirage Sands',
-    jpName: '黄金の砂漠 - 浮遊砂丘',
-    subtitle: 'Floating Mesas & Ancient Pyramids',
-    element: 'LIGHT',
-    level: 45,
-    xPct: 18,
-    yPct: 52,
-    color: '#fbbf24',
-    bgGradient: 'from-amber-950/90 via-slate-900 to-yellow-950/90',
-    borderColor: 'border-amber-400',
-    icon: <Sun className="w-4 h-4 text-amber-400" />,
-  },
-  {
-    id: 'celestial-farplane',
-    name: 'The Farplane Nexus',
-    jpName: '異界の天蓋 - 遥かなる彼方',
-    subtitle: 'Astral Void & Celestial Spire',
-    element: 'DARK',
-    level: 60,
-    xPct: 50,
-    yPct: 35,
-    color: '#c084fc',
-    bgGradient: 'from-violet-950/90 via-slate-950 to-fuchsia-950/90',
-    borderColor: 'border-fuchsia-400',
-    icon: <Moon className="w-4 h-4 text-fuchsia-400" />,
-  },
-];
-
-const HIGHWAY_ROUTES = [
-  { from: 'whispering-glade', to: 'galebreak-crags', name: 'North Gale Highway', color: '#34d399' },
-  { from: 'whispering-glade', to: 'infernal-caldera', name: 'East Caldera Highway', color: '#f97316' },
-  { from: 'whispering-glade', to: 'sunken-abyss', name: 'South Tide Highway', color: '#38bdf8' },
-  { from: 'whispering-glade', to: 'sunken-sands', name: 'West Mirage Highway', color: '#fbbf24' },
-  { from: 'infernal-caldera', to: 'sunken-abyss', name: 'Steam Strait Highway', color: '#fb7185' },
-  { from: 'infernal-caldera', to: 'galebreak-crags', name: 'Storm Ridge Highway', color: '#c084fc' },
-  { from: 'sunken-sands', to: 'sunken-abyss', name: 'Oasis Highway', color: '#38bdf8' },
-  { from: 'galebreak-crags', to: 'celestial-farplane', name: 'Apex Astral Rift', color: '#c084fc' },
-  { from: 'sunken-sands', to: 'celestial-farplane', name: 'Solar Astral Rift', color: '#e879f9' },
-];
 
 export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
   onClose,
@@ -155,18 +71,50 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
   const [activeTab, setActiveTab] = useState<'CONTINENT' | 'INDEX72'>('CONTINENT');
   const [selectedRealmId, setSelectedRealmId] = useState<string>(currentRealmId);
+  const [hoveredRealmId, setHoveredRealmId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | BattlegroundDefinition['category']>('ALL');
+  const [provinceFilter, setProvinceFilter] = useState<'ALL' | 'CORE' | ContinentProvinceId>('ALL');
+
+  // Pan & Zoom state for the unified 79-realm Continent Map
+  const [zoom, setZoom] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const dragRef = useRef<{ active: boolean; startX: number; startY: number; origX: number; origY: number }>({
+    active: false,
+    startX: 0,
+    startY: 0,
+    origX: 0,
+    origY: 0,
+  });
+
+  const nodeMap = useMemo(() => {
+    return new Map<string, ContinentNode>(CONTINENT_MAP_NODES.map(n => [n.id, n]));
+  }, []);
 
   const selectedRealm = useMemo(() => {
-    return REALMS.find(r => r.id === selectedRealmId) || REALMS[0];
+    return getRealmById(selectedRealmId);
   }, [selectedRealmId]);
+
+  const selectedNode = useMemo(() => {
+    return nodeMap.get(selectedRealmId) || CONTINENT_MAP_NODES[0];
+  }, [selectedRealmId, nodeMap]);
 
   const selectedRealmGates = useMemo(() => {
     return getGatesForRealm(selectedRealmId);
   }, [selectedRealmId]);
 
+  const connectedTargetIds = useMemo(() => {
+    const s = new Set<string>();
+    selectedRealmGates.forEach(g => s.add(g.targetRealmId));
+    CONTINENT_HIGHWAYS.forEach(h => {
+      if (h.from === selectedRealmId) s.add(h.to);
+      if (h.to === selectedRealmId) s.add(h.from);
+    });
+    return s;
+  }, [selectedRealmId, selectedRealmGates]);
+
   const bossTemplate = selectedRealm ? ENEMY_TEMPLATES[selectedRealm.bossTemplateId] : null;
+  const isSelectedBossDefeated = Boolean(player.defeatedRealmBosses?.[selectedRealm.id]);
 
   const handleTravelToRealm = (realmId: string) => {
     if (realmId === currentRealmId) return;
@@ -186,6 +134,43 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     onClose();
   };
 
+  const focusNodeOnMap = (realmId: string, targetZoom = 1.65) => {
+    const node = nodeMap.get(realmId);
+    setProvinceFilter('ALL');
+    setSelectedRealmId(realmId);
+    setActiveTab('CONTINENT');
+    if (node) {
+      // Center pan on node in SVG coordinate space
+      const offsetX = (50 - node.xPct) * 5;
+      const offsetY = (50 - node.yPct) * 3.5;
+      setZoom(targetZoom);
+      setPan({ x: offsetX, y: offsetY });
+    }
+  };
+
+  const focusProvince = (provId: 'ALL' | 'CORE' | ContinentProvinceId) => {
+    setProvinceFilter(provId);
+    if (provId === 'ALL' || provId === 'CORE') {
+      setZoom(1);
+      setPan({ x: 0, y: 0 });
+      return;
+    }
+    const prov = CONTINENT_PROVINCES.find(p => p.id === provId);
+    if (prov) {
+      setZoom(1.75);
+      setPan({
+        x: (50 - prov.cx) * 5.2,
+        y: (50 - prov.cy) * 3.8,
+      });
+    }
+  };
+
+  const resetViewport = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    setProvinceFilter('ALL');
+  };
+
   const filteredBattlegrounds = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return ALL_BATTLEGROUNDS.filter(bg => {
@@ -200,16 +185,42 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
     });
   }, [searchQuery, categoryFilter]);
 
-  const getNodePos = (realmId: string) => {
-    const n = CONTINENT_NODES.find(node => node.id === realmId);
-    return n ? { x: n.xPct, y: n.yPct } : { x: 50, y: 50 };
+  const matchingContinentIds = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return new Set(
+      CONTINENT_MAP_NODES.filter(n => {
+        if (provinceFilter === 'CORE' && !n.isCoreRealm) return false;
+        if (provinceFilter !== 'ALL' && provinceFilter !== 'CORE' && n.provinceId !== provinceFilter) return false;
+        if (!q) return true;
+        return (
+          n.name.toLowerCase().includes(q) ||
+          n.subtitle.toLowerCase().includes(q) ||
+          n.element.toLowerCase().includes(q) ||
+          n.category.toLowerCase().includes(q)
+        );
+      }).map(n => n.id)
+    );
+  }, [searchQuery, provinceFilter]);
+
+  const getCurvedPath = (x1: number, y1: number, x2: number, y2: number) => {
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    const curveAmount = Math.min(len * 0.16, 26);
+    const cx = mx - (dy / len) * curveAmount;
+    const cy = my + (dx / len) * curveAmount;
+    return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
   };
 
+  const hoveredNode = hoveredRealmId ? nodeMap.get(hoveredRealmId) : null;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn select-none">
-      <div className="w-full max-w-4xl bg-slate-900 border-2 border-amber-500/70 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/88 backdrop-blur-md animate-fadeIn select-none">
+      <div className="w-full max-w-6xl bg-slate-900 border-2 border-amber-500/70 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
         {/* Grand Header */}
-        <div className="relative px-4 py-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-500/40 flex items-center justify-between">
+        <div className="relative px-4 py-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-500/40 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center space-x-3">
             <div className="w-9 h-9 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)]">
               <Compass className="w-5 h-5 animate-spin-slow" />
@@ -220,16 +231,28 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   Pentavow Continental Atlas
                 </h2>
                 <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
-                  Connected World
+                  {CONTINENT_MAP_NODES.length} Connected Realms
                 </span>
               </div>
               <span className="text-[10px] text-slate-400">
-                Explore connected elemental gates & travel the 72 realms of Pentavow
+                All 6 Core Citadels & {ALL_BATTLEGROUNDS.length} Index Realms unified across {CONTINENT_HIGHWAYS.length} connected border highways
               </span>
             </div>
           </div>
 
           <div className="flex items-center space-x-2">
+            {/* Search Box */}
+            <div className="relative hidden sm:block w-52">
+              <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Find realm or element..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-8 pr-2.5 py-1 bg-slate-950/90 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+              />
+            </div>
+
             {/* View Mode Switcher */}
             <div className="bg-slate-950/80 border border-slate-700/80 rounded-xl p-0.5 flex">
               <button
@@ -259,7 +282,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
-                <span>72 Realms Index</span>
+                <span>Realms Index ({ALL_BATTLEGROUNDS.length})</span>
               </button>
             </div>
 
@@ -278,130 +301,494 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
         {/* Modal Body */}
         {activeTab === 'CONTINENT' ? (
           <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-950">
-            {/* Visual Continent Map Area */}
-            <div className="flex-1 relative overflow-hidden bg-slate-950 border-b md:border-b-0 md:border-r border-slate-800 min-h-[380px] sm:min-h-[440px] flex items-center justify-center p-3">
-              {/* Background Map Water & Grid Aesthetics */}
-              <div
-                className="absolute inset-0 opacity-25"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.15) 0%, transparent 70%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-                  backgroundSize: '100% 100%, 32px 32px, 32px 32px',
-                }}
-              />
-
-              {/* Decorative Celestial Compass Rose */}
-              <div className="absolute top-4 left-4 flex flex-col items-start text-[9px] font-mono text-slate-400 space-y-0.5 pointer-events-none z-10">
-                <span className="text-amber-400 font-bold tracking-widest uppercase">PENTAVOW LANDMASS</span>
-                <span>Coordinates: 2880 × 2880 km</span>
-                <span className="text-emerald-400">Gate Topology: Connected Cardinal Rings</span>
+            {/* Unified Continent Map Area */}
+            <div className="flex-1 flex flex-col overflow-hidden border-b md:border-b-0 md:border-r border-slate-800">
+              {/* Province Quick-Filter Bar */}
+              <div className="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center gap-1">
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    focusProvince('ALL');
+                  }}
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all ${
+                    provinceFilter === 'ALL'
+                      ? 'bg-amber-500 text-slate-950 border-amber-400'
+                      : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  ALL ({CONTINENT_MAP_NODES.length})
+                </button>
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    focusProvince('CORE');
+                  }}
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all ${
+                    provinceFilter === 'CORE'
+                      ? 'bg-amber-500 text-slate-950 border-amber-400'
+                      : 'bg-slate-950 border-slate-700 text-amber-300/80 hover:text-amber-200'
+                  }`}
+                >
+                  6 Core Citadels
+                </button>
+                {CONTINENT_PROVINCES.map(prov => (
+                  <button
+                    key={prov.id}
+                    onClick={() => {
+                      soundManager.playClick();
+                      focusProvince(prov.id);
+                    }}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 transition-all flex items-center space-x-1 ${
+                      provinceFilter === prov.id
+                        ? 'bg-slate-800 text-white border-amber-400'
+                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: prov.color }} />
+                    <span>{prov.name}</span>
+                  </button>
+                ))}
               </div>
 
-              {/* SVG Connecting Highways & Leylines */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
-                <defs>
-                  <linearGradient id="leylineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#34d399" stopOpacity="0.8" />
-                    <stop offset="50%" stopColor="#fbbf24" stopOpacity="0.9" />
-                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.8" />
-                  </linearGradient>
-                  <filter id="glow">
-                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-                    <feMerge>
-                      <feMergeNode in="coloredBlur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
+              {/* Interactive Pan/Zoom SVG Canvas */}
+              <div
+                className="relative flex-1 overflow-hidden bg-[#040e1a] min-h-[380px] sm:min-h-[480px] cursor-grab active:cursor-grabbing"
+                onWheel={(e) => {
+                  e.preventDefault();
+                  const delta = e.deltaY < 0 ? 0.18 : -0.18;
+                  setZoom(z => Math.max(0.85, Math.min(2.8, Number((z + delta).toFixed(2)))));
+                }}
+                onMouseDown={(e) => {
+                  if ((e.target as HTMLElement).closest('[data-realm-node="true"]')) return;
+                  dragRef.current = {
+                    active: true,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    origX: pan.x,
+                    origY: pan.y,
+                  };
+                }}
+                onMouseMove={(e) => {
+                  if (!dragRef.current.active) return;
+                  const dx = e.clientX - dragRef.current.startX;
+                  const dy = e.clientY - dragRef.current.startY;
+                  setPan({
+                    x: Math.max(-420, Math.min(420, dragRef.current.origX + dx / zoom)),
+                    y: Math.max(-320, Math.min(320, dragRef.current.origY + dy / zoom)),
+                  });
+                }}
+                onMouseUp={() => {
+                  dragRef.current.active = false;
+                }}
+                onMouseLeave={() => {
+                  dragRef.current.active = false;
+                }}
+              >
+                <svg
+                  viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+                  className="w-full h-full select-none"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <defs>
+                    <radialGradient id="oceanGrad" cx="50%" cy="52%" r="72%">
+                      <stop offset="0%" stopColor="#0e2c4d" />
+                      <stop offset="58%" stopColor="#07182b" />
+                      <stop offset="100%" stopColor="#030a14" />
+                    </radialGradient>
+                    <radialGradient id="biomeHEARTLAND" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#166534" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#052e16" stopOpacity="0.65" />
+                    </radialGradient>
+                    <radialGradient id="biomeWILDWOOD" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#14532d" stopOpacity="0.85" />
+                      <stop offset="100%" stopColor="#064e3b" stopOpacity="0.62" />
+                    </radialGradient>
+                    <radialGradient id="biomeHIGHLANDS" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.85" />
+                      <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0.65" />
+                    </radialGradient>
+                    <radialGradient id="biomeCALDERA" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#7c2d12" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#431407" stopOpacity="0.68" />
+                    </radialGradient>
+                    <radialGradient id="biomeABYSS" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#0c4a6e" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#082f49" stopOpacity="0.65" />
+                    </radialGradient>
+                    <radialGradient id="biomeMIRAGE" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#78350f" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#451a03" stopOpacity="0.68" />
+                    </radialGradient>
+                    <radialGradient id="biomeSACRED" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#713f12" stopOpacity="0.82" />
+                      <stop offset="100%" stopColor="#1e293b" stopOpacity="0.65" />
+                    </radialGradient>
+                    <radialGradient id="biomeFARPLANE" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stopColor="#581c87" stopOpacity="0.92" />
+                      <stop offset="100%" stopColor="#2e1065" stopOpacity="0.72" />
+                    </radialGradient>
+                    <filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <filter id="routeGlow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
 
-                {/* Draw Highways */}
-                {HIGHWAY_ROUTES.map((route, rIdx) => {
-                  const p1 = getNodePos(route.from);
-                  const p2 = getNodePos(route.to);
-                  const isRouteActive = selectedRealmId === route.from || selectedRealmId === route.to;
-                  return (
-                    <g key={rIdx}>
-                      <line
-                        x1={`${p1.x}%`}
-                        y1={`${p1.y}%`}
-                        x2={`${p2.x}%`}
-                        y2={`${p2.y}%`}
-                        stroke={route.color}
-                        strokeWidth={isRouteActive ? '3' : '1.5'}
-                        strokeDasharray={isRouteActive ? '6 4' : '4 4'}
-                        strokeOpacity={isRouteActive ? '0.9' : '0.45'}
-                        filter={isRouteActive ? 'url(#glow)' : undefined}
+                  {/* Deep Ocean Backdrop */}
+                  <rect width={SVG_W} height={SVG_H} fill="url(#oceanGrad)" />
+
+                  {/* Latitude & Longitude Chart Lines */}
+                  {[120, 240, 360, 480, 600].map(y => (
+                    <line key={`lat-${y}`} x1="0" y1={y} x2={SVG_W} y2={y} stroke="#38bdf8" strokeOpacity="0.06" strokeWidth="1" />
+                  ))}
+                  {[125, 250, 375, 500, 625, 750, 875].map(x => (
+                    <line key={`lon-${x}`} x1={x} y1="0" x2={x} y2={SVG_H} stroke="#38bdf8" strokeOpacity="0.06" strokeWidth="1" />
+                  ))}
+
+                  {/* Pan & Zoom Transformed World Group */}
+                  <g
+                    transform={`translate(${SVG_W / 2}, ${SVG_H / 2}) scale(${zoom}) translate(${-SVG_W / 2 + pan.x}, ${-SVG_H / 2 + pan.y})`}
+                  >
+                    {/* Unified Continental Shelf Underlay connecting all provinces */}
+                    <g className="pointer-events-none">
+                      <path
+                        d="M 180 140 C 310 60, 690 55, 845 140 C 950 220, 965 530, 880 635 C 760 700, 340 705, 195 625 C 75 550, 70 250, 180 140 Z"
+                        fill="#0b1f33"
+                        fillOpacity="0.55"
+                        stroke="#38bdf8"
+                        strokeOpacity="0.18"
+                        strokeWidth="2"
+                        strokeDasharray="6 6"
                       />
-                    </g>
-                  );
-                })}
-              </svg>
 
-              {/* Interactive Realm Nodes on Continent */}
-              <div className="relative w-full h-full">
-                {CONTINENT_NODES.map((node) => {
-                  const isCurrent = node.id === currentRealmId;
-                  const isSelected = node.id === selectedRealmId;
-                  const realmGates = getGatesForRealm(node.id);
+                      {/* 8 Geographic Province Landmasses */}
+                      {CONTINENT_PROVINCES.map(prov => {
+                        const cx = (prov.cx / 100) * SVG_W;
+                        const cy = (prov.cy / 100) * SVG_H;
+                        const rx = (prov.rx / 100) * SVG_W;
+                        const ry = (prov.ry / 100) * SVG_H;
+                        const isProvActive = provinceFilter === prov.id;
+                        const labelY =
+                          prov.id === 'ABYSS' || prov.id === 'SACRED'
+                            ? cy - ry + 13
+                            : cy + ry - 8;
+                        return (
+                          <g key={prov.id}>
+                            <ellipse
+                              cx={cx}
+                              cy={cy}
+                              rx={rx}
+                              ry={ry}
+                              fill={`url(#biome${prov.id})`}
+                              stroke={prov.color}
+                              strokeWidth={isProvActive ? 2.4 : 1.2}
+                              strokeOpacity={isProvActive ? 0.85 : 0.38}
+                              strokeDasharray={prov.id === 'FARPLANE' ? '4 3' : undefined}
+                            />
+                            <text
+                              x={cx}
+                              y={labelY}
+                              textAnchor="middle"
+                              fill={prov.color}
+                              fillOpacity="0.72"
+                              fontSize="9.5"
+                              fontFamily="monospace"
+                              fontWeight="bold"
+                              letterSpacing="1.5"
+                            >
+                              {prov.name.toUpperCase()}
+                            </text>
+                          </g>
+                        );
+                      })}
 
-                  return (
-                    <div
-                      key={node.id}
-                      onClick={() => {
-                        soundManager.playClick();
-                        setSelectedRealmId(node.id);
-                      }}
-                      className={`absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 z-20 group ${
-                        isSelected ? 'scale-110 z-30' : 'hover:scale-105'
-                      }`}
-                      style={{ left: `${node.xPct}%`, top: `${node.yPct}%` }}
-                    >
-                      {/* Pulse Ring for Current Realm */}
-                      {isCurrent && (
-                        <div
-                          className="absolute -inset-3 rounded-full border-2 border-amber-400 animate-ping opacity-60 pointer-events-none"
-                        />
-                      )}
+                      {/* Connected Border Gate Highways (All 78 Realms) */}
+                      {CONTINENT_HIGHWAYS.map((route, idx) => {
+                        const n1 = nodeMap.get(route.from);
+                        const n2 = nodeMap.get(route.to);
+                        if (!n1 || !n2) return null;
+                        const x1 = (n1.xPct / 100) * SVG_W;
+                        const y1 = (n1.yPct / 100) * SVG_H;
+                        const x2 = (n2.xPct / 100) * SVG_W;
+                        const y2 = (n2.yPct / 100) * SVG_H;
+                        const isSelectedEdge = route.from === selectedRealmId || route.to === selectedRealmId;
+                        const isHoveredEdge = hoveredRealmId && (route.from === hoveredRealmId || route.to === hoveredRealmId);
+                        const d = getCurvedPath(x1, y1, x2, y2);
 
-                      {/* Node Card */}
-                      <div
-                        className={`relative px-3 py-2 rounded-2xl border-2 flex items-center space-x-2.5 shadow-2xl backdrop-blur-md transition-all whitespace-nowrap min-w-max select-none ${
-                          isSelected
-                            ? `bg-slate-900 ${node.borderColor} shadow-[0_0_24px_rgba(251,191,36,0.6)] ring-2 ring-amber-400/40`
-                            : `bg-slate-950/90 border-slate-700/80 hover:${node.borderColor}`
-                        }`}
-                      >
-                        <div
-                          className="w-8 h-8 rounded-xl flex items-center justify-center border shadow-inner shrink-0"
-                          style={{
-                            backgroundColor: `${node.color}25`,
-                            borderColor: `${node.color}80`,
-                          }}
-                        >
-                          {node.icon}
-                        </div>
-
-                        <div className="flex flex-col">
-                          <div className="flex items-center space-x-1.5 leading-none">
-                            <span className="text-xs font-black text-slate-100 group-hover:text-amber-300 transition-colors whitespace-nowrap">
-                              {node.name}
-                            </span>
-                            {isCurrent && (
-                              <span className="text-[8px] font-black px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 shrink-0">
-                                YOU
-                              </span>
+                        return (
+                          <g key={`hw-${idx}`}>
+                            {(isSelectedEdge || isHoveredEdge) && (
+                              <path
+                                d={d}
+                                fill="none"
+                                stroke={route.color}
+                                strokeWidth={5}
+                                strokeOpacity={0.28}
+                                filter="url(#routeGlow)"
+                              />
                             )}
-                          </div>
-                          <div className="mt-1 flex items-center space-x-1.5 text-[9px] text-slate-400 font-mono whitespace-nowrap leading-none">
-                            <span className="text-amber-400 font-bold">Lv. {node.level}</span>
-                            <span>•</span>
-                            <span className="text-slate-300">{realmGates.length} Gates</span>
-                          </div>
-                        </div>
+                            <path
+                              d={d}
+                              fill="none"
+                              stroke={route.color}
+                              strokeWidth={
+                                isSelectedEdge || isHoveredEdge
+                                  ? 2.4
+                                  : route.kind === 'CORE'
+                                    ? 1.5
+                                    : 0.95
+                              }
+                              strokeOpacity={
+                                isSelectedEdge || isHoveredEdge
+                                  ? 0.95
+                                  : route.kind === 'CORE'
+                                    ? 0.45
+                                    : 0.28
+                              }
+                              strokeDasharray={isSelectedEdge || route.kind === 'CORE' ? '7 4' : '3 4'}
+                            >
+                              {(isSelectedEdge || isHoveredEdge) && (
+                                <animate
+                                  attributeName="stroke-dashoffset"
+                                  from="22"
+                                  to="0"
+                                  dur="1.1s"
+                                  repeatCount="indefinite"
+                                />
+                              )}
+                            </path>
+                          </g>
+                        );
+                      })}
+                    </g>
+
+                    {/* Pass 1: Interactive Realm Nodes (Circles + generous hit target) */}
+                    {CONTINENT_MAP_NODES.map(node => {
+                      const cx = (node.xPct / 100) * SVG_W;
+                      const cy = (node.yPct / 100) * SVG_H;
+                      const isCurrent = node.id === currentRealmId;
+                      const isSelected = node.id === selectedRealmId;
+                      const isNeighbor = connectedTargetIds.has(node.id);
+                      const isMatch = matchingContinentIds.has(node.id);
+                      const isDefeated = Boolean(player.defeatedRealmBosses?.[node.id]);
+
+                      const r = node.isCoreRealm
+                        ? (isSelected ? 17 : 14)
+                        : (isSelected ? 11 : isNeighbor ? 8.5 : 6.8);
+
+                      return (
+                        <g
+                          key={node.id}
+                          data-realm-node="true"
+                          style={{ cursor: 'pointer', opacity: isMatch ? 1 : 0.22 }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            soundManager.playClick();
+                            setSelectedRealmId(node.id);
+                          }}
+                          onDoubleClick={(e) => {
+                            e.stopPropagation();
+                            handleTravelToRealm(node.id);
+                          }}
+                          onMouseEnter={() => setHoveredRealmId(node.id)}
+                          onMouseLeave={() => setHoveredRealmId(prev => (prev === node.id ? null : prev))}
+                        >
+                          {/* Transparent hit target so every node is effortlessly clickable */}
+                          <circle cx={cx} cy={cy} r={Math.max(14, r + 5)} fill="transparent" />
+
+                          {/* Current Player Location Pulse */}
+                          {isCurrent && (
+                            <circle cx={cx} cy={cy} r={r + 8} fill="none" stroke="#fbbf24" strokeWidth="2" className="pointer-events-none">
+                              <animate attributeName="r" values={`${r + 4};${r + 14};${r + 4}`} dur="2s" repeatCount="indefinite" />
+                              <animate attributeName="stroke-opacity" values="0.9;0.1;0.9" dur="2s" repeatCount="indefinite" />
+                            </circle>
+                          )}
+
+                          {/* Selected or Neighbor Highlight Ring */}
+                          {(isSelected || isNeighbor) && (
+                            <circle
+                              cx={cx}
+                              cy={cy}
+                              r={r + 4}
+                              fill="none"
+                              stroke={isSelected ? '#fbbf24' : node.color}
+                              strokeWidth={isSelected ? 2.2 : 1.2}
+                              strokeOpacity={isSelected ? 0.95 : 0.7}
+                              filter="url(#nodeGlow)"
+                              className="pointer-events-none"
+                            />
+                          )}
+
+                          {/* Node Jewel / Citadel Circle */}
+                          <circle
+                            cx={cx}
+                            cy={cy}
+                            r={r}
+                            fill={isSelected ? '#1e293b' : '#09111f'}
+                            stroke={isSelected ? '#fbbf24' : node.color}
+                            strokeWidth={node.isCoreRealm ? 2.4 : 1.6}
+                            filter={node.isCoreRealm || isSelected ? 'url(#nodeGlow)' : undefined}
+                          />
+                          <circle
+                            cx={cx}
+                            cy={cy}
+                            r={Math.max(2.5, r - 4)}
+                            fill={node.color}
+                            fillOpacity={node.isCoreRealm ? 0.65 : 0.55}
+                          />
+
+                          {/* Boss Defeated Green Pip */}
+                          {isDefeated && (
+                            <circle
+                              cx={cx + r * 0.72}
+                              cy={cy - r * 0.72}
+                              r={3.2}
+                              fill="#22c55e"
+                              stroke="#052e16"
+                              strokeWidth="1"
+                            />
+                          )}
+                        </g>
+                      );
+                    })}
+
+                    {/* Pass 2: Floating Realm Labels rendered cleanly above all nodes */}
+                    <g className="pointer-events-none">
+                      {CONTINENT_MAP_NODES.map(node => {
+                        const cx = (node.xPct / 100) * SVG_W;
+                        const cy = (node.yPct / 100) * SVG_H;
+                        const isCurrent = node.id === currentRealmId;
+                        const isSelected = node.id === selectedRealmId;
+                        const isHovered = node.id === hoveredRealmId;
+                        const isNeighbor = connectedTargetIds.has(node.id);
+                        const isMatch = matchingContinentIds.has(node.id);
+                        const r = node.isCoreRealm
+                          ? (isSelected ? 17 : 14)
+                          : (isSelected ? 11 : isNeighbor ? 8.5 : 6.8);
+
+                        const showLabel =
+                          node.isCoreRealm ||
+                          isCurrent ||
+                          isSelected ||
+                          isHovered ||
+                          isNeighbor ||
+                          zoom >= 2.25 ||
+                          (searchQuery.trim().length > 0 && isMatch);
+
+                        if (!showLabel) return null;
+
+                        const shortName = node.name.length > 18 ? `${node.name.slice(0, 17)}…` : node.name;
+                        const labelText = `${isCurrent ? '★ ' : ''}${shortName} ·${node.level}`;
+                        const boxW = Math.min(138, labelText.length * 5.1 + 14);
+
+                        return (
+                          <g
+                            key={`lbl-${node.id}`}
+                            transform={`translate(${cx}, ${cy - r - 6})`}
+                            style={{ opacity: isMatch ? 1 : 0.25 }}
+                          >
+                            <rect
+                              x={-boxW / 2}
+                              y={-13}
+                              width={boxW}
+                              height={14}
+                              rx={4}
+                              fill={isSelected ? '#fbbf24' : '#020617'}
+                              fillOpacity={isSelected ? 0.96 : 0.88}
+                              stroke={isSelected ? '#fef08a' : node.color}
+                              strokeWidth={0.9}
+                              strokeOpacity={0.8}
+                            />
+                            <text
+                              x={0}
+                              y={-3.5}
+                              textAnchor="middle"
+                              fill={isSelected ? '#0f172a' : '#f8fafc'}
+                              fontSize={node.isCoreRealm ? '8.2' : '7.4'}
+                              fontFamily="monospace"
+                              fontWeight="bold"
+                            >
+                              {labelText}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  </g>
+
+                  {/* HUD Overlay: Compass Rose */}
+                  <g transform="translate(36, 40)" className="pointer-events-none">
+                    <circle cx="0" cy="0" r="16" fill="#09111f" fillOpacity="0.88" stroke="#fbbf24" strokeOpacity="0.55" />
+                    <text x="0" y="-19" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="bold">N</text>
+                    <text x="0" y="26" textAnchor="middle" fill="#94a3b8" fontSize="8">S</text>
+                    <text x="22" y="3" textAnchor="middle" fill="#94a3b8" fontSize="8">E</text>
+                    <text x="-22" y="3" textAnchor="middle" fill="#94a3b8" fontSize="8">W</text>
+                    <polygon points="0,-12 3,0 0,3 -3,0" fill="#fbbf24" opacity="0.85" />
+                    <polygon points="0,12 3,0 0,-3 -3,0" fill="#64748b" opacity="0.7" />
+                  </g>
+
+                  {/* Map Title Banner */}
+                  <g className="pointer-events-none">
+                    <text x={SVG_W / 2} y="24" textAnchor="middle" fill="#fbbf24" fontSize="13" fontFamily="monospace" fontWeight="bold" letterSpacing="4">
+                      CONTINENT OF PENTAVOW
+                    </text>
+                    <text x={SVG_W / 2} y="38" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+                      {CONTINENT_MAP_NODES.length} Connected Realms • {CONTINENT_HIGHWAYS.length} Gate Highways • Drag to Pan / Scroll to Zoom
+                    </text>
+                  </g>
+                </svg>
+
+                {/* Zoom & Reset Controls */}
+                <div className="absolute bottom-3 right-3 z-20 flex items-center space-x-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1 shadow-xl">
+                  <button
+                    onClick={() => setZoom(z => Math.min(2.8, Number((z + 0.3).toFixed(2))))}
+                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors"
+                    title="Zoom In"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                  </button>
+                  <span className="text-[10px] font-mono text-amber-300 px-1.5 font-bold">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button
+                    onClick={() => setZoom(z => Math.max(0.85, Number((z - 0.3).toFixed(2))))}
+                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors"
+                    title="Zoom Out"
+                  >
+                    <ZoomOut className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={resetViewport}
+                    className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition-colors border-l border-slate-700"
+                    title="Reset View"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* Hover Quick Preview Pill */}
+                {hoveredNode && (
+                  <div className="absolute bottom-3 left-3 z-20 px-3 py-1.5 rounded-xl bg-slate-950/92 border border-amber-500/50 shadow-xl pointer-events-none flex items-center space-x-2">
+                    {getElementIcon(hoveredNode.element)}
+                    <div>
+                      <div className="text-[11px] font-black text-amber-200 leading-none">
+                        {hoveredNode.name}
+                      </div>
+                      <div className="text-[9px] text-slate-400 font-mono mt-0.5 leading-none">
+                        Lv.{hoveredNode.level} • {hoveredNode.isCoreRealm ? 'Core Citadel' : hoveredNode.category} • Double-click to Travel
                       </div>
                     </div>
-                  );
-                })}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -411,13 +798,13 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 {/* Realm Header */}
                 <div className="relative rounded-2xl overflow-hidden border border-slate-700/80 p-3 bg-slate-950">
                   <div
-                    className="absolute inset-0 opacity-20 bg-cover bg-center"
+                    className="absolute inset-0 opacity-25 bg-cover bg-center"
                     style={{ backgroundImage: `url('${selectedRealm.battleground}')` }}
                   />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-1">
                       <span className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${getElementBgClass(selectedRealm.element)}`}>
-                        {selectedRealm.element} REALM
+                        {selectedRealm.element} • {selectedNode.isCoreRealm ? 'CORE REALM' : selectedNode.category}
                       </span>
                       <span className="text-[10px] font-mono text-amber-300 font-bold">
                         Rec. Lv. {selectedRealm.recommendedLevel}
@@ -438,24 +825,32 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                 {/* Boss Preview */}
                 {bossTemplate && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 flex items-center space-x-3">
-                    <div className="w-12 h-12 rounded-lg bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden">
-                      <SpriteRenderer
-                        spriteType={bossTemplate.spriteType}
-                        element={bossTemplate.element}
-                        scale={0.8}
-                      />
-                    </div>
-                    <div className="flex flex-col">
-                      <div className="flex items-center space-x-1">
-                        <Skull className="w-3 h-3 text-red-400" />
-                        <span className="text-[9px] font-bold uppercase text-red-400">Realm Apex Warden</span>
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 flex items-center justify-between space-x-2">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-12 h-12 rounded-lg bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden">
+                        <SpriteRenderer
+                          spriteType={bossTemplate.spriteType}
+                          element={bossTemplate.element}
+                          scale={0.8}
+                        />
                       </div>
-                      <span className="text-xs font-black text-slate-100">{bossTemplate.name}</span>
-                      <span className="text-[9px] text-slate-400 font-mono">
-                        HP: {bossTemplate.maxHp.toLocaleString()} • ATK: {bossTemplate.atk}
-                      </span>
+                      <div className="flex flex-col">
+                        <div className="flex items-center space-x-1">
+                          <Skull className="w-3 h-3 text-red-400" />
+                          <span className="text-[9px] font-bold uppercase text-red-400">Realm Apex Warden</span>
+                        </div>
+                        <span className="text-xs font-black text-slate-100">{bossTemplate.name}</span>
+                        <span className="text-[9px] text-slate-400 font-mono">
+                          HP: {bossTemplate.maxHp.toLocaleString()} • ATK: {bossTemplate.atk}
+                        </span>
+                      </div>
                     </div>
+                    {isSelectedBossDefeated && (
+                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 flex items-center space-x-1 shrink-0">
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>Slain</span>
+                      </span>
+                    )}
                   </div>
                 )}
 
@@ -466,16 +861,18 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     <span className="text-slate-400">Click to Warp</span>
                   </div>
 
-                  <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                     {selectedRealmGates.map((gate) => {
-                      const targetRealm = REALMS.find(r => r.id === gate.targetRealmId) || REALMS[0];
+                      const targetRealm = getRealmById(gate.targetRealmId);
                       return (
                         <div
                           key={gate.id}
-                          onClick={() => handleWarpGate(gate)}
-                          className="w-full text-left p-2 rounded-xl border border-slate-800 bg-slate-950 hover:border-amber-400 hover:bg-slate-900/90 transition-all cursor-pointer group flex items-center justify-between"
+                          className="w-full text-left p-2 rounded-xl border border-slate-800 bg-slate-950 hover:border-amber-400 hover:bg-slate-900/90 transition-all group flex items-center justify-between gap-2"
                         >
-                          <div className="flex flex-col">
+                          <div
+                            onClick={() => handleWarpGate(gate)}
+                            className="flex-1 flex flex-col cursor-pointer"
+                          >
                             <div className="flex items-center space-x-1.5">
                               <span className="text-xs font-black text-amber-300 group-hover:text-amber-200">
                                 {gate.name}
@@ -489,8 +886,24 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                             </span>
                           </div>
 
-                          <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                            <ArrowRight className="w-3.5 h-3.5" />
+                          <div className="flex items-center space-x-1 shrink-0">
+                            <button
+                              onClick={() => {
+                                soundManager.playClick();
+                                focusNodeOnMap(gate.targetRealmId, Math.max(zoom, 1.45));
+                              }}
+                              className="w-6 h-6 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-amber-300 flex items-center justify-center transition-colors"
+                              title="Inspect Destination on Map"
+                            >
+                              <Eye className="w-3 h-3" />
+                            </button>
+                            <button
+                              onClick={() => handleWarpGate(gate)}
+                              className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center hover:bg-amber-500 hover:text-slate-950 transition-colors"
+                              title="Cross Gate Now"
+                            >
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
                           </div>
                         </div>
                       );
@@ -519,7 +932,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
             </div>
           </div>
         ) : (
-          /* 72 Realms Index View */
+          /* Realms Index View */
           <div className="flex-1 flex flex-col p-4 overflow-hidden bg-slate-950">
             {/* Search & Filter Bar */}
             <div className="flex flex-col sm:flex-row gap-2.5 mb-3">
@@ -527,7 +940,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Search 72 battleground worlds by name, description, element..."
+                  placeholder={`Search ${ALL_BATTLEGROUNDS.length} connected worlds by name, description, element...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
@@ -535,7 +948,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
               </div>
 
               <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">
-                {(['ALL', 'PLAINS', 'FOREST', 'WATER', 'MOUNTAIN', 'VOLCANO', 'DESERT'] as const).map((cat) => (
+                {(['ALL', 'PLAINS', 'FOREST', 'WATER', 'MOUNTAIN', 'VOLCANO', 'DESERT', 'SACRED', 'COSMIC', 'FORTRESS'] as const).map((cat) => (
                   <button
                     key={cat}
                     onClick={() => {
@@ -554,15 +967,15 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
               </div>
             </div>
 
-            {/* Grid of 72 Worlds */}
+            {/* Grid of Connected Index Worlds */}
             <div className="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pr-1">
               {filteredBattlegrounds.map((bg) => {
                 const isCurrent = bg.id === currentRealmId;
+                const bgGates = getGatesForRealm(bg.id);
                 return (
                   <div
                     key={bg.id}
-                    onClick={() => handleTravelToRealm(bg.id)}
-                    className={`p-3 rounded-2xl border transition-all cursor-pointer group flex flex-col justify-between ${
+                    className={`p-3 rounded-2xl border transition-all group flex flex-col justify-between ${
                       isCurrent
                         ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
                         : 'bg-slate-900/90 border-slate-800 hover:border-amber-400/80 hover:bg-slate-850'
@@ -585,14 +998,29 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                    <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
                       <span className="text-[8px] text-slate-400 font-mono">
-                        Tileset: {bg.tilesetId}
+                        ⛩️ {bgGates.length} Connected Gates
                       </span>
-                      <button className="text-[9px] font-black text-amber-400 group-hover:text-amber-300 flex items-center space-x-1">
-                        <span>{isCurrent ? 'Current' : 'Warp'}</span>
-                        <ArrowRight className="w-2.5 h-2.5" />
-                      </button>
+                      <div className="flex items-center space-x-2">
+                        <button
+                          onClick={() => {
+                            soundManager.playClick();
+                            focusNodeOnMap(bg.id, 1.75);
+                          }}
+                          className="text-[9px] font-bold text-cyan-300 hover:text-cyan-200 flex items-center space-x-1"
+                        >
+                          <Compass className="w-2.5 h-2.5" />
+                          <span>Map</span>
+                        </button>
+                        <button
+                          onClick={() => handleTravelToRealm(bg.id)}
+                          className="text-[9px] font-black text-amber-400 hover:text-amber-300 flex items-center space-x-1"
+                        >
+                          <span>{isCurrent ? 'Current' : 'Warp'}</span>
+                          <ArrowRight className="w-2.5 h-2.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

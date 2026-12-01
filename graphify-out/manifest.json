@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "src/components/common/SpriteRenderer.tsx": {
-    "mtime": 1796024830.6899638,
-    "seen": 1796025702.1308737,
-    "ast_hash": "6512a32717d81222e62fe1f273c40f7f",
+    "mtime": 1796051731.0978248,
+    "seen": 1796147010.0200503,
+    "ast_hash": "74fcc558f142236dd08f0c9445a21459",
     "semantic_hash": ""
   },
   "src/components/layout/BottomDock.tsx": {
@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1796027865.2248063,
-    "seen": 1796028009.8866575,
-    "ast_hash": "b8f51ca9849d9cc83a4ef12315a1a14a",
+    "mtime": 1796147632.6394758,
+    "seen": 1796147681.226777,
+    "ast_hash": "577b4bff7f16bb9f2679164c4eb1b01c",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {
@@ -948,9 +948,9 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796026906.9841056,
-    "seen": 1796028009.8866575,
-    "ast_hash": "cef69511c4c4616231af7b6f6897e2df",
+    "mtime": 1796050420.5129476,
+    "seen": 1796147010.0200503,
+    "ast_hash": "e8c99f42cc2b3a73cddcbb06de5fba84",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -13596,9 +13596,9 @@
     "semantic_hash": ""
   },
   "public/map/prop_cactus.png": {
-    "mtime": 1796023326.7878816,
-    "seen": 1796023431.5559373,
-    "ast_hash": "de335df2d9a39f154316909d1050f872",
+    "mtime": 1796028555.1332767,
+    "seen": 1796028662.9672303,
+    "ast_hash": "d2a219dc0ed40f96d50f43c867032e52",
     "semantic_hash": ""
   },
   "public/map/prop_crater_boulder.png": {
@@ -13638,15 +13638,15 @@
     "semantic_hash": ""
   },
   "public/map/prop_lilypad_cluster.png": {
-    "mtime": 1795546534.7235396,
-    "seen": 1795737267.7739713,
-    "ast_hash": "307a70b61091b76817f6715e1d8d3b42",
+    "mtime": 1796028489.5872705,
+    "seen": 1796028662.9672303,
+    "ast_hash": "cc0fb5466330b0cc9c31fa2532437562",
     "semantic_hash": ""
   },
   "public/map/prop_lotus_flower.png": {
-    "mtime": 1795546534.7230031,
-    "seen": 1795737267.7739713,
-    "ast_hash": "0a50b7c81c0461ff7f2d131d9128bfb4",
+    "mtime": 1796028489.5782688,
+    "seen": 1796028662.9672303,
+    "ast_hash": "f21396d38abc6d4bbd1af9b962e94fa5",
     "semantic_hash": ""
   },
   "public/map/prop_river_rock.png": {
@@ -13656,9 +13656,9 @@
     "semantic_hash": ""
   },
   "public/map/prop_street_lamp.png": {
-    "mtime": 1796023326.874765,
-    "seen": 1796023431.5559373,
-    "ast_hash": "cf95e5794047a8a4d48f2b723efeb8ca",
+    "mtime": 1796028517.8135018,
+    "seen": 1796028662.9672303,
+    "ast_hash": "cde8987268ceb7d52b2c56c9df7429ca",
     "semantic_hash": ""
   },
   "public/map/prop_torii.png": {
@@ -13722,9 +13722,9 @@
     "semantic_hash": ""
   },
   "public/map/prop_void_core.png": {
-    "mtime": 1796023326.934447,
-    "seen": 1796023431.5559373,
-    "ast_hash": "c0d7112d596d941d7531766f946aa936",
+    "mtime": 1796028529.9260314,
+    "seen": 1796028662.9672303,
+    "ast_hash": "b412eb4eadba41f9243ec20103995037",
     "semantic_hash": ""
   },
   "public/map/prop_void_crystal.png": {
@@ -14088,9 +14088,9 @@
     "semantic_hash": ""
   },
   "public/map/tree_pine.png": {
-    "mtime": 1795439394.1509254,
-    "seen": 1795737267.7739713,
-    "ast_hash": "591d7cdba93e25ff3e864963b920ba1f",
+    "mtime": 1796028529.9633853,
+    "seen": 1796028662.9672303,
+    "ast_hash": "5c71461bc74fbbc3b03a1c12ffc32985",
     "semantic_hash": ""
   },
   "public/pentavow_icon.png": {
@@ -19596,9 +19596,9 @@
     "semantic_hash": ""
   },
   "public/map/prop_forge_anvil.png": {
-    "mtime": 1795994949.3301103,
-    "seen": 1795995025.909762,
-    "ast_hash": "13e3b4fb810be746af655a690d8eb9d6",
+    "mtime": 1796028555.1641831,
+    "seen": 1796028662.9672303,
+    "ast_hash": "fcacdf365016420aefbfc3d9c9df4e73",
     "semantic_hash": ""
   },
   "src/components/modals/ColosseumModal.tsx": {
@@ -19608,27 +19608,21 @@
     "semantic_hash": ""
   },
   "src/components/modals/WorldAtlasBigMapModal.tsx": {
-    "mtime": 1796026026.368335,
-    "seen": 1796026078.700893,
-    "ast_hash": "e3afb9799c626a9f2ad5c46db5390f93",
+    "mtime": 1796147593.6851125,
+    "seen": 1796147681.226777,
+    "ast_hash": "52710600719785805ea2885322774c3d",
     "semantic_hash": ""
   },
   "src/data/realmGates.ts": {
-    "mtime": 1796024994.953632,
-    "seen": 1796025702.1308737,
-    "ast_hash": "1abae5a3f3a377e15d3e0cada5449466",
+    "mtime": 1796147550.3520544,
+    "seen": 1796147681.226777,
+    "ast_hash": "a0b402dfc3d696a374c9e8fa55e60de7",
     "semantic_hash": ""
   },
-  "banner_zoom.png": {
-    "mtime": 1796027507.3772147,
-    "seen": 1796028009.8866575,
-    "ast_hash": "5ec82365c4f176e0238e795f080e5a87",
-    "semantic_hash": ""
-  },
-  "crop_test.png": {
-    "mtime": 1796027322.7735014,
-    "seen": 1796028009.8866575,
-    "ast_hash": "dbe9f41c9f85c8ff6f35a53b870ea590",
+  "public/map/prop_reed_tuft.png": {
+    "mtime": 1796028577.8420417,
+    "seen": 1796028662.9672303,
+    "ast_hash": "2f80318a7724784ef980f7b2c2e8393e",
     "semantic_hash": ""
   },
   "package-lock.json": {
