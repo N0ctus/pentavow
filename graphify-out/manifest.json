@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1796306075.3511336,
-    "seen": 1796306159.2791088,
-    "ast_hash": "d5773e74ebec6e61fd9af21f57d9e889",
+    "mtime": 1796308915.802874,
+    "seen": 1796308946.7291749,
+    "ast_hash": "ac23139186de54a743d7e06dbd471844",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {

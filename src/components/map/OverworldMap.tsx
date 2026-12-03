@@ -173,9 +173,6 @@ export const OverworldMap: React.FC = () => {
   const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>({ w: 430, h: 626 });
   const [isKeyboardMoving, setIsKeyboardMoving] = useState(false);
   const pressedKeysRef = useRef<Set<string>>(new Set());
-  const joystickVecRef = useRef<{ vx: number; vy: number }>({ vx: 0, vy: 0 });
-  const [joystickActive, setJoystickActive] = useState(false);
-  const [joystickKnob, setJoystickKnob] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [pathWaypoints, setPathWaypoints] = useState<Array<{ x: number; y: number }>>([]);
   const pathRef = useRef<Array<{ x: number; y: number }>>([]);
   const [footstepFx, setFootstepFx] = useState<FootstepFx[]>([]);
@@ -615,11 +612,6 @@ export const OverworldMap: React.FC = () => {
       if (keys.has('arrowdown') || keys.has('s')) vy += 1;
       if (keys.has('arrowleft') || keys.has('a')) vx -= 1;
       if (keys.has('arrowright') || keys.has('d')) vx += 1;
-
-      if (vx === 0 && vy === 0 && (joystickVecRef.current.vx !== 0 || joystickVecRef.current.vy !== 0)) {
-        vx = joystickVecRef.current.vx;
-        vy = joystickVecRef.current.vy;
-      }
 
       const isShift = keys.has('shift');
       const dashStamina = dashStaminaRef.current;
@@ -1772,7 +1764,7 @@ export const OverworldMap: React.FC = () => {
             scale={1.05}
             isPlayer={true}
             name={player.name}
-            isWalking={isKeyboardMoving || joystickActive || Boolean(targetPos)}
+            isWalking={isKeyboardMoving || Boolean(targetPos)}
             mirrored={playerFacingLeft}
           />
         </div>
@@ -1992,66 +1984,6 @@ export const OverworldMap: React.FC = () => {
           </div>
         )}
       </div>
-
-      {/* Mobile Virtual Touch Joystick (shown on Phone / Compact layout when JOYSTICK mode active) */}
-      {(store.player.settings?.controlMode ?? 'JOYSTICK') === 'JOYSTICK' &&
-        (perf.isPhoneContext || store.player.settings?.screenSize === 'COMPACT') && (
-          <div
-            onClick={e => e.stopPropagation()}
-            onPointerDown={e => {
-              e.stopPropagation();
-              (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-              pathRef.current = [];
-              setPathWaypoints([]);
-              setJoystickActive(true);
-              const rect = e.currentTarget.getBoundingClientRect();
-              const dx = e.clientX - (rect.left + rect.width / 2);
-              const dy = e.clientY - (rect.top + rect.height / 2);
-              const dist = Math.hypot(dx, dy);
-              const maxR = rect.width * 0.36;
-              const clamped = Math.min(dist, maxR);
-              const angle = Math.atan2(dy, dx);
-              const nx = dist > 6 ? Math.cos(angle) : 0;
-              const ny = dist > 6 ? Math.sin(angle) : 0;
-              joystickVecRef.current = { vx: nx, vy: ny };
-              setJoystickKnob({ x: Math.cos(angle) * clamped, y: Math.sin(angle) * clamped });
-            }}
-            onPointerMove={e => {
-              if (!joystickActive) return;
-              const rect = e.currentTarget.getBoundingClientRect();
-              const dx = e.clientX - (rect.left + rect.width / 2);
-              const dy = e.clientY - (rect.top + rect.height / 2);
-              const dist = Math.hypot(dx, dy);
-              const maxR = rect.width * 0.36;
-              const clamped = Math.min(dist, maxR);
-              const angle = Math.atan2(dy, dx);
-              const nx = dist > 6 ? Math.cos(angle) : 0;
-              const ny = dist > 6 ? Math.sin(angle) : 0;
-              joystickVecRef.current = { vx: nx, vy: ny };
-              setJoystickKnob({ x: Math.cos(angle) * clamped, y: Math.sin(angle) * clamped });
-            }}
-            onPointerUp={e => {
-              e.stopPropagation();
-              joystickVecRef.current = { vx: 0, vy: 0 };
-              setJoystickActive(false);
-              setJoystickKnob({ x: 0, y: 0 });
-            }}
-            onPointerCancel={() => {
-              joystickVecRef.current = { vx: 0, vy: 0 };
-              setJoystickActive(false);
-              setJoystickKnob({ x: 0, y: 0 });
-            }}
-            className="absolute bottom-24 left-3 z-30 pointer-events-auto w-20 h-20 rounded-full bg-slate-950/75 border-2 border-amber-400/70 flex items-center justify-center touch-none select-none shadow-xl"
-            title="Touch Joystick"
-          >
-            <div
-              className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-yellow-500 border-2 border-white/80 shadow"
-              style={{
-                transform: `translate(${joystickKnob.x}px, ${joystickKnob.y}px)`,
-              }}
-            />
-          </div>
-        )}
 
       {/* Novice Hunter's Guide Objective Tracker */}
       <div className="absolute bottom-2 left-2 right-2 z-20 pointer-events-none">
