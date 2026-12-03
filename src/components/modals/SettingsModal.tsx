@@ -171,7 +171,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
 
             <div>
               <div className="flex justify-between text-[10px] mb-1">
-                <span>BGM (Pokemon-Style Music)</span>
+                <span>BGM (Biome Music)</span>
                 <span className="font-mono text-amber-400">{bgmVol}%</span>
               </div>
               <input

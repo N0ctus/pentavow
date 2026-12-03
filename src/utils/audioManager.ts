@@ -25,14 +25,18 @@ interface TrackTimbreProfile {
   bassWave: OscillatorType;
   filterHz: number;
   leadVol?: number;
+  isCombat?: boolean;
   ambientKind?: 'wind' | 'water' | 'frost' | 'ember' | 'chime' | 'void';
 }
 
 interface ChiptuneTrackDef {
   bpm: number;
-  lead: (number | null)[]; // array of 16th-note frequencies (null = rest)
+  lead: (number | null)[]; // 64-step Section A
+  leadB: (number | null)[]; // 64-step Section B (contrasting bridge phrase)
   harmony?: (number | null)[];
+  harmonyB?: (number | null)[];
   bass: (number | null)[];
+  bassB: (number | null)[];
   drums?: boolean;
   timbre: TrackTimbreProfile;
 }
@@ -422,328 +426,562 @@ class SoundManager {
     const Dp6 = n('D#', 6);
 
     return {
-      // 1. HAVEN (Pallet Town / Littleroot style: Warm, peaceful, comforting)
+      // 1. HAVEN (Warm Town Sanctuary: Gentle acoustic-like triangle & sine lullaby)
       haven: {
-        bpm: 104,
-        drums: true,
-        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 2200, leadVol: 0.085 },
+        bpm: 94,
+        drums: false,
+        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'sine', filterHz: 1550, leadVol: 0.068, ambientKind: 'chime' },
         lead: [
-          E5, null, G5, null, C6, null, B5, null, A5, null, G5, null, E5, null, D5, null,
-          C5, null, E5, null, G5, null, A5, null, G5, null, E5, null, D5, null, null, null,
-          E5, null, G5, null, C6, null, D5, null, E5, null, F5, null, G5, null, E5, null,
-          D5, null, C5, null, D5, null, E5, null, C5, null, null, null, null, null, null, null,
+          E5, null, null, null, G5, null, null, null, C6, null, B5, null, A5, null, G5, null,
+          E5, null, null, null, D5, null, C5, null, D5, null, null, null, null, null, null, null,
+          E5, null, null, null, G5, null, A5, null, G5, null, null, null, E5, null, D5, null,
+          C5, null, null, null, D5, null, E5, null, C5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          A5, null, null, null, G5, null, E5, null, F5, null, null, null, E5, null, D5, null,
+          E5, null, null, null, C5, null, A4, null, D5, null, null, null, null, null, null, null,
+          G5, null, null, null, E5, null, F5, null, G5, null, null, null, A5, null, B5, null,
+          C6, null, null, null, G5, null, E5, null, C5, null, null, null, null, null, null, null,
         ],
         harmony: [
-          C4, E4, G4, E4, C4, E4, G4, E4, F4, A4, C5, A4, C4, E4, G4, E4,
-          A3, C4, E4, C4, F4, A4, C5, A4, G3, B3, D4, B3, G3, B3, D4, B3,
-          C4, E4, G4, E4, E4, G4, B4, G4, F4, A4, C5, A4, C4, E4, G4, E4,
-          F4, A4, C5, A4, G3, B3, D4, B3, C4, E4, G4, E4, C4, null, null, null,
+          C4, null, G4, null, E4, null, G4, null, F4, null, C5, null, C4, null, G4, null,
+          A3, null, E4, null, F4, null, C5, null, G3, null, D4, null, B3, null, D4, null,
+          C4, null, G4, null, E4, null, B4, null, F4, null, C5, null, C4, null, G4, null,
+          F4, null, C5, null, G3, null, D4, null, C4, null, G4, null, null, null, null, null,
+        ],
+        harmonyB: [
+          F4, null, C5, null, E4, null, B4, null, D4, null, A4, null, G3, null, D4, null,
+          A3, null, E4, null, F4, null, C5, null, G3, null, D4, null, B3, null, null, null,
+          E4, null, B4, null, A3, null, E4, null, F4, null, C5, null, G4, null, D5, null,
+          C4, null, G4, null, G3, null, D4, null, C4, null, null, null, null, null, null, null,
         ],
         bass: [
-          C3, null, G3, null, C3, null, G3, null, F3, null, C3, null, C3, null, G3, null,
-          A3, null, E3, null, F3, null, C3, null, G3, null, D3, null, G3, null, null, null,
-          C3, null, G3, null, E3, null, B3, null, F3, null, C3, null, C3, null, G3, null,
-          F3, null, C3, null, G3, null, D3, null, C3, null, G3, null, C3, null, null, null,
+          C3, null, null, null, G3, null, null, null, F3, null, null, null, C3, null, null, null,
+          A2, null, null, null, F3, null, null, null, G2, null, null, null, D3, null, null, null,
+          C3, null, null, null, E3, null, null, null, F3, null, null, null, C3, null, null, null,
+          F3, null, null, null, G2, null, null, null, C3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          F3, null, null, null, E3, null, null, null, D3, null, null, null, G2, null, null, null,
+          A2, null, null, null, F3, null, null, null, G2, null, null, null, D3, null, null, null,
+          E3, null, null, null, A2, null, null, null, F3, null, null, null, G3, null, null, null,
+          C3, null, null, null, G2, null, null, null, C3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 2. MEADOW / Plains (Route 1 / Whispering Glade: Bouncy, cheerful adventure)
+      // 2. MEADOW / Plains (Lyrical breeze adventure: warm flute triangle, generous rests)
       meadow: {
-        bpm: 120,
+        bpm: 108,
         drums: true,
-        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 3200, ambientKind: 'wind' },
+        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 1850, leadVol: 0.068, ambientKind: 'wind' },
         lead: [
-          F5, null, A5, null, C6, null, A5, null, G5, null, F5, null, E5, null, G5, null,
-          D5, null, F5, null, A5, null, F5, null, E5, null, D5, null, C5, null, E5, null,
-          F5, null, F5, null, G5, null, A5, null, B4, null, C5, null, D5, null, E5, null,
-          F5, null, A5, null, G5, null, E5, null, F5, null, null, null, null, null, null, null,
+          F5, null, null, null, A5, null, C6, null, A5, null, G5, null, F5, null, null, null,
+          D5, null, null, null, F5, null, A5, null, G5, null, null, null, E5, null, null, null,
+          F5, null, G5, null, A5, null, C6, null, D6, null, C6, null, A5, null, G5, null,
+          F5, null, null, null, E5, null, D5, null, F5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          C6, null, null, null, D6, null, C6, null, A5, null, null, null, G5, null, F5, null,
+          G5, null, null, null, A5, null, G5, null, E5, null, null, null, C5, null, null, null,
+          D5, null, E5, null, F5, null, A5, null, G5, null, A5, null, B4, null, C5, null,
+          D5, null, null, null, G5, null, E5, null, F5, null, null, null, null, null, null, null,
         ],
         harmony: [
-          A4, C5, F5, C5, A4, C5, F5, C5, C5, E5, G5, E5, C5, E5, G5, E5,
-          B4, D5, F5, D5, B4, D5, F5, D5, G4, C5, E5, C5, G4, C5, E5, C5,
-          A4, C5, F5, C5, C5, E5, G5, E5, D5, F5, A5, F5, C5, E5, G5, E5,
-          A4, C5, F5, C5, C5, E5, G5, E5, A4, C5, F5, C5, A4, null, null, null,
+          A4, null, C5, null, F4, null, C5, null, C4, null, G4, null, A4, null, F4, null,
+          D4, null, A4, null, F4, null, A4, null, C4, null, G4, null, C4, null, null, null,
+          A4, null, C5, null, F4, null, A4, null, D4, null, A4, null, C4, null, G4, null,
+          A4, null, F4, null, C4, null, G4, null, A4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          F4, null, A4, null, D4, null, A4, null, A3, null, E4, null, D4, null, A4, null,
+          C4, null, G4, null, E4, null, G4, null, C4, null, G4, null, null, null, null, null,
+          D4, null, A4, null, F4, null, C5, null, C4, null, G4, null, G3, null, D4, null,
+          A3, null, F4, null, C4, null, G4, null, F4, null, null, null, null, null, null, null,
         ],
         bass: [
-          F3, null, C3, null, F3, null, C3, null, C3, null, G3, null, C3, null, G3, null,
-          D3, null, A3, null, D3, null, A3, null, C3, null, G3, null, C3, null, G3, null,
-          F3, null, C3, null, C3, null, G3, null, D3, null, A3, null, C3, null, G3, null,
-          F3, null, C3, null, C3, null, G3, null, F3, null, C3, null, F3, null, null, null,
+          F3, null, null, null, C3, null, null, null, C3, null, null, null, F3, null, null, null,
+          D3, null, null, null, A2, null, null, null, C3, null, null, null, G2, null, null, null,
+          F3, null, null, null, C3, null, null, null, D3, null, null, null, C3, null, null, null,
+          F3, null, null, null, C3, null, null, null, F3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          F3, null, null, null, D3, null, null, null, A2, null, null, null, D3, null, null, null,
+          C3, null, null, null, E3, null, null, null, C3, null, null, null, G2, null, null, null,
+          D3, null, null, null, F3, null, null, null, C3, null, null, null, G2, null, null, null,
+          A2, null, null, null, C3, null, null, null, F3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 3. FOREST / Mystic Woods (Eterna Forest style: Dorian flute woodwind, dappled sunlight)
+      // 3. FOREST / Mystic Woods (Soft Dorian woodwind sine, dappled forest stillness)
       forest: {
-        bpm: 110,
+        bpm: 98,
         drums: false,
-        timbre: { leadWave: 'sine', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2400, leadVol: 0.095, ambientKind: 'chime' },
+        timbre: { leadWave: 'sine', harmonyWave: 'triangle', bassWave: 'sine', filterHz: 1700, leadVol: 0.072, ambientKind: 'chime' },
         lead: [
-          E5, null, G5, null, B5, null, A5, null, G5, null, Fp5, null, E5, null, D5, null,
+          E5, null, null, null, G5, null, B5, null, A5, null, G5, null, Fp5, null, null, null,
+          E5, null, null, null, D5, null, B4, null, D5, null, null, null, null, null, null, null,
           E5, null, G5, null, A5, null, B5, null, D6, null, C6, null, B5, null, null, null,
-          A5, null, G5, null, Fp5, null, G5, null, E5, null, D5, null, B4, null, D5, null,
-          E5, null, Fp5, null, G5, null, Fp5, null, E5, null, null, null, null, null, null, null,
+          A5, null, null, null, G5, null, Fp5, null, E5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          B5, null, null, null, D6, null, E6, null, D6, null, B5, null, A5, null, null, null,
+          G5, null, null, null, E5, null, Fp5, null, G5, null, null, null, null, null, null, null,
+          A5, null, null, null, G5, null, E5, null, Fp5, null, null, null, D5, null, B4, null,
+          C5, null, null, null, D5, null, Fp5, null, E5, null, null, null, null, null, null, null,
         ],
         harmony: [
-          E4, B4, G4, B4, E4, B4, G4, B4, D4, A4, Fp4, A4, D4, A4, Fp4, A4,
-          C4, G4, E4, G4, A3, E4, C4, E4, B3, Fp4, D4, Fp4, G4, D5, B4, D5,
-          A4, E5, C5, E5, D4, A4, Fp4, A4, E4, B4, G4, B4, B3, Fp4, D4, Fp4,
-          C4, G4, E4, G4, D4, A4, Fp4, A4, E4, B4, G4, B4, E4, null, null, null,
+          E4, null, B4, null, G4, null, B4, null, D4, null, A4, null, Fp4, null, null, null,
+          C4, null, G4, null, B3, null, Fp4, null, G3, null, D4, null, null, null, null, null,
+          A3, null, E4, null, G4, null, D5, null, B3, null, Fp4, null, E4, null, B4, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          G4, null, D5, null, E4, null, B4, null, D4, null, A4, null, B3, null, Fp4, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, B4, null, null, null, null, null,
+          A3, null, E4, null, C4, null, G4, null, D4, null, A4, null, B3, null, Fp4, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, null, null, null, null, null, null,
         ],
         bass: [
-          E3, null, null, null, B2, null, null, null, D3, null, null, null, A2, null, null, null,
-          C3, null, null, null, A2, null, null, null, B2, null, null, null, G2, null, null, null,
-          A2, null, null, null, D3, null, null, null, E3, null, null, null, B2, null, null, null,
-          C3, null, null, null, D3, null, null, null, E3, null, B2, null, E3, null, null, null,
+          E3, null, null, null, null, null, null, null, D3, null, null, null, null, null, null, null,
+          C3, null, null, null, B2, null, null, null, G2, null, null, null, null, null, null, null,
+          A2, null, null, null, G2, null, null, null, B2, null, null, null, E3, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          G2, null, null, null, E3, null, null, null, D3, null, null, null, B2, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
+          A2, null, null, null, C3, null, null, null, D3, null, null, null, B2, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 4. VOLCANO / Infernal Caldera (Cinnabar / Mt. Chimney style: Driving, energetic minor key)
+      // 4. VOLCANO / Infernal Caldera (Warm brooding D-minor pulse, deep filtered bass without harsh buzz)
       volcano: {
-        bpm: 132,
-        drums: true,
-        timbre: { leadWave: 'sawtooth', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2300, leadVol: 0.065, ambientKind: 'ember' },
-        lead: [
-          D5, null, D5, null, F5, null, G5, null, Gp5, null, G5, null, F5, null, D5, null,
-          C5, null, D5, null, F5, null, D5, null, C5, null, D5, null, F5, null, G5, null,
-          A5, null, A5, null, C6, null, A5, null, G5, null, F5, null, D5, null, F5, null,
-          G5, null, F5, null, D5, null, C5, null, D5, null, null, null, null, null, null, null,
-        ],
-        harmony: [
-          F4, A4, D5, A4, F4, A4, D5, A4, G4, Ap4, D5, Ap4, F4, A4, D5, A4,
-          E4, G4, C5, G4, F4, A4, D5, A4, E4, G4, C5, G4, F4, A4, D5, A4,
-          F4, A4, D5, A4, A4, C5, E5, C5, G4, Ap4, D5, Ap4, F4, A4, D5, A4,
-          G4, Ap4, D5, Ap4, E4, G4, C5, G4, F4, A4, D5, A4, F4, null, null, null,
-        ],
-        bass: [
-          D3, D3, A3, D3, D3, D3, A3, D3, G3, G3, D3, G3, D3, D3, A3, D3,
-          C3, C3, G3, C3, D3, D3, A3, D3, C3, C3, G3, C3, D3, D3, A3, D3,
-          D3, D3, A3, D3, A3, A3, E3, A3, G3, G3, D3, G3, D3, D3, A3, D3,
-          G3, G3, D3, G3, C3, C3, G3, C3, D3, D3, A3, D3, D3, null, null, null,
-        ],
-      },
-
-      // 5. WATER / Sunken Abyss (Cerulean / Lake Dorr style: Tranquil, serene, flowing)
-      water: {
-        bpm: 100,
-        drums: false,
-        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 1850, leadVol: 0.095, ambientKind: 'water' },
-        lead: [
-          A4, null, C5, null, E5, null, G5, null, F5, null, E5, null, D5, null, C5, null,
-          D5, null, F5, null, A5, null, G5, null, E5, null, D5, null, C5, null, null, null,
-          A4, null, C5, null, D5, null, E5, null, G5, null, A5, null, G5, null, E5, null,
-          D5, null, C5, null, D5, null, E5, null, A4, null, null, null, null, null, null, null,
-        ],
-        harmony: [
-          E4, A4, C5, A4, E4, A4, C5, A4, D4, F4, A4, F4, C4, E4, G4, E4,
-          D4, F4, A4, F4, D4, F4, A4, F4, C4, E4, G4, E4, C4, E4, G4, E4,
-          E4, A4, C5, A4, G4, B4, D5, B4, C4, E4, G4, E4, C4, E4, G4, E4,
-          D4, F4, A4, F4, E4, G4, B4, G4, E4, A4, C5, A4, E4, null, null, null,
-        ],
-        bass: [
-          A2, null, E3, null, A2, null, E3, null, D3, null, A2, null, C3, null, G2, null,
-          D3, null, A2, null, D3, null, A2, null, C3, null, G2, null, C3, null, G2, null,
-          A2, null, E3, null, G2, null, D3, null, C3, null, G2, null, C3, null, G2, null,
-          D3, null, A2, null, E3, null, B2, null, A2, null, E3, null, A2, null, null, null,
-        ],
-      },
-
-      // 6. FROST / Snow & Ice (Snowpoint / Mt. Freeze style: Crystalline high-chime shimmer)
-      frost: {
-        bpm: 112,
-        drums: false,
-        timbre: { leadWave: 'sine', harmonyWave: 'triangle', bassWave: 'sine', filterHz: 4600, leadVol: 0.09, ambientKind: 'frost' },
-        lead: [
-          C6, null, B5, null, G5, null, E5, null, A5, null, G5, null, E5, null, D5, null,
-          F5, null, A5, null, C6, null, B5, null, G5, null, E5, null, D5, null, null, null,
-          E5, null, G5, null, C6, null, D6, null, B5, null, G5, null, A5, null, F5, null,
-          G5, null, E5, null, D5, null, B4, null, C5, null, null, null, null, null, null, null,
-        ],
-        harmony: [
-          C5, E5, G5, E5, B4, D5, G5, D5, A4, C5, E5, C5, G4, B4, D5, B4,
-          F4, A4, C5, A4, D4, F4, A4, F4, G4, B4, D5, B4, G4, B4, D5, B4,
-          E4, G4, C5, G4, G4, B4, D5, B4, G4, B4, D5, B4, F4, A4, C5, A4,
-          E4, G4, C5, G4, G4, B4, D5, B4, C5, E5, G5, E5, C5, null, null, null,
-        ],
-        bass: [
-          C3, null, G3, null, B2, null, G3, null, A2, null, E3, null, G2, null, D3, null,
-          F3, null, C3, null, D3, null, A2, null, G2, null, D3, null, G2, null, null, null,
-          C3, null, G3, null, B2, null, G3, null, G2, null, D3, null, F3, null, C3, null,
-          C3, null, G3, null, G2, null, D3, null, C3, null, G3, null, C3, null, null, null,
-        ],
-      },
-
-      // 7. PEAKS / Galebreak Crags (Mt. Coronet / Sky Pillar style: Heroic, sweeping winds)
-      peaks: {
-        bpm: 126,
-        drums: true,
-        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 3400, ambientKind: 'wind' },
-        lead: [
-          G5, null, B5, null, D6, null, C6, null, B5, null, A5, null, G5, null, Fp5, null,
-          E5, null, G5, null, B5, null, A5, null, Fp5, null, D5, null, E5, null, null, null,
-          G5, null, G5, null, A5, null, B5, null, C6, null, B5, null, A5, null, G5, null,
-          A5, null, B5, null, D6, null, B5, null, G5, null, null, null, null, null, null, null,
-        ],
-        harmony: [
-          B4, D5, G5, D5, B4, D5, G5, D5, A4, C5, E5, C5, D5, Fp5, A5, Fp5,
-          G4, B4, E5, B4, G4, B4, E5, B4, D4, Fp4, A4, Fp4, G4, B4, E5, B4,
-          B4, D5, G5, D5, C5, E5, G5, E5, A4, C5, E5, C5, B4, D5, G5, D5,
-          C5, E5, A5, E5, D5, Fp5, A5, Fp5, B4, D5, G5, D5, B4, null, null, null,
-        ],
-        bass: [
-          G3, null, D3, null, G3, null, D3, null, A3, null, E3, null, D3, null, A3, null,
-          E3, null, B3, null, E3, null, B3, null, D3, null, A3, null, E3, null, B3, null,
-          G3, null, D3, null, C3, null, G3, null, A3, null, E3, null, G3, null, D3, null,
-          C3, null, G3, null, D3, null, A3, null, G3, null, D3, null, G3, null, null, null,
-        ],
-      },
-
-      // 8. DESERT / Golden Mirage Sands (Route 111 Desert style: Exotic, harmonic minor)
-      desert: {
         bpm: 116,
         drums: true,
-        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2500, ambientKind: 'wind' },
+        timbre: { leadWave: 'triangle', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 1550, leadVol: 0.068, ambientKind: 'ember' },
         lead: [
-          D5, null, Dp5, null, Fp5, null, G5, null, Fp5, null, Dp5, null, D5, null, C5, null,
-          D5, null, Fp5, null, A5, null, G5, null, Fp5, null, Dp5, null, D5, null, null, null,
-          Dp5, null, Dp5, null, Fp5, null, Dp5, null, D5, null, C5, null, Ap4, null, C5, null,
-          D5, null, Dp5, null, C5, null, Ap4, null, D5, null, null, null, null, null, null, null,
+          D5, null, null, null, F5, null, G5, null, Gp5, null, null, null, G5, null, F5, null,
+          D5, null, null, null, C5, null, D5, null, F5, null, null, null, null, null, null, null,
+          A5, null, null, null, C6, null, A5, null, G5, null, null, null, F5, null, D5, null,
+          G5, null, F5, null, D5, null, C5, null, D5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          Ap5, null, null, null, A5, null, G5, null, F5, null, null, null, G5, null, A5, null,
+          C6, null, null, null, A5, null, G5, null, F5, null, null, null, null, null, null, null,
+          D5, null, F5, null, G5, null, Gp5, null, A5, null, G5, null, F5, null, E5, null,
+          F5, null, D5, null, C5, null, A4, null, D5, null, null, null, null, null, null, null,
         ],
         harmony: [
-          Fp4, A4, D5, A4, G4, Ap4, Dp5, Ap4, Fp4, A4, D5, A4, Dp4, Fp4, C5, Fp4,
-          Fp4, A4, D5, A4, Fp4, A4, D5, A4, G4, Ap4, Dp5, Ap4, Fp4, A4, D5, A4,
-          G4, Ap4, Dp5, Ap4, G4, Ap4, Dp5, Ap4, Fp4, A4, D5, A4, Dp4, Fp4, C5, Fp4,
-          Fp4, A4, D5, A4, Dp4, Fp4, C5, Fp4, Fp4, A4, D5, A4, Fp4, null, null, null,
+          D4, null, A4, null, F4, null, A4, null, G4, null, D5, null, F4, null, A4, null,
+          E4, null, C5, null, D4, null, A4, null, C4, null, G4, null, null, null, null, null,
+          F4, null, C5, null, A4, null, E5, null, G4, null, D5, null, F4, null, A4, null,
+          G4, null, D5, null, E4, null, C5, null, D4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          G4, null, D5, null, G4, null, Ap4, null, F4, null, C5, null, G4, null, D5, null,
+          A4, null, E5, null, G4, null, D5, null, F4, null, C5, null, null, null, null, null,
+          D4, null, A4, null, G4, null, D5, null, A4, null, E5, null, E4, null, B4, null,
+          F4, null, C5, null, E4, null, G4, null, D4, null, null, null, null, null, null, null,
         ],
         bass: [
-          D3, null, D3, null, Dp3, null, Dp3, null, D3, null, D3, null, C3, null, C3, null,
-          D3, null, D3, null, D3, null, D3, null, Dp3, null, Dp3, null, D3, null, D3, null,
-          Dp3, null, Dp3, null, Dp3, null, Dp3, null, D3, null, D3, null, C3, null, C3, null,
-          D3, null, D3, null, C3, null, C3, null, D3, null, D3, null, D3, null, null, null,
+          D3, null, null, null, A2, null, D3, null, G2, null, null, null, D3, null, null, null,
+          C3, null, null, null, D3, null, null, null, C3, null, G2, null, null, null, null, null,
+          D3, null, null, null, A2, null, null, null, G2, null, null, null, D3, null, null, null,
+          G2, null, null, null, C3, null, null, null, D3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          G2, null, null, null, D3, null, null, null, F3, null, null, null, G2, null, null, null,
+          A2, null, null, null, G2, null, null, null, F3, null, null, null, null, null, null, null,
+          D3, null, null, null, G2, null, null, null, A2, null, null, null, E3, null, null, null,
+          F3, null, null, null, C3, null, null, null, D3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 9. SACRED / Shinto Shrine & Sanctum (Bell Chime Kyoto Pentatonic: Serene temple motif)
-      sacred: {
-        bpm: 102,
+      // 5. WATER / Sunken Abyss (Tranquil underwater sine harp, dreamy tide sway)
+      water: {
+        bpm: 92,
         drums: false,
-        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 3800, leadVol: 0.095, ambientKind: 'chime' },
+        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'sine', filterHz: 1450, leadVol: 0.072, ambientKind: 'water' },
         lead: [
-          D5, null, F5, null, G5, null, A5, null, C6, null, A5, null, G5, null, F5, null,
-          D5, null, G5, null, A5, null, C6, null, D6, null, C6, null, A5, null, null, null,
-          G5, null, A5, null, C6, null, A5, null, G5, null, F5, null, D5, null, C5, null,
-          D5, null, F5, null, G5, null, F5, null, D5, null, null, null, null, null, null, null,
+          A4, null, null, null, C5, null, E5, null, G5, null, null, null, F5, null, E5, null,
+          D5, null, null, null, C5, null, null, null, E5, null, D5, null, C5, null, null, null,
+          A4, null, C5, null, D5, null, E5, null, G5, null, null, null, A5, null, G5, null,
+          E5, null, null, null, D5, null, C5, null, A4, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          E5, null, null, null, G5, null, A5, null, C6, null, null, null, B5, null, G5, null,
+          F5, null, null, null, E5, null, D5, null, C5, null, null, null, null, null, null, null,
+          D5, null, null, null, F5, null, A5, null, G5, null, null, null, E5, null, C5, null,
+          D5, null, null, null, E5, null, B4, null, A4, null, null, null, null, null, null, null,
         ],
         harmony: [
-          D4, A4, F4, A4, C4, G4, E4, G4, F4, C5, A4, C5, C4, G4, E4, G4,
-          D4, A4, F4, A4, G4, D5, B4, D5, A4, E5, C5, E5, A4, E5, C5, E5,
-          G4, D5, B4, D5, F4, C5, A4, C5, C4, G4, E4, G4, D4, A4, F4, A4,
-          G4, D5, B4, D5, C4, G4, E4, G4, D4, A4, F4, A4, D4, null, null, null,
+          E4, null, C5, null, A4, null, E4, null, D4, null, A4, null, C4, null, G4, null,
+          D4, null, F4, null, A4, null, F4, null, C4, null, G4, null, null, null, null, null,
+          E4, null, A4, null, G4, null, D5, null, C4, null, G4, null, E4, null, G4, null,
+          D4, null, A4, null, E4, null, B4, null, E4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          C4, null, G4, null, A3, null, E4, null, F4, null, C5, null, G4, null, D5, null,
+          D4, null, A4, null, G3, null, D4, null, C4, null, G4, null, null, null, null, null,
+          D4, null, A4, null, F4, null, C5, null, C4, null, G4, null, E4, null, B4, null,
+          D4, null, A4, null, E4, null, B4, null, A3, null, null, null, null, null, null, null,
+        ],
+        bass: [
+          A2, null, null, null, E3, null, null, null, D3, null, null, null, C3, null, null, null,
+          D3, null, null, null, A2, null, null, null, C3, null, null, null, null, null, null, null,
+          A2, null, null, null, G2, null, null, null, C3, null, null, null, G2, null, null, null,
+          D3, null, null, null, E3, null, null, null, A2, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          C3, null, null, null, A2, null, null, null, F3, null, null, null, G2, null, null, null,
+          D3, null, null, null, G2, null, null, null, C3, null, null, null, null, null, null, null,
+          D3, null, null, null, F3, null, null, null, C3, null, null, null, E3, null, null, null,
+          D3, null, null, null, E3, null, null, null, A2, null, null, null, null, null, null, null,
+        ],
+      },
+
+      // 6. FROST / Snow & Ice (Delicate crystalline music-box bells, serene snowfall)
+      frost: {
+        bpm: 96,
+        drums: false,
+        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'sine', filterHz: 2600, leadVol: 0.068, ambientKind: 'frost' },
+        lead: [
+          C6, null, null, null, B5, null, G5, null, E5, null, null, null, A5, null, G5, null,
+          F5, null, null, null, A5, null, G5, null, E5, null, null, null, null, null, null, null,
+          E5, null, G5, null, C6, null, D6, null, B5, null, null, null, G5, null, A5, null,
+          G5, null, E5, null, D5, null, B4, null, C5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          A5, null, null, null, C6, null, D6, null, E6, null, null, null, D6, null, C6, null,
+          B5, null, null, null, G5, null, A5, null, G5, null, null, null, null, null, null, null,
+          F5, null, null, null, A5, null, C6, null, B5, null, null, null, G5, null, F5, null,
+          E5, null, null, null, D5, null, G5, null, C5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          C5, null, G5, null, B4, null, G5, null, A4, null, E5, null, G4, null, D5, null,
+          F4, null, C5, null, D4, null, A4, null, G4, null, D5, null, null, null, null, null,
+          E4, null, C5, null, G4, null, D5, null, G4, null, B4, null, F4, null, C5, null,
+          E4, null, C5, null, G4, null, D5, null, C5, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          A4, null, E5, null, F4, null, C5, null, C5, null, G5, null, G4, null, D5, null,
+          G4, null, D5, null, E4, null, B4, null, C4, null, G4, null, null, null, null, null,
+          F4, null, C5, null, A4, null, E5, null, G4, null, D5, null, F4, null, C5, null,
+          C4, null, G4, null, G4, null, D5, null, C5, null, null, null, null, null, null, null,
+        ],
+        bass: [
+          C3, null, null, null, B2, null, null, null, A2, null, null, null, G2, null, null, null,
+          F3, null, null, null, D3, null, null, null, G2, null, null, null, null, null, null, null,
+          C3, null, null, null, G2, null, null, null, G2, null, null, null, F3, null, null, null,
+          C3, null, null, null, G2, null, null, null, C3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          A2, null, null, null, F3, null, null, null, C3, null, null, null, G2, null, null, null,
+          G2, null, null, null, E3, null, null, null, C3, null, null, null, null, null, null, null,
+          F3, null, null, null, A2, null, null, null, G2, null, null, null, F3, null, null, null,
+          C3, null, null, null, G2, null, null, null, C3, null, null, null, null, null, null, null,
+        ],
+      },
+
+      // 7. PEAKS / Galebreak Crags (Warm sweeping mountain horizon ballad)
+      peaks: {
+        bpm: 112,
+        drums: true,
+        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 1950, leadVol: 0.068, ambientKind: 'wind' },
+        lead: [
+          G5, null, null, null, B5, null, D6, null, C6, null, B5, null, A5, null, null, null,
+          G5, null, null, null, Fp5, null, D5, null, E5, null, null, null, null, null, null, null,
+          G5, null, A5, null, B5, null, C6, null, D6, null, B5, null, A5, null, G5, null,
+          A5, null, null, null, B5, null, A5, null, G5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          D6, null, null, null, E6, null, D6, null, C6, null, null, null, B5, null, A5, null,
+          B5, null, null, null, G5, null, A5, null, Fp5, null, null, null, D5, null, null, null,
+          E5, null, G5, null, A5, null, B5, null, C6, null, D6, null, B5, null, G5, null,
+          A5, null, null, null, D6, null, Fp5, null, G5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          B4, null, G5, null, D4, null, B4, null, C4, null, G4, null, D4, null, A4, null,
+          E4, null, B4, null, D4, null, A4, null, E4, null, B4, null, null, null, null, null,
+          B4, null, D5, null, C4, null, G4, null, A4, null, E5, null, G4, null, D5, null,
+          C4, null, A4, null, D4, null, Fp4, null, G4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          G4, null, D5, null, B4, null, Fp5, null, C4, null, G4, null, D4, null, A4, null,
+          E4, null, B4, null, C4, null, G4, null, D4, null, A4, null, null, null, null, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, B4, null, B3, null, G4, null,
+          C4, null, A4, null, D4, null, A4, null, G4, null, null, null, null, null, null, null,
+        ],
+        bass: [
+          G3, null, null, null, D3, null, null, null, A3, null, null, null, D3, null, null, null,
+          E3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
+          G3, null, null, null, C3, null, null, null, A3, null, null, null, G3, null, null, null,
+          C3, null, null, null, D3, null, null, null, G3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          G3, null, null, null, B2, null, null, null, C3, null, null, null, D3, null, null, null,
+          E3, null, null, null, C3, null, null, null, D3, null, null, null, null, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, G2, null, null, null,
+          C3, null, null, null, D3, null, null, null, G3, null, null, null, null, null, null, null,
+        ],
+      },
+
+      // 8. DESERT / Golden Mirage Sands (Warm exotic harmonic minor caravan groove)
+      desert: {
+        bpm: 106,
+        drums: true,
+        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 1700, leadVol: 0.068, ambientKind: 'wind' },
+        lead: [
+          D5, null, null, null, Dp5, null, Fp5, null, G5, null, null, null, Fp5, null, Dp5, null,
+          D5, null, null, null, C5, null, Ap4, null, D5, null, null, null, null, null, null, null,
+          Dp5, null, null, null, Fp5, null, Dp5, null, D5, null, C5, null, Ap4, null, C5, null,
+          D5, null, Dp5, null, C5, null, Ap4, null, D5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          A5, null, null, null, G5, null, Fp5, null, Dp5, null, null, null, Fp5, null, G5, null,
+          A5, null, null, null, G5, null, Fp5, null, D5, null, null, null, null, null, null, null,
+          G5, null, null, null, Fp5, null, Dp5, null, D5, null, null, null, Fp5, null, Dp5, null,
+          C5, null, Ap4, null, Dp5, null, C5, null, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          Fp4, null, D5, null, G4, null, Dp5, null, Fp4, null, A4, null, Dp4, null, Fp4, null,
+          Fp4, null, A4, null, C4, null, G4, null, Fp4, null, D5, null, null, null, null, null,
+          G4, null, Dp5, null, Fp4, null, A4, null, Dp4, null, Fp4, null, C4, null, G4, null,
+          Fp4, null, A4, null, Dp4, null, Fp4, null, Fp4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          Fp4, null, C5, null, G4, null, Dp5, null, Fp4, null, A4, null, G4, null, Dp5, null,
+          Fp4, null, A4, null, G4, null, Ap4, null, Fp4, null, D5, null, null, null, null, null,
+          G4, null, Ap4, null, Fp4, null, A4, null, Fp4, null, D5, null, G4, null, Dp5, null,
+          C4, null, G4, null, Dp4, null, Fp4, null, Fp4, null, null, null, null, null, null, null,
+        ],
+        bass: [
+          D3, null, null, null, Dp3, null, null, null, D3, null, null, null, C3, null, null, null,
+          D3, null, null, null, C3, null, null, null, D3, null, null, null, null, null, null, null,
+          Dp3, null, null, null, Dp3, null, null, null, D3, null, null, null, C3, null, null, null,
+          D3, null, null, null, C3, null, null, null, D3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          D3, null, null, null, G2, null, null, null, Dp3, null, null, null, D3, null, null, null,
+          D3, null, null, null, Dp3, null, null, null, D3, null, null, null, null, null, null, null,
+          G2, null, null, null, D3, null, null, null, Dp3, null, null, null, D3, null, null, null,
+          C3, null, null, null, Dp3, null, null, null, D3, null, null, null, null, null, null, null,
+        ],
+      },
+
+      // 9. SACRED / Shinto Shrine & Sanctum (Calm pentatonic bells & koto warmth)
+      sacred: {
+        bpm: 92,
+        drums: false,
+        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'sine', filterHz: 2300, leadVol: 0.072, ambientKind: 'chime' },
+        lead: [
+          D5, null, null, null, F5, null, G5, null, A5, null, null, null, C6, null, A5, null,
+          G5, null, null, null, F5, null, D5, null, C5, null, null, null, null, null, null, null,
+          D5, null, G5, null, A5, null, C6, null, D6, null, null, null, C6, null, A5, null,
+          G5, null, null, null, F5, null, C5, null, D5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          A5, null, null, null, G5, null, F5, null, G5, null, null, null, A5, null, C6, null,
+          D6, null, null, null, C6, null, A5, null, G5, null, null, null, null, null, null, null,
+          F5, null, null, null, G5, null, A5, null, G5, null, null, null, F5, null, D5, null,
+          C5, null, null, null, F5, null, G5, null, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          D4, null, A4, null, C4, null, G4, null, F4, null, C5, null, C4, null, G4, null,
+          G4, null, D5, null, F4, null, C5, null, C4, null, G4, null, null, null, null, null,
+          D4, null, A4, null, G4, null, D5, null, A4, null, E5, null, F4, null, C5, null,
+          G4, null, D5, null, C4, null, G4, null, D4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          F4, null, C5, null, C4, null, G4, null, D4, null, A4, null, F4, null, C5, null,
+          G4, null, D5, null, A4, null, E5, null, G4, null, D5, null, null, null, null, null,
+          D4, null, A4, null, F4, null, C5, null, C4, null, G4, null, G3, null, D4, null,
+          C4, null, G4, null, G3, null, D4, null, D4, null, null, null, null, null, null, null,
         ],
         bass: [
           D3, null, null, null, C3, null, null, null, F3, null, null, null, C3, null, null, null,
-          D3, null, null, null, G3, null, null, null, A3, null, null, null, A2, null, null, null,
-          G2, null, null, null, F3, null, null, null, C3, null, null, null, D3, null, null, null,
-          G2, null, null, null, C3, null, null, null, D3, null, A2, null, D3, null, null, null,
+          G2, null, null, null, F3, null, null, null, C3, null, null, null, null, null, null, null,
+          D3, null, null, null, G3, null, null, null, A3, null, null, null, F3, null, null, null,
+          G2, null, null, null, C3, null, null, null, D3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          F3, null, null, null, C3, null, null, null, D3, null, null, null, F3, null, null, null,
+          G2, null, null, null, A2, null, null, null, G2, null, null, null, null, null, null, null,
+          D3, null, null, null, F3, null, null, null, C3, null, null, null, G2, null, null, null,
+          C3, null, null, null, G2, null, null, null, D3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 10. FORTRESS / Imperial Citadel & Magitek Bastion (Martial brass march)
+      // 10. FORTRESS / Imperial Citadel & Bastion (Noble filtered horn march without harsh rasp)
       fortress: {
-        bpm: 128,
+        bpm: 114,
         drums: true,
-        timbre: { leadWave: 'sawtooth', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2600, leadVol: 0.068 },
+        timbre: { leadWave: 'triangle', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 1650, leadVol: 0.068 },
         lead: [
-          E5, null, E5, E5, G5, null, Fp5, null, E5, null, B4, null, E5, null, Fp5, null,
-          G5, null, G5, G5, B5, null, A5, null, Fp5, null, D5, null, B4, null, null, null,
-          C6, null, B5, null, A5, null, G5, null, Fp5, null, G5, null, A5, null, B5, null,
+          E5, null, null, null, G5, null, Fp5, null, E5, null, null, null, B4, null, E5, null,
+          G5, null, null, null, B5, null, A5, null, Fp5, null, null, null, null, null, null, null,
+          C6, null, null, null, B5, null, A5, null, G5, null, Fp5, null, G5, null, A5, null,
           G5, null, Fp5, null, E5, null, D5, null, E5, null, null, null, null, null, null, null,
         ],
+        leadB: [
+          B5, null, null, null, D6, null, C6, null, B5, null, null, null, G5, null, Fp5, null,
+          A5, null, null, null, C6, null, B5, null, G5, null, null, null, null, null, null, null,
+          E5, null, Fp5, null, G5, null, A5, null, B5, null, A5, null, G5, null, Fp5, null,
+          E5, null, null, null, D5, null, Fp5, null, E5, null, null, null, null, null, null, null,
+        ],
         harmony: [
-          E4, G4, B4, G4, E4, G4, B4, G4, C4, E4, G4, E4, D4, Fp4, A4, Fp4,
-          E4, G4, B4, G4, G4, B4, D5, B4, D4, Fp4, A4, Fp4, B3, D4, Fp4, D4,
-          A4, C5, E5, C5, G4, B4, D5, B4, D4, Fp4, A4, Fp4, G4, B4, D5, B4,
-          C4, E4, G4, E4, D4, Fp4, A4, Fp4, E4, G4, B4, G4, E4, null, null, null,
+          E4, null, B4, null, C4, null, G4, null, D4, null, A4, null, E4, null, B4, null,
+          G4, null, D5, null, D4, null, A4, null, B3, null, Fp4, null, null, null, null, null,
+          A4, null, E5, null, G4, null, D5, null, D4, null, A4, null, G4, null, D5, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          G4, null, D5, null, C4, null, G4, null, G4, null, D5, null, E4, null, B4, null,
+          A4, null, E5, null, D4, null, A4, null, G4, null, D5, null, null, null, null, null,
+          C4, null, G4, null, D4, null, A4, null, G4, null, D5, null, B3, null, Fp4, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, null, null, null, null, null, null,
         ],
         bass: [
-          E3, E3, B2, E3, E3, E3, B2, E3, C3, C3, G2, C3, D3, D3, A2, D3,
-          E3, E3, B2, E3, G3, G3, D3, G3, D3, D3, A2, D3, B2, B2, Fp2, B2,
-          A2, A2, E3, A2, G2, G2, D3, G2, D3, D3, A2, D3, G2, G2, D3, G2,
-          C3, C3, G2, C3, D3, D3, A2, D3, E3, E3, B2, E3, E3, null, null, null,
+          E3, null, null, null, C3, null, null, null, D3, null, null, null, E3, null, null, null,
+          G3, null, null, null, D3, null, null, null, B2, null, null, null, null, null, null, null,
+          A2, null, null, null, G2, null, null, null, D3, null, null, null, G2, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          G3, null, null, null, C3, null, null, null, G3, null, null, null, E3, null, null, null,
+          A2, null, null, null, D3, null, null, null, G2, null, null, null, null, null, null, null,
+          C3, null, null, null, D3, null, null, null, G2, null, null, null, B2, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 11. FARPLANE / Celestial Nexus (Lavender Town / Spear Pillar style: Ethereal, mysterious)
+      // 11. FARPLANE / Celestial Nexus (Spacious ethereal void pad & astral bells)
       farplane: {
-        bpm: 108,
+        bpm: 94,
         drums: false,
-        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'sine', filterHz: 2400, leadVol: 0.09, ambientKind: 'void' },
+        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'sine', filterHz: 1850, leadVol: 0.072, ambientKind: 'void' },
         lead: [
-          B5, null, G5, null, Fp5, null, D5, null, E5, null, G5, null, B5, null, D6, null,
-          C6, null, B5, null, A5, null, G5, null, Fp5, null, D5, null, E5, null, null, null,
-          G5, null, B5, null, E6, null, D6, null, B5, null, G5, null, A5, null, B5, null,
-          G5, null, E5, null, D5, null, Fp5, null, E5, null, null, null, null, null, null, null,
+          B5, null, null, null, G5, null, Fp5, null, E5, null, null, null, G5, null, B5, null,
+          C6, null, null, null, B5, null, A5, null, G5, null, null, null, null, null, null, null,
+          G5, null, B5, null, E6, null, D6, null, B5, null, null, null, A5, null, B5, null,
+          G5, null, null, null, Fp5, null, D5, null, E5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          E6, null, null, null, D6, null, B5, null, C6, null, null, null, A5, null, B5, null,
+          G5, null, null, null, Fp5, null, E5, null, D5, null, null, null, null, null, null, null,
+          C5, null, E5, null, G5, null, B5, null, A5, null, null, null, G5, null, Fp5, null,
+          G5, null, null, null, Fp5, null, B4, null, E5, null, null, null, null, null, null, null,
         ],
         harmony: [
-          E4, G4, B4, G4, D4, Fp4, A4, Fp4, E4, G4, B4, G4, E4, G4, B4, G4,
-          A4, C5, E5, C5, G4, B4, D5, B4, D4, Fp4, A4, Fp4, E4, G4, B4, G4,
-          E4, G4, B4, G4, G4, B4, D5, B4, E4, G4, B4, G4, D4, Fp4, A4, Fp4,
-          C4, E4, G4, E4, D4, Fp4, A4, Fp4, E4, G4, B4, G4, E4, null, null, null,
+          E4, null, B4, null, D4, null, A4, null, E4, null, B4, null, G4, null, D5, null,
+          A4, null, E5, null, G4, null, D5, null, D4, null, A4, null, null, null, null, null,
+          E4, null, B4, null, G4, null, D5, null, E4, null, B4, null, D4, null, A4, null,
+          C4, null, G4, null, D4, null, A4, null, E4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          C4, null, G4, null, B3, null, Fp4, null, A3, null, E4, null, D4, null, A4, null,
+          E4, null, B4, null, C4, null, G4, null, B3, null, Fp4, null, null, null, null, null,
+          C4, null, G4, null, E4, null, B4, null, A3, null, E4, null, D4, null, A4, null,
+          E4, null, B4, null, B3, null, Fp4, null, E4, null, null, null, null, null, null, null,
         ],
         bass: [
-          E3, null, B2, null, D3, null, A2, null, E3, null, B2, null, E3, null, B2, null,
-          A2, null, E3, null, G2, null, D3, null, D3, null, A2, null, E3, null, B2, null,
-          E3, null, B2, null, G2, null, D3, null, E3, null, B2, null, D3, null, A2, null,
-          C3, null, G2, null, D3, null, A2, null, E3, null, B2, null, E3, null, null, null,
+          E3, null, null, null, D3, null, null, null, E3, null, null, null, G2, null, null, null,
+          A2, null, null, null, G2, null, null, null, D3, null, null, null, null, null, null, null,
+          E3, null, null, null, G2, null, null, null, E3, null, null, null, D3, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          C3, null, null, null, B2, null, null, null, A2, null, null, null, D3, null, null, null,
+          E3, null, null, null, C3, null, null, null, B2, null, null, null, null, null, null, null,
+          C3, null, null, null, E3, null, null, null, A2, null, null, null, D3, null, null, null,
+          E3, null, null, null, B2, null, null, null, E3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 12. BATTLE / Wild Monster Battle (Pokémon Wild Battle style: Driving 16th-note bass, bold pulse lead)
+      // 12. BATTLE / Wild Monster Battle (Energetic RPG combat with warm filtered pulse + B bridge)
       battle: {
-        bpm: 144,
+        bpm: 136,
         drums: true,
-        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 3600 },
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2150, leadVol: 0.058, isCombat: true },
         lead: [
-          D5, D5, D5, F5, G5, G5, Gp5, A5, F5, F5, G5, F5, D5, null, C5, null,
-          D5, D5, F5, G5, A5, A5, C6, D6, C6, A5, G5, F5, G5, A5, F5, D5,
+          D5, null, D5, F5, G5, null, Gp5, A5, F5, null, G5, F5, D5, null, C5, null,
+          D5, null, F5, G5, A5, null, C6, D6, C6, A5, G5, F5, G5, null, null, null,
           A5, null, G5, null, F5, null, D5, null, F5, G5, A5, G5, F5, D5, C5, null,
           D5, F5, G5, A5, C6, A5, G5, F5, D5, null, null, null, null, null, null, null,
         ],
+        leadB: [
+          F5, null, A5, null, C6, null, A5, G5, F5, null, G5, A5, G5, null, E5, null,
+          D5, null, F5, A5, G5, null, F5, E5, D5, null, E5, F5, E5, null, null, null,
+          A5, null, C6, null, D6, null, C6, A5, G5, null, A5, G5, F5, null, D5, null,
+          E5, null, G5, A5, Ap5, A5, G5, E5, D5, null, null, null, null, null, null, null,
+        ],
         harmony: [
-          F4, A4, D5, A4, G4, Ap4, D5, Ap4, F4, A4, D5, A4, E4, G4, C5, G4,
-          F4, A4, D5, A4, A4, C5, E5, C5, F4, A4, D5, A4, G4, Ap4, D5, Ap4,
-          A4, C5, F5, C5, G4, B4, E5, B4, F4, A4, D5, A4, E4, G4, C5, G4,
-          F4, A4, D5, A4, G4, Ap4, D5, Ap4, F4, A4, D5, A4, F4, null, null, null,
+          F4, null, D5, null, G4, null, D5, null, F4, null, D5, null, E4, null, C5, null,
+          F4, null, D5, null, A4, null, E5, null, F4, null, D5, null, G4, null, D5, null,
+          A4, null, F5, null, G4, null, E5, null, F4, null, D5, null, E4, null, C5, null,
+          F4, null, D5, null, G4, null, D5, null, F4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          F4, null, C5, null, C4, null, G4, null, D4, null, A4, null, C4, null, G4, null,
+          D4, null, A4, null, G4, null, D5, null, D4, null, A4, null, C4, null, G4, null,
+          A4, null, E5, null, F4, null, C5, null, G4, null, D5, null, D4, null, A4, null,
+          E4, null, B4, null, G4, null, D5, null, D4, null, null, null, null, null, null, null,
         ],
         bass: [
-          D3, D3, D3, D3, G3, G3, G3, G3, F3, F3, F3, F3, C3, C3, C3, C3,
-          D3, D3, D3, D3, A3, A3, A3, A3, F3, F3, F3, F3, G3, G3, G3, G3,
-          F3, F3, F3, F3, E3, E3, E3, E3, D3, D3, D3, D3, C3, C3, C3, C3,
-          D3, D3, D3, D3, G3, G3, G3, G3, D3, D3, D3, D3, D3, null, null, null,
+          D3, D3, A2, D3, G2, G2, D3, G2, F3, F3, C3, F3, C3, C3, G2, C3,
+          D3, D3, A2, D3, A2, A2, E3, A2, F3, F3, C3, F3, G2, G2, D3, G2,
+          F3, F3, C3, F3, E3, E3, B2, E3, D3, D3, A2, D3, C3, C3, G2, C3,
+          D3, D3, A2, D3, G2, G2, D3, G2, D3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          F3, F3, C3, F3, C3, C3, G2, C3, D3, D3, A2, D3, C3, C3, G2, C3,
+          D3, D3, A2, D3, G2, G2, D3, G2, D3, D3, A2, D3, C3, C3, G2, C3,
+          A2, A2, E3, A2, F3, F3, C3, F3, G2, G2, D3, G2, D3, D3, A2, D3,
+          E3, E3, B2, E3, G2, G2, D3, G2, D3, null, null, null, null, null, null, null,
         ],
       },
 
-      // 13. BOSS / World Boss & Dungeon Boss (Pokémon Gym Leader / Champion style: Dramatic, intense showdown)
+      // 13. BOSS / World Boss & Dungeon Boss (Dramatic epic showdown with Verse & Climax B)
       boss: {
-        bpm: 154,
+        bpm: 142,
         drums: true,
-        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 3800 },
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2250, leadVol: 0.058, isCombat: true },
         lead: [
-          D5, F5, A5, D6, C6, Ap5, A5, G5, F5, G5, A5, F5, E5, F5, G5, E5,
-          D5, F5, A5, D6, F6, E6, D6, C6, D6, A5, F5, G5, A5, null, null, null,
-          A5, Ap5, C6, D6, Dp6, D6, C6, Ap5, A5, G5, F5, E5, D5, E5, F5, G5,
-          A5, D6, F6, E6, D6, C6, Ap5, A5, D5, null, null, null, null, null, null, null,
+          D5, null, F5, A5, D6, null, C6, Ap5, A5, null, G5, F5, G5, A5, F5, E5,
+          D5, null, F5, A5, D6, null, F6, E6, D6, C6, D6, A5, F5, null, null, null,
+          A5, null, Ap5, C6, D6, null, Dp6, D6, C6, Ap5, A5, G5, F5, E5, D5, F5,
+          A5, null, D6, F6, E6, D6, C6, Ap5, D5, null, null, null, null, null, null, null,
+        ],
+        leadB: [
+          F5, null, G5, A5, C6, null, Ap5, A5, G5, null, A5, Ap5, C6, null, A5, G5,
+          A5, null, C6, D6, E6, null, D6, C6, Ap5, A5, G5, F5, E5, null, null, null,
+          D5, null, E5, F5, G5, null, A5, Ap5, C6, D6, Dp6, D6, C6, Ap5, A5, G5,
+          F5, null, G5, A5, C6, D6, E6, C6, D6, null, null, null, null, null, null, null,
         ],
         harmony: [
-          D4, F4, A4, F4, G4, Ap4, D5, Ap4, D4, F4, A4, F4, C4, E4, G4, E4,
-          D4, F4, A4, F4, A4, C5, E5, C5, D4, F4, A4, F4, A4, C5, E5, C5,
-          F4, A4, C5, A4, G4, Ap4, D5, Ap4, D4, F4, A4, F4, C4, E4, G4, E4,
-          F4, A4, D5, A4, G4, Ap4, D5, Ap4, D4, F4, A4, F4, D4, null, null, null,
+          D4, null, A4, null, G4, null, D5, null, D4, null, A4, null, C4, null, G4, null,
+          D4, null, A4, null, A4, null, E5, null, D4, null, A4, null, A4, null, E5, null,
+          F4, null, C5, null, G4, null, D5, null, D4, null, A4, null, C4, null, G4, null,
+          F4, null, D5, null, G4, null, D5, null, D4, null, null, null, null, null, null, null,
+        ],
+        harmonyB: [
+          F4, null, C5, null, C4, null, G4, null, G4, null, D5, null, C4, null, G4, null,
+          A4, null, E5, null, G4, null, D5, null, F4, null, C5, null, E4, null, B4, null,
+          D4, null, A4, null, G4, null, D5, null, A4, null, E5, null, G4, null, D5, null,
+          F4, null, C5, null, A4, null, E5, null, D4, null, null, null, null, null, null, null,
         ],
         bass: [
-          D3, D3, D3, D3, G3, G3, G3, G3, D3, D3, D3, D3, C3, C3, C3, C3,
-          D3, D3, D3, D3, A3, A3, A3, A3, D3, D3, D3, D3, A3, A3, A3, A3,
-          F3, F3, F3, F3, G3, G3, G3, G3, D3, D3, D3, D3, C3, C3, C3, C3,
-          D3, D3, D3, D3, G3, G3, G3, G3, D3, D3, D3, D3, D3, null, null, null,
+          D3, D3, A2, D3, G2, G2, D3, G2, D3, D3, A2, D3, C3, C3, G2, C3,
+          D3, D3, A2, D3, A2, A2, E3, A2, D3, D3, A2, D3, A2, A2, E3, A2,
+          F3, F3, C3, F3, G2, G2, D3, G2, D3, D3, A2, D3, C3, C3, G2, C3,
+          D3, D3, A2, D3, G2, G2, D3, G2, D3, null, null, null, null, null, null, null,
+        ],
+        bassB: [
+          F3, F3, C3, F3, C3, C3, G2, C3, G2, G2, D3, G2, C3, C3, G2, C3,
+          A2, A2, E3, A2, G2, G2, D3, G2, F3, F3, C3, F3, E3, E3, B2, E3,
+          D3, D3, A2, D3, G2, G2, D3, G2, A2, A2, E3, A2, G2, G2, D3, G2,
+          F3, F3, C3, F3, A2, A2, E3, A2, D3, null, null, null, null, null, null, null,
         ],
       },
     };
@@ -897,41 +1135,70 @@ class SoundManager {
       }
 
       const step = this.bgmStep % totalSteps;
+      const barCycle = Math.floor(this.bgmStep / totalSteps);
+      const macroPhase = barCycle % 4; // 0: Section A | 1: Section B | 2: Ambient Breath (or Combat Drive) | 3: Reprise
+      const useSectionB = macroPhase === 1 || macroPhase === 3;
+      const isCalmBreakdown = macroPhase === 2 && !timbre.isCombat;
+
       const stepDurationSec = stepDurationMs / 1000;
       const now = this.ctx.currentTime;
       const eco = isEcoModeActive();
 
-      // 1. LEAD CHANNEL (Biome-shaped waveform + smooth vibrato)
-      const leadFreq = track.lead[step];
-      if (leadFreq) {
-        this.playChiptuneNote(leadFreq, timbre.leadWave, stepDurationSec * 1.6, timbre.leadVol ?? 0.08, now, !eco);
-      }
+      const activeLead = useSectionB ? track.leadB : track.lead;
+      const activeHarmony = useSectionB ? (track.harmonyB || track.harmony) : track.harmony;
+      const activeBass = useSectionB ? track.bassB : track.bass;
 
-      // 2. HARMONY CHANNEL (Biome-shaped arpeggios)
-      if (track.harmony) {
-        const harmFreq = track.harmony[step];
-        if (harmFreq) {
-          this.playChiptuneNote(harmFreq, timbre.harmonyWave, stepDurationSec * 1.2, 0.048, now, false);
+      // 1. LEAD CHANNEL (Sustained lyrical phrases, softened & resting during calm breakdown)
+      const leadFreq = activeLead[step];
+      if (leadFreq) {
+        if (isCalmBreakdown) {
+          // Sparse gentle bell echo on beat 1 only so ears can breathe
+          if (step % 16 === 0) {
+            this.playChiptuneNote(leadFreq, 'sine', stepDurationSec * 4.2, (timbre.leadVol ?? 0.068) * 0.55, now, false);
+          }
+        } else {
+          this.playChiptuneNote(
+            leadFreq,
+            timbre.leadWave,
+            stepDurationSec * 2.4,
+            timbre.leadVol ?? 0.068,
+            now,
+            !eco
+          );
+          // Warm octave shimmer on reprise phrase
+          if (!eco && macroPhase === 3 && step % 8 === 0) {
+            this.playChiptuneNote(leadFreq * 2, 'sine', stepDurationSec * 2.0, 0.014, now, false);
+          }
         }
       }
 
-      // 3. BASS CHANNEL (Biome-shaped bassline)
-      const bassFreq = track.bass[step];
-      if (bassFreq) {
-        this.playChiptuneNote(bassFreq, timbre.bassWave, stepDurationSec * 1.8, 0.095, now, false);
+      // 2. HARMONY CHANNEL (Gentle chord pads, extra spacious in breakdown)
+      if (activeHarmony) {
+        const harmFreq = activeHarmony[step];
+        if (harmFreq && (!isCalmBreakdown || step % 4 === 0)) {
+          this.playChiptuneNote(harmFreq, timbre.harmonyWave, stepDurationSec * 2.6, isCalmBreakdown ? 0.032 : 0.036, now, false);
+        }
       }
 
-      // 4. DRUMS CHANNEL (Gentle noise hi-hat on off-beats, soft kick on quarter beats)
-      if (track.drums) {
-        if (step % 8 === 0 || step % 8 === 4) {
+      // 3. BASS CHANNEL (Warm deep foundation)
+      const bassFreq = activeBass[step];
+      if (bassFreq && (!isCalmBreakdown || step % 8 === 0)) {
+        this.playChiptuneNote(bassFreq, timbre.bassWave, stepDurationSec * 2.8, isCalmBreakdown ? 0.055 : 0.072, now, false);
+      }
+
+      // 4. DRUMS CHANNEL (Soft warm thud & whisper-light brushed shaker — omitted on calm breakdown)
+      if (track.drums && !isCalmBreakdown) {
+        if (step % 8 === 0) {
           this.playChiptuneKick(now);
-        } else if (step % 4 === 2) {
+        } else if (timbre.isCombat && step % 8 === 4) {
+          this.playChiptuneKick(now);
+        } else if (step % 8 === 4 || (timbre.isCombat && step % 4 === 2)) {
           this.playChiptuneHat(now);
         }
       }
 
       // 5. SUBTLE BIOME AMBIENT TEXTURE (Wind, Frost sparkle, Water drip, Ember pop, Shrine chime, Cosmic shimmer — skipped in Eco Mode)
-      if (!eco && timbre.ambientKind && step % 16 === 8) {
+      if (!eco && timbre.ambientKind && (step % 16 === 8 || (isCalmBreakdown && step % 16 === 0))) {
         this.playAmbientAccent(timbre.ambientKind, now);
       }
 
@@ -1015,10 +1282,10 @@ class SoundManager {
         lfo.stop(startTime + duration);
       }
 
-      // Game Boy style envelope: snappy attack, sustained body, quick decay
-      gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(vol, startTime + 0.01);
-      gain.gain.exponentialRampToValueAtTime(vol * 0.4, startTime + duration * 0.7);
+      // Smooth lyrical envelope: soft attack, warm sustain, gentle fade (no abrupt clicks)
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(vol, startTime + 0.025);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.45, startTime + duration * 0.72);
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
       osc.connect(gain);
@@ -1029,17 +1296,17 @@ class SoundManager {
     } catch {}
   }
 
-  // Chiptune 8-bit Kick Drum
+  // Soft low thud kick drum
   private playChiptuneKick(startTime: number) {
     if (!this.ctx || !this.bgmGainNode) return;
     try {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(110, startTime);
-      osc.frequency.exponentialRampToValueAtTime(35, startTime + 0.09);
+      osc.frequency.setValueAtTime(92, startTime);
+      osc.frequency.exponentialRampToValueAtTime(34, startTime + 0.09);
 
-      gain.gain.setValueAtTime(0.09, startTime);
+      gain.gain.setValueAtTime(0.045, startTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.09);
 
       osc.connect(gain);
@@ -1049,11 +1316,11 @@ class SoundManager {
     } catch {}
   }
 
-  // Chiptune 8-bit Snare / Closed Hat
+  // Whisper-soft brushed shaker hat (no harsh hiss)
   private playChiptuneHat(startTime: number) {
     if (!this.ctx || !this.bgmGainNode) return;
     try {
-      const bufferSize = Math.floor(this.ctx.sampleRate * 0.04);
+      const bufferSize = Math.floor(this.ctx.sampleRate * 0.035);
       const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
@@ -1064,12 +1331,12 @@ class SoundManager {
 
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(2200, startTime);
-      filter.Q.setValueAtTime(1.5, startTime);
+      filter.frequency.setValueAtTime(1600, startTime);
+      filter.Q.setValueAtTime(1.2, startTime);
 
       const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(0.035, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.04);
+      gain.gain.setValueAtTime(0.014, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.035);
 
       noise.connect(filter);
       filter.connect(gain);

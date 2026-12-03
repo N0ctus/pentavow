@@ -1,7 +1,7 @@
 # Graph Report - Tessera_legacy  (2026-12-03)
 
 ## Corpus Check
-- 178 files · ~247,653 words
+- 178 files · ~250,503 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bc95278e`
+- Built from commit: `3af60030`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -169,12 +169,12 @@
   PROJECT_ADVANCEMENT.md → src/types/game.ts
 - `AnimeElementalSlash()` --calls--> `getElementColor()`  [EXTRACTED]
   src/components/battle/AnimeElementalSlash.tsx → src/utils/combatUtils.ts
-- `App()` --calls--> `BottomDock()`  [EXTRACTED]
-  src/App.tsx → src/components/layout/BottomDock.tsx
-- `App()` --calls--> `TopHud()`  [EXTRACTED]
-  src/App.tsx → src/components/layout/TopHud.tsx
-- `App()` --calls--> `OverworldMap()`  [EXTRACTED]
-  src/App.tsx → src/components/map/OverworldMap.tsx
+- `SettingsModal()` --calls--> `useGameStore()`  [EXTRACTED]
+  src/components/modals/SettingsModal.tsx → src/state/useGameStore.ts
+- `SettingsModal()` --calls--> `usePerformanceProfile()`  [EXTRACTED]
+  src/components/modals/SettingsModal.tsx → src/utils/performanceMode.ts
+- `BossStrikeData` --references--> `ElementType`  [EXTRACTED]
+  src/components/battle/BossStrikeVisual.tsx → src/types/game.ts
 
 ## Import Cycles
 - None detected.
@@ -712,15 +712,15 @@ Nodes (3): fs, img, zlib
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `OverworldMap.tsx`, `BattleArena.tsx`, `ColosseumModal.tsx`, `package.json`, `audioManager.ts`, `App.tsx`, `GachaModal.tsx`, `WorldAtlasBigMapModal.tsx`, `NoviceGuideTracker.tsx`, `ElementType`, `useGameStore.ts`, `realms.ts`, `SpriteRenderer.tsx`, `dependencies`, `pmdTileEngine.ts`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.127) - this node is a cross-community bridge._
+  _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07402031930333818 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `test_all_elements_bounds.js`, `build_portal_spritesheets.js`, `extract_all_portals.js`, `package.json`, `make_progression_preview.js`, `measure_portal_bounds.js`, `extract_portal_animations.js`, `extract_arcane_transparent.js`, `decode_sequential.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+  _High betweenness centrality (0.113) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.10695499707773232 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Should `buried-relic-3` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
