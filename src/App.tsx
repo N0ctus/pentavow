@@ -68,20 +68,19 @@ export const App: React.FC = () => {
   }, []);
 
   // Dynamic Pokémon-Style BGM Manager for Maps, Haven, and Combat
+  const inHaven = (store.player.y ?? 2628) >= 2350;
   useEffect(() => {
     if (isBattle) {
       const activeBattle = store.activeBattleId ? store.battles[store.activeBattleId] : null;
       soundManager.playCombatBgm(activeBattle?.isBoss ?? false);
     } else {
-      // In overworld: South courtyard (y >= 2350) is Haven sanctuary
-      const inHaven = (store.player.y ?? 2628) >= 2350;
       soundManager.playRealmBgm(store.currentRealmId, inHaven);
     }
   }, [
     isBattle,
     store.currentRealmId,
     store.activeBattleId,
-    Math.floor((store.player.y ?? 2628) / 500)
+    inHaven
   ]);
 
   // Broadcast local player state to P2P / Multi-Tab Co-op room (throttled in Phone Eco Mode)

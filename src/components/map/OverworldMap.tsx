@@ -252,9 +252,9 @@ export const OverworldMap: React.FC = () => {
     if (now - lastFootstepRef.current > interval) {
       lastFootstepRef.current = now;
       if (inWater) {
-        soundManager.playWaterFootstep();
+        soundManager.playWaterFootstep(store.currentRealmId);
       } else {
-        soundManager.playFootstep();
+        soundManager.playFootstep(store.currentRealmId);
       }
     }
   };

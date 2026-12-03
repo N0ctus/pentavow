@@ -6,6 +6,8 @@
 // 4. Independent Master, SFX, and BGM volume controls with localStorage persistence and cross-fading.
 
 import { ElementType } from '../types/game';
+import { getBattlegroundById } from '../data/battlegrounds';
+import { getRealmById } from '../data/realms';
 import { isEcoModeActive } from './performanceMode';
 
 // MIDI note to frequency converter helper
@@ -17,10 +19,13 @@ function n(note: string, octave: number): number {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-// Chiptune Song Definition Pattern
-interface ChiptuneNote {
-  freq: number;
-  len: number; // in 16th notes (1 = 16th, 2 = 8th, 4 = quarter, etc.)
+interface TrackTimbreProfile {
+  leadWave: OscillatorType;
+  harmonyWave: OscillatorType;
+  bassWave: OscillatorType;
+  filterHz: number;
+  leadVol?: number;
+  ambientKind?: 'wind' | 'water' | 'frost' | 'ember' | 'chime' | 'void';
 }
 
 interface ChiptuneTrackDef {
@@ -29,15 +34,20 @@ interface ChiptuneTrackDef {
   harmony?: (number | null)[];
   bass: (number | null)[];
   drums?: boolean;
+  timbre: TrackTimbreProfile;
 }
 
 export type BgmTrackKey =
   | 'haven'
   | 'meadow'
+  | 'forest'
   | 'volcano'
   | 'water'
+  | 'frost'
   | 'peaks'
   | 'desert'
+  | 'sacred'
+  | 'fortress'
   | 'farplane'
   | 'battle'
   | 'boss';
@@ -50,6 +60,7 @@ class SoundManager {
   private masterGainNode: GainNode | null = null;
   private sfxGainNode: GainNode | null = null;
   private bgmGainNode: GainNode | null = null;
+  private bgmFilterNode: BiquadFilterNode | null = null;
   private compressorNode: DynamicsCompressorNode | null = null;
 
   // Volumes (0.0 to 1.0)
@@ -134,10 +145,16 @@ class SoundManager {
         this.sfxGainNode.gain.setValueAtTime(this.sfxVol, this.ctx.currentTime);
         this.sfxGainNode.connect(this.masterGainNode);
 
-        // BGM Gain
+        // BGM Gain & Tone-Shaping Lowpass Bus (calibrated per biome track)
         this.bgmGainNode = this.ctx.createGain();
         this.bgmGainNode.gain.setValueAtTime(this.bgmVol, this.ctx.currentTime);
         this.bgmGainNode.connect(this.masterGainNode);
+
+        this.bgmFilterNode = this.ctx.createBiquadFilter();
+        this.bgmFilterNode.type = 'lowpass';
+        this.bgmFilterNode.frequency.setValueAtTime(3200, this.ctx.currentTime);
+        this.bgmFilterNode.Q.setValueAtTime(0.7, this.ctx.currentTime);
+        this.bgmFilterNode.connect(this.bgmGainNode);
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
@@ -394,7 +411,7 @@ class SoundManager {
   // Build authentic looping Pokémon chiptune melodies for each map
   private buildTracks(): Record<BgmTrackKey, ChiptuneTrackDef> {
     // Frequencies helper
-    const G2 = n('G', 2), A2 = n('A', 2), B2 = n('B', 2);
+    const Fp2 = n('F#', 2), G2 = n('G', 2), A2 = n('A', 2), B2 = n('B', 2);
     const C3 = n('C', 3), D3 = n('D', 3), E3 = n('E', 3), F3 = n('F', 3), G3 = n('G', 3), A3 = n('A', 3), B3 = n('B', 3);
     const C4 = n('C', 4), D4 = n('D', 4), E4 = n('E', 4), F4 = n('F', 4), G4 = n('G', 4), A4 = n('A', 4), B4 = n('B', 4);
     const C5 = n('C', 5), D5 = n('D', 5), E5 = n('E', 5), F5 = n('F', 5), G5 = n('G', 5), A5 = n('A', 5), B5 = n('B', 5);
@@ -409,6 +426,7 @@ class SoundManager {
       haven: {
         bpm: 104,
         drums: true,
+        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 2200, leadVol: 0.085 },
         lead: [
           E5, null, G5, null, C6, null, B5, null, A5, null, G5, null, E5, null, D5, null,
           C5, null, E5, null, G5, null, A5, null, G5, null, E5, null, D5, null, null, null,
@@ -429,10 +447,11 @@ class SoundManager {
         ],
       },
 
-      // 2. MEADOW / Whispering Glade (Route 1 / Viridian Forest style: Bouncy, cheerful adventure)
+      // 2. MEADOW / Plains (Route 1 / Whispering Glade: Bouncy, cheerful adventure)
       meadow: {
         bpm: 120,
         drums: true,
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 3200, ambientKind: 'wind' },
         lead: [
           F5, null, A5, null, C6, null, A5, null, G5, null, F5, null, E5, null, G5, null,
           D5, null, F5, null, A5, null, F5, null, E5, null, D5, null, C5, null, E5, null,
@@ -453,10 +472,36 @@ class SoundManager {
         ],
       },
 
-      // 3. VOLCANO / Infernal Caldera (Cinnabar / Mt. Chimney style: Driving, energetic minor key)
+      // 3. FOREST / Mystic Woods (Eterna Forest style: Dorian flute woodwind, dappled sunlight)
+      forest: {
+        bpm: 110,
+        drums: false,
+        timbre: { leadWave: 'sine', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2400, leadVol: 0.095, ambientKind: 'chime' },
+        lead: [
+          E5, null, G5, null, B5, null, A5, null, G5, null, Fp5, null, E5, null, D5, null,
+          E5, null, G5, null, A5, null, B5, null, D6, null, C6, null, B5, null, null, null,
+          A5, null, G5, null, Fp5, null, G5, null, E5, null, D5, null, B4, null, D5, null,
+          E5, null, Fp5, null, G5, null, Fp5, null, E5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          E4, B4, G4, B4, E4, B4, G4, B4, D4, A4, Fp4, A4, D4, A4, Fp4, A4,
+          C4, G4, E4, G4, A3, E4, C4, E4, B3, Fp4, D4, Fp4, G4, D5, B4, D5,
+          A4, E5, C5, E5, D4, A4, Fp4, A4, E4, B4, G4, B4, B3, Fp4, D4, Fp4,
+          C4, G4, E4, G4, D4, A4, Fp4, A4, E4, B4, G4, B4, E4, null, null, null,
+        ],
+        bass: [
+          E3, null, null, null, B2, null, null, null, D3, null, null, null, A2, null, null, null,
+          C3, null, null, null, A2, null, null, null, B2, null, null, null, G2, null, null, null,
+          A2, null, null, null, D3, null, null, null, E3, null, null, null, B2, null, null, null,
+          C3, null, null, null, D3, null, null, null, E3, null, B2, null, E3, null, null, null,
+        ],
+      },
+
+      // 4. VOLCANO / Infernal Caldera (Cinnabar / Mt. Chimney style: Driving, energetic minor key)
       volcano: {
         bpm: 132,
         drums: true,
+        timbre: { leadWave: 'sawtooth', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2300, leadVol: 0.065, ambientKind: 'ember' },
         lead: [
           D5, null, D5, null, F5, null, G5, null, Gp5, null, G5, null, F5, null, D5, null,
           C5, null, D5, null, F5, null, D5, null, C5, null, D5, null, F5, null, G5, null,
@@ -477,10 +522,11 @@ class SoundManager {
         ],
       },
 
-      // 4. WATER / Sunken Abyss (Cerulean Gym / Underwater style: Tranquil, serene, flowing)
+      // 5. WATER / Sunken Abyss (Cerulean / Lake Dorr style: Tranquil, serene, flowing)
       water: {
         bpm: 100,
         drums: false,
+        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 1850, leadVol: 0.095, ambientKind: 'water' },
         lead: [
           A4, null, C5, null, E5, null, G5, null, F5, null, E5, null, D5, null, C5, null,
           D5, null, F5, null, A5, null, G5, null, E5, null, D5, null, C5, null, null, null,
@@ -501,10 +547,36 @@ class SoundManager {
         ],
       },
 
-      // 5. PEAKS / Galebreak Crags (Mt. Coronet / Sky Pillar style: Heroic, sweeping winds)
+      // 6. FROST / Snow & Ice (Snowpoint / Mt. Freeze style: Crystalline high-chime shimmer)
+      frost: {
+        bpm: 112,
+        drums: false,
+        timbre: { leadWave: 'sine', harmonyWave: 'triangle', bassWave: 'sine', filterHz: 4600, leadVol: 0.09, ambientKind: 'frost' },
+        lead: [
+          C6, null, B5, null, G5, null, E5, null, A5, null, G5, null, E5, null, D5, null,
+          F5, null, A5, null, C6, null, B5, null, G5, null, E5, null, D5, null, null, null,
+          E5, null, G5, null, C6, null, D6, null, B5, null, G5, null, A5, null, F5, null,
+          G5, null, E5, null, D5, null, B4, null, C5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          C5, E5, G5, E5, B4, D5, G5, D5, A4, C5, E5, C5, G4, B4, D5, B4,
+          F4, A4, C5, A4, D4, F4, A4, F4, G4, B4, D5, B4, G4, B4, D5, B4,
+          E4, G4, C5, G4, G4, B4, D5, B4, G4, B4, D5, B4, F4, A4, C5, A4,
+          E4, G4, C5, G4, G4, B4, D5, B4, C5, E5, G5, E5, C5, null, null, null,
+        ],
+        bass: [
+          C3, null, G3, null, B2, null, G3, null, A2, null, E3, null, G2, null, D3, null,
+          F3, null, C3, null, D3, null, A2, null, G2, null, D3, null, G2, null, null, null,
+          C3, null, G3, null, B2, null, G3, null, G2, null, D3, null, F3, null, C3, null,
+          C3, null, G3, null, G2, null, D3, null, C3, null, G3, null, C3, null, null, null,
+        ],
+      },
+
+      // 7. PEAKS / Galebreak Crags (Mt. Coronet / Sky Pillar style: Heroic, sweeping winds)
       peaks: {
         bpm: 126,
         drums: true,
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 3400, ambientKind: 'wind' },
         lead: [
           G5, null, B5, null, D6, null, C6, null, B5, null, A5, null, G5, null, Fp5, null,
           E5, null, G5, null, B5, null, A5, null, Fp5, null, D5, null, E5, null, null, null,
@@ -525,10 +597,11 @@ class SoundManager {
         ],
       },
 
-      // 6. DESERT / Golden Mirage Sands (Route 111 Desert style: Exotic, harmonic minor)
+      // 8. DESERT / Golden Mirage Sands (Route 111 Desert style: Exotic, harmonic minor)
       desert: {
         bpm: 116,
         drums: true,
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2500, ambientKind: 'wind' },
         lead: [
           D5, null, Dp5, null, Fp5, null, G5, null, Fp5, null, Dp5, null, D5, null, C5, null,
           D5, null, Fp5, null, A5, null, G5, null, Fp5, null, Dp5, null, D5, null, null, null,
@@ -549,10 +622,61 @@ class SoundManager {
         ],
       },
 
-      // 7. FARPLANE / Celestial Nexus (Lavender Town / Spear Pillar style: Ethereal, mysterious)
+      // 9. SACRED / Shinto Shrine & Sanctum (Bell Chime Kyoto Pentatonic: Serene temple motif)
+      sacred: {
+        bpm: 102,
+        drums: false,
+        timbre: { leadWave: 'sine', harmonyWave: 'sine', bassWave: 'triangle', filterHz: 3800, leadVol: 0.095, ambientKind: 'chime' },
+        lead: [
+          D5, null, F5, null, G5, null, A5, null, C6, null, A5, null, G5, null, F5, null,
+          D5, null, G5, null, A5, null, C6, null, D6, null, C6, null, A5, null, null, null,
+          G5, null, A5, null, C6, null, A5, null, G5, null, F5, null, D5, null, C5, null,
+          D5, null, F5, null, G5, null, F5, null, D5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          D4, A4, F4, A4, C4, G4, E4, G4, F4, C5, A4, C5, C4, G4, E4, G4,
+          D4, A4, F4, A4, G4, D5, B4, D5, A4, E5, C5, E5, A4, E5, C5, E5,
+          G4, D5, B4, D5, F4, C5, A4, C5, C4, G4, E4, G4, D4, A4, F4, A4,
+          G4, D5, B4, D5, C4, G4, E4, G4, D4, A4, F4, A4, D4, null, null, null,
+        ],
+        bass: [
+          D3, null, null, null, C3, null, null, null, F3, null, null, null, C3, null, null, null,
+          D3, null, null, null, G3, null, null, null, A3, null, null, null, A2, null, null, null,
+          G2, null, null, null, F3, null, null, null, C3, null, null, null, D3, null, null, null,
+          G2, null, null, null, C3, null, null, null, D3, null, A2, null, D3, null, null, null,
+        ],
+      },
+
+      // 10. FORTRESS / Imperial Citadel & Magitek Bastion (Martial brass march)
+      fortress: {
+        bpm: 128,
+        drums: true,
+        timbre: { leadWave: 'sawtooth', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2600, leadVol: 0.068 },
+        lead: [
+          E5, null, E5, E5, G5, null, Fp5, null, E5, null, B4, null, E5, null, Fp5, null,
+          G5, null, G5, G5, B5, null, A5, null, Fp5, null, D5, null, B4, null, null, null,
+          C6, null, B5, null, A5, null, G5, null, Fp5, null, G5, null, A5, null, B5, null,
+          G5, null, Fp5, null, E5, null, D5, null, E5, null, null, null, null, null, null, null,
+        ],
+        harmony: [
+          E4, G4, B4, G4, E4, G4, B4, G4, C4, E4, G4, E4, D4, Fp4, A4, Fp4,
+          E4, G4, B4, G4, G4, B4, D5, B4, D4, Fp4, A4, Fp4, B3, D4, Fp4, D4,
+          A4, C5, E5, C5, G4, B4, D5, B4, D4, Fp4, A4, Fp4, G4, B4, D5, B4,
+          C4, E4, G4, E4, D4, Fp4, A4, Fp4, E4, G4, B4, G4, E4, null, null, null,
+        ],
+        bass: [
+          E3, E3, B2, E3, E3, E3, B2, E3, C3, C3, G2, C3, D3, D3, A2, D3,
+          E3, E3, B2, E3, G3, G3, D3, G3, D3, D3, A2, D3, B2, B2, Fp2, B2,
+          A2, A2, E3, A2, G2, G2, D3, G2, D3, D3, A2, D3, G2, G2, D3, G2,
+          C3, C3, G2, C3, D3, D3, A2, D3, E3, E3, B2, E3, E3, null, null, null,
+        ],
+      },
+
+      // 11. FARPLANE / Celestial Nexus (Lavender Town / Spear Pillar style: Ethereal, mysterious)
       farplane: {
         bpm: 108,
         drums: false,
+        timbre: { leadWave: 'triangle', harmonyWave: 'sine', bassWave: 'sine', filterHz: 2400, leadVol: 0.09, ambientKind: 'void' },
         lead: [
           B5, null, G5, null, Fp5, null, D5, null, E5, null, G5, null, B5, null, D6, null,
           C6, null, B5, null, A5, null, G5, null, Fp5, null, D5, null, E5, null, null, null,
@@ -573,10 +697,11 @@ class SoundManager {
         ],
       },
 
-      // 8. BATTLE / Wild Monster Battle (Pokémon Wild Battle style: Driving 16th-note bass, bold pulse lead)
+      // 12. BATTLE / Wild Monster Battle (Pokémon Wild Battle style: Driving 16th-note bass, bold pulse lead)
       battle: {
         bpm: 144,
         drums: true,
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 3600 },
         lead: [
           D5, D5, D5, F5, G5, G5, Gp5, A5, F5, F5, G5, F5, D5, null, C5, null,
           D5, D5, F5, G5, A5, A5, C6, D6, C6, A5, G5, F5, G5, A5, F5, D5,
@@ -597,10 +722,11 @@ class SoundManager {
         ],
       },
 
-      // 9. BOSS / World Boss & Dungeon Boss (Pokémon Gym Leader / Champion style: Dramatic, intense showdown)
+      // 13. BOSS / World Boss & Dungeon Boss (Pokémon Gym Leader / Champion style: Dramatic, intense showdown)
       boss: {
         bpm: 154,
         drums: true,
+        timbre: { leadWave: 'square', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 3800 },
         lead: [
           D5, F5, A5, D6, C6, Ap5, A5, G5, F5, G5, A5, F5, E5, F5, G5, E5,
           D5, F5, A5, D6, F6, E6, D6, C6, D6, A5, F5, G5, A5, null, null, null,
@@ -623,28 +749,95 @@ class SoundManager {
     };
   }
 
-  // Helper to map current realm ID or location to a track key
+  // Resolve current realm/battleground metadata to a dedicated BGM theme
   public getTrackForRealm(realmId: string, inHaven: boolean = false): BgmTrackKey {
     if (inHaven) return 'haven';
-    const clean = String(realmId).toLowerCase();
-    if (clean.includes('whispering') || clean.includes('glade') || clean.includes('dalnakya') || clean.includes('meadow')) {
-      return 'meadow';
+    const bg = getBattlegroundById(realmId);
+    const realm = getRealmById(realmId);
+    const ts = bg?.tilesetId || '';
+
+    // 1. Frost / Glacial weather & tilesets
+    if (
+      bg?.weatherEffect === 'SNOW' ||
+      bg?.weatherEffect === 'BLIZZARD' ||
+      bg?.weatherEffect === 'HAIL' ||
+      bg?.propTheme === 'GLACIAL_ICE' ||
+      ts.includes('ice') ||
+      ts.includes('freeze') ||
+      ts.includes('frost') ||
+      ts.includes('snow')
+    ) {
+      return 'frost';
     }
-    if (clean.includes('infernal') || clean.includes('caldera') || clean.includes('golzas') || clean.includes('volcano')) {
+
+    // 2. Volcanic / Magma
+    if (
+      bg?.category === 'VOLCANO' ||
+      realm?.mapSvgTheme === 'VOLCANO' ||
+      bg?.weatherEffect === 'EMBERS' ||
+      bg?.propTheme === 'VOLCANIC_EMBER' ||
+      ts.includes('magma') ||
+      ts === 'mt-blaze' ||
+      ts === 'meteor-cave'
+    ) {
       return 'volcano';
     }
-    if (clean.includes('sunken-abyss') || clean.includes('dorr') || clean.includes('lake') || clean.includes('abyss') || clean.includes('water')) {
-      return 'water';
+
+    // 3. Sacred / Shrines / Lotus Temples
+    if (
+      bg?.category === 'SACRED' ||
+      bg?.propTheme === 'BAMBOO_SHRINE' ||
+      bg?.propTheme === 'AUTUMN_FESTIVAL'
+    ) {
+      return 'sacred';
     }
-    if (clean.includes('galebreak') || clean.includes('crags') || clean.includes('peak') || clean.includes('heavensplit')) {
-      return 'peaks';
+
+    // 4. Fortress / Bastions / Citadels / Cyber Cities
+    if (
+      bg?.category === 'FORTRESS' ||
+      bg?.propTheme === 'CASTLE_TORCH' ||
+      bg?.propTheme === 'CYBER_CITY'
+    ) {
+      return 'fortress';
     }
-    if (clean.includes('sands') || clean.includes('mirage') || clean.includes('desert')) {
-      return 'desert';
+
+    // 5. Mystic Forest / Fairy Woods
+    if (bg?.category === 'FOREST' || bg?.propTheme === 'FAIRY_GLOW') {
+      return 'forest';
     }
-    if (clean.includes('farplane') || clean.includes('celestial') || clean.includes('nexus') || clean.includes('tower')) {
+
+    // 6. Cosmic / Farplane Void
+    if (
+      bg?.category === 'COSMIC' ||
+      realm?.mapSvgTheme === 'FARPLANE' ||
+      bg?.weatherEffect === 'VOID_STARS' ||
+      bg?.propTheme === 'VOID_CRYSTAL'
+    ) {
       return 'farplane';
     }
+
+    // 7. Water / Lake / Sunken / Coastal
+    if (bg?.category === 'WATER' || realm?.mapSvgTheme === 'ABYSS') {
+      return 'water';
+    }
+
+    // 8. Desert / Mirage / Ruins / Thunder Sands
+    if (bg?.category === 'DESERT' || realm?.mapSvgTheme === 'DESERT' || bg?.weatherEffect === 'SANDSTORM') {
+      return 'desert';
+    }
+
+    // 9. Mountain / Peaks / Cliffs
+    if (bg?.category === 'MOUNTAIN' || realm?.mapSvgTheme === 'PEAKS') {
+      return 'peaks';
+    }
+
+    // Fallback string matching for custom realm IDs
+    const clean = String(realmId).toLowerCase();
+    if (clean.includes('infernal') || clean.includes('caldera') || clean.includes('volcano')) return 'volcano';
+    if (clean.includes('sunken') || clean.includes('lake') || clean.includes('abyss') || clean.includes('water')) return 'water';
+    if (clean.includes('crags') || clean.includes('peak')) return 'peaks';
+    if (clean.includes('sands') || clean.includes('desert')) return 'desert';
+    if (clean.includes('farplane') || clean.includes('celestial')) return 'farplane';
     return 'meadow';
   }
 
@@ -673,14 +866,19 @@ class SoundManager {
     this.bgmStep = 0;
 
     const track = this.tracks[trackKey] || this.tracks.haven;
+    const timbre = track.timbre;
     const stepDurationMs = (60 / track.bpm / 4) * 1000; // 16th note in ms
 
-    // Fade-in BGM Gain Node smoothly
+    // Fade-in BGM Gain & apply per-biome frequency filter cleanly
     if (this.ctx && this.bgmGainNode) {
       const now = this.ctx.currentTime;
       this.bgmGainNode.gain.cancelScheduledValues(now);
       this.bgmGainNode.gain.setValueAtTime(0.001, now);
       this.bgmGainNode.gain.linearRampToValueAtTime(this.bgmVol, now + 0.35);
+      if (this.bgmFilterNode) {
+        this.bgmFilterNode.frequency.cancelScheduledValues(now);
+        this.bgmFilterNode.frequency.setValueAtTime(timbre.filterHz, now);
+      }
     }
 
     const totalSteps = track.lead.length;
@@ -703,39 +901,88 @@ class SoundManager {
       const now = this.ctx.currentTime;
       const eco = isEcoModeActive();
 
-      // 1. LEAD CHANNEL (Authentic Square/Pulse Wave with gentle vibrato)
+      // 1. LEAD CHANNEL (Biome-shaped waveform + smooth vibrato)
       const leadFreq = track.lead[step];
       if (leadFreq) {
-        this.playChiptuneNote(leadFreq, 'square', stepDurationSec * 1.6, 0.08, now, !eco);
+        this.playChiptuneNote(leadFreq, timbre.leadWave, stepDurationSec * 1.6, timbre.leadVol ?? 0.08, now, !eco);
       }
 
-      // 2. HARMONY CHANNEL (Soft Triangle / Square arpeggios)
+      // 2. HARMONY CHANNEL (Biome-shaped arpeggios)
       if (track.harmony) {
         const harmFreq = track.harmony[step];
         if (harmFreq) {
-          this.playChiptuneNote(harmFreq, 'triangle', stepDurationSec * 1.2, 0.05, now, false);
+          this.playChiptuneNote(harmFreq, timbre.harmonyWave, stepDurationSec * 1.2, 0.048, now, false);
         }
       }
 
-      // 3. BASS CHANNEL (Deep Triangle bassline)
+      // 3. BASS CHANNEL (Biome-shaped bassline)
       const bassFreq = track.bass[step];
       if (bassFreq) {
-        this.playChiptuneNote(bassFreq, 'triangle', stepDurationSec * 1.8, 0.10, now, false);
+        this.playChiptuneNote(bassFreq, timbre.bassWave, stepDurationSec * 1.8, 0.095, now, false);
       }
 
       // 4. DRUMS CHANNEL (Gentle noise hi-hat on off-beats, soft kick on quarter beats)
       if (track.drums) {
         if (step % 8 === 0 || step % 8 === 4) {
-          // Soft 8-bit kick drum (low sine frequency drop)
           this.playChiptuneKick(now);
         } else if (step % 4 === 2) {
-          // Soft 8-bit snare / hi-hat tick (muffled noise burst)
           this.playChiptuneHat(now);
         }
       }
 
+      // 5. SUBTLE BIOME AMBIENT TEXTURE (Wind, Frost sparkle, Water drip, Ember pop, Shrine chime, Cosmic shimmer — skipped in Eco Mode)
+      if (!eco && timbre.ambientKind && step % 16 === 8) {
+        this.playAmbientAccent(timbre.ambientKind, now);
+      }
+
       this.bgmStep++;
     }, stepDurationMs);
+  }
+
+  // Subtle biome-specific atmospheric accent synchronized to BGM (zero extra timers)
+  private playAmbientAccent(kind: NonNullable<TrackTimbreProfile['ambientKind']>, startTime: number) {
+    if (!this.ctx || !this.bgmGainNode) return;
+    try {
+      if (kind === 'frost' || kind === 'chime' || kind === 'void') {
+        const notes = kind === 'frost' ? [1567.98, 2093.0, 2637.02] : kind === 'chime' ? [880, 1174.66, 1318.51] : [783.99, 987.77, 1479.98];
+        const f = notes[Math.floor(Math.random() * notes.length)];
+        this.playChiptuneNote(f, 'sine', 0.42, 0.022, startTime, false);
+      } else if (kind === 'water') {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const base = 520 + Math.random() * 240;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base, startTime);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.65, startTime + 0.09);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.022, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.12);
+        osc.connect(gain);
+        gain.connect(this.bgmGainNode);
+        osc.start(startTime);
+        osc.stop(startTime + 0.13);
+      } else if (kind === 'wind' || kind === 'ember') {
+        const dur = kind === 'ember' ? 0.08 : 0.28;
+        const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(kind === 'ember' ? 1650 : 620, startTime);
+        filter.Q.setValueAtTime(kind === 'ember' ? 2.8 : 1.6, startTime);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(kind === 'ember' ? 0.018 : 0.014, startTime + dur * 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGainNode);
+        src.start(startTime);
+      }
+    } catch {}
   }
 
   // Play a single chiptune voice node
@@ -761,8 +1008,9 @@ class SoundManager {
         const lfo = this.ctx.createOscillator();
         const lfoGain = this.ctx.createGain();
         lfo.frequency.setValueAtTime(5.5, startTime); // 5.5 Hz vibrato
-        lfoGain.gain.setValueAtTime(freq * 0.015, startTime); // subtle 1.5% pitch sway
-        lfo.connect(osc.frequency);
+        lfoGain.gain.setValueAtTime(freq * 0.012, startTime); // subtle 1.2% pitch sway
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
         lfo.start(startTime + 0.06);
         lfo.stop(startTime + duration);
       }
@@ -774,7 +1022,7 @@ class SoundManager {
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
       osc.connect(gain);
-      gain.connect(this.bgmGainNode);
+      gain.connect(this.bgmFilterNode || this.bgmGainNode);
 
       osc.start(startTime);
       osc.stop(startTime + duration + 0.05);
@@ -1330,22 +1578,33 @@ class SoundManager {
     });
   }
 
-  public playFootstep() {
+  public playFootstep(realmId?: string) {
     if (this.isMuted) return;
     const steps = ['fs_normal_flat_1.wav', 'fs_normal_flat_2.wav', 'fs_normal_flat_3.wav'];
     const chosen = steps[Math.floor(Math.random() * steps.length)];
+    const theme = realmId ? this.getTrackForRealm(realmId, false) : 'meadow';
+    const rate =
+      theme === 'frost' ? 1.26 :
+      theme === 'fortress' || theme === 'sacred' || theme === 'peaks' ? 1.12 :
+      theme === 'desert' ? 0.84 :
+      theme === 'volcano' ? 0.88 :
+      theme === 'farplane' ? 1.08 :
+      0.95;
     this.playSample(chosen, {
-      volume: 0.08,
+      volume: theme === 'fortress' || theme === 'sacred' ? 0.095 : 0.08,
+      playbackRate: rate,
       pitchJitter: 0.08,
     });
   }
 
-  public playWaterFootstep() {
+  public playWaterFootstep(realmId?: string) {
     if (this.isMuted) return;
     const steps = ['fs_normal_water_1.wav', 'fs_normal_water_2.wav', 'fs_normal_water_3.wav'];
     const chosen = steps[Math.floor(Math.random() * steps.length)];
+    const theme = realmId ? this.getTrackForRealm(realmId, false) : 'water';
     this.playSample(chosen, {
       volume: 0.12,
+      playbackRate: theme === 'volcano' ? 0.78 : theme === 'frost' ? 1.15 : 1.0,
       pitchJitter: 0.10,
     });
   }
