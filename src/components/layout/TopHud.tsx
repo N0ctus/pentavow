@@ -4,7 +4,7 @@ import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../../data/jobs';
 import { Shield, Sparkles, Heart, Coins, Gem, Crosshair, Feather, Volume2, VolumeX, Settings, Edit2, Compass, Cloud, User, BookOpen, Monitor, Maximize2, Smartphone, Tv, Trophy } from 'lucide-react';
 import { soundManager } from '../../utils/audioManager';
 import { getRealmById } from '../../data/realms';
-import { getAccountState, subscribeAccountState } from '../../services/googleSyncService';
+import { getAccountState, subscribeAccountState } from '../../services/accountSyncService';
 
 // Lazy-load header overlays
 const SettingsModal = lazy(() => import('../modals/SettingsModal').then(m => ({ default: m.SettingsModal })));
@@ -109,29 +109,27 @@ export const TopHud: React.FC = () => {
               </div>
             </div>
 
-            {/* Account Mode Pill (Guest / Google Sync) */}
+            {/* Account Mode Pill (Guest / Registered Cloud Account) */}
             <button
               onClick={() => {
                 soundManager.playClick();
                 setShowAccountModal(true);
               }}
               title={
-                acct.mode === 'google' && acct.googleUser
-                  ? acct.syncStatus === 'needs_reauth'
-                    ? `Google Sync paused (${acct.googleUser.email}) — Click to resume`
-                    : `Google Auto-Synced: ${acct.googleUser.email}`
-                  : 'Guest Mode (Click to Connect Google)'
+                acct.mode === 'account' && acct.user
+                  ? `Account: @${acct.user.username} (Cross-Device Cloud Synced)`
+                  : 'Guest Mode (Click to Register or Login)'
               }
               className={`p-1 rounded-full border text-[8px] font-black flex items-center justify-center transition-all active:scale-95 ${
-                acct.mode === 'google' && acct.googleUser
-                  ? acct.syncStatus === 'needs_reauth'
-                    ? 'bg-amber-950/80 border-amber-400/70 text-amber-300 animate-pulse'
+                acct.mode === 'account' && acct.user
+                  ? acct.syncStatus === 'offline' || acct.syncStatus === 'error'
+                    ? 'bg-amber-950/80 border-amber-400/70 text-amber-300'
                     : 'bg-emerald-950/80 border-emerald-400/60 text-emerald-300'
                   : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/60'
               }`}
             >
-              {acct.mode === 'google' && acct.googleUser ? (
-                <Cloud className={`w-3 h-3 ${acct.syncStatus === 'needs_reauth' ? 'text-amber-300' : 'text-emerald-400'}`} />
+              {acct.mode === 'account' && acct.user ? (
+                <Cloud className={`w-3 h-3 ${acct.syncStatus === 'offline' ? 'text-amber-300' : 'text-emerald-400'}`} />
               ) : (
                 <User className="w-3 h-3 text-cyan-400" />
               )}

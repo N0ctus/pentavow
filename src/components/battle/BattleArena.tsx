@@ -18,6 +18,7 @@ import { soundManager } from '../../utils/audioManager';
 import { getBattlegroundForCombat } from '../../data/battlegrounds';
 import { getRealmById } from '../../data/realms';
 import { getBigMapForRealm } from '../../data/bigMaps';
+import { usePerformanceProfile } from '../../utils/performanceMode';
 import {
   broadcastBattleHeal,
   broadcastBattleHit,
@@ -62,6 +63,7 @@ function getUnarmedFallbackWeapon(job: string): Weapon {
 
 export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const store = useGameStore();
+  const perf = usePerformanceProfile();
   const battle = store.battles[battleId];
   const [popups, setPopups] = useState<DamagePopupItem[]>([]);
   const [animatingAttackerId, setAnimatingAttackerId] = useState<string | null>(null);
@@ -181,7 +183,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     return 'SLASH';
   };
 
-  // Helper to spawn SpriteCast physics-based PVFX hit impacts
+  // Helper to spawn SpriteCast physics-based PVFX hit impacts (capped tightly in Phone Eco Mode)
   const spawnSpriteCastHit = useCallback((
     type: SpriteCastHitProps['type'],
     x: number,
@@ -189,14 +191,16 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     element: ElementType = 'FIRE',
     scale: number = 1
   ) => {
+    if (perf.ultraEco && type === 'HIT_SPARK') return;
     const id = `sc-hit-${Date.now()}-${Math.random()}`;
     const newHit: SpriteCastHitProps = { id, type, x, y, element, scale };
-    setSpriteCastHits(prev => [...prev.slice(-6), newHit]);
+    const limit = perf.ecoActive ? -2 : -6;
+    setSpriteCastHits(prev => [...prev.slice(limit), newHit]);
     const timeoutMs = type === 'CRIT_BURST' || type === 'GROUND_SLAM' ? 550 : 380;
     setTimeout(() => {
       setSpriteCastHits(prev => prev.filter(h => h.id !== id));
     }, timeoutMs);
-  }, []);
+  }, [perf.ecoActive, perf.ultraEco]);
 
   // Check victory or advance dungeon wave (guarded against double-trigger on simultaneous bot/co-op hits)
   const checkEnemyDefeated = useCallback(() => {
@@ -234,11 +238,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     setTimeout(() => setPlayerEmote(null), 2000);
   };
 
-  // Helper to add floating damage/heal popup
+  // Helper to add floating damage/heal popup (trimmed in Phone Eco Mode)
   const addPopup = useCallback((value: number | string, type: DamagePopupItem['type'], x: number, y: number, element?: ElementType) => {
     const id = `popup-${Date.now()}-${Math.random()}`;
-    setPopups(prev => [...prev.slice(-15), { id, value, type, x, y, element, createdAt: Date.now() }]);
-  }, []);
+    const cap = perf.ecoActive ? -5 : -15;
+    setPopups(prev => [...prev.slice(cap), { id, value, type, x, y, element, createdAt: Date.now() }]);
+  }, [perf.ecoActive]);
 
   const displayParticipants = React.useMemo(() => {
     const base = (battle?.participants || []).filter(Boolean).map(p => ({
@@ -350,6 +355,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
   const lastShakeTimeRef = useRef<number>(0);
   const triggerShake = useCallback((mode: 'LIGHT' | 'HEAVY' | 'CRIT' = 'LIGHT') => {
+    if (perf.ecoActive || store.player.settings?.screenShake === false) return;
     const now = Date.now();
     const minGap = mode === 'LIGHT' ? 220 : 380;
     if (now - lastShakeTimeRef.current < minGap) return;
@@ -362,7 +368,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       setScreenShakeMode(null);
       setScreenShake(false);
     }, dur);
-  }, []);
+  }, [perf.ecoActive, store.player.settings?.screenShake]);
 
   // Pillar 1: Active Reaction Counterplay (Parry / Guard)
   const executeReactionCounter = useCallback(() => {

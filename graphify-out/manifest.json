@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1796293039.8872263,
-    "seen": 1796293512.6566653,
-    "ast_hash": "f7f728460e7bcea052e360b015270e2c",
+    "mtime": 1796297109.5232692,
+    "seen": 1796297405.6146758,
+    "ast_hash": "e4536b905cffc5ee91184d6c81f59aa5",
     "semantic_hash": ""
   },
   "src/components/battle/AnimeElementalSlash.tsx": {
@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796293182.4671247,
-    "seen": 1796293512.6566653,
-    "ast_hash": "f9fe743065bc3034b2e1e99702372d22",
+    "mtime": 1796297311.2274919,
+    "seen": 1796297405.6146758,
+    "ast_hash": "255ec271a529e03c97cd374271386945",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "src/components/common/SpriteRenderer.tsx": {
-    "mtime": 1796154751.9688277,
-    "seen": 1796155291.276952,
-    "ast_hash": "de6af78664390be6aa5e94f1577794dc",
+    "mtime": 1796297257.2263825,
+    "seen": 1796297405.6146758,
+    "ast_hash": "d06094ca03f9cddd8098c6ca361c11e5",
     "semantic_hash": ""
   },
   "src/components/layout/BottomDock.tsx": {
@@ -744,39 +744,39 @@
     "semantic_hash": ""
   },
   "src/components/layout/TopHud.tsx": {
-    "mtime": 1796293196.4496021,
-    "seen": 1796293512.6566653,
-    "ast_hash": "32fdf9d8d0d08622129c1846256bbef1",
+    "mtime": 1796297163.2715218,
+    "seen": 1796297405.6146758,
+    "ast_hash": "0c4bdc5a371f84c8d25a37e3a2900105",
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1796293121.9271717,
-    "seen": 1796293512.6566653,
-    "ast_hash": "c707b815f96375d8227316068ee77500",
+    "mtime": 1796297301.5803049,
+    "seen": 1796297405.6146758,
+    "ast_hash": "ac23139186de54a743d7e06dbd471844",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {
-    "mtime": 1796154221.338211,
-    "seen": 1796154282.483254,
-    "ast_hash": "1a59c5036274074c259c6d155074833a",
+    "mtime": 1796297245.620387,
+    "seen": 1796297405.6146758,
+    "ast_hash": "e38ff13e73b3888448dc43d36da9e334",
     "semantic_hash": ""
   },
   "src/components/map/PmdWeatherOverlay.tsx": {
-    "mtime": 1795590615.8409517,
-    "seen": 1795737267.7701304,
-    "ast_hash": "310d7c208ba0e104fe7c992fe41dab40",
+    "mtime": 1796297250.949469,
+    "seen": 1796297405.6146758,
+    "ast_hash": "498ad55ac5e8e49195eb26ff309862ac",
     "semantic_hash": ""
   },
   "src/components/modals/AccountChoiceModal.tsx": {
-    "mtime": 1796292953.4539292,
-    "seen": 1796293512.6566653,
-    "ast_hash": "610e4b94e7f93b5c181a3448d8bbcf48",
+    "mtime": 1796297154.2768936,
+    "seen": 1796297405.6146758,
+    "ast_hash": "bbc4d4b5e44f6f32f0967ca0e421b198",
     "semantic_hash": ""
   },
   "src/components/modals/CoopModal.tsx": {
-    "mtime": 1796293125.3238623,
-    "seen": 1796293512.6566653,
-    "ast_hash": "506cdeec82ec244e1125063b0a212f88",
+    "mtime": 1796297170.2769654,
+    "seen": 1796297405.6146758,
+    "ast_hash": "89d85876b4165ec7f548e651875b5d80",
     "semantic_hash": ""
   },
   "src/components/modals/DungeonModal.tsx": {
@@ -792,9 +792,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/HeroOnboardingModal.tsx": {
-    "mtime": 1796293012.726267,
-    "seen": 1796293512.6566653,
-    "ast_hash": "1be65ec1e1753cacae59ba727a98c909",
+    "mtime": 1796297159.7377687,
+    "seen": 1796297405.6146758,
+    "ast_hash": "349ba199cb82b16afc3df1949664a00f",
     "semantic_hash": ""
   },
   "src/components/modals/HuntersCodexModal.tsx": {
@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/SettingsModal.tsx": {
-    "mtime": 1795989737.7097983,
-    "seen": 1795989911.32825,
-    "ast_hash": "eed58b7bbe652c0542ab6f5d79f06f64",
+    "mtime": 1796297199.0898292,
+    "seen": 1796297405.6156747,
+    "ast_hash": "2c316f6aae6bdb9b6652a7d78fec6eb1",
     "semantic_hash": ""
   },
   "src/data/battlegrounds.ts": {
@@ -936,33 +936,27 @@
     "semantic_hash": ""
   },
   "src/services/coopMultiplayer.ts": {
-    "mtime": 1796293105.530207,
-    "seen": 1796293512.657668,
-    "ast_hash": "69b7e909b0b12efa959a5d28ceeb09c8",
-    "semantic_hash": ""
-  },
-  "src/services/googleSyncService.ts": {
-    "mtime": 1796292937.64079,
-    "seen": 1796293512.657668,
-    "ast_hash": "aadf894441156f5294125e97fd36a9f4",
+    "mtime": 1796297356.4275208,
+    "seen": 1796297405.6156747,
+    "ast_hash": "e4ed585c966316c99f47e60a2d42659e",
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796293467.2082212,
-    "seen": 1796293512.657668,
-    "ast_hash": "ed8e6ada3f5327f260114ec302c543f3",
+    "mtime": 1796297098.8633575,
+    "seen": 1796297405.6156747,
+    "ast_hash": "9f5aadd80f6134871ae528313aea6a26",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
-    "mtime": 1796026831.494429,
-    "seen": 1796028009.8866575,
-    "ast_hash": "9881e67db927032927bd58c7b02c6fba",
+    "mtime": 1796296978.8400767,
+    "seen": 1796297405.6156747,
+    "ast_hash": "3d21df22af470d023dcc76d7c9f43e8d",
     "semantic_hash": ""
   },
   "src/utils/audioManager.ts": {
-    "mtime": 1795989851.6822524,
-    "seen": 1795989911.32825,
-    "ast_hash": "a17e307d337a6fd0f490792432ef10e0",
+    "mtime": 1796297327.940313,
+    "seen": 1796297405.6156747,
+    "ast_hash": "4c1f8df869b22b08130ca0c2820f6ac2",
     "semantic_hash": ""
   },
   "src/utils/combatUtils.ts": {
@@ -972,9 +966,9 @@
     "semantic_hash": ""
   },
   "src/utils/cookiePersistence.ts": {
-    "mtime": 1795736717.5185728,
-    "seen": 1795737267.7701304,
-    "ast_hash": "8a1550a4a8792da49952c9927070aae1",
+    "mtime": 1796297029.2707663,
+    "seen": 1796297405.6156747,
+    "ast_hash": "7682b665885720686ad6585ce9fe823a",
     "semantic_hash": ""
   },
   "src/utils/pmdTileEngine.ts": {
@@ -19629,6 +19623,18 @@
     "mtime": 1796153423.7581465,
     "seen": 1796153581.561497,
     "ast_hash": "d0681120c76384966784c45ef6e3e5b1",
+    "semantic_hash": ""
+  },
+  "src/services/accountSyncService.ts": {
+    "mtime": 1796297027.368502,
+    "seen": 1796297405.6156747,
+    "ast_hash": "ca54f5442ccd60891fcb7da7f0dda96c",
+    "semantic_hash": ""
+  },
+  "src/utils/performanceMode.ts": {
+    "mtime": 1796296980.70031,
+    "seen": 1796297405.6156747,
+    "ast_hash": "8d13e66773a9c49f8d29a867ddde466f",
     "semantic_hash": ""
   },
   "package-lock.json": {

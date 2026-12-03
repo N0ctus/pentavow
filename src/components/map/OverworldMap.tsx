@@ -34,7 +34,8 @@ import {
   markLocalMotion,
   subscribeCoopState,
 } from '../../services/coopMultiplayer';
-import { getAccountState } from '../../services/googleSyncService';
+import { getAccountState } from '../../services/accountSyncService';
+import { usePerformanceProfile } from '../../utils/performanceMode';
 import {
   getGatesForRealm,
   getEffectivePlayerLevel,
@@ -164,6 +165,7 @@ interface DashTrailFx {
 
 export const OverworldMap: React.FC = () => {
   const store = useGameStore();
+  const perf = usePerformanceProfile();
   const player = store.player;
   const containerRef = useRef<HTMLDivElement>(null);
   const radarCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -557,12 +559,16 @@ export const OverworldMap: React.FC = () => {
     };
   }, []);
 
-  // Unified 60 FPS delta-timed movement loop (Keyboard + A* Click Pathfinding)
+  // Unified delta-timed movement loop (Keyboard + A* Click Pathfinding)
+  // In Phone Eco Mode: caps movement to ~30 FPS, skips particle DOM spawns, and sleeps when idle
   useEffect(() => {
     let rafId = 0;
+    let idleSleepId: ReturnType<typeof setTimeout> | null = null;
     let lastTime = performance.now();
+    let lastStepAt = 0;
 
     const spawnFootstepParticle = (x: number, y: number, inWater: boolean) => {
+      if (perf.ecoActive) return;
       const now = performance.now();
       const gap = inWater ? 240 : 180;
       if (now - lastStepFxTimeRef.current < gap) return;
@@ -577,7 +583,21 @@ export const OverworldMap: React.FC = () => {
     };
 
     const tick = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      rafId = 0;
+      if (typeof document !== 'undefined' && document.hidden) {
+        idleSleepId = setTimeout(() => {
+          rafId = requestAnimationFrame(tick);
+        }, 350);
+        return;
+      }
+
+      if (perf.ecoActive && now - lastStepAt < 32) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      lastStepAt = now;
+
+      const dt = Math.min(0.06, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
       const cur = playerPosRef.current;
@@ -616,7 +636,7 @@ export const OverworldMap: React.FC = () => {
       }
 
       // Dash trail particles
-      if (dashActive) {
+      if (dashActive && !perf.ecoActive) {
         if (nowDash - lastDashTrailRef.current > 45) {
           lastDashTrailRef.current = nowDash;
           const id = Math.round(nowDash * 100 + Math.random() * 99);
@@ -641,7 +661,8 @@ export const OverworldMap: React.FC = () => {
           markLocalMotion(true, vx < 0 ? true : vx > 0 ? false : playerFacingLeft);
 
           const nowMs = performance.now();
-          if (nowMs - lastCoopPushRef.current >= 120) {
+          const coopInterval = perf.ecoActive ? 450 : 120;
+          if (!perf.lowDataCoop && nowMs - lastCoopPushRef.current >= coopInterval) {
             lastCoopPushRef.current = nowMs;
             const s = gameActions.getState();
             broadcastPresence({
@@ -693,7 +714,8 @@ export const OverworldMap: React.FC = () => {
             markLocalMotion(true, dx < -1.5);
 
             const nowMs = performance.now();
-            if (nowMs - lastCoopPushRef.current >= 120) {
+            const coopInterval = perf.ecoActive ? 450 : 120;
+            if (!perf.lowDataCoop && nowMs - lastCoopPushRef.current >= coopInterval) {
               lastCoopPushRef.current = nowMs;
               const s = gameActions.getState();
               broadcastPresence({
@@ -728,20 +750,40 @@ export const OverworldMap: React.FC = () => {
         }
       }
 
-      rafId = requestAnimationFrame(tick);
+      const isIdle =
+        vx === 0 &&
+        vy === 0 &&
+        pathRef.current.length === 0 &&
+        dashCooldownRef.current <= 0 &&
+        dashStaminaRef.current >= 100;
+
+      if (perf.ecoActive && isIdle) {
+        idleSleepId = setTimeout(() => {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }, 180);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [bigMap, gates]);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (idleSleepId) clearTimeout(idleSleepId);
+    };
+  }, [bigMap, gates, perf.ecoActive, perf.lowDataCoop]);
 
-  // Tick AI states
+  // Tick AI states (throttled ~4.1x/sec in Phone Eco Mode vs 16.6x/sec on PC, paused if tab hidden)
   useEffect(() => {
+    const stepMs = perf.ecoActive ? 240 : 60;
+    const stepDt = perf.ecoActive ? 0.24 : 0.06;
     const interval = setInterval(() => {
-      gameActions.updateAIStates(0.06);
-    }, 60);
+      if (typeof document !== 'undefined' && document.hidden) return;
+      gameActions.updateAIStates(stepDt);
+    }, stepMs);
     return () => clearInterval(interval);
-  }, []);
+  }, [perf.ecoActive]);
 
   const isVolcanic = bigMap.tilesetId.includes('magma') || bigMap.tilesetId === 'mt-blaze';
 
@@ -779,15 +821,26 @@ export const OverworldMap: React.FC = () => {
           />
 
           {/* ============================================================== */}
-          {/* LAYER 2: MATCHING 16-BIT PIXEL PROPS (Trees, Crystals, Lamps)   */}
+          {/* LAYER 2: MATCHING 16-BIT PIXEL PROPS (Viewport-Culled on Maps) */}
           {/* ============================================================== */}
           <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 12 }}>
             {bigMap.props.map((p, idx) => {
+              // Cull offscreen props to save mobile DOM nodes, RAM & paint budget
+              const cullPad = perf.ecoActive ? 110 : 220;
+              if (
+                p.x + p.w < camX - cullPad ||
+                p.x > camX + viewportSize.w + cullPad ||
+                p.y + p.h < camY - cullPad ||
+                p.y > camY + viewportSize.h + cullPad
+              ) {
+                return null;
+              }
               const src = PROP_IMAGE_MAP[p.kind];
               const isLit =
-                p.kind === 'LANTERN' ||
-                p.kind === 'STREET_LAMP' ||
-                p.kind === 'BRAZIER';
+                !perf.ecoActive &&
+                (p.kind === 'LANTERN' ||
+                  p.kind === 'STREET_LAMP' ||
+                  p.kind === 'BRAZIER');
               const glowColor =
                 p.kind === 'STREET_LAMP'
                   ? '#10b981'
@@ -800,10 +853,12 @@ export const OverworldMap: React.FC = () => {
                   style={{ left: `${p.x}px`, top: `${p.y}px`, width: `${p.w}px`, height: `${p.h}px` }}
                 >
                   {/* Soft ground contact shadow */}
-                  <div
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/50"
-                    style={{ width: `${Math.round(p.w * 0.72)}px`, height: '8px' }}
-                  />
+                  {!perf.ecoActive && (
+                    <div
+                      className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/50"
+                      style={{ width: `${Math.round(p.w * 0.72)}px`, height: '8px' }}
+                    />
+                  )}
                   {isLit && (
                     <div
                       className="absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 rounded-full animate-pulse"
@@ -817,6 +872,8 @@ export const OverworldMap: React.FC = () => {
                   <img
                     src={src}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain relative z-10"
                     style={{ imageRendering: 'pixelated' }}
                   />
@@ -1933,8 +1990,10 @@ export const OverworldMap: React.FC = () => {
         <NoviceGuideTracker onOpenCodex={() => setShowQuickGuideModal(true)} />
       </div>
 
-      {/* Vignette */}
-      <div className="absolute inset-0 bg-radial-vignette opacity-45 pointer-events-none mix-blend-multiply z-20" />
+      {/* Vignette (omitted in Phone Eco Mode to avoid full-screen mix-blend pass) */}
+      {!perf.ecoActive && (
+        <div className="absolute inset-0 bg-radial-vignette opacity-45 pointer-events-none mix-blend-multiply z-20" />
+      )}
 
       {/* Modals */}
       <Suspense fallback={null}>

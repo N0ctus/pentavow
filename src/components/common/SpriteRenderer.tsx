@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { JobType, ElementType, Hairstyle, EyeStyle, MonsterSpriteType } from '../../types/game';
+import { isEcoModeActive } from '../../utils/performanceMode';
 
 // ============================================================================
 // SHARED SPRITE ANIMATION TICKER
@@ -7,7 +8,7 @@ import { JobType, ElementType, Hairstyle, EyeStyle, MonsterSpriteType } from '..
 // Replaces per-sprite setInterval + React setState (which caused N re-renders
 // per frame and spiked RAM/CPU on mobile browsers, leading to crashes).
 // Frames are applied imperatively via refs — zero React reconciliation per frame.
-// Pauses when the tab is hidden to save battery/RAM.
+// Pauses when the tab is hidden or throttles to ~7 FPS in Phone Eco Mode.
 // ============================================================================
 type TickCb = (dt: number) => void;
 const tickers = new Set<TickCb>();
@@ -15,7 +16,16 @@ let rafId = 0;
 let lastTick = 0;
 
 function runTick(now: number) {
-  const dt = Math.min(40, now - lastTick);
+  if (tickers.size === 0 || document.hidden) {
+    rafId = 0;
+    return;
+  }
+  const elapsed = now - lastTick;
+  if (isEcoModeActive() && elapsed < 140) {
+    rafId = requestAnimationFrame(runTick);
+    return;
+  }
+  const dt = Math.min(isEcoModeActive() ? 180 : 40, elapsed);
   lastTick = now;
   for (const cb of tickers) cb(dt);
   rafId = requestAnimationFrame(runTick);
@@ -1090,8 +1100,9 @@ const AnimatedCharacterSprite: React.FC<{
   const intervalMs = isAttacking ? 110 : isWalking ? 110 : 200;
   const buildSrc = (f: number) => `/characters/${skinFolder}/${action}_${f}.png`;
 
-  // Preload walk frames once per skin folder without triggering mid-navigation aborts
+  // Preload walk frames once per skin folder without triggering mid-navigation aborts (skip in Phone Eco mode to save RAM/network)
   useEffect(() => {
+    if (isEcoModeActive()) return;
     if (preloadedSkinFolders.has(skinFolder)) return;
     preloadedSkinFolders.add(skinFolder);
     for (let i = 0; i < 4; i++) {
@@ -1116,9 +1127,9 @@ const AnimatedCharacterSprite: React.FC<{
         isDead ? 'opacity-30 grayscale filter' : ''
       }`}
     >
-      {/* SpriteCast 3D Ground Contact Shadow */}
+      {/* SpriteCast 3D Ground Contact Shadow (omit blur filter in Phone Eco Mode) */}
       <div
-        className={`absolute -bottom-1 pointer-events-none flex items-center justify-center transition-all duration-150 ${
+        className={`absolute -bottom-1 pointer-events-none flex items-center justify-center ${
           isDead ? 'opacity-0' : isAttacking ? 'opacity-40 scale-80' : 'opacity-85 scale-100'
         } ${isIdle && !isDead ? 'animate-shadow-breathe' : ''}`}
         style={{
@@ -1126,13 +1137,14 @@ const AnimatedCharacterSprite: React.FC<{
           height: `${Math.round(renderH * 0.2)}px`
         }}
       >
+        {!isEcoModeActive() && (
+          <div
+            className="absolute inset-0 rounded-[50%] bg-slate-950/60"
+            style={{ filter: isAttacking ? 'blur(4px)' : 'blur(2px)' }}
+          />
+        )}
         <div
-          className="absolute inset-0 rounded-[50%] bg-slate-950/60"
-          style={{ filter: isAttacking ? 'blur(4px)' : 'blur(2px)' }}
-        />
-        <div
-          className="w-[60%] h-[50%] rounded-[50%] bg-black/85"
-          style={{ filter: 'blur(1px)' }}
+          className="w-[60%] h-[50%] rounded-[50%] bg-black/75"
         />
       </div>
 

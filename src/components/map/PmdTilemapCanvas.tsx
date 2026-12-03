@@ -15,6 +15,7 @@ import {
   TILE_WALL,
   TILE_WATER,
 } from '../../utils/pmdTileEngine';
+import { usePerformanceProfile } from '../../utils/performanceMode';
 
 interface PmdTilemapCanvasProps {
   bigMap: GeneratedBigMap;
@@ -24,6 +25,7 @@ interface PmdTilemapCanvasProps {
 export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTilesetColors }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [readyVersion, setReadyVersion] = useState(0);
+  const perf = usePerformanceProfile();
 
   const stateRef = useRef<{
     atlasImg: HTMLImageElement | null;
@@ -142,7 +144,9 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
   }, [bigMap]);
 
   // Classic dual-speed GBA palette cycling loop for native animated Water / Lava / Sparkles + Bridges
+  // Paused in Phone / Eco Mode to keep static crisp tiles with 0% continuous GPU/CPU overhead
   useEffect(() => {
+    if (perf.ecoActive) return;
     const s = stateRef.current;
     if (!s.atlasImg || !s.tileset) return;
 
@@ -210,7 +214,7 @@ export const PmdTilemapCanvas: React.FC<PmdTilemapCanvasProps> = ({ bigMap, onTi
 
     rafId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafId);
-  }, [readyVersion, bigMap]);
+  }, [readyVersion, bigMap, perf.ecoActive]);
 
   return (
     <canvas

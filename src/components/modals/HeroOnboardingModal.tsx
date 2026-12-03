@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { JOB_DEFINITIONS } from '../../data/jobs';
 import { gameActions, useGameStore } from '../../state/useGameStore';
-import { connectGoogleAndSync, getAccountState } from '../../services/googleSyncService';
+import { loginAccount } from '../../services/accountSyncService';
 import { PlayerProfile } from '../../types/game';
 import { soundManager } from '../../utils/audioManager';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { ClassIcon } from '../common/ClassIcon';
-import { BookOpen, ChevronLeft, ChevronRight, Cloud, Shield, Sparkles, Swords, User } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, LogIn, Shield, Sparkles, Swords, User } from 'lucide-react';
 
 type BaseJobChoice = 'WARRIOR' | 'MAGE' | 'PRIEST';
 
@@ -50,15 +50,21 @@ export const HeroOnboardingModal: React.FC = () => {
   const [heroName, setHeroName] = useState('');
   const [nameError, setNameError] = useState('');
   const [restoreNote, setRestoreNote] = useState<string | null>(null);
-  const [isRestoringGoogle, setIsRestoringGoogle] = useState(false);
+  const [showRestoreLogin, setShowRestoreLogin] = useState(false);
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [selectedClass, setSelectedClass] = useState<BaseJobChoice>('WARRIOR');
 
-  const handleRestoreFromGoogle = async () => {
-    if (isRestoringGoogle) return;
+  const handleRestoreLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isLoggingIn) return;
     soundManager.playClick();
-    setIsRestoringGoogle(true);
+    setIsLoggingIn(true);
     setRestoreNote(null);
-    const res = await connectGoogleAndSync(
+    const res = await loginAccount(
+      loginUsername,
+      loginPassword,
       () => ({
         player: store.player,
         currentRealmId: store.currentRealmId,
@@ -68,13 +74,13 @@ export const HeroOnboardingModal: React.FC = () => {
         gameActions.importSaveData(cloudPlayer, realmId);
       }
     );
-    setIsRestoringGoogle(false);
+    setIsLoggingIn(false);
     if (!res.ok) {
       setRestoreNote(res.message);
     } else if (res.source === 'cloud') {
       soundManager.playVictory();
     } else {
-      setRestoreNote('No existing Google hero save found — finish creating your new hero below!');
+      setRestoreNote('Account logged in — finish choosing your hero below to bind it!');
     }
   };
 
@@ -170,20 +176,52 @@ export const HeroOnboardingModal: React.FC = () => {
                 <span>Accept Your Calling</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
-              {getAccountState().clientId && (
-                <button
-                  type="button"
-                  onClick={handleRestoreFromGoogle}
-                  disabled={isRestoringGoogle}
-                  className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 font-bold text-[10px] flex items-center justify-center gap-1.5 transition-all disabled:opacity-60"
+
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  setShowRestoreLogin(prev => !prev);
+                }}
+                className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 font-bold text-[10px] flex items-center justify-center gap-1.5 transition-all"
+              >
+                <LogIn className="w-3.5 h-3.5 text-cyan-400" />
+                <span>
+                  {showRestoreLogin
+                    ? 'Hide Existing Account Login'
+                    : 'Already registered? Login from another device'}
+                </span>
+              </button>
+
+              {showRestoreLogin && (
+                <form
+                  onSubmit={handleRestoreLogin}
+                  className="bg-slate-950 border border-cyan-500/40 rounded-xl p-2.5 space-y-1.5"
                 >
-                  <Cloud className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>
-                    {isRestoringGoogle
-                      ? 'Checking Google Drive Save...'
-                      : 'Already have a character? Restore with Google'}
-                  </span>
-                </button>
+                  <input
+                    type="text"
+                    autoComplete="username"
+                    value={loginUsername}
+                    onChange={e => setLoginUsername(e.target.value)}
+                    placeholder="Registered Username"
+                    className="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 outline-none"
+                  />
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    value={loginPassword}
+                    onChange={e => setLoginPassword(e.target.value)}
+                    placeholder="Password"
+                    className="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isLoggingIn}
+                    className="w-full py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-[10px] uppercase disabled:opacity-60"
+                  >
+                    {isLoggingIn ? 'Logging In...' : 'Login & Restore Hero'}
+                  </button>
+                </form>
               )}
             </div>
           </div>

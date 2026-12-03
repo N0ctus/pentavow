@@ -5,8 +5,9 @@ import { BottomDock } from './components/layout/BottomDock';
 import { OverworldMap } from './components/map/OverworldMap';
 import { BattleErrorBoundary } from './components/battle/BattleErrorBoundary';
 import { broadcastPresence, getLocalMotion } from './services/coopMultiplayer';
-import { getAccountState, initGoogleAutoLogin, subscribeAccountState } from './services/googleSyncService';
+import { checkLoggedAccountStartupSync, getAccountState, subscribeAccountState } from './services/accountSyncService';
 import { soundManager } from './utils/audioManager';
+import { usePerformanceProfile } from './utils/performanceMode';
 
 // Code-split heavy view branches and modal screens
 const BattleArena = lazy(() =>
@@ -39,6 +40,7 @@ const ViewLoadingFallback: React.FC = () => (
 
 export const App: React.FC = () => {
   const store = useGameStore();
+  const perf = usePerformanceProfile();
   const isBattle = store.view === 'BATTLE' && store.activeBattleId;
   const [accountChosen, setAccountChosen] = useState(() => getAccountState().chosen);
 
@@ -48,9 +50,9 @@ export const App: React.FC = () => {
     });
   }, []);
 
-  // Auto-login previously authorized Google users & initialize Google One Tap
+  // Only check for newer cloud save if this device already logged into a Pentavow account
   useEffect(() => {
-    void initGoogleAutoLogin(
+    void checkLoggedAccountStartupSync(
       () => {
         const s = gameActions.getState();
         return {
@@ -82,9 +84,11 @@ export const App: React.FC = () => {
     Math.floor((store.player.y ?? 2628) / 500)
   ]);
 
-  // Broadcast local player state to P2P / Multi-Tab Co-op room
+  // Broadcast local player state to P2P / Multi-Tab Co-op room (throttled in Phone Eco Mode)
   useEffect(() => {
     const pushPresence = () => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      if (perf.lowDataCoop) return;
       const activeBattle = store.activeBattleId ? store.battles[store.activeBattleId] : null;
       const acct = getAccountState();
       const motion = getLocalMotion();
@@ -107,9 +111,12 @@ export const App: React.FC = () => {
       });
     };
     pushPresence();
-    const timer = setInterval(pushPresence, 1000);
+    const intervalMs = perf.ecoActive ? 3200 : 1000;
+    const timer = setInterval(pushPresence, intervalMs);
     return () => clearInterval(timer);
   }, [
+    perf.ecoActive,
+    perf.lowDataCoop,
     store.player.name,
     store.player.currentJob,
     store.player.x,

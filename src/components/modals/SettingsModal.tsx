@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { soundManager } from '../../utils/audioManager';
-import { Settings, Volume2, Smartphone, ShieldCheck, Download, Trash2, X, Check, User, Monitor, Tv, Maximize2 } from 'lucide-react';
-import { ScreenDisplayMode } from '../../types/game';
+import { Settings, Volume2, Smartphone, ShieldCheck, Download, Trash2, X, Check, User, Monitor, Tv, Maximize2, BatteryCharging, Cpu } from 'lucide-react';
+import { PerformanceMode, ScreenDisplayMode } from '../../types/game';
+import { usePerformanceProfile } from '../../utils/performanceMode';
 
 interface SettingsModalProps {
   onClose: () => void;
@@ -22,6 +23,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
   const [damageMode, setDamageMode] = useState(settings.damageTextMode);
   const [controlMode, setControlMode] = useState(settings.controlMode);
   const [screenSize, setScreenSize] = useState<ScreenDisplayMode>(settings.screenSize || 'EXPANDED');
+  const [performanceMode, setPerformanceMode] = useState<PerformanceMode>(settings.performanceMode || 'AUTO');
+  const [lowDataCoop, setLowDataCoop] = useState<boolean>(Boolean(settings.lowDataCoop));
+  const perf = usePerformanceProfile();
 
   const [exportedToast, setExportedToast] = useState(false);
 
@@ -48,6 +52,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
       damageTextMode: damageMode,
       controlMode,
       screenSize,
+      performanceMode,
+      lowDataCoop,
     });
     onClose();
   };
@@ -252,19 +258,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
             </div>
           </div>
 
-          {/* Desktop Display Size */}
+          {/* Screen Size & Phone Resource Preset */}
           <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800 space-y-2">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
               <Monitor className="w-3.5 h-3.5 text-amber-400" />
-              <span>Desktop Screen Size</span>
+              <span>Screen Size &amp; Device Layout</span>
             </span>
             <p className="text-[9px] text-slate-500">
-              Customize the game viewport for desktop monitors & laptops (auto-saved).
+              Selecting <strong className="text-emerald-300">Phone / Compact</strong> automatically applies Eco Mode to save RAM, GPU &amp; battery on low-end phones.
             </p>
 
             <div className="grid grid-cols-2 gap-1.5">
               {[
-                { id: 'COMPACT', label: 'Compact (430px)', desc: 'Mobile / Multi-tab', icon: Smartphone },
+                { id: 'COMPACT', label: 'Phone / Compact (430px)', desc: 'Mobile • Auto Eco Saver', icon: Smartphone },
                 { id: 'STANDARD', label: 'Standard (680px)', desc: 'Tablet / Balanced', icon: Monitor },
                 { id: 'EXPANDED', label: 'Widescreen (980px)', desc: 'Wide Anime Arena', icon: Tv },
                 { id: 'FULL', label: 'Full Window', desc: '100% Screen Immersion', icon: Maximize2 },
@@ -276,8 +282,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                     key={opt.id}
                     type="button"
                     onClick={() => {
-                      setScreenSize(opt.id as ScreenDisplayMode);
-                      gameActions.updateSettings({ screenSize: opt.id as ScreenDisplayMode });
+                      const nextSize = opt.id as ScreenDisplayMode;
+                      setScreenSize(nextSize);
+                      const autoShake = nextSize === 'COMPACT' ? false : screenShake;
+                      if (nextSize === 'COMPACT') setScreenShake(false);
+                      gameActions.updateSettings({ screenSize: nextSize, screenShake: autoShake });
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
                       isSelected
@@ -293,6 +302,90 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          {/* Phone / Low-Resource Eco Saver */}
+          <div className="bg-slate-950/70 rounded-xl p-3 border border-emerald-500/30 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider flex items-center space-x-1">
+                <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Phone &amp; Low-RAM Performance</span>
+              </span>
+              <span
+                className={`text-[8px] font-black px-1.5 py-0.5 rounded-full border ${
+                  perf.ecoActive
+                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                    : 'bg-slate-900 border-slate-700 text-slate-400'
+                }`}
+              >
+                {perf.ecoActive ? 'ECO ACTIVE' : 'FULL FX'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1">
+              {[
+                { id: 'AUTO', label: 'Auto (Phone)', sub: 'Smart Saver' },
+                { id: 'ECO', label: 'Ultra-Light', sub: 'Poor Phones' },
+                { id: 'HIGH', label: 'Full FX', sub: 'Desktop PC' },
+              ].map(opt => {
+                const selected = performanceMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      const mode = opt.id as PerformanceMode;
+                      setPerformanceMode(mode);
+                      const ecoNext = mode === 'ECO' || (mode === 'AUTO' && screenSize === 'COMPACT');
+                      const nextShake = ecoNext ? false : screenShake;
+                      if (ecoNext) setScreenShake(false);
+                      gameActions.updateSettings({ performanceMode: mode, screenShake: nextShake });
+                    }}
+                    className={`p-1.5 rounded-lg border text-center transition-all ${
+                      selected
+                        ? 'border-emerald-400 bg-emerald-950/50 text-emerald-200'
+                        : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="text-[9.5px] font-black">{opt.label}</div>
+                    <div className="text-[8px] text-slate-500">{opt.sub}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="text-[8.5px] text-slate-400 leading-snug flex items-center gap-1">
+              <Cpu className="w-3 h-3 text-emerald-400 shrink-0" />
+              <span>
+                {perf.ecoActive
+                  ? `${perf.reason}: Disables heavy blur/weather/water loops, culls offscreen map props & throttles background ticks.`
+                  : 'Full 60fps weather, animated water tiles, particle trails & blur shaders enabled.'}
+              </span>
+            </p>
+
+            <div className="flex items-center justify-between pt-1 border-t border-slate-800/80">
+              <div>
+                <div className="font-bold text-[10.5px] text-slate-200">Pause Co-op P2P Radio (Solo Saver)</div>
+                <div className="text-[8.5px] text-slate-500">Stops background WebRTC/relay sockets on slow phones</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const nextVal = !lowDataCoop;
+                  setLowDataCoop(nextVal);
+                  gameActions.updateSettings({ lowDataCoop: nextVal });
+                }}
+                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                  lowDataCoop ? 'bg-emerald-500' : 'bg-slate-800'
+                }`}
+              >
+                <div
+                  className={`w-4 h-4 rounded-full bg-white transition-transform absolute top-1 ${
+                    lowDataCoop ? 'left-6' : 'left-1'
+                  }`}
+                />
+              </button>
             </div>
           </div>
 

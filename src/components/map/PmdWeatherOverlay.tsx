@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { WeatherEffect } from '../../data/battlegrounds';
+import { usePerformanceProfile } from '../../utils/performanceMode';
 
 interface WeatherManifestEntry {
   file?: string;
@@ -160,12 +161,13 @@ export const PmdWeatherOverlay: React.FC<PmdWeatherOverlayProps> = ({
   camY = 0,
   variant = 'overworld',
 }) => {
+  const perf = usePerformanceProfile();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const camRef = useRef({ x: camX, y: camY });
   camRef.current = { x: camX, y: camY };
 
   useEffect(() => {
-    if (weatherEffect === 'NONE') return;
+    if (weatherEffect === 'NONE' || perf.ecoActive) return;
 
     // Trigger preload for needed assets immediately
     const preloadKeys: string[] = [];
@@ -362,9 +364,9 @@ export const PmdWeatherOverlay: React.FC<PmdWeatherOverlayProps> = ({
 
     rafId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(rafId);
-  }, [weatherEffect, width, height, variant]);
+  }, [weatherEffect, width, height, variant, perf.ecoActive]);
 
-  if (weatherEffect === 'NONE') return null;
+  if (weatherEffect === 'NONE' || perf.ecoActive) return null;
 
   return (
     <canvas

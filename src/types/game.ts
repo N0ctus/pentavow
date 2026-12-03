@@ -369,6 +369,7 @@ export interface CharacterCustomization {
 }
 
 export type ScreenDisplayMode = 'COMPACT' | 'STANDARD' | 'EXPANDED' | 'FULL';
+export type PerformanceMode = 'AUTO' | 'ECO' | 'HIGH';
 
 export interface GameSettings {
   masterVolume: number; // 0..100
@@ -378,6 +379,8 @@ export interface GameSettings {
   damageTextMode: 'ALL' | 'CRITS_ONLY' | 'CONDENSED';
   controlMode: 'JOYSTICK' | 'TAP_ONLY';
   screenSize?: ScreenDisplayMode;
+  performanceMode?: PerformanceMode;
+  lowDataCoop?: boolean; // Pauses background P2P WebRTC/WebSocket radios on ultra-low-end phones unless opened
 }
 
 export interface PlayerProfile {

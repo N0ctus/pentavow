@@ -7,7 +7,7 @@ import {
   RemotePeerState,
   subscribeCoopState,
 } from '../../services/coopMultiplayer';
-import { AccountSyncState, getAccountState, subscribeAccountState } from '../../services/googleSyncService';
+import { AccountSyncState, getAccountState, subscribeAccountState } from '../../services/accountSyncService';
 import { gameActions, useGameStore } from '../../state/useGameStore';
 import { getRealmById } from '../../data/realms';
 import { ClassIcon } from '../common/ClassIcon';
@@ -111,7 +111,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
                 </span>
               )}
               <span className="text-[8px] px-1 rounded bg-slate-900 text-slate-400">
-                {peer.authMode === 'google' ? 'Google' : 'Guest'}
+                {peer.authMode === 'account' ? 'Account' : 'Guest'}
               </span>
             </div>
             <p className="text-[9px] text-slate-400 truncate">
@@ -242,7 +242,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
                   <span className="text-xs font-black text-amber-200 truncate">{store.player.name}</span>
                   <span className="text-[8px] font-black px-1 rounded bg-amber-500/20 text-amber-300">YOU</span>
                   <span className="text-[8px] font-bold px-1 rounded bg-slate-900 text-slate-300">
-                    {acct.mode === 'google' ? 'Google Sync' : 'Guest'}
+                    {acct.mode === 'account' ? 'Account Sync' : 'Guest'}
                   </span>
                 </div>
                 <p className="text-[9px] text-slate-400 truncate">
@@ -284,14 +284,14 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
         {/* Account Sync Status Footer */}
         <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-1.5 min-w-0">
-            {acct.mode === 'google' ? (
+            {acct.mode === 'account' ? (
               <Cloud className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             ) : (
               <User className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
             )}
             <span className="text-[10px] text-slate-300 truncate">
-              {acct.mode === 'google' && acct.googleUser
-                ? `Synced: ${acct.googleUser.email}`
+              {acct.mode === 'account' && acct.user
+                ? `Synced: @${acct.user.username}`
                 : 'Playing as Guest (Local Save)'}
             </span>
           </div>
@@ -304,7 +304,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
             }}
             className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-[9px] font-black uppercase shrink-0"
           >
-            {acct.mode === 'google' ? 'Account' : 'Sync Google'}
+            {acct.mode === 'account' ? 'Account' : 'Login / Register'}
           </button>
         </div>
       </div>

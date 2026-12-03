@@ -37,7 +37,8 @@ import {
   pickRandomWalkableTarget,
   resolveEntityMove,
 } from '../utils/pmdTileEngine';
-import { scheduleGoogleCloudUpload, getAccountState } from '../services/googleSyncService';
+import { scheduleCloudUpload, getAccountState } from '../services/accountSyncService';
+import { syncPerformanceSettings } from '../utils/performanceMode';
 import {
   saveStateDigestCookie,
   readStateDigestCookie,
@@ -231,10 +232,8 @@ function getInitialProfile(): PlayerProfile {
   const initialInventory: Weapon[] = [];
   const initialEquipped: string[] = [];
 
-  const hunterTag = authCookie?.hunterTag || generateUniqueHunterTag(authCookie?.googleUser?.email);
-  const initialName = authCookie?.googleUser?.name
-    ? authCookie.googleUser.name.split(' ')[0].trim().slice(0, 16)
-    : 'Valerius';
+  const hunterTag = authCookie?.hunterTag || generateUniqueHunterTag(authCookie?.accountUser?.username);
+  const initialName = 'Valerius';
 
   return {
     name: initialName,
@@ -309,6 +308,8 @@ function getInitialProfile(): PlayerProfile {
       damageTextMode: 'ALL',
       controlMode: 'JOYSTICK',
       screenSize: getInitialScreenSize(),
+      performanceMode: 'AUTO',
+      lowDataCoop: false,
     },
     equippedWeaponIds: initialEquipped,
     defeatedRealmBosses: {},
@@ -373,18 +374,18 @@ export function flushSaveState() {
     // 1. Primary local save
     localStorage.setItem(STORAGE_KEY, payload);
 
-    // 2. Account-partitioned local save if logged into Google
+    // 2. Account-partitioned local save if logged into a registered Pentavow account
     const acct = getAccountState();
-    if (acct.mode === 'google' && acct.googleUser?.email) {
-      const partKey = getPartitionedSaveKey(acct.googleUser.email);
+    if (acct.mode === 'account' && acct.user?.username) {
+      const partKey = getPartitionedSaveKey(acct.user.username);
       localStorage.setItem(partKey, payload);
     }
 
     // 3. Resilient Cookie Save Digest (keeps game state alive even if cookies or localStorage are reset)
-    saveStateDigestCookie(state.player, state.currentRealmId, acct.googleUser?.email);
+    saveStateDigestCookie(state.player, state.currentRealmId, acct.user?.username);
 
-    // 4. Remote Google Drive Cloud Sync
-    scheduleGoogleCloudUpload(state.player, state.currentRealmId);
+    // 4. Remote Cloud Save Sync (for registered/logged-in accounts)
+    scheduleCloudUpload(state.player, state.currentRealmId);
   } catch (e) {
     console.error('Failed to save state', e);
   }
@@ -490,9 +491,9 @@ function calculateMaxHp(profile: PlayerProfile): number {
 function loadInitialState(): GameState {
   try {
     const authCookie = typeof window !== 'undefined' ? readAuthCookie() : null;
-    const partKey = getPartitionedSaveKey(authCookie?.googleUser?.email);
+    const partKey = getPartitionedSaveKey(authCookie?.accountUser?.username);
 
-    let saved = (typeof localStorage !== 'undefined' && authCookie?.mode === 'google' && authCookie.googleUser?.email ? localStorage.getItem(partKey) : null)
+    let saved = (typeof localStorage !== 'undefined' && authCookie?.mode === 'account' && authCookie.accountUser?.username ? localStorage.getItem(partKey) : null)
       || (typeof localStorage !== 'undefined' ? (localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY)) : null);
 
     let parsed: any = null;
@@ -527,7 +528,7 @@ function loadInitialState(): GameState {
     if (parsed && parsed.player) {
       // Ensure player has a unique hunter tag
       if (!parsed.player.hunterTag) {
-        parsed.player.hunterTag = authCookie?.hunterTag || generateUniqueHunterTag(authCookie?.googleUser?.email);
+        parsed.player.hunterTag = authCookie?.hunterTag || generateUniqueHunterTag(authCookie?.accountUser?.username);
       }
       // Validate and sanitize parsed
       if (parsed.player) {
@@ -676,7 +677,20 @@ function loadInitialState(): GameState {
             screenShake: true,
             damageTextMode: 'ALL',
             controlMode: 'JOYSTICK',
+            screenSize: getInitialScreenSize(),
+            performanceMode: 'AUTO',
+            lowDataCoop: false,
           };
+        } else {
+          if (!parsed.player.settings.screenSize) {
+            parsed.player.settings.screenSize = getInitialScreenSize();
+          }
+          if (!parsed.player.settings.performanceMode) {
+            parsed.player.settings.performanceMode = 'AUTO';
+          }
+          if (parsed.player.settings.lowDataCoop === undefined) {
+            parsed.player.settings.lowDataCoop = false;
+          }
         }
 
         // Ensure all 17 classes exist in player.jobs
@@ -761,6 +775,7 @@ function loadInitialState(): GameState {
           parsed.player.settings.sfxVolume ?? 85,
           parsed.player.settings.bgmVolume ?? 65
         );
+        syncPerformanceSettings(parsed.player.settings);
         return loadedState;
       }
     }
@@ -769,6 +784,7 @@ function loadInitialState(): GameState {
   }
 
   const initialPlayer = getInitialProfile();
+  syncPerformanceSettings(initialPlayer.settings);
   const maxHp = calculateMaxHp(initialPlayer);
   return {
     player: initialPlayer,
@@ -1292,6 +1308,7 @@ export const gameActions = {
         // ignore storage issues
       }
     }
+    syncPerformanceSettings(state.player.settings);
     notify();
   },
 
@@ -1448,6 +1465,8 @@ export const gameActions = {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LEGACY_STORAGE_KEY);
       localStorage.removeItem('tessera_auth_choice_v1');
+      localStorage.removeItem('pentavow_auth_choice_v1');
+      localStorage.removeItem('pentavow_auth_choice_v2');
       clearAllPentavowCookies();
     } catch {
       // Ignore

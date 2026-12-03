@@ -1,6 +1,7 @@
 import { joinRoom, Room } from 'trystero';
 import { JobType } from '../types/game';
-import { AuthMode } from './googleSyncService';
+import { AuthMode } from './accountSyncService';
+import { getPerformanceProfile, subscribePerformanceMode } from '../utils/performanceMode';
 
 export type RemotePeerState = {
   peerId: string;
@@ -286,52 +287,71 @@ export function initCoopRoom(roomCodeInput?: string) {
     };
   }
 
-  // 2. Serverless P2P WebRTC over free Nostr relays (zero server cost)
-  try {
-    nostrRoom = joinRoom({ appId: APP_ID }, roomCode);
-    const presAction = nostrRoom.makeAction<RemotePeerState>('presence');
-    const hitAction = nostrRoom.makeAction<CoopBattleHitEvent>('hit');
-    const healAction = nostrRoom.makeAction<CoopBattleHealEvent>('heal');
-    const emoteAction = nostrRoom.makeAction<CoopEmoteEvent>('emote');
-
-    sendP2PPresence = data => {
-      void presAction.send(data).catch(() => {});
-    };
-    sendP2PHit = data => {
-      void hitAction.send(data).catch(() => {});
-    };
-    sendP2PHeal = data => {
-      void healAction.send(data).catch(() => {});
-    };
-    sendP2PEmote = data => {
-      void emoteAction.send(data).catch(() => {});
-    };
-
-    presAction.onMessage(data => handleIncomingPresence(data));
-    hitAction.onMessage(data => {
-      if (data.peerId !== state.localPeerId) hitListeners.forEach(fn => fn(data));
-    });
-    healAction.onMessage(data => {
-      if (data.peerId !== state.localPeerId) healListeners.forEach(fn => fn(data));
-    });
-    emoteAction.onMessage(data => {
-      if (data.peerId !== state.localPeerId) {
-        recordPeerEmote(data);
-        emoteListeners.forEach(fn => fn(data));
-      }
-    });
-
-    nostrRoom.onPeerJoin(() => {
-      if (lastPresencePayload) sendP2PPresence?.(lastPresencePayload);
-    });
-    nostrRoom.onPeerLeave(({ peerId: rtPeerId }) => {
-      // Stale pruning handles cleanup if peerId differs
-      if (state.peers[rtPeerId]) handleIncomingLeave(rtPeerId);
-    });
-
-    state = { ...state, transportMode: 'local+p2p' };
-  } catch {
+  // 2. Serverless P2P WebRTC over curated fast Nostr relays (skip when user enabled Low-Data Phone Saver)
+  const perf = getPerformanceProfile();
+  if (perf.lowDataCoop) {
     state = { ...state, transportMode: 'local-only' };
+  } else {
+    try {
+      nostrRoom = joinRoom(
+        {
+          appId: APP_ID,
+          relayConfig: {
+            urls: [
+              'wss://relay.primal.net',
+              'wss://nos.lol',
+              'wss://relay.nostr.net',
+              'wss://relay.ditto.pub',
+              'wss://nostr-01.yakihonne.com',
+            ],
+            redundancy: perf.ecoActive ? 2 : 3,
+          },
+        },
+        roomCode
+      );
+      const presAction = nostrRoom.makeAction<RemotePeerState>('presence');
+      const hitAction = nostrRoom.makeAction<CoopBattleHitEvent>('hit');
+      const healAction = nostrRoom.makeAction<CoopBattleHealEvent>('heal');
+      const emoteAction = nostrRoom.makeAction<CoopEmoteEvent>('emote');
+
+      sendP2PPresence = data => {
+        void presAction.send(data).catch(() => {});
+      };
+      sendP2PHit = data => {
+        void hitAction.send(data).catch(() => {});
+      };
+      sendP2PHeal = data => {
+        void healAction.send(data).catch(() => {});
+      };
+      sendP2PEmote = data => {
+        void emoteAction.send(data).catch(() => {});
+      };
+
+      presAction.onMessage(data => handleIncomingPresence(data));
+      hitAction.onMessage(data => {
+        if (data.peerId !== state.localPeerId) hitListeners.forEach(fn => fn(data));
+      });
+      healAction.onMessage(data => {
+        if (data.peerId !== state.localPeerId) healListeners.forEach(fn => fn(data));
+      });
+      emoteAction.onMessage(data => {
+        if (data.peerId !== state.localPeerId) {
+          recordPeerEmote(data);
+          emoteListeners.forEach(fn => fn(data));
+        }
+      });
+
+      nostrRoom.onPeerJoin(() => {
+        if (lastPresencePayload) sendP2PPresence?.(lastPresencePayload);
+      });
+      nostrRoom.onPeerLeave(({ peerId: rtPeerId }) => {
+        if (state.peers[rtPeerId]) handleIncomingLeave(rtPeerId);
+      });
+
+      state = { ...state, transportMode: 'local+p2p' };
+    } catch {
+      state = { ...state, transportMode: 'local-only' };
+    }
   }
 
   notifyCoop();
@@ -443,7 +463,17 @@ export function subscribeCoopEmotes(listener: (ev: CoopEmoteEvent) => void): () 
 
 if (typeof window !== 'undefined') {
   initCoopRoom();
+  let prevLowData = getPerformanceProfile().lowDataCoop;
+  subscribePerformanceMode(() => {
+    const nextLowData = getPerformanceProfile().lowDataCoop;
+    if (nextLowData !== prevLowData) {
+      prevLowData = nextLowData;
+      initCoopRoom(state.roomCode);
+    }
+  });
+
   setInterval(() => {
+    if (document.hidden) return;
     const now = Date.now();
     let changed = false;
     const nextPeers: Record<string, RemotePeerState> = {};
@@ -463,7 +493,7 @@ if (typeof window !== 'undefined') {
       state = { ...state, peers: nextPeers };
       notifyCoop();
     }
-  }, 1500);
+  }, 2000);
 
   window.addEventListener('beforeunload', () => {
     teardownTransports();

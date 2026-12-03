@@ -6,6 +6,7 @@
 // 4. Independent Master, SFX, and BGM volume controls with localStorage persistence and cross-fading.
 
 import { ElementType } from '../types/game';
+import { isEcoModeActive } from './performanceMode';
 
 // MIDI note to frequency converter helper
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -685,16 +686,27 @@ class SoundManager {
     const totalSteps = track.lead.length;
 
     this.bgmTimer = window.setInterval(() => {
-      if (this.isMuted || !this.isBgmPlaying || !this.ctx || !this.bgmGainNode) return;
+      if (
+        (typeof document !== 'undefined' && document.hidden) ||
+        this.isMuted ||
+        this.bgmVol <= 0 ||
+        this.masterVol <= 0 ||
+        !this.isBgmPlaying ||
+        !this.ctx ||
+        !this.bgmGainNode
+      ) {
+        return;
+      }
 
       const step = this.bgmStep % totalSteps;
       const stepDurationSec = stepDurationMs / 1000;
       const now = this.ctx.currentTime;
+      const eco = isEcoModeActive();
 
       // 1. LEAD CHANNEL (Authentic Square/Pulse Wave with gentle vibrato)
       const leadFreq = track.lead[step];
       if (leadFreq) {
-        this.playChiptuneNote(leadFreq, 'square', stepDurationSec * 1.6, 0.08, now, true);
+        this.playChiptuneNote(leadFreq, 'square', stepDurationSec * 1.6, 0.08, now, !eco);
       }
 
       // 2. HARMONY CHANNEL (Soft Triangle / Square arpeggios)

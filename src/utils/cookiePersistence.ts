@@ -69,25 +69,24 @@ export function generateUniqueHunterTag(seed?: string): string {
 
 export interface AuthCookieData {
   chosen: boolean;
-  mode: 'guest' | 'google';
-  googleUser?: {
-    name: string;
-    email: string;
-    picture?: string;
+  mode: 'guest' | 'account';
+  accountUser?: {
+    username: string;
+    pubkey: string;
   } | null;
   hunterTag: string;
   lastSyncedAt?: number | null;
 }
 
 /**
- * Save Google Account authentication state to a long-lived cookie
+ * Save Account authentication state to a long-lived cookie
  */
 export function saveAuthCookie(data: AuthCookieData): void {
   setCookie(AUTH_COOKIE_NAME, JSON.stringify(data));
 }
 
 /**
- * Read Google Account authentication state from cookie (used on startup/recovery)
+ * Read Account authentication state from cookie (used on startup/recovery)
  */
 export function readAuthCookie(): AuthCookieData | null {
   const raw = getCookie(AUTH_COOKIE_NAME);
@@ -95,11 +94,12 @@ export function readAuthCookie(): AuthCookieData | null {
   try {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object') {
+      const accountUser = parsed.accountUser?.username ? parsed.accountUser : null;
       return {
         chosen: Boolean(parsed.chosen),
-        mode: parsed.mode === 'google' ? 'google' : 'guest',
-        googleUser: parsed.googleUser || null,
-        hunterTag: parsed.hunterTag || generateUniqueHunterTag(parsed.googleUser?.email),
+        mode: parsed.mode === 'account' && accountUser ? 'account' : 'guest',
+        accountUser,
+        hunterTag: parsed.hunterTag || generateUniqueHunterTag(accountUser?.username),
         lastSyncedAt: parsed.lastSyncedAt || null,
       };
     }
@@ -118,13 +118,13 @@ export interface SaveDigestCookieData {
   tesseraShards: number;
   currentRealmId: string;
   updatedAt: number;
-  googleEmail?: string;
+  accountUsername?: string;
 }
 
 /**
  * Save a lightweight recovery digest of the player's core progression to a cookie
  */
-export function saveStateDigestCookie(player: PlayerProfile, currentRealmId: string, googleEmail?: string): void {
+export function saveStateDigestCookie(player: PlayerProfile, currentRealmId: string, accountUsername?: string): void {
   const digest: SaveDigestCookieData = {
     heroName: player.name,
     hunterTag: player.hunterTag || '1000',
@@ -134,7 +134,7 @@ export function saveStateDigestCookie(player: PlayerProfile, currentRealmId: str
     tesseraShards: player.tesseraShards,
     currentRealmId,
     updatedAt: Date.now(),
-    googleEmail,
+    accountUsername,
   };
   setCookie(SAVE_DIGEST_COOKIE_NAME, JSON.stringify(digest));
 }

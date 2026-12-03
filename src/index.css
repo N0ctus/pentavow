@@ -714,6 +714,44 @@
   animation: mythicShimmer 2.4s ease-in-out infinite;
 }
 
+/* ========================================================= */
+/* PHONE / LOW-RESOURCE ECO MODE (Disables GPU Blur & Loops) */
+/* ========================================================= */
+body.eco-mode *,
+body.eco-mode *::before,
+body.eco-mode *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.eco-mode .animate-pulse,
+body.eco-mode .animate-ping,
+body.eco-mode .animate-spin,
+body.eco-mode .animate-bounce,
+body.eco-mode .animate-slow-spin,
+body.eco-mode .animate-slow-spin-rev,
+body.eco-mode .animate-sakura-1,
+body.eco-mode .animate-sakura-2,
+body.eco-mode .animate-fairy-glow,
+body.eco-mode .animate-mist-1,
+body.eco-mode .animate-mist-2,
+body.eco-mode .animate-pyrefly,
+body.eco-mode .animate-idle-breathe,
+body.eco-mode .animate-shadow-breathe,
+body.eco-mode .animate-walk-stride,
+body.eco-mode .animate-enemy-bob,
+body.eco-mode .animate-portal-cycle,
+body.eco-mode .animate-portal-cycle-fast,
+body.eco-mode .animate-doorway-portal,
+body.eco-mode .mythic-card-glow {
+  animation: none !important;
+}
+
+body.ultra-eco-mode * {
+  transition-duration: 0ms !important;
+}
+
+
 
 
 
