@@ -1,17 +1,17 @@
 # Graph Report - Tessera_legacy  (2026-12-03)
 
 ## Corpus Check
-- 178 files · ~245,712 words
+- 178 files · ~245,972 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
 ## Summary
-- 1960 nodes · 3573 edges · 143 communities (129 shown, 14 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.86)
+- 1960 nodes · 3575 edges · 143 communities (129 shown, 14 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6fd5507b`
+- Built from commit: `1a9a3322`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -166,14 +166,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `3.1 State Management (`src/state/useGameStore.ts`)` --references--> `BattleInstance`  [INFERRED]
   PROJECT_ADVANCEMENT.md → src/types/game.ts
-- `App()` --calls--> `OverworldMap()`  [EXTRACTED]
-  src/App.tsx → src/components/map/OverworldMap.tsx
-- `OverworldMap()` --calls--> `AstralSummonsAltar()`  [EXTRACTED]
-  src/components/map/OverworldMap.tsx → src/components/common/AstralSummonsAltar.tsx
-- `OverworldMap()` --calls--> `ClassIcon()`  [EXTRACTED]
-  src/components/map/OverworldMap.tsx → src/components/common/ClassIcon.tsx
-- `OverworldMap()` --calls--> `NoviceGuideTracker()`  [EXTRACTED]
-  src/components/map/OverworldMap.tsx → src/components/common/NoviceGuideTracker.tsx
+- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
+  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
+- `BattleArena()` --calls--> `SpriteRenderer()`  [EXTRACTED]
+  src/components/battle/BattleArena.tsx → src/components/common/SpriteRenderer.tsx
+- `BattleArena()` --calls--> `BottomDock()`  [EXTRACTED]
+  src/components/battle/BattleArena.tsx → src/components/layout/BottomDock.tsx
+- `BattleArena()` --calls--> `PmdWeatherOverlay()`  [EXTRACTED]
+  src/components/battle/BattleArena.tsx → src/components/map/PmdWeatherOverlay.tsx
 
 ## Import Cycles
 - None detected.
@@ -409,8 +409,8 @@ Cohesion: 0.18
 Nodes (9): readPNG(), scanDir(), scanPng(), strawPixels, target, readPNG(), scanDir(), getAllPngs() (+1 more)
 
 ### Community 59 - "SpriteRenderer.tsx"
-Cohesion: 0.15
-Nodes (19): AnimatedBossSprite(), AnimatedCharacterSprite(), AnimatedEnemySprite(), BOSS_CONFIGS, BossConfig, ENEMY_CONFIGS, EnemyConfig, normalizeJobKey() (+11 more)
+Cohesion: 0.16
+Nodes (20): AnimatedBossSprite(), AnimatedCharacterSprite(), AnimatedEnemySprite(), BOSS_CONFIGS, BossConfig, ENEMY_CONFIGS, EnemyConfig, normalizeJobKey() (+12 more)
 
 ### Community 60 - "RealmTravelModal.tsx"
 Cohesion: 0.26
@@ -558,7 +558,7 @@ Nodes (5): buf, decoded, extractBox(), getPx(), writePNG()
 
 ### Community 97 - "accountSyncService.ts"
 Cohesion: 0.07
-Nodes (63): AccountChoiceModal(), accountState, AccountUserInfo, activateAccountSession(), base64ToBytes(), bigIntToBytes32(), bytesToBase64(), bytesToBigInt() (+55 more)
+Nodes (62): AccountChoiceModal(), accountState, AccountUserInfo, activateAccountSession(), base64ToBytes(), bigIntToBytes32(), bytesToBase64(), bytesToBigInt() (+54 more)
 
 ### Community 98 - "generate_grand_taiko_bridge.js"
 Cohesion: 0.33
@@ -703,15 +703,15 @@ Nodes (3): fs, img, zlib
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `OverworldMap.tsx`, `BattleArena.tsx`, `ColosseumModal.tsx`, `CoopModal.tsx`, `package.json`, `coopMultiplayer.ts`, `WorldAtlasBigMapModal.tsx`, `GachaModal.tsx`, `RealmTravelModal.tsx`, `useGameStore.ts`, `SpriteRenderer.tsx`, `dependencies`, `pmdTileEngine.ts`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06557377049180328 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `test_all_elements_bounds.js`, `build_portal_spritesheets.js`, `extract_all_portals.js`, `package.json`, `make_progression_preview.js`, `measure_portal_bounds.js`, `extract_portal_animations.js`, `extract_arcane_transparent.js`, `decode_sequential.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.10768300060496068 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Should `buried-relic-3` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**

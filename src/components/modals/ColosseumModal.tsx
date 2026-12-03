@@ -73,6 +73,14 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
   const [playerStamina, setPlayerStamina] = useState<number>(100);
   const [playerIsGuarding, setPlayerIsGuarding] = useState<boolean>(false);
   const [playerGuardCooldown, setPlayerGuardCooldown] = useState<number>(0);
+  const [playerAttacking, setPlayerAttacking] = useState<boolean>(false);
+  const playerAttackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (playerAttackTimerRef.current) clearTimeout(playerAttackTimerRef.current);
+    };
+  }, []);
 
   const [oppHp, setOppHp] = useState<number>(3600);
   const [oppMaxHp, setOppMaxHp] = useState<number>(3600);
@@ -200,7 +208,11 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     const eth = playerEther[weaponId] || 0;
     const isUlt = eth >= 100;
 
-    // Trigger sound
+    // Trigger attack animation + sound
+    setPlayerAttacking(true);
+    if (playerAttackTimerRef.current) clearTimeout(playerAttackTimerRef.current);
+    playerAttackTimerRef.current = setTimeout(() => setPlayerAttacking(false), 400);
+
     if (isUlt) {
       soundManager.playUltimate();
     } else {
@@ -571,6 +583,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                     scale={1.05}
                     mirrored={false}
                     isAttacking={oppCastingUlt}
+                    isDead={oppHp <= 0}
                   />
                 </div>
               </div>
@@ -607,6 +620,8 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                     skin={store.player.equippedSkins?.[store.player.currentJob]}
                     scale={1.05}
                     mirrored={true}
+                    isAttacking={playerAttacking}
+                    isDead={playerHp <= 0}
                   />
                 </div>
               </div>

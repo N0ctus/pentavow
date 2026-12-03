@@ -77,7 +77,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const perf = usePerformanceProfile();
   const battle = store.battles[battleId];
   const [popups, setPopups] = useState<DamagePopupItem[]>([]);
-  const [animatingAttackerId, setAnimatingAttackerId] = useState<string | null>(null);
+  const [animatingAttackers, setAnimatingAttackers] = useState<Record<string, number>>({});
+  const attackAnimTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const [weaponStrikes, setWeaponStrikes] = useState<WeaponStrikeData[]>([]);
   const [bossStrikes, setBossStrikes] = useState<BossStrikeData[]>([]);
   const [spriteCastHits, setSpriteCastHits] = useState<SpriteCastHitProps[]>([]);
@@ -116,7 +117,26 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
+      Object.values(attackAnimTimersRef.current).forEach(clearTimeout);
+      attackAnimTimersRef.current = {};
     };
+  }, []);
+
+  const triggerAttackerAnim = useCallback((hunterId: string, durationMs = 400) => {
+    if (!hunterId) return;
+    if (attackAnimTimersRef.current[hunterId]) {
+      clearTimeout(attackAnimTimersRef.current[hunterId]);
+    }
+    setAnimatingAttackers(prev => ({ ...prev, [hunterId]: (prev[hunterId] || 0) + 1 }));
+    attackAnimTimersRef.current[hunterId] = setTimeout(() => {
+      delete attackAnimTimersRef.current[hunterId];
+      if (!isMountedRef.current) return;
+      setAnimatingAttackers(prev => {
+        const next = { ...prev };
+        delete next[hunterId];
+        return next;
+      });
+    }, durationMs);
   }, []);
 
   const [bossStagger, setBossStagger] = useState<number>(0); // 0 to 100
@@ -689,13 +709,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     addPopup(dmg, popupType, 20 + (Math.random() - 0.5) * 4, 50 + (Math.random() - 0.5) * 4, mainWeapon.element);
     executeAttackFeedback(mainWeapon, 20, 50, elemMult, isCrit, false);
 
-    setAnimatingAttackerId(playerCombatant.id);
-    setTimeout(() => setAnimatingAttackerId(null), 250);
+    triggerAttackerAnim(playerCombatant.id, 400);
 
     if (battle.enemy.hp <= 0 && !battleResult) {
       checkEnemyDefeated();
     }
-  }, [battle, battleResult, store.player.equippedWeaponIds, store.player.weaponUpgrades, comboCount, isBossStaggered, holyAuraTimer, applyDamageToEnemy, addPopup, executeAttackFeedback, checkEnemyDefeated]);
+  }, [battle, battleResult, store.player.equippedWeaponIds, store.player.weaponUpgrades, comboCount, isBossStaggered, holyAuraTimer, applyDamageToEnemy, addPopup, executeAttackFeedback, triggerAttackerAnim, checkEnemyDefeated]);
 
   // Trigger weapon skill (Active or Ultimate)
   const triggerSkill = useCallback((weaponId: string) => {
@@ -727,8 +746,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       setUltimateCutIn({ weaponName: weapon.name, skillName: weapon.ultimateSkillName, element: weapon.element });
       setTimeout(() => setUltimateCutIn(null), 1400);
       playerCombatant.ether[weaponId] = 0;
-      setAnimatingAttackerId(playerCombatant.id);
-      setTimeout(() => setAnimatingAttackerId(null), 400);
+      triggerAttackerAnim(playerCombatant.id, 440);
 
       if (weapon.effectType === 'HEAL') {
         soundManager.playHeal();
@@ -811,8 +829,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       playerCombatant.cooldowns[weaponId] = effCd;
       playerCombatant.ether[weaponId] = Math.min(100, currentEther + weapon.etherGain);
 
-      setAnimatingAttackerId(playerCombatant.id);
-      setTimeout(() => setAnimatingAttackerId(null), 350);
+      triggerAttackerAnim(playerCombatant.id, 400);
 
       if (weapon.effectType === 'HEAL') {
         soundManager.playHeal();
@@ -1069,8 +1086,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             executeAttackFeedback(mainWeapon, 20, 50, elemMult, isCrit, false);
           }
 
-          setAnimatingAttackerId(hunter.id);
-          setTimeout(() => setAnimatingAttackerId(null), 250);
+          triggerAttackerAnim(hunter.id, 400);
 
           if (battle.enemy.hp <= 0 && !battleResult) {
             checkEnemyDefeated();
@@ -1300,7 +1316,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     }, 100);
 
     return () => clearInterval(interval);
-  }, [battle?.id, battle?.active, battleResult, triggerSkill, addPopup, executeAttackFeedback, executeBossAttackOnHunter, getHunterCoords, checkEnemyDefeated]);
+  }, [battle?.id, battle?.active, battleResult, triggerSkill, addPopup, executeAttackFeedback, executeBossAttackOnHunter, getHunterCoords, triggerAttackerAnim, checkEnemyDefeated]);
 
   // Listen for live P2P / Multi-Tab Co-op teammate hits, heals & emotes
   useEffect(() => {
@@ -1308,10 +1324,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const unsubHits = subscribeCoopHits(ev => {
       if (ev.realmId !== store.currentRealmId || ev.enemyId !== battle.enemyId || battle.enemy.hp <= 0) return;
       battle.enemy.hp = Math.max(0, battle.enemy.hp - ev.damage);
-      setAnimatingAttackerId(`coop-${ev.peerId}`);
-      setTimeout(() => {
-        if (isMountedRef.current) setAnimatingAttackerId(prev => (prev === `coop-${ev.peerId}` ? null : prev));
-      }, 320);
+      triggerAttackerAnim(`coop-${ev.peerId}`, 400);
       addPopup(`[CO-OP] ${ev.damage}`, ev.isCrit ? 'crit' : 'damage', 20 + (Math.random() - 0.5) * 4, 46, 'LIGHT');
       battle.combatLogs.push(`[CO-OP] 🤝 ${ev.playerName} struck ${battle.enemy.name} for ${ev.damage} DMG!`);
       if (battle.enemy.hp <= 0) {
@@ -1354,7 +1367,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const enemyHpPercent = Math.max(0, Math.min(100, ((battle.enemy.hp || 0) / enemyMaxHp) * 100));
   const bossWeakness = getWeaknessElement(battle.enemy.element || 'FIRE');
   const shouldShake = screenShake && (store.player.settings?.screenShake ?? true);
-  const isCastingSkill = !!ultimateCutIn || !!animatingAttackerId;
+  const isCastingSkill = !!ultimateCutIn || Object.keys(animatingAttackers).length > 0;
 
   const dungeonDef = battle.isDungeon && battle.dungeonId ? DUNGEONS.find(d => d.id === battle.dungeonId) : undefined;
   const encLevel = battle.enemy.level ?? battle.enemyLevel ?? dungeonDef?.recommendedLevel ?? getRealmById(store.currentRealmId)?.recommendedLevel ?? 5;
@@ -1929,7 +1942,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                     mirrored={true}
                     isPlayer={hunter.isPlayer}
                     isDead={hunter.isDead}
-                    isAttacking={animatingAttackerId === hunter.id}
+                    isAttacking={Boolean(animatingAttackers[hunter.id])}
                     name={hunter.name}
                   />
 

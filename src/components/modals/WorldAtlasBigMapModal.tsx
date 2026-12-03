@@ -1188,11 +1188,11 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 {bossTemplate && (
                   <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 flex items-center justify-between space-x-2">
                     <div className="flex items-center space-x-3">
-                      <div className="w-12 h-12 rounded-lg bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="w-14 h-14 rounded-lg bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden">
                         <SpriteRenderer
                           spriteType={bossTemplate.spriteType}
                           element={bossTemplate.element}
-                          scale={0.8}
+                          scale={0.34}
                         />
                       </div>
                       <div className="flex flex-col">

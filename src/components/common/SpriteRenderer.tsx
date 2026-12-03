@@ -16,7 +16,7 @@ let rafId = 0;
 let lastTick = 0;
 
 function runTick(now: number) {
-  if (tickers.size === 0 || document.hidden) {
+  if (tickers.size === 0 || (typeof document !== 'undefined' && document.hidden)) {
     rafId = 0;
     return;
   }
@@ -45,8 +45,11 @@ function stopTicker() {
 if (typeof window !== 'undefined') {
   startTicker();
   const onVis = () => (document.hidden ? stopTicker() : startTicker());
+  const onBlur = () => {
+    if (isEcoModeActive()) stopTicker();
+  };
   document.addEventListener('visibilitychange', onVis, { passive: true });
-  window.addEventListener('blur', stopTicker, { passive: true });
+  window.addEventListener('blur', onBlur, { passive: true });
   window.addEventListener('focus', startTicker, { passive: true });
 }
 
@@ -57,14 +60,21 @@ export function useSpriteDriver(
   intervalMs: number,
   getSrc: (frame: number) => string,
   active = true,
+  resetKey = '',
 ): React.RefObject<HTMLImageElement> {
   const imgRef = useRef<HTMLImageElement>(null);
   const frame = useRef(0);
   const accum = useRef(0);
+  const lastResetKey = useRef(resetKey);
   const getSrcRef = useRef(getSrc);
   getSrcRef.current = getSrc;
 
   useEffect(() => {
+    if (lastResetKey.current !== resetKey || frame.current >= frameCount) {
+      frame.current = 0;
+      accum.current = 0;
+      lastResetKey.current = resetKey;
+    }
     if (!active || frameCount <= 0) return undefined;
     let acc = accum.current;
     let f = frame.current;
@@ -77,17 +87,23 @@ export function useSpriteDriver(
       accum.current = acc;
       frame.current = f;
       const el = imgRef.current;
-      if (el) el.src = getSrcRef.current(f);
+      if (el) {
+        delete el.dataset.fallbackApplied;
+        el.src = getSrcRef.current(f);
+      }
     };
     tickers.add(cb);
     startTicker();
     const el = imgRef.current;
-    if (el) el.src = getSrcRef.current(f);
+    if (el) {
+      delete el.dataset.fallbackApplied;
+      el.src = getSrcRef.current(f);
+    }
     return () => {
       tickers.delete(cb);
       if (tickers.size === 0) stopTicker();
     };
-  }, [active, frameCount, intervalMs]);
+  }, [active, frameCount, intervalMs, resetKey]);
 
   return imgRef;
 }
@@ -328,15 +344,15 @@ const AnimatedBossSprite: React.FC<{
 
   const action = isAttacking ? 'attack' : 'idle';
   const frameCount = isAttacking ? config.attackCount : config.idleCount;
-  const intervalMs = isAttacking ? 150 : isEnraged ? 130 : 190;
+  const intervalMs = isAttacking ? 135 : isEnraged ? 130 : 190;
   const buildSrc = (f: number) =>
     config.folderPath
       ? `${config.folderPath}/${action}_${f}.png`
       : `/bosses/${config.prefix}_${action}_${f}.png`;
 
-  const bossImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead);
+  const bossImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead, `${action}:${bossType}`);
 
-  const glowColor = isEnraged ? config.enragedAura : config.auraColor;
+  const ecoMode = isEcoModeActive();
   const renderWidth = Math.round(config.width * config.renderScale * scale);
   const renderHeight = Math.round(config.height * config.renderScale * scale);
 
@@ -357,19 +373,21 @@ const AnimatedBossSprite: React.FC<{
         }}
       >
         {/* Outer diffused projected shadow */}
-        <div
-          className="absolute inset-0 rounded-[50%] bg-slate-950/60"
-          style={{ filter: isAttacking ? 'blur(6px)' : 'blur(3px)' }}
-        />
+        {!ecoMode && (
+          <div
+            className="absolute inset-0 rounded-[50%] bg-slate-950/60"
+            style={{ filter: isAttacking ? 'blur(6px)' : 'blur(3px)' }}
+          />
+        )}
         {/* Inner intense contact occlusion shadow directly under feet */}
         <div
           className="w-[60%] h-[55%] rounded-[50%] bg-black/85"
-          style={{ filter: 'blur(1px)' }}
+          style={ecoMode ? undefined : { filter: 'blur(1px)' }}
         />
       </div>
 
       {/* Enraged Soul Embers on Phase 2 (HP < 50%) */}
-      {isEnraged && (
+      {isEnraged && !ecoMode && (
         <div className="absolute inset-0 pointer-events-none overflow-visible flex items-center justify-center">
           <div className="w-full h-full relative">
             <span className="absolute top-1 left-2 w-2.5 h-2.5 rounded-full bg-red-400 animate-ping opacity-80" />
@@ -392,15 +410,17 @@ const AnimatedBossSprite: React.FC<{
         }`}
         style={{
           imageRendering: 'pixelated',
-          filter: isEnraged
+          filter: ecoMode
+            ? undefined
+            : isEnraged
             ? 'drop-shadow(0 0 10px rgba(239, 68, 68, 0.7))'
             : 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65))'
         }}
         onError={(e) => {
-          const fallback = `/bosses/seiryu_idle_0.png`;
-          if (e.currentTarget.src !== fallback) {
-            e.currentTarget.src = fallback;
-          }
+          const el = e.currentTarget;
+          if (el.dataset.fallbackApplied) return;
+          el.dataset.fallbackApplied = '1';
+          el.src = '/bosses/seiryu_idle_0.png';
         }}
       />
     </div>
@@ -1000,8 +1020,9 @@ const AnimatedEnemySprite: React.FC<{
   const intervalMs = isAttacking ? 120 : isWalking ? 140 : 200;
   const buildSrc = (f: number) => `/enemies/${config.folder}/${action}_${f}.png`;
 
-  const enemyImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead);
+  const enemyImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead, `${action}:${enemyType}`);
 
+  const ecoMode = isEcoModeActive();
   const renderWidth = Math.round(config.width * config.renderScale * scale);
   const renderHeight = Math.round(config.height * config.renderScale * scale);
 
@@ -1021,13 +1042,15 @@ const AnimatedEnemySprite: React.FC<{
           height: `${Math.round(renderHeight * 0.2)}px`
         }}
       >
-        <div
-          className="absolute inset-0 rounded-[50%] bg-slate-950/60"
-          style={{ filter: isAttacking ? 'blur(5px)' : 'blur(2px)' }}
-        />
+        {!ecoMode && (
+          <div
+            className="absolute inset-0 rounded-[50%] bg-slate-950/60"
+            style={{ filter: isAttacking ? 'blur(5px)' : 'blur(2px)' }}
+          />
+        )}
         <div
           className="w-[60%] h-[50%] rounded-[50%] bg-black/85"
-          style={{ filter: 'blur(1px)' }}
+          style={ecoMode ? undefined : { filter: 'blur(1px)' }}
         />
       </div>
 
@@ -1040,13 +1063,23 @@ const AnimatedEnemySprite: React.FC<{
         height={renderHeight}
         decoding="async"
         loading="lazy"
-        className={`object-contain ${
+        className={`object-contain object-bottom ${
           isAttacking ? 'scale-110 filter brightness-115 -translate-y-1.5' : !isDead ? 'animate-enemy-bob' : ''
         }`}
         style={{
           imageRendering: 'pixelated',
           transform: mirrored ? 'scaleX(-1)' : undefined,
-          filter: `drop-shadow(0 0 4px ${config.auraColor})`
+          filter: ecoMode ? undefined : `drop-shadow(0 0 4px ${config.auraColor})`
+        }}
+        onError={(e) => {
+          const el = e.currentTarget;
+          if (!el.dataset.fallbackApplied) {
+            el.dataset.fallbackApplied = '1';
+            el.src = `/enemies/${config.folder}/idle_0.png`;
+          } else if (el.dataset.fallbackApplied === '1') {
+            el.dataset.fallbackApplied = '2';
+            el.src = '/enemies/keroro/idle_0.png';
+          }
         }}
       />
     </div>
@@ -1097,7 +1130,7 @@ const AnimatedCharacterSprite: React.FC<{
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const isIdle = action === 'idle';
   const frameCount = isAttacking ? 5 : isWalking ? 4 : 1;
-  const intervalMs = isAttacking ? 110 : isWalking ? 110 : 200;
+  const intervalMs = isAttacking ? 80 : isWalking ? 110 : 200;
   const buildSrc = (f: number) => `/characters/${skinFolder}/${action}_${f}.png`;
 
   // Preload walk frames once per skin folder without triggering mid-navigation aborts (skip in Phone Eco mode to save RAM/network)
@@ -1111,10 +1144,9 @@ const AnimatedCharacterSprite: React.FC<{
     }
   }, [skinFolder]);
 
-  const charImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead && !isIdle);
+  const charImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead && !isIdle, `${action}:${skinFolder}`);
 
-  const currentFrame = isIdle ? 0 : 0;
-  const imageSrc = buildSrc(currentFrame);
+  const imageSrc = buildSrc(0);
 
   const baseW = 116;
   const baseH = 115;
@@ -1160,7 +1192,7 @@ const AnimatedCharacterSprite: React.FC<{
           width={renderW}
           height={renderH}
           decoding="async"
-          className={`object-contain ${
+          className={`object-contain object-bottom ${
             isAttacking ? 'scale-110 filter brightness-115 -translate-y-1.5' : 'translate-y-0'
           }`}
           style={{
@@ -1168,10 +1200,10 @@ const AnimatedCharacterSprite: React.FC<{
             transform: mirrored ? 'scaleX(-1)' : undefined
           }}
           onError={(e) => {
-            const fallback = `/characters/${normalizeJobKey(job)}/idle_0.png`;
-            if (e.currentTarget.src !== fallback) {
-              e.currentTarget.src = fallback;
-            }
+            const el = e.currentTarget;
+            if (el.dataset.fallbackApplied) return;
+            el.dataset.fallbackApplied = '1';
+            el.src = `/characters/${normalizeJobKey(job)}/idle_0.png`;
           }}
         />
       </div>

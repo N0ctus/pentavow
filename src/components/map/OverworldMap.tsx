@@ -528,19 +528,27 @@ export const OverworldMap: React.FC = () => {
 
   // Track held keyboard keys cleanly (WASD / Arrows) for smooth 60fps movement
   useEffect(() => {
-    const moveKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D', 'Shift']);
+    const dirKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D']);
+    const moveKeys = new Set([...dirKeys, 'Shift']);
+    const hasDirPressed = () =>
+      ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].some(k => pressedKeysRef.current.has(k));
+
     const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (moveKeys.has(e.key)) {
         pressedKeysRef.current.add(e.key.toLowerCase());
-        pathRef.current = [];
-        setPathWaypoints([]);
-        setIsKeyboardMoving(true);
+        if (dirKeys.has(e.key)) {
+          pathRef.current = [];
+          setPathWaypoints([]);
+          setIsKeyboardMoving(true);
+        }
       }
     };
     const onKeyUp = (e: KeyboardEvent) => {
       if (moveKeys.has(e.key)) {
         pressedKeysRef.current.delete(e.key.toLowerCase());
-        if (pressedKeysRef.current.size === 0) {
+        if (!hasDirPressed()) {
           setIsKeyboardMoving(false);
         }
       }
@@ -581,6 +589,8 @@ export const OverworldMap: React.FC = () => {
         setFootstepFx(prev => prev.filter(f => f.id !== id));
       }, 420);
     };
+
+    let wasMovingLastTick = false;
 
     const tick = (now: number) => {
       rafId = 0;
@@ -749,6 +759,12 @@ export const OverworldMap: React.FC = () => {
           break;
         }
       }
+
+      const isMovingNow = (vx !== 0 || vy !== 0) || pathRef.current.length > 0;
+      if (wasMovingLastTick && !isMovingNow) {
+        markLocalMotion(false, playerFacingLeft);
+      }
+      wasMovingLastTick = isMovingNow;
 
       const isIdle =
         vx === 0 &&
