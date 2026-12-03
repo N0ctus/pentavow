@@ -1,11 +1,11 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { useGameStore } from './state/useGameStore';
+import { useGameStore, gameActions } from './state/useGameStore';
 import { TopHud } from './components/layout/TopHud';
 import { BottomDock } from './components/layout/BottomDock';
 import { OverworldMap } from './components/map/OverworldMap';
 import { BattleErrorBoundary } from './components/battle/BattleErrorBoundary';
-import { broadcastPresence } from './services/coopMultiplayer';
-import { getAccountState, subscribeAccountState } from './services/googleSyncService';
+import { broadcastPresence, getLocalMotion } from './services/coopMultiplayer';
+import { getAccountState, initGoogleAutoLogin, subscribeAccountState } from './services/googleSyncService';
 import { soundManager } from './utils/audioManager';
 
 // Code-split heavy view branches and modal screens
@@ -48,6 +48,23 @@ export const App: React.FC = () => {
     });
   }, []);
 
+  // Auto-login previously authorized Google users & initialize Google One Tap
+  useEffect(() => {
+    void initGoogleAutoLogin(
+      () => {
+        const s = gameActions.getState();
+        return {
+          player: s.player,
+          currentRealmId: s.currentRealmId,
+          updatedAt: gameActions.getLocalSaveUpdatedAt(),
+        };
+      },
+      (cloudPlayer, realmId) => {
+        gameActions.importSaveData(cloudPlayer, realmId);
+      }
+    );
+  }, []);
+
   // Dynamic Pokémon-Style BGM Manager for Maps, Haven, and Combat
   useEffect(() => {
     if (isBattle) {
@@ -70,6 +87,7 @@ export const App: React.FC = () => {
     const pushPresence = () => {
       const activeBattle = store.activeBattleId ? store.battles[store.activeBattleId] : null;
       const acct = getAccountState();
+      const motion = getLocalMotion();
       broadcastPresence({
         name: store.player.name,
         hunterTag: store.player.hunterTag || '1000',
@@ -80,8 +98,8 @@ export const App: React.FC = () => {
         realmId: store.currentRealmId,
         x: store.player.x,
         y: store.player.y,
-        isWalking: false,
-        facingLeft: false,
+        isWalking: motion.isWalking,
+        facingLeft: motion.facingLeft,
         authMode: acct.mode,
         activeEnemyId: activeBattle && activeBattle.active && !activeBattle.isDungeon ? activeBattle.enemyId : null,
         hp: store.currentHp,
@@ -89,7 +107,7 @@ export const App: React.FC = () => {
       });
     };
     pushPresence();
-    const timer = setInterval(pushPresence, 1500);
+    const timer = setInterval(pushPresence, 1000);
     return () => clearInterval(timer);
   }, [
     store.player.name,

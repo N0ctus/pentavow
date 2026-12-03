@@ -22,9 +22,11 @@ import {
   broadcastBattleHeal,
   broadcastBattleHit,
   broadcastCoopEmote,
+  getCoopState,
   subscribeCoopEmotes,
   subscribeCoopHeals,
   subscribeCoopHits,
+  subscribeCoopState,
 } from '../../services/coopMultiplayer';
 
 interface BattleArenaProps {
@@ -139,6 +141,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const [selectedAllyId, setSelectedAllyId] = useState<string | null>(null);
   const [holyAuraTimer, setHolyAuraTimer] = useState<number>(0); // Holy Cross buff duration
   const [arenaGroundTileUrl, setArenaGroundTileUrl] = useState<string>('');
+  const [coopState, setCoopState] = useState(getCoopState);
+
+  useEffect(() => {
+    return subscribeCoopState(() => setCoopState(getCoopState()));
+  }, []);
 
   const currentRealmTilesetId = getBigMapForRealm(store.currentRealmId).tilesetId;
 
@@ -233,13 +240,52 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     setPopups(prev => [...prev.slice(-15), { id, value, type, x, y, element, createdAt: Date.now() }]);
   }, []);
 
+  const displayParticipants = React.useMemo(() => {
+    const base = (battle?.participants || []).filter(Boolean).map(p => ({
+      ...p,
+      isCoop: false as const,
+      skin: p.isPlayer ? store.player.equippedSkins?.[p.job] : undefined,
+      title: p.isPlayer ? store.player.customization?.title : undefined,
+      emote: p.isPlayer ? playerEmote : null,
+      level: p.isPlayer ? (store.player.jobs[p.job]?.level || 1) : undefined,
+    }));
+    if (!battle || battle.isDungeon) return base;
+
+    const slotsLeft = Math.max(0, 5 - base.length);
+    const remoteCoop = Object.values(coopState.peers)
+      .filter(peer => peer.realmId === store.currentRealmId && peer.activeEnemyId === battle.enemyId)
+      .slice(0, slotsLeft)
+      .map(peer => ({
+        id: `coop-${peer.peerId}`,
+        name: peer.name,
+        isPlayer: false,
+        isCoop: true as const,
+        job: peer.job,
+        skin: peer.skin,
+        title: peer.title,
+        level: peer.level,
+        hp: peer.hp,
+        maxHp: Math.max(1, peer.maxHp),
+        threat: 0,
+        equippedWeapons: [] as Weapon[],
+        cooldowns: {},
+        ether: {},
+        buffs: [],
+        autoAttackTimer: 0,
+        isDead: peer.hp <= 0,
+        avatarSeed: 0,
+        emote: peer.lastEmote?.text || null,
+      }));
+
+    return [...base, ...remoteCoop];
+  }, [battle, battle?.participants, coopState.peers, store.currentRealmId, store.player.equippedSkins, store.player.customization?.title, store.player.jobs, playerEmote]);
+
   // Helper to compute hunter coordinates in battle arena percentages
   const getHunterCoords = useCallback((hunterId: string): { x: number; y: number } => {
-    if (!battle) return { x: 76, y: 45 };
-    const idx = battle.participants.findIndex(p => p.id === hunterId);
+    const idx = displayParticipants.findIndex(p => p.id === hunterId);
     if (idx === -1) return { x: 76, y: 45 };
 
-    const total = battle.participants.length;
+    const total = displayParticipants.length;
     const staggerOffset = (idx % 2) * 2.5;
     const x = 76 - staggerOffset;
 
@@ -250,7 +296,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const y = startY + idx * step;
 
     return { x, y };
-  }, [battle]);
+  }, [displayParticipants]);
 
   // Handler for boss attacks landing directly on targeted hunter(s)
   const executeBossAttackOnHunter = useCallback((
@@ -668,6 +714,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           const c = getHunterCoords(p.id);
           addPopup(healAmt, 'heal', c.x - 2, c.y - 8, 'LIGHT');
         });
+        displayParticipants.forEach(dp => {
+          if (dp.isCoop) {
+            const c = getHunterCoords(dp.id);
+            addPopup(healAmt, 'heal', c.x - 2, c.y - 8, 'LIGHT');
+          }
+        });
         battle.combatLogs.push(`[HOLY CROSS] ✨ Full party empowered with Holy Cross (+25% Crit Rate for 12s)!`);
         battle.combatLogs.push(`[HEAL] ${playerCombatant.name} cast ULTIMATE ${weapon.ultimateSkillName}! Full party healed!`);
         gameActions.syncPlayerHp(playerCombatant.hp);
@@ -737,12 +789,17 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         setHolyAuraTimer(8.0); // Holy Cross buff
         const healAmt = Math.floor(playerCombatant.maxHp * weapon.activeMultiplier);
 
-        // Prioritize targeted ally if set
+        // Prioritize targeted ally (local AI or remote Co-op teammate)
         const targeted = battle.participants.find(p => p.id === selectedAllyId && !p.isDead);
+        const targetedCoop = !targeted ? displayParticipants.find(p => p.id === selectedAllyId && p.isCoop) : null;
         if (targeted) {
           const bonusHeal = Math.floor(healAmt * 1.5);
           targeted.hp = Math.min(targeted.maxHp, targeted.hp + bonusHeal);
           const c = getHunterCoords(targeted.id);
+          addPopup(bonusHeal, 'heal', c.x - 2, c.y - 8, 'LIGHT');
+        } else if (targetedCoop) {
+          const bonusHeal = Math.floor(healAmt * 1.5);
+          const c = getHunterCoords(targetedCoop.id);
           addPopup(bonusHeal, 'heal', c.x - 2, c.y - 8, 'LIGHT');
         }
 
@@ -750,6 +807,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           if (!p.isDead && p.id !== selectedAllyId) {
             p.hp = Math.min(p.maxHp, p.hp + healAmt);
             const c = getHunterCoords(p.id);
+            addPopup(healAmt, 'heal', c.x - 2, c.y - 8, 'LIGHT');
+          }
+        });
+        displayParticipants.forEach(dp => {
+          if (dp.isCoop && dp.id !== selectedAllyId) {
+            const c = getHunterCoords(dp.id);
             addPopup(healAmt, 'heal', c.x - 2, c.y - 8, 'LIGHT');
           }
         });
@@ -1212,6 +1275,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const unsubHits = subscribeCoopHits(ev => {
       if (ev.realmId !== store.currentRealmId || ev.enemyId !== battle.enemyId || battle.enemy.hp <= 0) return;
       battle.enemy.hp = Math.max(0, battle.enemy.hp - ev.damage);
+      setAnimatingAttackerId(`coop-${ev.peerId}`);
+      setTimeout(() => {
+        if (isMountedRef.current) setAnimatingAttackerId(prev => (prev === `coop-${ev.peerId}` ? null : prev));
+      }, 320);
       addPopup(`[CO-OP] ${ev.damage}`, ev.isCrit ? 'crit' : 'damage', 20 + (Math.random() - 0.5) * 4, 46, 'LIGHT');
       battle.combatLogs.push(`[CO-OP] 🤝 ${ev.playerName} struck ${battle.enemy.name} for ${ev.damage} DMG!`);
       if (battle.enemy.hp <= 0) {
@@ -1427,7 +1494,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           <div className="flex items-center space-x-1 bg-blue-950/80 border border-blue-500/40 px-2 py-0.5 rounded-full shadow">
             <UserPlus className="w-3 h-3 text-cyan-400" />
             <span className="text-[10px] font-bold text-cyan-300">
-              {battle.participants.length}/5
+              {displayParticipants.length}/5
             </span>
           </div>
 
@@ -1713,12 +1780,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           </div>
         </div>
 
-        {/* Right Side: Player + AI Allies Formation (60% width) */}
+        {/* Right Side: Player + AI + Live Co-op Allies Formation (60% width) */}
         <div className="w-[60%] flex flex-col items-end space-y-2.5 pr-1">
-          {(battle.participants || []).map((hunter, idx) => {
+          {displayParticipants.map((hunter, idx) => {
             if (!hunter) return null;
             const isHighestThreat =
               !hunter.isDead &&
+              !hunter.isCoop &&
               hunter.threat > 0 &&
               (battle.participants || []).filter(p => p && !p.isDead).every(p => (hunter.threat || 0) >= (p.threat || 0));
 
@@ -1750,9 +1818,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         <Crosshair className="w-2 h-2 text-cyan-400" />
                         <span>PRIORITY TARGET</span>
                       </span>
-                    ) : hunter.isPlayer && store.player.customization?.title ? (
-                      <span className="text-[7px] font-bold text-amber-300 leading-none truncate max-w-[120px]">
-                        [{store.player.customization.title}]
+                    ) : hunter.title ? (
+                      <span className={`text-[7px] font-bold leading-none truncate max-w-[120px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
+                        [{hunter.title}]
                       </span>
                     ) : null}
                   </div>
@@ -1763,12 +1831,17 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         AGGRO
                       </span>
                     )}
-                    <span className="text-[10px] font-bold text-slate-200 truncate max-w-[65px]">
+                    <span className={`text-[10px] font-bold truncate max-w-[65px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
                       {hunter.name}
                     </span>
                     {hunter.isPlayer && (
                       <span className="text-[7px] font-black text-amber-300 bg-amber-950 px-1 rounded shrink-0">
                         YOU
+                      </span>
+                    )}
+                    {hunter.isCoop && (
+                      <span className="text-[7px] font-black text-emerald-300 bg-sky-950 border border-sky-400/50 px-1 rounded shrink-0">
+                        CO-OP
                       </span>
                     )}
                   </div>
@@ -1790,15 +1863,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
                 {/* Hunter Chibi Sprite */}
                 <div className={`relative transition-transform duration-150 ${hunterHitReaction[hunter.id] ? 'animate-hunter-hit' : ''}`}>
-                  {hunter.isPlayer && playerEmote && (
+                  {hunter.emote && (
                     <div className="absolute -top-7 -right-2 bg-white text-slate-900 font-bold text-[9px] px-2 py-0.5 rounded-full shadow-lg border border-slate-300 animate-bounce whitespace-nowrap z-30">
-                      {playerEmote}
+                      {hunter.emote}
                     </div>
                   )}
                   <SpriteRenderer
                     job={hunter.job}
-                    skin={hunter.isPlayer ? store.player.equippedSkins?.[hunter.job] : undefined}
-                    scale={hunter.isPlayer ? 0.9 : 0.75}
+                    skin={hunter.skin}
+                    scale={hunter.isPlayer ? 0.9 : 0.78}
                     mirrored={true}
                     isPlayer={hunter.isPlayer}
                     isDead={hunter.isDead}

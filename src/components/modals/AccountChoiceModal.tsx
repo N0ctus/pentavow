@@ -5,6 +5,7 @@ import {
   connectGoogleAndSync,
   disconnectGoogleAccount,
   getAccountState,
+  hasBuiltInGoogleClientId,
   setGoogleClientId,
   subscribeAccountState,
 } from '../../services/googleSyncService';
@@ -21,6 +22,7 @@ interface AccountChoiceModalProps {
 export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({ onClose, forceOpen = false }) => {
   const store = useGameStore();
   const [acct, setAcct] = useState<AccountSyncState>(getAccountState);
+  const builtInClientId = hasBuiltInGoogleClientId();
   const [clientIdInput, setClientIdInput] = useState(acct.clientId || '');
   const [showSetup, setShowSetup] = useState(false);
   const [importJson, setImportJson] = useState('');
@@ -31,7 +33,7 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({ onClose,
     return subscribeAccountState(() => {
       const next = getAccountState();
       setAcct(next);
-      if (next.syncStatus === 'needs_client_id') {
+      if (next.syncStatus === 'needs_client_id' || (!next.clientId && next.syncStatus === 'error')) {
         setShowSetup(true);
       }
     });
@@ -51,7 +53,11 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({ onClose,
       setGoogleClientId(clientIdInput.trim());
     }
     const res = await connectGoogleAndSync(
-      () => ({ player: store.player, currentRealmId: store.currentRealmId }),
+      () => ({
+        player: store.player,
+        currentRealmId: store.currentRealmId,
+        updatedAt: gameActions.getLocalSaveUpdatedAt(),
+      }),
       (cloudPlayer: PlayerProfile, realmId: string) => {
         gameActions.importSaveData(cloudPlayer, realmId);
       }
@@ -182,7 +188,7 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({ onClose,
               </div>
             ) : (
               <p className="text-[10px] text-slate-400 leading-snug">
-                Stores your advancement privately in your own Google Drive AppData folder (zero server cost).
+                Authorize Google once to auto-login and retrieve your existing character &amp; Drive save automatically without creating a new hero.
               </p>
             )}
 
@@ -197,21 +203,25 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({ onClose,
                 {acct.syncStatus === 'syncing'
                   ? 'Connecting Google Drive...'
                   : acct.mode === 'google' && acct.googleUser
-                  ? 'Sync Now with Google Drive'
-                  : 'Sign In & Sync with Google'}
+                  ? acct.syncStatus === 'needs_reauth'
+                    ? 'Resume Google Auto-Sync'
+                    : 'Sync Now with Google Drive'
+                  : 'Continue with Google (Restore / Save)'}
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setShowSetup(prev => !prev)}
-              className="w-full text-[9px] font-bold text-slate-400 hover:text-amber-300 flex items-center justify-center gap-1 pt-0.5"
-            >
-              <KeyRound className="w-2.5 h-2.5" />
-              <span>{showSetup ? 'Hide Google Client ID Setup' : 'Configure Free Google OAuth Client ID'}</span>
-            </button>
+            {(!builtInClientId && (!acct.clientId || showSetup)) && (
+              <button
+                type="button"
+                onClick={() => setShowSetup(prev => !prev)}
+                className="w-full text-[9px] font-bold text-slate-400 hover:text-amber-300 flex items-center justify-center gap-1 pt-0.5"
+              >
+                <KeyRound className="w-2.5 h-2.5" />
+                <span>{showSetup ? 'Hide Google Client ID Setup' : 'Configure Free Google OAuth Client ID'}</span>
+              </button>
+            )}
 
-            {showSetup && (
+            {!builtInClientId && showSetup && (
               <div className="bg-slate-950 border border-slate-800 rounded-lg p-2 space-y-1.5 text-[9px] text-slate-400">
                 <p className="text-slate-300 font-semibold">
                   Free $0 setup (Google Cloud Console → OAuth Web Client ID):

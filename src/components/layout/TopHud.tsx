@@ -115,15 +115,23 @@ export const TopHud: React.FC = () => {
                 soundManager.playClick();
                 setShowAccountModal(true);
               }}
-              title={acct.mode === 'google' && acct.googleUser ? `Synced: ${acct.googleUser.email}` : 'Guest Mode (Click to Sync with Google)'}
+              title={
+                acct.mode === 'google' && acct.googleUser
+                  ? acct.syncStatus === 'needs_reauth'
+                    ? `Google Sync paused (${acct.googleUser.email}) — Click to resume`
+                    : `Google Auto-Synced: ${acct.googleUser.email}`
+                  : 'Guest Mode (Click to Connect Google)'
+              }
               className={`p-1 rounded-full border text-[8px] font-black flex items-center justify-center transition-all active:scale-95 ${
                 acct.mode === 'google' && acct.googleUser
-                  ? 'bg-emerald-950/80 border-emerald-400/60 text-emerald-300'
+                  ? acct.syncStatus === 'needs_reauth'
+                    ? 'bg-amber-950/80 border-amber-400/70 text-amber-300 animate-pulse'
+                    : 'bg-emerald-950/80 border-emerald-400/60 text-emerald-300'
                   : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/60'
               }`}
             >
               {acct.mode === 'google' && acct.googleUser ? (
-                <Cloud className="w-3 h-3 text-emerald-400" />
+                <Cloud className={`w-3 h-3 ${acct.syncStatus === 'needs_reauth' ? 'text-amber-300' : 'text-emerald-400'}`} />
               ) : (
                 <User className="w-3 h-3 text-cyan-400" />
               )}

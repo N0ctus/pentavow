@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   CoopState,
+  getCoopInviteUrl,
   getCoopState,
   initCoopRoom,
   RemotePeerState,
@@ -18,12 +19,15 @@ interface CoopModalProps {
   onOpenAccount: () => void;
 }
 
+const QUICK_LOBBIES = ['PENTAVOW-1', 'BOSS-RAID', 'SANCTUARY'] as const;
+
 export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) => {
   const store = useGameStore();
   const [coop, setCoop] = useState<CoopState>(getCoopState);
   const [acct, setAcct] = useState<AccountSyncState>(getAccountState);
   const [roomInput, setRoomInput] = useState(coop.roomCode);
   const [copiedInvite, setCopiedInvite] = useState(false);
+  const [fallbackInviteUrl, setFallbackInviteUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const unsub1 = subscribeCoopState(() => setCoop(getCoopState()));
@@ -35,6 +39,8 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
   }, []);
 
   const peers = Object.values(coop.peers);
+  const sameRealmPeers = peers.filter(p => p.realmId === store.currentRealmId);
+  const otherRealmPeers = peers.filter(p => p.realmId !== store.currentRealmId);
 
   const handleJoinRoom = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,27 +49,40 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
     setRoomInput(getCoopState().roomCode);
   };
 
-  const handleCopyInvite = () => {
+  const handleQuickRoom = (code: string) => {
+    soundManager.playClick();
+    initCoopRoom(code);
+    setRoomInput(getCoopState().roomCode);
+  };
+
+  const handleCopyInvite = async () => {
+    const inviteUrl = getCoopInviteUrl(coop.roomCode);
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('room', coop.roomCode);
-      navigator.clipboard.writeText(url.toString());
-      setCopiedInvite(true);
-      soundManager.playClick();
-      setTimeout(() => setCopiedInvite(false), 1800);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(inviteUrl);
+        setCopiedInvite(true);
+        setFallbackInviteUrl(null);
+        soundManager.playClick();
+        setTimeout(() => setCopiedInvite(false), 1800);
+        return;
+      }
     } catch {
-      // Ignore clipboard failure
+      // Fallback below
     }
+    setFallbackInviteUrl(inviteUrl);
+    soundManager.playClick();
   };
 
   const handleJoinPeer = (peer: RemotePeerState) => {
     soundManager.playUltimate();
     if (peer.realmId !== store.currentRealmId) {
-      gameActions.changeRealm(peer.realmId);
+      if (!gameActions.changeRealm(peer.realmId, { x: peer.x, y: peer.y })) {
+        // Fallback stay or show seal notice already handled by store
+        return;
+      }
     }
     gameActions.setPlayerPosition(peer.x, peer.y);
     if (peer.activeEnemyId) {
-      // Delay slightly if realm just switched so enemies generated
       setTimeout(() => {
         gameActions.startPlayerBattle(peer.activeEnemyId!);
       }, peer.realmId !== store.currentRealmId ? 60 : 0);
@@ -71,9 +90,56 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
     onClose();
   };
 
+  const renderPeerCard = (peer: RemotePeerState) => {
+    const hpPct = Math.max(0, Math.min(100, Math.round((peer.hp / Math.max(1, peer.maxHp)) * 100)));
+    return (
+      <div
+        key={peer.peerId}
+        className="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-2 flex items-center justify-between gap-2"
+      >
+        <div className="flex items-center space-x-2 min-w-0 flex-1">
+          <ClassIcon job={peer.job} size="sm" showTooltip={false} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1 flex-wrap">
+              <span className="text-xs font-bold text-cyan-200 truncate">{peer.name}</span>
+              <span className="text-[8px] font-bold px-1 rounded bg-slate-800 text-slate-300">
+                Lv.{peer.level}
+              </span>
+              {peer.activeEnemyId && (
+                <span className="text-[8px] font-black px-1 rounded bg-rose-950 text-rose-300 border border-rose-500/50 animate-pulse">
+                  FIGHTING
+                </span>
+              )}
+              <span className="text-[8px] px-1 rounded bg-slate-900 text-slate-400">
+                {peer.authMode === 'google' ? 'Google' : 'Guest'}
+              </span>
+            </div>
+            <p className="text-[9px] text-slate-400 truncate">
+              {getRealmById(peer.realmId).name} • HP {hpPct}%
+            </p>
+            <div className="w-full max-w-[150px] h-1 bg-slate-900 rounded-full overflow-hidden mt-0.5">
+              <div
+                className={`h-full ${hpPct > 50 ? 'bg-emerald-400' : hpPct > 25 ? 'bg-amber-400' : 'bg-rose-500'}`}
+                style={{ width: `${hpPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => handleJoinPeer(peer)}
+          className="px-2 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[9px] font-black uppercase flex items-center gap-1 shrink-0"
+        >
+          {peer.activeEnemyId ? <Swords className="w-3 h-3" /> : <Navigation className="w-3 h-3" />}
+          <span>{peer.activeEnemyId ? 'Join Fight' : 'Warp'}</span>
+        </button>
+      </div>
+    );
+  };
+
   return (
     <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[390px] max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden">
+      <div className="w-full max-w-[400px] max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2">
@@ -82,14 +148,14 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
             </div>
             <div>
               <h3 className="font-black text-sm text-cyan-200 uppercase tracking-wide">
-                Co-op Multiplayer ($0 P2P)
+                Co-op Party Lobby ($0 P2P)
               </h3>
               <p className="text-[10px] text-slate-400 flex items-center gap-1">
                 <Wifi className="w-3 h-3 text-emerald-400" />
                 <span>
                   {coop.transportMode === 'local+p2p'
-                    ? 'P2P WebRTC + Multi-Tab Active'
-                    : 'Multi-Tab Local Co-op Active'}
+                    ? 'P2P WebRTC + Multi-Tab Live'
+                    : 'Multi-Tab Local Co-op Live'}
                 </span>
               </p>
             </div>
@@ -105,7 +171,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
           </button>
         </div>
 
-        {/* Room Code Controls */}
+        {/* Room Code Controls & Presets */}
         <form onSubmit={handleJoinRoom} className="mt-3 flex items-center gap-1.5">
           <input
             type="text"
@@ -119,7 +185,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
             type="submit"
             className="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-[10px] uppercase shrink-0"
           >
-            Join Room
+            Join
           </button>
           <button
             type="button"
@@ -132,10 +198,38 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
           </button>
         </form>
 
+        <div className="mt-1.5 flex items-center gap-1 flex-wrap">
+          <span className="text-[9px] text-slate-500 font-bold">Lobbies:</span>
+          {QUICK_LOBBIES.map(code => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => handleQuickRoom(code)}
+              className={`px-2 py-0.5 rounded-full text-[8.5px] font-mono font-bold border transition-all ${
+                coop.roomCode === code
+                  ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {code}
+            </button>
+          ))}
+        </div>
+
+        {fallbackInviteUrl && (
+          <input
+            type="text"
+            readOnly
+            value={fallbackInviteUrl}
+            onFocus={e => e.target.select()}
+            className="mt-1.5 w-full bg-slate-950 border border-cyan-500/50 rounded px-2 py-1 text-[9px] font-mono text-cyan-200"
+          />
+        )}
+
         {/* Online Players List */}
         <div className="mt-3 flex-1 overflow-y-auto space-y-2 pr-1">
           <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            <span>Hunters in Room {coop.roomCode}</span>
+            <span>Room {coop.roomCode}</span>
             <span className="text-cyan-300">{peers.length + 1} Online</span>
           </div>
 
@@ -166,39 +260,24 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
               </p>
             </div>
           ) : (
-            peers.map(peer => (
-              <div
-                key={peer.peerId}
-                className="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-2 flex items-center justify-between gap-2"
-              >
-                <div className="flex items-center space-x-2 min-w-0">
-                  <ClassIcon job={peer.job} size="sm" showTooltip={false} />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1">
-                      <span className="text-xs font-bold text-cyan-200 truncate">{peer.name}</span>
-                      <span className="text-[8px] font-bold px-1 rounded bg-slate-800 text-slate-300">
-                        Lv.{peer.level}
-                      </span>
-                      <span className="text-[8px] px-1 rounded bg-slate-900 text-slate-400">
-                        {peer.authMode === 'google' ? 'Google' : 'Guest'}
-                      </span>
-                    </div>
-                    <p className="text-[9px] text-slate-400 truncate">
-                      {getRealmById(peer.realmId).name}
-                      {peer.activeEnemyId ? ' • Fighting Boss/Mob' : ''}
-                    </p>
-                  </div>
+            <>
+              {sameRealmPeers.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-[9px] font-bold text-emerald-400 uppercase">
+                    On Your Map ({sameRealmPeers.length})
+                  </p>
+                  {sameRealmPeers.map(renderPeerCard)}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleJoinPeer(peer)}
-                  className="px-2 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[9px] font-black uppercase flex items-center gap-1 shrink-0"
-                >
-                  {peer.activeEnemyId ? <Swords className="w-3 h-3" /> : <Navigation className="w-3 h-3" />}
-                  <span>{peer.activeEnemyId ? 'Join Fight' : 'Warp'}</span>
-                </button>
-              </div>
-            ))
+              )}
+              {otherRealmPeers.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-[9px] font-bold text-slate-400 uppercase">
+                    Other Realms ({otherRealmPeers.length})
+                  </p>
+                  {otherRealmPeers.map(renderPeerCard)}
+                </div>
+              )}
+            </>
           )}
         </div>
 

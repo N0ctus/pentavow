@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { JOB_DEFINITIONS } from '../../data/jobs';
-import { gameActions } from '../../state/useGameStore';
+import { gameActions, useGameStore } from '../../state/useGameStore';
+import { connectGoogleAndSync, getAccountState } from '../../services/googleSyncService';
+import { PlayerProfile } from '../../types/game';
 import { soundManager } from '../../utils/audioManager';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { ClassIcon } from '../common/ClassIcon';
-import { BookOpen, ChevronLeft, ChevronRight, Shield, Sparkles, Swords, User } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Cloud, Shield, Sparkles, Swords, User } from 'lucide-react';
 
 type BaseJobChoice = 'WARRIOR' | 'MAGE' | 'PRIEST';
 
@@ -43,10 +45,38 @@ const MAIN_CLASSES: Array<{
 ];
 
 export const HeroOnboardingModal: React.FC = () => {
+  const store = useGameStore();
   const [step, setStep] = useState<'STORY' | 'NAME' | 'CLASS'>('STORY');
   const [heroName, setHeroName] = useState('');
   const [nameError, setNameError] = useState('');
+  const [restoreNote, setRestoreNote] = useState<string | null>(null);
+  const [isRestoringGoogle, setIsRestoringGoogle] = useState(false);
   const [selectedClass, setSelectedClass] = useState<BaseJobChoice>('WARRIOR');
+
+  const handleRestoreFromGoogle = async () => {
+    if (isRestoringGoogle) return;
+    soundManager.playClick();
+    setIsRestoringGoogle(true);
+    setRestoreNote(null);
+    const res = await connectGoogleAndSync(
+      () => ({
+        player: store.player,
+        currentRealmId: store.currentRealmId,
+        updatedAt: gameActions.getLocalSaveUpdatedAt(),
+      }),
+      (cloudPlayer: PlayerProfile, realmId: string) => {
+        gameActions.importSaveData(cloudPlayer, realmId);
+      }
+    );
+    setIsRestoringGoogle(false);
+    if (!res.ok) {
+      setRestoreNote(res.message);
+    } else if (res.source === 'cloud') {
+      soundManager.playVictory();
+    } else {
+      setRestoreNote('No existing Google hero save found — finish creating your new hero below!');
+    }
+  };
 
   const handleContinueFromName = () => {
     const trimmed = heroName.trim();
@@ -123,17 +153,39 @@ export const HeroOnboardingModal: React.FC = () => {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playClick();
-                setStep('NAME');
-              }}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-110 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition-all"
-            >
-              <span>Accept Your Calling</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            <div className="space-y-2">
+              {restoreNote && (
+                <p className="text-center text-[10px] font-semibold text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                  {restoreNote}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  setStep('NAME');
+                }}
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-110 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition-all"
+              >
+                <span>Accept Your Calling</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+              {getAccountState().clientId && (
+                <button
+                  type="button"
+                  onClick={handleRestoreFromGoogle}
+                  disabled={isRestoringGoogle}
+                  className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 font-bold text-[10px] flex items-center justify-center gap-1.5 transition-all disabled:opacity-60"
+                >
+                  <Cloud className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>
+                    {isRestoringGoogle
+                      ? 'Checking Google Drive Save...'
+                      : 'Already have a character? Restore with Google'}
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
         )}
 

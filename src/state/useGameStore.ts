@@ -365,6 +365,7 @@ export function flushSaveState() {
   }
   try {
     const payload = JSON.stringify({
+      updatedAt: Date.now(),
       player: state.player,
       currentRealmId: state.currentRealmId,
     });
@@ -1041,9 +1042,9 @@ export const gameActions = {
   },
 
 
-  changeRealm(realmId: string, customCoords?: { x: number; y: number }) {
+  changeRealm(realmId: string, customCoords?: { x: number; y: number }): boolean {
     const realm = getRealmById(realmId);
-    if (!realm) return;
+    if (!realm) return false;
 
     if (realm.id !== state.currentRealmId) {
       const currentBossDefeated = Boolean(state.player.defeatedRealmBosses?.[state.currentRealmId]);
@@ -1054,7 +1055,7 @@ export const gameActions = {
           `⚔️ Map Sealed! Defeat ${curBossName} in ${curRealm.name} before leaving!`,
           2600
         );
-        return;
+        return false;
       }
 
       const playerLevel = getEffectivePlayerLevel(state.player);
@@ -1064,7 +1065,7 @@ export const gameActions = {
           `🔒 Realm Locked! Reach Lv. ${reqLevel} to enter ${realm.name} (Your Lv: ${playerLevel}).`,
           2400
         );
-        return;
+        return false;
       }
     }
 
@@ -1115,6 +1116,7 @@ export const gameActions = {
     gameActions.addNotification(`Traveled to: [${realm.name}]!`, 1800);
     saveState();
     notify();
+    return true;
   },
 
 
@@ -1409,12 +1411,29 @@ export const gameActions = {
     notify();
   },
 
+  getLocalSaveUpdatedAt(): number {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return 0;
+      const parsed = JSON.parse(raw);
+      return Number.isFinite(parsed?.updatedAt) ? parsed.updatedAt : 0;
+    } catch {
+      return 0;
+    }
+  },
+
   importSaveData(playerData: PlayerProfile, realmId?: string) {
+    const restoredPlayer: PlayerProfile = {
+      ...playerData,
+      hasCompletedOnboarding: true,
+    };
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      player: { ...playerData, hasCompletedOnboarding: playerData.hasCompletedOnboarding ?? true },
+      updatedAt: Date.now(),
+      player: restoredPlayer,
       currentRealmId: realmId || state.currentRealmId,
     }));
     const reloaded = loadInitialState();
+    reloaded.player.hasCompletedOnboarding = true;
     state = reloaded;
     notify(true);
   },

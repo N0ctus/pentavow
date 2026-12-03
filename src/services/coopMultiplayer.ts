@@ -20,6 +20,7 @@ export type RemotePeerState = {
   hp: number;
   maxHp: number;
   lastSeen: number;
+  lastEmote?: { text: string; ts: number };
 };
 
 export type CoopBattleHitEvent = {
@@ -110,6 +111,34 @@ let sendP2PHit: ((data: CoopBattleHitEvent) => void) | null = null;
 let sendP2PHeal: ((data: CoopBattleHealEvent) => void) | null = null;
 let sendP2PEmote: ((data: CoopEmoteEvent) => void) | null = null;
 let lastPresencePayload: RemotePeerState | null = null;
+let localMotionMeta: { isWalking: boolean; facingLeft: boolean; updatedAt: number } = {
+  isWalking: false,
+  facingLeft: false,
+  updatedAt: 0,
+};
+
+export function markLocalMotion(isWalking: boolean, facingLeft: boolean) {
+  localMotionMeta = { isWalking, facingLeft, updatedAt: Date.now() };
+}
+
+export function getLocalMotion(): { isWalking: boolean; facingLeft: boolean } {
+  const fresh = Date.now() - localMotionMeta.updatedAt < 450;
+  return {
+    isWalking: fresh ? localMotionMeta.isWalking : false,
+    facingLeft: localMotionMeta.facingLeft,
+  };
+}
+
+export function getCoopInviteUrl(roomCode = state.roomCode): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('room', roomCode);
+    return url.toString();
+  } catch {
+    return `?room=${encodeURIComponent(roomCode)}`;
+  }
+}
 
 const stateListeners = new Set<() => void>();
 const hitListeners = new Set<(ev: CoopBattleHitEvent) => void>();
@@ -118,6 +147,23 @@ const emoteListeners = new Set<(ev: CoopEmoteEvent) => void>();
 
 function notifyCoop() {
   stateListeners.forEach(fn => fn());
+}
+
+function recordPeerEmote(ev: CoopEmoteEvent) {
+  if (!ev || !ev.peerId || typeof ev.text !== 'string') return;
+  const existing = state.peers[ev.peerId];
+  if (!existing) return;
+  state = {
+    ...state,
+    peers: {
+      ...state.peers,
+      [ev.peerId]: {
+        ...existing,
+        lastEmote: { text: ev.text.slice(0, 48), ts: Date.now() },
+      },
+    },
+  };
+  notifyCoop();
 }
 
 const VALID_JOBS = new Set<string>([
@@ -151,6 +197,7 @@ function handleIncomingPresence(raw: RemotePeerState) {
       hp: safeHp,
       maxHp: safeMaxHp,
       lastSeen: Date.now(),
+      lastEmote: state.peers[raw.peerId]?.lastEmote,
     };
     state = {
       ...state,
@@ -233,6 +280,7 @@ export function initCoopRoom(roomCodeInput?: string) {
       } else if (msg.type === 'heal' && msg.data.peerId !== state.localPeerId) {
         healListeners.forEach(fn => fn(msg.data));
       } else if (msg.type === 'emote' && msg.data.peerId !== state.localPeerId) {
+        recordPeerEmote(msg.data);
         emoteListeners.forEach(fn => fn(msg.data));
       }
     };
@@ -267,7 +315,10 @@ export function initCoopRoom(roomCodeInput?: string) {
       if (data.peerId !== state.localPeerId) healListeners.forEach(fn => fn(data));
     });
     emoteAction.onMessage(data => {
-      if (data.peerId !== state.localPeerId) emoteListeners.forEach(fn => fn(data));
+      if (data.peerId !== state.localPeerId) {
+        recordPeerEmote(data);
+        emoteListeners.forEach(fn => fn(data));
+      }
     });
 
     nostrRoom.onPeerJoin(() => {
@@ -398,7 +449,12 @@ if (typeof window !== 'undefined') {
     const nextPeers: Record<string, RemotePeerState> = {};
     for (const [id, peer] of Object.entries(state.peers)) {
       if (now - peer.lastSeen <= PEER_STALE_MS) {
-        nextPeers[id] = peer;
+        if (peer.lastEmote && now - peer.lastEmote.ts > 4000) {
+          nextPeers[id] = { ...peer, lastEmote: undefined };
+          changed = true;
+        } else {
+          nextPeers[id] = peer;
+        }
       } else {
         changed = true;
       }
@@ -407,7 +463,7 @@ if (typeof window !== 'undefined') {
       state = { ...state, peers: nextPeers };
       notifyCoop();
     }
-  }, 2000);
+  }, 1500);
 
   window.addEventListener('beforeunload', () => {
     teardownTransports();

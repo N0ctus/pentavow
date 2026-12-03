@@ -27,7 +27,13 @@ import {
 } from '../../utils/pmdTileEngine';
 import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap, Trophy } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
-import { broadcastPresence, getCoopState, subscribeCoopState } from '../../services/coopMultiplayer';
+import {
+  broadcastCoopEmote,
+  broadcastPresence,
+  getCoopState,
+  markLocalMotion,
+  subscribeCoopState,
+} from '../../services/coopMultiplayer';
 import { getAccountState } from '../../services/googleSyncService';
 import {
   getGatesForRealm,
@@ -181,6 +187,19 @@ export const OverworldMap: React.FC = () => {
   const [coopState, setCoopState] = useState(getCoopState);
   const [showCoopModal, setShowCoopModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
+  const [selectedCoopPeerId, setSelectedCoopPeerId] = useState<string | null>(null);
+  const [showOverworldEmotes, setShowOverworldEmotes] = useState(false);
+  const [localOverworldEmote, setLocalOverworldEmote] = useState<string | null>(null);
+
+  const sendOverworldEmote = (text: string) => {
+    soundManager.playClick();
+    setLocalOverworldEmote(text);
+    setShowOverworldEmotes(false);
+    broadcastCoopEmote(store.currentRealmId, text, store.player.name);
+    setTimeout(() => {
+      setLocalOverworldEmote(prev => (prev === text ? null : prev));
+    }, 3200);
+  };
 
   useEffect(() => {
     return subscribeCoopState(() => setCoopState(getCoopState()));
@@ -619,6 +638,29 @@ export const OverworldMap: React.FC = () => {
           gameActions.setPlayerPosition(next.x, next.y);
           playFootstep(inWater);
           spawnFootstepParticle(next.x, next.y, inWater);
+          markLocalMotion(true, vx < 0 ? true : vx > 0 ? false : playerFacingLeft);
+
+          const nowMs = performance.now();
+          if (nowMs - lastCoopPushRef.current >= 120) {
+            lastCoopPushRef.current = nowMs;
+            const s = gameActions.getState();
+            broadcastPresence({
+              name: s.player.name,
+              title: s.player.customization?.title || 'Novice Hunter',
+              job: s.player.currentJob,
+              skin: s.player.equippedSkins?.[s.player.currentJob],
+              level: s.player.jobs[s.player.currentJob]?.level || 1,
+              realmId: s.currentRealmId,
+              x: next.x,
+              y: next.y,
+              isWalking: true,
+              facingLeft: vx < 0,
+              authMode: getAccountState().mode,
+              activeEnemyId: null,
+              hp: s.currentHp,
+              maxHp: s.maxHp,
+            });
+          }
         }
       } else if (pathRef.current.length > 0) {
         const queue = pathRef.current;
@@ -648,6 +690,7 @@ export const OverworldMap: React.FC = () => {
             gameActions.setPlayerPosition(next.x, next.y);
             playFootstep(inWater);
             spawnFootstepParticle(next.x, next.y, inWater);
+            markLocalMotion(true, dx < -1.5);
 
             const nowMs = performance.now();
             if (nowMs - lastCoopPushRef.current >= 120) {
@@ -1416,56 +1459,122 @@ export const OverworldMap: React.FC = () => {
         {/* ============================================================== */}
         {Object.values(coopState.peers)
           .filter(peer => peer.realmId === store.currentRealmId)
-          .map(peer => (
-            <div
-              key={`coop-${peer.peerId}`}
-              className="absolute flex flex-col items-center z-20"
-              style={{
-                left: `${peer.x}px`,
-                top: `${peer.y}px`,
-                transform: 'translate(-50%, calc(-100% + 10px))',
-                transition: 'left 110ms linear, top 110ms linear',
-                pointerEvents: peer.activeEnemyId ? 'auto' : 'none',
-              }}
-            >
-              {peer.activeEnemyId && (
-                <button
-                  type="button"
-                  onClick={e => {
-                    e.stopPropagation();
-                    soundManager.playClick();
-                    const target = store.enemies.find(en => en.id === peer.activeEnemyId && en.currentHp > 0);
-                    if (!target) {
-                      triggerNotice(`${peer.name}'s battle has already ended!`);
-                      return;
-                    }
-                    gameActions.startPlayerBattle(target.id);
-                  }}
-                  className="mb-1 bg-rose-600/95 hover:bg-rose-500 border border-amber-300 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase shadow-lg flex items-center gap-1 animate-pulse cursor-pointer"
-                >
-                  <Swords className="w-2.5 h-2.5" />
-                  <span>Join Co-op Fight</span>
-                </button>
-              )}
-              <div className="mb-1 flex items-center space-x-1 bg-sky-950/95 border border-sky-400/70 px-2 py-0.5 rounded-full text-[9px] shadow">
-                <ClassIcon job={peer.job} size="xs" showTooltip={false} />
-                <span className="text-[7px] font-black text-emerald-300 uppercase">CO-OP</span>
-                <span className="text-sky-200 font-bold">{peer.name}</span>
-                {peer.hunterTag && (
-                  <span className="text-[7.5px] font-mono text-cyan-400 font-bold">#{peer.hunterTag}</span>
+          .map(peer => {
+            const peerHpPct = Math.max(0, Math.min(100, Math.round((peer.hp / Math.max(1, peer.maxHp)) * 100)));
+            const isSelectedPeer = selectedCoopPeerId === peer.peerId;
+            return (
+              <div
+                key={`coop-${peer.peerId}`}
+                onClick={e => {
+                  e.stopPropagation();
+                  soundManager.playClick();
+                  setSelectedCoopPeerId(prev => (prev === peer.peerId ? null : peer.peerId));
+                }}
+                className="absolute flex flex-col items-center z-20 cursor-pointer pointer-events-auto touch-manipulation select-none"
+                style={{
+                  left: `${peer.x}px`,
+                  top: `${peer.y}px`,
+                  transform: 'translate(-50%, calc(-100% + 10px))',
+                  transition: 'left 110ms linear, top 110ms linear',
+                }}
+              >
+                {/* Floating Co-op Quick Emote Speech Bubble */}
+                {peer.lastEmote && (
+                  <div className="mb-1 px-2 py-0.5 rounded-full bg-white text-slate-900 font-black text-[9px] shadow-lg border border-sky-300 animate-bounce whitespace-nowrap pointer-events-none">
+                    {peer.lastEmote.text}
+                  </div>
                 )}
-                <span className="text-slate-400 text-[8px]">Lv.{peer.level}</span>
+
+                {peer.activeEnemyId && (
+                  <button
+                    type="button"
+                    onClick={e => {
+                      e.stopPropagation();
+                      soundManager.playClick();
+                      const target = store.enemies.find(en => en.id === peer.activeEnemyId && en.currentHp > 0);
+                      if (!target) {
+                        triggerNotice(`${peer.name}'s battle has already ended!`);
+                        return;
+                      }
+                      gameActions.startPlayerBattle(target.id);
+                    }}
+                    className="mb-1 bg-rose-600/95 hover:bg-rose-500 border border-amber-300 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase shadow-lg flex items-center gap-1 animate-pulse cursor-pointer"
+                  >
+                    <Swords className="w-2.5 h-2.5" />
+                    <span>Join Fight</span>
+                  </button>
+                )}
+
+                {/* Quick-Action Popover when tapping teammate */}
+                {isSelectedPeer && (
+                  <div
+                    onClick={e => e.stopPropagation()}
+                    className="mb-1 flex items-center gap-1 bg-slate-950/95 border border-cyan-400/80 rounded-xl px-1.5 py-1 shadow-2xl"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playClick();
+                        gameActions.setPlayerPosition(
+                          Math.min(2800, peer.x + 36),
+                          peer.y
+                        );
+                        setSelectedCoopPeerId(null);
+                        triggerNotice(`✨ Warped beside ${peer.name}!`);
+                      }}
+                      className="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[8px] font-black uppercase"
+                    >
+                      Follow
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sendOverworldEmote(`👋 Hey ${peer.name}!`);
+                        setSelectedCoopPeerId(null);
+                      }}
+                      className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[8px] font-bold"
+                    >
+                      👋 Wave
+                    </button>
+                  </div>
+                )}
+
+                {peer.title && (
+                  <span className="text-[7px] font-bold text-sky-300 bg-slate-950/80 px-1.5 rounded-full mb-0.5 pointer-events-none">
+                    [{peer.title}]
+                  </span>
+                )}
+                <div className="mb-0.5 flex items-center space-x-1 bg-sky-950/95 border border-sky-400/70 px-2 py-0.5 rounded-full text-[9px] shadow pointer-events-none">
+                  <ClassIcon job={peer.job} size="xs" showTooltip={false} />
+                  <span className="text-[7px] font-black text-emerald-300 uppercase">CO-OP</span>
+                  <span className="text-sky-200 font-bold">{peer.name}</span>
+                  {peer.hunterTag && (
+                    <span className="text-[7.5px] font-mono text-cyan-400 font-bold">#{peer.hunterTag}</span>
+                  )}
+                  <span className="text-slate-400 text-[8px]">Lv.{peer.level}</span>
+                </div>
+                {/* Teammate HP Bar */}
+                <div className="w-14 h-1 bg-slate-950 rounded-full border border-sky-500/40 overflow-hidden mb-0.5 pointer-events-none">
+                  <div
+                    className={`h-full transition-all duration-300 ${
+                      peerHpPct > 50 ? 'bg-emerald-400' : peerHpPct > 25 ? 'bg-amber-400' : 'bg-rose-500'
+                    }`}
+                    style={{ width: `${peerHpPct}%` }}
+                  />
+                </div>
+                <div className="pointer-events-none">
+                  <SpriteRenderer
+                    job={peer.job}
+                    skin={peer.skin}
+                    scale={0.85}
+                    name={peer.name}
+                    isWalking={peer.isWalking}
+                    mirrored={peer.facingLeft}
+                  />
+                </div>
               </div>
-              <SpriteRenderer
-                job={peer.job}
-                skin={peer.skin}
-                scale={0.85}
-                name={peer.name}
-                isWalking={peer.isWalking}
-                mirrored={peer.facingLeft}
-              />
-            </div>
-          ))}
+            );
+          })}
 
         {/* ============================================================== */}
         {/* AUTONOMOUS AI ALLIES ROAMING                                   */}
@@ -1765,19 +1874,59 @@ export const OverworldMap: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Zero-Cost Co-op Party Room Button */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          soundManager.playClick();
-          setShowCoopModal(true);
-        }}
-        className="absolute top-[130px] sm:top-[160px] right-2.5 sm:right-3 z-20 flex items-center space-x-1 px-2 sm:px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
-        title="Open Co-op Multiplayer Room"
-      >
-        <Users className="w-3 h-3 text-cyan-300" />
-        <span>Co-op ({Object.keys(coopState.peers).length + 1})</span>
-      </button>
+      {/* Floating Zero-Cost Co-op Party Room & Quick Emote Controls */}
+      <div className="absolute top-[130px] sm:top-[160px] right-2.5 sm:right-3 z-20 flex flex-col items-end space-y-1">
+        <div className="flex items-center space-x-1">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              soundManager.playClick();
+              setShowOverworldEmotes(prev => !prev);
+            }}
+            className="px-2 py-1 rounded-full bg-slate-900/90 border border-amber-400/60 text-amber-200 font-bold text-[10px] shadow hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
+            title="Send Co-op Emote"
+          >
+            💬
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              soundManager.playClick();
+              setShowCoopModal(true);
+            }}
+            className="flex items-center space-x-1 px-2 sm:px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
+            title="Open Co-op Multiplayer Room"
+          >
+            <Users className="w-3 h-3 text-cyan-300" />
+            <span>Co-op ({Object.keys(coopState.peers).length + 1})</span>
+          </button>
+        </div>
+
+        {showOverworldEmotes && (
+          <div
+            onClick={e => e.stopPropagation()}
+            className="flex flex-wrap justify-end gap-1 max-w-[190px] bg-slate-950/95 border border-cyan-500/50 rounded-xl p-1.5 shadow-2xl"
+          >
+            {['👋 Hey!', '⚔️ Boss!', '💚 Heal!', '🔥 GG!'].map(emote => (
+              <button
+                key={emote}
+                type="button"
+                onClick={() => sendOverworldEmote(emote)}
+                className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-[9px] font-bold text-slate-100"
+              >
+                {emote}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {localOverworldEmote && (
+          <div className="px-2 py-0.5 rounded-full bg-white text-slate-900 font-black text-[9px] shadow border border-amber-300 animate-bounce pointer-events-none">
+            You: {localOverworldEmote}
+          </div>
+        )}
+      </div>
 
       {/* Novice Hunter's Guide Objective Tracker */}
       <div className="absolute bottom-2 left-2 right-2 z-20 pointer-events-none">
