@@ -1,4 +1,5 @@
 import { ElementType, JobType } from '../types/game';
+import { EXP_TABLE, MAX_JOB_LEVEL } from '../data/jobs';
 
 export function getElementalMultiplier(attacker: ElementType, defender: ElementType, job?: JobType): number {
   let mult = 1.0;
@@ -206,5 +207,176 @@ export function getWeaponRefinementPerks(upgradeLevel: number) {
     cooldownReductionSec: upgradeLevel >= 5 ? 1.0 : 0,
     critDamageBonus: upgradeLevel >= 7 ? 0.20 : 0,
     awakenedDoubleStrike: upgradeLevel >= 10
+  };
+}
+
+export type EnemyScaleRole = 'NORMAL' | 'ELITE' | 'CORNER' | 'BOSS' | 'DUNGEON_BOSS';
+
+/**
+ * Dynamically scales field mobs, Elites, Corner Wardens, and Bosses by encounter level.
+ */
+export function scaleEnemyStatsByLevel(params: {
+  baseHp: number;
+  baseAtk: number;
+  baseMatk: number;
+  baseDef: number;
+  level: number;
+  role: EnemyScaleRole;
+}): { maxHp: number; atk: number; matk: number; def: number } {
+  const lv = Math.max(1, Math.min(MAX_JOB_LEVEL, Math.round(params.level || 5)));
+  const mobDelta = Math.max(0, lv - 5);
+
+  if (params.role === 'BOSS' || params.role === 'DUNGEON_BOSS') {
+    const highDelta = Math.max(0, lv - 20);
+    const dungeonMultHp = params.role === 'DUNGEON_BOSS' ? 1.38 : 1.0;
+    const dungeonMultOff = params.role === 'DUNGEON_BOSS' ? 1.24 : 1.0;
+    const hpMult = (1 + highDelta * 0.045) * dungeonMultHp;
+    const offMult = (1 + highDelta * 0.032) * dungeonMultOff;
+    const defMult = (1 + highDelta * 0.03) * (params.role === 'DUNGEON_BOSS' ? 1.2 : 1.0);
+    return {
+      maxHp: Math.round(params.baseHp * hpMult),
+      atk: Math.round(params.baseAtk * offMult),
+      matk: Math.round(params.baseMatk * offMult),
+      def: Math.round(params.baseDef * defMult),
+    };
+  }
+
+  let roleHp = 1.0;
+  let roleOff = 1.0;
+  let roleDef = 1.0;
+  if (params.role === 'ELITE') {
+    roleHp = 1.85;
+    roleOff = 1.38;
+    roleDef = 1.25;
+  } else if (params.role === 'CORNER') {
+    roleHp = 3.1;
+    roleOff = 1.55;
+    roleDef = 1.35;
+  }
+
+  const hpScale = (1 + mobDelta * 0.16) * roleHp;
+  const offScale = (1 + mobDelta * 0.095) * roleOff;
+  const defScale = (1 + mobDelta * 0.09) * roleDef;
+
+  return {
+    maxHp: Math.round(params.baseHp * hpScale),
+    atk: Math.round(params.baseAtk * offScale),
+    matk: Math.round(params.baseMatk * offScale),
+    def: Math.round(params.baseDef * defScale),
+  };
+}
+
+export function computeEnemyArmorMitigation(enemyDef: number): number {
+  const safeDef = Math.max(0, enemyDef || 0);
+  return Math.min(0.55, safeDef / (safeDef + 350));
+}
+
+export function computeLevelGapModifiers(playerLevel: number, enemyLevel: number, isHardTarget: boolean) {
+  const gap = (enemyLevel || 1) - (playerLevel || 1);
+  if (gap <= 4) {
+    return {
+      levelDiff: gap,
+      outgoingDmgMult: 1.0,
+      staggerBuildMult: 1.0,
+      incomingDmgAmp: 1.0,
+      guardBlockRatio: 0.90,
+      isUnderLeveled: false,
+    };
+  }
+  const overGap = gap - 4;
+  return {
+    levelDiff: gap,
+    outgoingDmgMult: Math.max(0.25, 1.0 - overGap * 0.08),
+    staggerBuildMult: Math.max(0.25, 1.0 - overGap * 0.065),
+    incomingDmgAmp: 1.0 + overGap * (isHardTarget ? 0.22 : 0.12),
+    guardBlockRatio: gap > 6 ? Math.max(0.55, 0.90 - (gap - 6) * 0.035) : 0.90,
+    isUnderLeveled: true,
+  };
+}
+
+export function getDungeonMinEntryLevel(recommendedLevel: number, explicitMin?: number): number {
+  if (typeof explicitMin === 'number' && explicitMin >= 1) return explicitMin;
+  return Math.max(1, recommendedLevel - 6);
+}
+
+export interface ComputedBattleRewards {
+  exp: number;
+  gold: number;
+  shards: number;
+  coopBonusPct: number;
+  soloBonusPct: number;
+}
+
+/**
+ * Single source of truth for level-scaled battle & dungeon clear rewards.
+ * Ensures EXP scales naturally with EXP_TABLE up to Lv. 60 and matches the Victory screen.
+ */
+export function calculateBattleRewards(params: {
+  enemyLevel: number;
+  baseTemplateExp?: number;
+  baseTemplateGold?: number;
+  baseTemplateShards?: number;
+  isBoss?: boolean;
+  isElite?: boolean;
+  isCornerGuardian?: boolean;
+  isDungeon?: boolean;
+  dungeonRewardExp?: number;
+  dungeonRewardGold?: number;
+  dungeonRewardShards?: number;
+  isTrueSolo?: boolean;
+  coopAllyCount?: number;
+}): ComputedBattleRewards {
+  const lv = Math.max(1, Math.min(MAX_JOB_LEVEL, Math.round(params.enemyLevel || 5)));
+  const lvReq = EXP_TABLE[lv] || 350;
+
+  let exp = Math.max(params.baseTemplateExp || 100, Math.round(lvReq * 0.065));
+  let roleGoldMult = 1.0;
+  let roleShardMult = 1.0;
+
+  if (params.isDungeon) {
+    const clearExp = Math.max(params.dungeonRewardExp || 0, Math.round(lvReq * 0.50));
+    const bossExp = Math.max(params.baseTemplateExp || 0, Math.round(lvReq * 0.14));
+    exp = clearExp + bossExp;
+    roleGoldMult = 3.2;
+    roleShardMult = 3.5;
+  } else if (params.isBoss) {
+    exp = Math.max(params.baseTemplateExp || 1200, Math.round(lvReq * 0.36));
+    roleGoldMult = 2.6;
+    roleShardMult = 2.8;
+  } else if (params.isCornerGuardian) {
+    exp = Math.max((params.baseTemplateExp || 150) + 450, Math.round(lvReq * 0.17));
+    roleGoldMult = 2.0;
+    roleShardMult = 2.2;
+  } else if (params.isElite) {
+    exp = Math.max(Math.round((params.baseTemplateExp || 150) * 1.5), Math.round(lvReq * 0.105));
+    roleGoldMult = 1.45;
+    roleShardMult = 1.5;
+  }
+
+  let gold = Math.max(
+    params.baseTemplateGold || 80,
+    Math.round((75 + lv * 55) * roleGoldMult),
+    params.isDungeon ? params.dungeonRewardGold || 0 : 0
+  );
+  let shards = Math.max(
+    params.baseTemplateShards || 8,
+    Math.round((6 + lv * 2.1) * roleShardMult),
+    params.isDungeon ? params.dungeonRewardShards || 0 : 0
+  );
+
+  const soloBonusPct = params.isDungeon && params.isTrueSolo ? 25 : 0;
+  const coopBonusPct = (params.coopAllyCount || 0) > 0 ? 15 : 0;
+  const totalMult = 1 + (soloBonusPct + coopBonusPct) / 100;
+
+  exp = Math.round(exp * totalMult);
+  gold = Math.round(gold * totalMult);
+  shards = Math.round(shards * (1 + coopBonusPct / 100));
+
+  return {
+    exp,
+    gold,
+    shards,
+    coopBonusPct,
+    soloBonusPct,
   };
 }

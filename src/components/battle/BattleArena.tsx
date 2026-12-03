@@ -6,7 +6,17 @@ import { PmdWeatherOverlay } from '../map/PmdWeatherOverlay';
 import { ClassIcon } from '../common/ClassIcon';
 import { DamagePopup } from './DamagePopup';
 import { BottomDock } from '../layout/BottomDock';
-import { getElementalMultiplier, getElementBgClass, getElementColor, ANIME_ELEMENTS, getWeaponRefinementPerks, getWeaknessElement } from '../../utils/combatUtils';
+import {
+  ANIME_ELEMENTS,
+  calculateBattleRewards,
+  computeEnemyArmorMitigation,
+  computeLevelGapModifiers,
+  getElementBgClass,
+  getElementColor,
+  getElementalMultiplier,
+  getWeaknessElement,
+  getWeaponRefinementPerks,
+} from '../../utils/combatUtils';
 import { AttackArchetype } from './AnimeElementalSlash';
 import { WeaponStrikeVisual, WeaponStrikeData } from './WeaponStrikeVisual';
 import { BossStrikeVisual, BossStrikeData } from './BossStrikeVisual';
@@ -14,6 +24,7 @@ import { SpriteCastHitEffect, SpriteCastHitProps } from './SpriteCastHitEffect';
 import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair, HelpCircle, X } from 'lucide-react';
 import { WEAPON_MAP } from '../../data/weapons';
 import { ENEMY_TEMPLATES } from '../../data/enemies';
+import { DUNGEONS } from '../../data/dungeons';
 import { soundManager } from '../../utils/audioManager';
 import { getBattlegroundForCombat } from '../../data/battlegrounds';
 import { getRealmById } from '../../data/realms';
@@ -413,11 +424,20 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     }
   }, [battle, battleResult, guardCooldown, store.player.name, getHunterCoords, addPopup, triggerHitstop, triggerShake, spawnSpriteCastHit]);
 
-  // Centralized Enemy Damage Application (Combos, Stagger Break & Defeat Checks)
-  const applyDamageToEnemy = useCallback((rawDmg: number, element: ElementType, isCrit: boolean, weaponCat?: WeaponCategory, broadcastCoop: boolean = false): number => {
+  // Centralized Enemy Damage Application (Defense Mitigation, Level-Gap Suppression, Combos, Stagger & Defeat Checks)
+  const applyDamageToEnemy = useCallback((rawDmg: number, element: ElementType, isCrit: boolean, weaponCat?: WeaponCategory, isPlayerHit: boolean = false): number => {
     if (!battle || battle.enemy.hp <= 0) return 0;
 
-    let finalDmg = rawDmg;
+    const enemyDefMit = computeEnemyArmorMitigation(battle.enemy.def || 0);
+    const pLvl = store.player.jobs?.[store.player.currentJob]?.level || 1;
+    const eLvl = battle.enemy.level ?? battle.enemyLevel ?? 5;
+    const isHard = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian || battle.isElite);
+    const gapMods = computeLevelGapModifiers(pLvl, eLvl, isHard);
+
+    let finalDmg = Math.max(
+      1,
+      Math.floor(rawDmg * (1 - enemyDefMit) * (isPlayerHit ? gapMods.outgoingDmgMult : 1.0))
+    );
 
     // Pillar 3: Cross-Class Elemental Affliction Combos
     if (elementalAffliction) {
@@ -515,12 +535,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       checkEnemyDefeated();
     }
 
-    if (broadcastCoop && !battle.isDungeon && finalDmg > 0) {
+    if (isPlayerHit && !battle.isDungeon && finalDmg > 0) {
       broadcastBattleHit(store.currentRealmId, battle.enemyId, finalDmg, store.player.name, isCrit);
     }
 
     return finalDmg;
-  }, [battle, battleResult, elementalAffliction, addPopup, checkEnemyDefeated, triggerShake, store.currentRealmId, store.player.name]);
+  }, [battle, battleResult, elementalAffliction, addPopup, checkEnemyDefeated, triggerShake, store.currentRealmId, store.player.name, store.player.currentJob, store.player.jobs]);
 
   // Clean expired popups and decay combo
   useEffect(() => {
@@ -554,8 +574,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
     if (isWeakness) {
       soundManager.playWeaknessHit();
-      // Increase boss stagger stance (Safely tracked via ref + state outside updater)
-      const nextStagger = Math.min(100, bossStaggerRef.current + (isUlt ? 35 : 20));
+      const pLvl = store.player.jobs?.[store.player.currentJob]?.level || 1;
+      const eLvl = battle?.enemy.level ?? battle?.enemyLevel ?? 5;
+      const gapMods = computeLevelGapModifiers(pLvl, eLvl, Boolean(battle?.isBoss || battle?.enemy.isBoss));
+      // Increase boss stagger stance (slowed when severely under-leveled)
+      const baseGain = isUlt ? 35 : 20;
+      const nextStagger = Math.min(100, bossStaggerRef.current + Math.max(5, Math.round(baseGain * gapMods.staggerBuildMult)));
       bossStaggerRef.current = nextStagger;
       setBossStagger(nextStagger);
 
@@ -977,9 +1001,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         }
       }
 
-      // 1. Tick Drop-In mechanism for AI Allies
+      // 1. Tick Drop-In mechanism for AI Allies (disabled in True Solo Dungeons)
       dropInTimerRef.current += dt;
-      if (dropInTimerRef.current >= 4.5 && (battle.participants || []).length < 5) {
+      if (!battle.isTrueSolo && dropInTimerRef.current >= 4.5 && (battle.participants || []).length < 5) {
         dropInTimerRef.current = 0;
         const freeAI = (aiHuntersRef.current || []).find(h => h && h.state !== 'IN_BATTLE');
         if (freeAI) {
@@ -1112,10 +1136,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       const tmpl = ENEMY_TEMPLATES[enemy.templateId] || ENEMY_TEMPLATES['moss-slime'];
 
       const playerLvl = store.player.jobs[store.player.currentJob]?.level || 1;
-      const bLvl = battle.enemy.level ?? battle.enemyLevel ?? (battle.isBoss ? (getRealmById(store.currentRealmId)?.recommendedLevel ?? 5) : 1);
-      const lDiff = bLvl - playerLvl;
-      const isLethalBoss = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian) && lDiff > 5;
-      const bossDmgAmp = isLethalBoss ? (1.0 + (lDiff - 5) * 0.18) : 1.0;
+      const bLvl = battle.enemy.level ?? battle.enemyLevel ?? (battle.isBoss ? (getRealmById(store.currentRealmId)?.recommendedLevel ?? 5) : 5);
+      const isHardTarget = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian || battle.isElite);
+      const gapMods = computeLevelGapModifiers(playerLvl, bLvl, isHardTarget);
+      const isLethalBoss = gapMods.isUnderLeveled;
+      const bossDmgAmp = gapMods.incomingDmgAmp;
 
       // If currently casting a telegraphed skill
       if (enemy.currentCast) {
@@ -1146,11 +1171,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 incomingDmg = Math.floor(incomingDmg * bossDmgAmp);
               }
 
-              // Perfect Guard / Evade Reaction mitigation
+              // Perfect Guard / Evade Reaction mitigation (heavy under-leveled boss hits partially pierce Guard)
               if (h.isPlayer && isPlayerGuardedRef.current) {
-                incomingDmg = Math.max(1, Math.floor(incomingDmg * 0.10));
+                const blockedPct = Math.round(gapMods.guardBlockRatio * 100);
+                incomingDmg = Math.max(1, Math.floor(incomingDmg * (1 - gapMods.guardBlockRatio)));
                 const c = getHunterCoords(h.id);
-                addPopup('GUARDED! -90%', 'shield', c.x - 2, c.y - 12, 'LIGHT');
+                addPopup(`GUARDED! -${blockedPct}%`, 'shield', c.x - 2, c.y - 12, 'LIGHT');
               } else if (h.isPlayer && isLethalBoss && Math.random() < 0.40) {
                 const c = getHunterCoords(h.id);
                 addPopup('CRUSHING BLOW! 💀', 'crit', c.x, c.y - 14, 'DARK');
@@ -1180,11 +1206,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 incomingDmg = Math.floor(incomingDmg * bossDmgAmp);
               }
 
-              // Perfect Guard / Evade Reaction mitigation
+              // Perfect Guard / Evade Reaction mitigation (heavy under-leveled boss hits partially pierce Guard)
               if (target.isPlayer && isPlayerGuardedRef.current) {
-                incomingDmg = Math.max(1, Math.floor(incomingDmg * 0.10));
+                const blockedPct = Math.round(gapMods.guardBlockRatio * 100);
+                incomingDmg = Math.max(1, Math.floor(incomingDmg * (1 - gapMods.guardBlockRatio)));
                 const c = getHunterCoords(target.id);
-                addPopup('GUARDED! -90%', 'guard', c.x, c.y - 8, 'LIGHT');
+                addPopup(`GUARDED! -${blockedPct}%`, 'guard', c.x, c.y - 8, 'LIGHT');
               } else if (target.isPlayer && isLethalBoss && Math.random() < 0.40) {
                 const c = getHunterCoords(target.id);
                 addPopup('CRUSHING BLOW! 💀', 'crit', c.x, c.y - 14, 'DARK');
@@ -1328,6 +1355,27 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const bossWeakness = getWeaknessElement(battle.enemy.element || 'FIRE');
   const shouldShake = screenShake && (store.player.settings?.screenShake ?? true);
   const isCastingSkill = !!ultimateCutIn || !!animatingAttackerId;
+
+  const dungeonDef = battle.isDungeon && battle.dungeonId ? DUNGEONS.find(d => d.id === battle.dungeonId) : undefined;
+  const encLevel = battle.enemy.level ?? battle.enemyLevel ?? dungeonDef?.recommendedLevel ?? getRealmById(store.currentRealmId)?.recommendedLevel ?? 5;
+  const coopAllyCount = battle.isDungeon
+    ? 0
+    : displayParticipants.filter(dp => dp.isCoop).length;
+  const victoryRewards = calculateBattleRewards({
+    enemyLevel: encLevel,
+    baseTemplateExp: tmpl?.expReward,
+    baseTemplateGold: tmpl?.goldReward,
+    baseTemplateShards: tmpl?.shardReward,
+    isBoss: Boolean(tmpl?.isBoss || battle.isBoss),
+    isElite: Boolean(battle.isElite),
+    isCornerGuardian: Boolean(battle.isCornerGuardian),
+    isDungeon: Boolean(battle.isDungeon),
+    dungeonRewardExp: dungeonDef?.rewardExp,
+    dungeonRewardGold: dungeonDef?.rewardGold,
+    dungeonRewardShards: dungeonDef?.rewardShards,
+    isTrueSolo: Boolean(battle.isTrueSolo),
+    coopAllyCount,
+  });
 
   return (
     <div className="flex-1 w-full h-full flex flex-col justify-between bg-slate-950 relative overflow-hidden select-none">
@@ -1986,21 +2034,27 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               </h2>
               <p className="text-xs text-slate-400 mb-4">{battle.enemy.name} has been vanquished!</p>
 
-              {/* Rewards Summary */}
-              <div className="w-full bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex justify-around mb-5">
+              {/* Rewards Summary (Exact level-scaled EXP, Gold & Shards) */}
+              <div className="w-full bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex justify-around mb-3">
                 <div className="flex flex-col items-center">
                   <span className="text-[10px] text-slate-400">EXP</span>
-                  <span className="text-xs font-bold text-cyan-400">+{tmpl?.expReward ?? 120}</span>
+                  <span className="text-xs font-bold text-cyan-400">+{victoryRewards.exp.toLocaleString()}</span>
                 </div>
                 <div className="flex flex-col items-center">
                   <span className="text-[10px] text-slate-400">GOLD</span>
-                  <span className="text-xs font-bold text-amber-400">+{tmpl?.goldReward ?? 100}</span>
+                  <span className="text-xs font-bold text-amber-400">+{victoryRewards.gold.toLocaleString()}</span>
                 </div>
                 <div className="flex flex-col items-center">
                   <span className="text-[10px] text-slate-400">SHARDS</span>
-                  <span className="text-xs font-bold text-emerald-400">+{tmpl?.shardReward ?? 15}</span>
+                  <span className="text-xs font-bold text-emerald-400">+{victoryRewards.shards.toLocaleString()}</span>
                 </div>
               </div>
+              {(victoryRewards.coopBonusPct > 0 || victoryRewards.soloBonusPct > 0) && (
+                <div className="mb-3 text-[9.5px] font-black text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-full">
+                  {victoryRewards.soloBonusPct > 0 ? `+${victoryRewards.soloBonusPct}% True Solo Bonus ` : ''}
+                  {victoryRewards.coopBonusPct > 0 ? `+${victoryRewards.coopBonusPct}% Co-op Party Bonus` : ''}
+                </div>
+              )}
 
               {(battle.isBoss || battle.isCornerGuardian || battle.isDungeon) && (
                 <div className="w-full mb-4 px-3 py-1.5 rounded-xl bg-amber-950/60 border border-amber-400/70 text-[10px] font-black text-amber-200 tracking-wide">

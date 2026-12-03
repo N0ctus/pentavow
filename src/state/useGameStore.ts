@@ -28,7 +28,14 @@ import { HeroSkin, DEFAULT_UNLOCKED_SKINS, DEFAULT_EQUIPPED_SKINS } from '../dat
 import { REALMS, getRealmById } from '../data/realms';
 import { getBattlegroundForCombat } from '../data/battlegrounds';
 import { getBigMapForRealm } from '../data/bigMaps';
-import { getScaledBossHp } from '../utils/combatUtils';
+import {
+  calculateBattleRewards,
+  EnemyScaleRole,
+  getDungeonMinEntryLevel,
+  getScaledBossHp,
+  scaleEnemyStatsByLevel,
+} from '../utils/combatUtils';
+import { getCoopState } from '../services/coopMultiplayer';
 import {
   findNearestWalkableTile,
   findTilePath,
@@ -140,6 +147,14 @@ const INITIAL_AI_HUNTERS: AIHunter[] = [
 export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
   const realm = getRealmById(realmId);
   const bossTemplate = ENEMY_TEMPLATES[realm.bossTemplateId] || ENEMY_TEMPLATES['guardian-seiryu'];
+  const scaledBoss = scaleEnemyStatsByLevel({
+    baseHp: bossTemplate.maxHp,
+    baseAtk: bossTemplate.atk,
+    baseMatk: bossTemplate.matk,
+    baseDef: bossTemplate.def,
+    level: realm.recommendedLevel,
+    role: 'BOSS',
+  });
 
   const enemies: OverworldEnemy[] = [
     // Dedicated Realm World Boss stationed at the FAR END (North Sanctum) of the 120x120 map
@@ -150,8 +165,8 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
       element: bossTemplate.element,
       x: realm.bossCoords.x,
       y: realm.bossCoords.y,
-      currentHp: bossTemplate.maxHp,
-      maxHp: bossTemplate.maxHp,
+      currentHp: scaledBoss.maxHp,
+      maxHp: scaledBoss.maxHp,
       isBoss: true,
       level: realm.recommendedLevel,
       spriteType: bossTemplate.spriteType
@@ -166,8 +181,17 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
     const templateId = realm.normalMobTemplateIds[idx % realm.normalMobTemplateIds.length];
     const tmpl = ENEMY_TEMPLATES[templateId] || ENEMY_TEMPLATES['frog-keroro'];
     const isVanguardElite = idx >= 16;
-    const hp = isVanguardElite ? Math.round(tmpl.maxHp * 1.65) : tmpl.maxHp;
-    const mobLevel = isVanguardElite ? Math.max(1, realm.recommendedLevel - 2) : Math.max(1, realm.recommendedLevel - 4);
+    const mobLevel = isVanguardElite
+      ? Math.max(1, realm.recommendedLevel - 1)
+      : Math.max(1, realm.recommendedLevel - 3);
+    const scaledMob = scaleEnemyStatsByLevel({
+      baseHp: tmpl.maxHp,
+      baseAtk: tmpl.atk,
+      baseMatk: tmpl.matk,
+      baseDef: tmpl.def,
+      level: mobLevel,
+      role: isVanguardElite ? 'ELITE' : 'NORMAL',
+    });
     enemies.push({
       id: `mob-${realm.id}-${idx + 1}`,
       templateId: tmpl.id,
@@ -175,8 +199,8 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
       element: tmpl.element,
       x: pos.x,
       y: pos.y,
-      currentHp: hp,
-      maxHp: hp,
+      currentHp: scaledMob.maxHp,
+      maxHp: scaledMob.maxHp,
       isBoss: false,
       level: mobLevel,
       spriteType: tmpl.spriteType
@@ -187,7 +211,14 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
   bigMap.cornerSpawns.forEach((pos, cIdx) => {
     const templateId = realm.normalMobTemplateIds[cIdx % realm.normalMobTemplateIds.length];
     const tmpl = ENEMY_TEMPLATES[templateId] || ENEMY_TEMPLATES['thorn-wolf'];
-    const cornerHp = Math.round(tmpl.maxHp * 2.8);
+    const scaledCorner = scaleEnemyStatsByLevel({
+      baseHp: tmpl.maxHp,
+      baseAtk: tmpl.atk,
+      baseMatk: tmpl.matk,
+      baseDef: tmpl.def,
+      level: realm.recommendedLevel,
+      role: 'CORNER',
+    });
     enemies.push({
       id: `mob-corner-${realm.id}-${cIdx + 1}`,
       templateId: tmpl.id,
@@ -195,8 +226,8 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
       element: tmpl.element,
       x: pos.x,
       y: pos.y,
-      currentHp: cornerHp,
-      maxHp: cornerHp,
+      currentHp: scaledCorner.maxHp,
+      maxHp: scaledCorner.maxHp,
       isBoss: false,
       level: realm.recommendedLevel,
       isCornerGuardian: true,
@@ -886,20 +917,37 @@ export function createAICombatant(ai: AIHunter): Combatant {
   };
 }
 
-export function createEnemyCombatant(templateId: string, currentHp?: number, level?: number): EnemyCombatant {
+export function createEnemyCombatant(
+  templateId: string,
+  currentHp?: number,
+  level?: number,
+  roleOverride?: EnemyScaleRole
+): EnemyCombatant {
   const tmpl = ENEMY_TEMPLATES[templateId] || ENEMY_TEMPLATES['moss-slime'];
+  const effectiveLevel = Math.max(1, Math.min(MAX_JOB_LEVEL, level || (tmpl.isBoss ? 15 : 5)));
+  const role: EnemyScaleRole = roleOverride || (tmpl.isBoss ? 'BOSS' : 'NORMAL');
+  const scaled = scaleEnemyStatsByLevel({
+    baseHp: tmpl.maxHp,
+    baseAtk: tmpl.atk,
+    baseMatk: tmpl.matk,
+    baseDef: tmpl.def,
+    level: effectiveLevel,
+    role,
+  });
+  const finalMaxHp = currentHp && currentHp > scaled.maxHp ? currentHp : scaled.maxHp;
+
   return {
     id: `enemy-${Date.now()}-${Math.random()}`,
     templateId: tmpl.id,
     name: tmpl.name,
     element: tmpl.element,
-    hp: currentHp ?? tmpl.maxHp,
-    maxHp: tmpl.maxHp,
-    atk: tmpl.atk,
-    matk: tmpl.matk,
-    def: tmpl.def,
+    hp: currentHp ?? finalMaxHp,
+    maxHp: finalMaxHp,
+    atk: scaled.atk,
+    matk: scaled.matk,
+    def: scaled.def,
     isBoss: tmpl.isBoss,
-    level,
+    level: effectiveLevel,
     size: tmpl.size,
     spriteType: tmpl.spriteType,
     attackTimer: 0,
@@ -1641,21 +1689,40 @@ export const gameActions = {
   },
 
   // Start a Multi-Wave Elemental Dungeon Raid
-  startDungeonBattle(dungeonId: string) {
+  startDungeonBattle(dungeonId: string, options?: { soloMode?: boolean }): boolean {
     const dungeon = DUNGEONS.find(d => d.id === dungeonId) || DUNGEONS[0];
+    const playerJobLv = state.player.jobs?.[state.player.currentJob]?.level || 1;
+    const minEntryLv = getDungeonMinEntryLevel(dungeon.recommendedLevel, dungeon.minLevel);
+    if (playerJobLv < minEntryLv) {
+      this.addNotification(
+        `🔒 Reach Lv. ${minEntryLv} with ${state.player.currentJob} to enter ${dungeon.name} (Rec. Lv. ${dungeon.recommendedLevel})!`,
+        3000
+      );
+      return false;
+    }
+
     const wave = dungeon.waves[0];
     const battleId = `dungeon-${Date.now()}`;
-    const enemyCombatant = createEnemyCombatant(wave.enemyTemplateId, wave.enemyHp, dungeon.recommendedLevel);
+    const waveLevel = Math.max(1, dungeon.recommendedLevel - 2);
+    const enemyCombatant = createEnemyCombatant(
+      wave.enemyTemplateId,
+      undefined,
+      waveLevel,
+      wave.isBoss ? 'DUNGEON_BOSS' : 'ELITE'
+    );
     enemyCombatant.name = wave.enemyName;
     enemyCombatant.element = wave.enemyElement;
     enemyCombatant.isBoss = wave.isBoss;
-    enemyCombatant.level = dungeon.recommendedLevel;
+    enemyCombatant.level = waveLevel;
     enemyCombatant.spriteType = wave.spriteType;
+    enemyCombatant.maxHp = Math.max(wave.enemyHp, enemyCombatant.maxHp);
+    enemyCombatant.hp = enemyCombatant.maxHp;
 
     const playerCombatant = createPlayerCombatant(state.player, state.currentHp);
+    const soloMode = Boolean(options?.soloMode);
 
-    // Pick 1-2 AI hunters who are wandering to join the dungeon expedition!
-    const availableAIs = state.aiHunters.filter(h => h.state !== 'IN_BATTLE').slice(0, 2);
+    // Pick 1-2 AI hunters unless player explicitly chooses True Solo
+    const availableAIs = soloMode ? [] : state.aiHunters.filter(h => h.state !== 'IN_BATTLE').slice(0, 2);
     const participants: Combatant[] = [playerCombatant];
     availableAIs.forEach(ai => {
       const aiCombatant = createAICombatant(ai);
@@ -1675,8 +1742,8 @@ export const gameActions = {
       enemyId: `dungeon-mob-${wave.waveNumber}`,
       enemyName: wave.enemyName,
       enemyElement: wave.enemyElement,
-      enemyHp: wave.enemyHp,
-      enemyMaxHp: wave.enemyHp,
+      enemyHp: enemyCombatant.hp,
+      enemyMaxHp: enemyCombatant.maxHp,
       isBoss: wave.isBoss,
       enemyLevel: dungeon.recommendedLevel,
       participants,
@@ -1684,12 +1751,15 @@ export const gameActions = {
       mapY: 200,
       active: true,
       combatLogs: [
-        `Entered [${dungeon.name}]! Wave 1/${dungeon.waves.length}: ${wave.enemyName}`,
-        availableAIs.length > 0 ? `Allies ${availableAIs.map(a => a.name).join(', ')} entered the raid!` : 'Solo assault initiated!'
+        `Entered [${dungeon.name}] (Rec. Lv.${dungeon.recommendedLevel})! Wave 1/${dungeon.waves.length}: ${wave.enemyName}`,
+        availableAIs.length > 0
+          ? `Allies ${availableAIs.map(a => a.name).join(', ')} entered the raid!`
+          : 'True Solo Hardcore Run (+25% Bonus EXP & Gold)!'
       ],
       enemy: enemyCombatant,
       background: bg,
       isDungeon: true,
+      isTrueSolo: soloMode,
       dungeonId: dungeon.id,
       currentWave: 1,
       totalWaves: dungeon.waves.length
@@ -1699,6 +1769,7 @@ export const gameActions = {
     state.activeBattleId = battleId;
     state.view = 'BATTLE';
     notify();
+    return true;
   },
 
 
@@ -1710,39 +1781,48 @@ export const gameActions = {
 
     const nextWaveNum = (battle.currentWave || 1) + 1;
     if (nextWaveNum > dungeon.waves.length) {
-      // Dungeon completely cleared!
-      this.addRewards(dungeon.rewardGold, dungeon.rewardExp, dungeon.rewardShards);
-      return false; // No more waves
+      return false; // Rewards are granted cleanly on Victory claim in endBattle()
     }
 
     const nextWave = dungeon.waves[nextWaveNum - 1];
-    battle.currentWave = nextWaveNum;
-    battle.enemyName = nextWave.enemyName;
-    battle.enemyElement = nextWave.enemyElement;
-    battle.enemyHp = nextWave.enemyHp;
-    battle.enemyMaxHp = nextWave.enemyHp;
-    battle.isBoss = nextWave.isBoss;
-
-    const nextEnemyCombatant = createEnemyCombatant(nextWave.enemyTemplateId, nextWave.enemyHp);
+    const waveLevel = nextWave.isBoss
+      ? dungeon.recommendedLevel
+      : Math.max(1, dungeon.recommendedLevel - 1);
+    const nextEnemyCombatant = createEnemyCombatant(
+      nextWave.enemyTemplateId,
+      undefined,
+      waveLevel,
+      nextWave.isBoss ? 'DUNGEON_BOSS' : 'ELITE'
+    );
     nextEnemyCombatant.name = nextWave.enemyName;
     nextEnemyCombatant.element = nextWave.enemyElement;
     nextEnemyCombatant.isBoss = nextWave.isBoss;
+    nextEnemyCombatant.level = waveLevel;
     nextEnemyCombatant.spriteType = nextWave.spriteType;
+    nextEnemyCombatant.maxHp = Math.max(nextWave.enemyHp, nextEnemyCombatant.maxHp);
+    nextEnemyCombatant.hp = nextEnemyCombatant.maxHp;
+
+    battle.currentWave = nextWaveNum;
+    battle.enemyName = nextWave.enemyName;
+    battle.enemyElement = nextWave.enemyElement;
+    battle.isBoss = nextWave.isBoss;
+    battle.enemyLevel = waveLevel;
 
     if (nextEnemyCombatant.isBoss && battle.participants.length > 1) {
       nextEnemyCombatant.maxHp = getScaledBossHp(nextEnemyCombatant.maxHp, battle.participants.length);
       nextEnemyCombatant.hp = nextEnemyCombatant.maxHp;
-      battle.enemyMaxHp = nextEnemyCombatant.maxHp;
-      battle.enemyHp = nextEnemyCombatant.hp;
     }
+    battle.enemyMaxHp = nextEnemyCombatant.maxHp;
+    battle.enemyHp = nextEnemyCombatant.hp;
 
     battle.enemy = nextEnemyCombatant;
     battle.background = getBattlegroundForCombat(state.currentRealmId, nextWave.isBoss, nextWave.enemyElement);
 
-    // Heal party by 30% between waves
+    // Heal party by 25% between waves (15% in True Solo)
+    const waveHealPct = battle.isTrueSolo ? 0.15 : 0.25;
     battle.participants.forEach(p => {
       if (!p.isDead) {
-        p.hp = Math.min(p.maxHp, p.hp + Math.floor(p.maxHp * 0.3));
+        p.hp = Math.min(p.maxHp, p.hp + Math.floor(p.maxHp * waveHealPct));
       }
     });
     const playerPart = battle.participants.find(p => p.isPlayer);
@@ -1750,7 +1830,7 @@ export const gameActions = {
       state.currentHp = Math.max(0, Math.min(state.maxHp, Math.round(playerPart.hp)));
     }
 
-    battle.combatLogs.push(`Wave ${nextWaveNum}/${dungeon.waves.length} Inbound: [${nextWave.enemyName}]!`);
+    battle.combatLogs.push(`Wave ${nextWaveNum}/${dungeon.waves.length} Inbound: [${nextWave.enemyName}] (Lv.${waveLevel})!`);
     notify();
     return true;
   },
@@ -1767,14 +1847,18 @@ export const gameActions = {
     }
 
     const battleId = `battle-${Date.now()}`;
-    const mobLevel = enemy.level || (enemy.isBoss ? getRealmById(state.currentRealmId)?.recommendedLevel || 5 : 1);
-    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp, mobLevel);
+    const mobLevel = enemy.level || (enemy.isBoss ? getRealmById(state.currentRealmId)?.recommendedLevel || 5 : 5);
+    const isElite = !enemy.isBoss && !enemy.isCornerGuardian && enemy.name.startsWith('Elite ');
+    const role: EnemyScaleRole = enemy.isBoss
+      ? 'BOSS'
+      : enemy.isCornerGuardian
+      ? 'CORNER'
+      : isElite
+      ? 'ELITE'
+      : 'NORMAL';
+    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp, mobLevel, role);
+    enemyCombatant.name = enemy.name;
     enemyCombatant.level = mobLevel;
-    if (enemy.isCornerGuardian) {
-      enemyCombatant.name = enemy.name;
-      enemyCombatant.atk = Math.round(enemyCombatant.atk * 1.45);
-      enemyCombatant.matk = Math.round(enemyCombatant.matk * 1.45);
-    }
     const playerCombatant = createPlayerCombatant(state.player, state.currentHp);
     const bg = getBattlegroundForCombat(state.currentRealmId, enemy.isBoss || Boolean(enemy.isCornerGuardian), enemy.element);
 
@@ -1783,16 +1867,17 @@ export const gameActions = {
       enemyId: enemy.id,
       enemyName: enemy.name,
       enemyElement: enemy.element,
-      enemyHp: enemy.currentHp,
-      enemyMaxHp: enemy.maxHp,
+      enemyHp: enemyCombatant.hp,
+      enemyMaxHp: enemyCombatant.maxHp,
       isBoss: enemy.isBoss,
       isCornerGuardian: Boolean(enemy.isCornerGuardian),
+      isElite,
       enemyLevel: mobLevel,
       participants: [playerCombatant],
       mapX: enemy.x,
       mapY: enemy.y,
       active: true,
-      combatLogs: [`${playerCombatant.name} engaged ${enemy.name}!`],
+      combatLogs: [`${playerCombatant.name} engaged ${enemy.name} (Lv.${mobLevel})!`],
       enemy: enemyCombatant,
       background: bg
     };
@@ -1855,8 +1940,17 @@ export const gameActions = {
     }
 
     const battleId = `battle-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
-    const mobLevel = enemy.level || (enemy.isBoss ? getRealmById(state.currentRealmId)?.recommendedLevel || 5 : 1);
-    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp, mobLevel);
+    const mobLevel = enemy.level || (enemy.isBoss ? getRealmById(state.currentRealmId)?.recommendedLevel || 5 : 5);
+    const isElite = !enemy.isBoss && !enemy.isCornerGuardian && enemy.name.startsWith('Elite ');
+    const role: EnemyScaleRole = enemy.isBoss
+      ? 'BOSS'
+      : enemy.isCornerGuardian
+      ? 'CORNER'
+      : isElite
+      ? 'ELITE'
+      : 'NORMAL';
+    const enemyCombatant = createEnemyCombatant(enemy.templateId, enemy.currentHp, mobLevel, role);
+    enemyCombatant.name = enemy.name;
     const aiCombatant = createAICombatant(ai);
     const bg = getBattlegroundForCombat(state.currentRealmId, enemy.isBoss, enemy.element);
 
@@ -1890,7 +1984,7 @@ export const gameActions = {
   aiJoinBattle(aiId: string, battleId: string) {
     const ai = state.aiHunters.find(h => h.id === aiId);
     const battle = state.battles[battleId];
-    if (!ai || !battle || !battle.active) return;
+    if (!ai || !battle || !battle.active || battle.isTrueSolo) return;
     if (!Array.isArray(battle.participants)) battle.participants = [];
     if (!Array.isArray(battle.combatLogs)) battle.combatLogs = [];
     if (battle.participants.length >= 5) return;
@@ -1947,12 +2041,34 @@ export const gameActions = {
       }
     });
 
-    // If player was in this battle and won, award rewards & materials!
+    // If player was in this battle and won, award level-scaled rewards & materials!
     const playerPart = battle.participants.find(p => p.isPlayer);
     if (playerPart && victory) {
       const tmpl = ENEMY_TEMPLATES[battle.enemy.templateId] || (enemy ? ENEMY_TEMPLATES[enemy.templateId] : null) || ENEMY_TEMPLATES['moss-slime'];
       if (tmpl) {
-        this.addRewards(tmpl.goldReward || 100, tmpl.expReward || 100, tmpl.shardReward || 10);
+        const dungeonDef = battle.isDungeon && battle.dungeonId ? DUNGEONS.find(d => d.id === battle.dungeonId) : undefined;
+        const encLevel = battle.enemy.level ?? battle.enemyLevel ?? dungeonDef?.recommendedLevel ?? getRealmById(state.currentRealmId)?.recommendedLevel ?? 5;
+        const coopAllyCount = battle.isDungeon
+          ? 0
+          : Object.values(getCoopState().peers).filter(
+              p => p.realmId === state.currentRealmId && p.activeEnemyId === battle.enemyId
+            ).length;
+        const rewards = calculateBattleRewards({
+          enemyLevel: encLevel,
+          baseTemplateExp: tmpl.expReward,
+          baseTemplateGold: tmpl.goldReward,
+          baseTemplateShards: tmpl.shardReward,
+          isBoss: Boolean(tmpl.isBoss || battle.isBoss || enemy?.isBoss),
+          isElite: Boolean(battle.isElite || enemy?.name.startsWith('Elite ')),
+          isCornerGuardian: Boolean(battle.isCornerGuardian || enemy?.isCornerGuardian),
+          isDungeon: Boolean(battle.isDungeon),
+          dungeonRewardExp: dungeonDef?.rewardExp,
+          dungeonRewardGold: dungeonDef?.rewardGold,
+          dungeonRewardShards: dungeonDef?.rewardShards,
+          isTrueSolo: Boolean(battle.isTrueSolo),
+          coopAllyCount,
+        });
+        this.addRewards(rewards.gold, rewards.exp, rewards.shards);
 
         if (!state.player.materials) state.player.materials = {};
         if (!state.player.defeatedRealmBosses) state.player.defeatedRealmBosses = {};
@@ -2063,7 +2179,6 @@ export const gameActions = {
           }
         } else if (battle.isCornerGuardian || enemy?.isCornerGuardian) {
           // Corner Guardians: rare 6% 5★ Corner Sword, 15% 4★, 20% 3★, 14% 2★
-          this.addRewards(600, 450, 60);
           const roll = Math.random();
           if (roll < 0.06) {
             const cornerPoolUnowned = ALL_WEAPONS.filter(

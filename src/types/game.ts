@@ -231,6 +231,7 @@ export interface DungeonDefinition {
   description: string;
   element: ElementType;
   recommendedLevel: number;
+  minLevel?: number;
   waves: DungeonWave[];
   rewardGold: number;
   rewardExp: number;
@@ -254,7 +255,9 @@ export interface BattleInstance {
   enemy: EnemyCombatant;
   background?: string;
   isCornerGuardian?: boolean;
+  isElite?: boolean;
   isDungeon?: boolean;
+  isTrueSolo?: boolean;
   dungeonId?: string;
   currentWave?: number;
   totalWaves?: number;

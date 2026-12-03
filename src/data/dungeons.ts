@@ -225,14 +225,95 @@ export const DUNGEONS: DungeonDefinition[] = [
         waveNumber: 3,
         enemyTemplateId: 'boss-dairokuten-maou',
         enemyName: 'Eclipse Sovereign Dairokuten',
-        enemyHp: 98000,
+        enemyHp: 185000,
         enemyElement: 'DARK',
         isBoss: true,
         spriteType: 'boss_dairokuten_maou'
       }
     ],
+    minLevel: 40,
     rewardGold: 5800,
     rewardExp: 3400,
     rewardShards: 350
+  },
+  {
+    id: 'dungeon-celestial-jade-spire',
+    name: 'Celestial Jade Sanctum',
+    description: 'High-sky sanctuary defended by armored thunder horns and Supreme Warlord Hideyoshi.',
+    element: 'LIGHT',
+    recommendedLevel: 54,
+    minLevel: 48,
+    waves: [
+      {
+        waveNumber: 1,
+        enemyTemplateId: 'keraunos',
+        enemyName: 'Thunderhorn Keraunos',
+        enemyHp: 22000,
+        enemyElement: 'LIGHT',
+        isBoss: false,
+        spriteType: 'enemy_keraunos'
+      },
+      {
+        waveNumber: 2,
+        enemyTemplateId: 'chevalier-dartagnan',
+        enemyName: 'Solar Vanguard D\'Artagnan',
+        enemyHp: 38000,
+        enemyElement: 'LIGHT',
+        isBoss: false,
+        spriteType: 'enemy_dartagnan'
+      },
+      {
+        waveNumber: 3,
+        enemyTemplateId: 'boss-hideyoshi',
+        enemyName: 'Ascended Warlord Hideyoshi',
+        enemyHp: 245000,
+        enemyElement: 'LIGHT',
+        isBoss: true,
+        spriteType: 'boss_hideyoshi'
+      }
+    ],
+    rewardGold: 8200,
+    rewardExp: 4800,
+    rewardShards: 480
+  },
+  {
+    id: 'dungeon-abyssal-farplane-throne',
+    name: 'Abyssal Farplane Throne',
+    description: 'Lv. 60 apex raid at the edge of the cosmos. Coordinated builds & elemental counters required.',
+    element: 'DARK',
+    recommendedLevel: 60,
+    minLevel: 54,
+    waves: [
+      {
+        waveNumber: 1,
+        enemyTemplateId: 'crystal-shield',
+        enemyName: 'Amethyst Prism Warden',
+        enemyHp: 30000,
+        enemyElement: 'DARK',
+        isBoss: false,
+        spriteType: 'enemy_crystal_shield'
+      },
+      {
+        waveNumber: 2,
+        enemyTemplateId: 'vengeful-mitsunari',
+        enemyName: 'Abyssal Blade Mitsunari',
+        enemyHp: 52000,
+        enemyElement: 'DARK',
+        isBoss: false,
+        spriteType: 'enemy_mitsunari'
+      },
+      {
+        waveNumber: 3,
+        enemyTemplateId: 'boss-dairokuten',
+        enemyName: 'Transcendent Demon King Dairokuten',
+        enemyHp: 320000,
+        enemyElement: 'DARK',
+        isBoss: true,
+        spriteType: 'boss_dairokuten'
+      }
+    ],
+    rewardGold: 12000,
+    rewardExp: 7500,
+    rewardShards: 650
   }
 ];
