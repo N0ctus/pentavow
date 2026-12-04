@@ -71,11 +71,11 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
 
         {/* Character Visual Showcase */}
         <div className="mt-3 bg-gradient-to-br from-amber-950/30 via-slate-900 to-slate-950 border border-amber-500/30 rounded-xl p-3 flex items-center space-x-3 shadow-inner">
-          <div className="w-16 h-20 bg-slate-950 rounded-xl border border-amber-500/40 flex items-center justify-center overflow-hidden shrink-0 shadow-lg relative">
+          <div className="w-24 h-24 bg-slate-950 rounded-xl border border-amber-500/40 flex items-center justify-center overflow-hidden shrink-0 shadow-lg relative">
             <SpriteRenderer
               job={currentJob}
               skin={player.equippedSkins?.[currentJob]}
-              scale={0.8}
+              scale={1.2}
               isPlayer={true}
               name={player.name}
             />

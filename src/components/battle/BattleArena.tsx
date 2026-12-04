@@ -23,6 +23,8 @@ import { BossStrikeVisual, BossStrikeData } from './BossStrikeVisual';
 import { SpriteCastHitEffect, SpriteCastHitProps } from './SpriteCastHitEffect';
 import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair, HelpCircle, X } from 'lucide-react';
 import { WEAPON_MAP } from '../../data/weapons';
+import { CRAFTING_MATERIALS } from '../../data/materials';
+import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
 import { ENEMY_TEMPLATES } from '../../data/enemies';
 import { DUNGEONS } from '../../data/dungeons';
 import { soundManager } from '../../utils/audioManager';
@@ -246,6 +248,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     } else {
       battleResultRef.current = 'VICTORY';
       soundManager.playVictory();
+      gameActions.claimVictoryLoot(battle.id);
       setBattleResult('VICTORY');
     }
   }, [battle]);
@@ -2052,28 +2055,113 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       {battleResult && (
         <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-6 select-none animate-fadeIn">
           {battleResult === 'VICTORY' ? (
-            <div className="w-full max-w-xs bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-2xl p-5 shadow-[0_0_30px_rgba(245,158,11,0.5)] flex flex-col items-center text-center">
-              <Trophy className="w-14 h-14 text-amber-400 mb-2 animate-bounce" />
+            <div className="w-full max-w-sm bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-2xl p-5 shadow-[0_0_30px_rgba(245,158,11,0.5)] flex flex-col items-center text-center max-h-[92%] overflow-y-auto dark-scrollbar">
+              <Trophy className="w-12 h-12 text-amber-400 mb-2 animate-bounce shrink-0" />
               <h2 className="text-xl font-black text-amber-300 tracking-wider uppercase mb-1">
                 VICTORY!
               </h2>
-              <p className="text-xs text-slate-400 mb-4">{battle.enemy.name} has been vanquished!</p>
+              <p className="text-xs text-slate-400 mb-3">{battle.enemy.name} has been vanquished!</p>
 
-              {/* Rewards Summary (Exact level-scaled EXP, Gold & Shards) */}
-              <div className="w-full bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex justify-around mb-3">
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] text-slate-400">EXP</span>
-                  <span className="text-xs font-bold text-cyan-400">+{victoryRewards.exp.toLocaleString()}</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] text-slate-400">GOLD</span>
-                  <span className="text-xs font-bold text-amber-400">+{victoryRewards.gold.toLocaleString()}</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] text-slate-400">SHARDS</span>
-                  <span className="text-xs font-bold text-emerald-400">+{victoryRewards.shards.toLocaleString()}</span>
-                </div>
-              </div>
+              {/* Rewards Summary (Exact level-scaled EXP, Gold & Shards + Bonus) */}
+              {(() => {
+                const loot = store.lastVictoryLoot?.battleId === battle.id ? store.lastVictoryLoot : null;
+                const totalGold = (loot?.gold ?? victoryRewards.gold) + (loot?.bonusGold ?? 0);
+                const totalShards = (loot?.shards ?? victoryRewards.shards) + (loot?.bonusShards ?? 0);
+                const totalExp = loot?.exp ?? victoryRewards.exp;
+                return (
+                  <>
+                    <div className="w-full bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex justify-around mb-3">
+                      <div className="flex flex-col items-center">
+                        <span className="text-[10px] text-slate-400">EXP</span>
+                        <span className="text-xs font-bold text-cyan-400">+{totalExp.toLocaleString()}</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <span className="text-[10px] text-slate-400">GOLD</span>
+                        <span className="text-xs font-bold text-amber-400">+{totalGold.toLocaleString()}</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <span className="text-[10px] text-slate-400">SHARDS</span>
+                        <span className="text-xs font-bold text-emerald-400">+{totalShards.toLocaleString()}</span>
+                      </div>
+                    </div>
+
+                    {/* Dropped Materials & Weapons Acquired */}
+                    {loot && (
+                      <div className="w-full bg-slate-950/85 rounded-xl p-2.5 border border-cyan-500/35 mb-3 text-left space-y-2">
+                        <span className="text-[9.5px] font-black text-cyan-300 uppercase tracking-wider block">
+                          Loot Obtained
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {loot.materials.map(drop => {
+                            const mat = CRAFTING_MATERIALS[drop.id];
+                            if (!mat) return null;
+                            return (
+                              <div
+                                key={drop.id}
+                                className="flex items-center space-x-1.5 bg-slate-900 border border-slate-700/80 rounded-lg px-2 py-1"
+                              >
+                                <img
+                                  src={mat.icon}
+                                  alt={mat.name}
+                                  className="w-6 h-6 object-contain shrink-0"
+                                  style={{ imageRendering: 'pixelated' }}
+                                />
+                                <div className="leading-tight">
+                                  <span className="text-[10px] font-bold text-slate-100 block">{mat.name}</span>
+                                  <span className="text-[9.5px] font-black text-cyan-300 font-mono">+{drop.count}</span>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {loot.weapon ? (
+                          <div
+                            className={`p-2 rounded-lg border flex items-center space-x-2 ${
+                              loot.weapon.rarity === 5
+                                ? 'bg-amber-950/50 border-amber-400/80 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
+                                : 'bg-slate-900/90 border-cyan-500/40'
+                            }`}
+                          >
+                            {WEAPON_MAP[loot.weapon.id] ? (
+                              <AnimatedWeaponIcon
+                                weapon={WEAPON_MAP[loot.weapon.id]}
+                                className="w-8 h-8 shrink-0"
+                              />
+                            ) : loot.weapon.icon ? (
+                              <img
+                                src={loot.weapon.icon}
+                                alt={loot.weapon.name}
+                                className="w-8 h-8 object-contain shrink-0"
+                                style={{ imageRendering: 'pixelated' }}
+                              />
+                            ) : null}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center space-x-1 flex-wrap">
+                                <span className="text-[10.5px] font-black text-slate-100 truncate">
+                                  {loot.weapon.name}
+                                </span>
+                                <span className="text-[9px] font-black text-amber-300">{loot.weapon.rarity}★</span>
+                              </div>
+                              <span className="text-[9px] font-bold block text-emerald-300">
+                                {loot.weapon.isNew
+                                  ? loot.weapon.autoEquipped
+                                    ? '★ NEW WEAPON DROP (Auto-Equipped!)'
+                                    : '★ NEW WEAPON ADDED TO ARMORY'
+                                  : `Duplicate Converted: +${loot.bonusShards} Shards & +${loot.bonusGold} Gold`}
+                              </span>
+                            </div>
+                          </div>
+                        ) : (
+                          <p className="text-[9.5px] text-slate-400">
+                            No bonus weapon rolled this encounter.
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
               {(victoryRewards.coopBonusPct > 0 || victoryRewards.soloBonusPct > 0) && (
                 <div className="mb-3 text-[9.5px] font-black text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-full">
                   {victoryRewards.soloBonusPct > 0 ? `+${victoryRewards.soloBonusPct}% True Solo Bonus ` : ''}

@@ -270,8 +270,8 @@ export const GachaModal: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center space-x-2.5">
-                    <div className="w-10 h-12 bg-slate-900 rounded-lg border border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
-                      <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={0.65} />
+                    <div className="w-16 h-16 bg-slate-900 rounded-lg border border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
+                      <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={0.95} />
                     </div>
                     <div>
                       <div className="flex items-center space-x-1.5">
@@ -374,8 +374,8 @@ export const GachaModal: React.FC = () => {
                   }`}
                 >
                   {/* Animated Character Sprite */}
-                  <div className="w-14 h-16 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-inner">
-                    <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={0.7} />
+                  <div className="w-20 h-20 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-inner">
+                    <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={1.1} />
                   </div>
 
                   <div className="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
@@ -643,8 +643,8 @@ export const GachaModal: React.FC = () => {
                     <span className="text-amber-400 font-black">5-Star</span>
                     <ClassIcon job={item.classType} size="xs" />
                   </div>
-                  <div className="w-14 h-16 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-center p-0.5 my-1">
-                    <SpriteRenderer job={item.classType} skin={item.skin} scale={0.65} />
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-1 shadow-inner">
+                    <SpriteRenderer job={item.classType} skin={item.skin} scale={1.25} />
                   </div>
                   <span className="text-[10px] font-black text-slate-100 truncate w-full">{item.name}</span>
                   <span className="text-[8px] text-amber-300/90 truncate w-full">{item.title}</span>

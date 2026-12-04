@@ -1,17 +1,17 @@
 # Graph Report - Tessera_legacy  (2026-12-05)
 
 ## Corpus Check
-- 179 files · ~252,258 words
+- 179 files · ~252,756 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
 ## Summary
-- 1968 nodes · 3613 edges · 142 communities (130 shown, 12 thin omitted)
+- 1969 nodes · 3621 edges · 140 communities (129 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c4a6e392`
+- Built from commit: `c5fe9ebf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,12 +58,12 @@
 - coopMultiplayer.ts
 - howling-forest-1
 - howling-forest-2
-- QuestModal.tsx
+- weapons.ts
 - joyous-tower
 - lapis-cave
 - lightning-field
 - magma-cavern-1
-- inspect_right_side.cjs
+- bigMaps.ts
 - meteor-cave
 - mt-blaze
 - buried-relic-1
@@ -76,7 +76,7 @@
 - extract_single_tileset
 - find_straw_in_assets.js
 - SpriteRenderer.tsx
-- decode_sequential.js
+- RealmTravelModal.tsx
 - extract_suikoden_monsters.py
 - numpy
 - PmdWeatherOverlay.tsx
@@ -85,7 +85,7 @@
 - make_perfect_pmd_tiles.js
 - verify_canonical_blob.cjs
 - crop_endless_zoom.js
-- find_straw.js
+- find_y_lines.cjs
 - build_portal_spritesheets.js
 - extract_all_portals.js
 - generate_pixel_tiles.js
@@ -128,12 +128,12 @@
 - generate_taiko_bridge.js
 - tilesets
 - verify_group_tiles.cjs
-- performanceMode.ts
+- find_grid_lines.cjs
 - crop_pmd_zoom.js
 - mt-faraway-1
 - inspect_tileset_full.js
 - split_reg2.js
-- App.tsx
+- inspect_legend.cjs
 - pmd_weather/manifest.json
 - fog
 - sandstorm
@@ -145,17 +145,15 @@
 - mt-faraway-2
 - magma-cavern-2
 - scripts
-- find_exact_straw.js
 - extract_mythic_swords.py
 - inspect_groups_8_9.cjs
-- test_shoreline_assembly.cjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `SoundManager` - 81 edges
 2. `OverworldMap()` - 42 edges
 3. `useGameStore()` - 41 edges
 4. `react` - 40 edges
-5. `BattleArena()` - 32 edges
+5. `BattleArena()` - 33 edges
 6. `tilesets` - 28 edges
 7. `ElementType` - 27 edges
 8. `ground` - 26 edges
@@ -167,37 +165,37 @@
   PROJECT_ADVANCEMENT.md → src/types/game.ts
 - `MaterialVendorModal()` --calls--> `useGameStore()`  [EXTRACTED]
   src/components/modals/MaterialVendorModal.tsx → src/state/useGameStore.ts
-- `Quest` --references--> `JobType`  [EXTRACTED]
-  src/data/quests.ts → src/types/game.ts
-- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
-- `BattleArena()` --calls--> `SpriteRenderer()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/SpriteRenderer.tsx
+- `AnimeElementalSlash()` --calls--> `getElementColor()`  [EXTRACTED]
+  src/components/battle/AnimeElementalSlash.tsx → src/utils/combatUtils.ts
+- `generateRealmEnemies()` --calls--> `scaleEnemyStatsByLevel()`  [EXTRACTED]
+  src/state/useGameStore.ts → src/utils/combatUtils.ts
+- `GameState` --references--> `PlayerProfile`  [EXTRACTED]
+  src/state/useGameStore.ts → src/types/game.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (142 total, 12 thin omitted)
+## Communities (140 total, 11 thin omitted)
 
 ### Community 0 - "OverworldMap.tsx"
 Cohesion: 0.14
-Nodes (27): NoviceGuideTracker(), AccountChoiceModal, ColosseumModal, CoopModal, DashTrailFx, DungeonModal, FootstepFx, GachaModal (+19 more)
+Nodes (27): AstralSummonsAltar(), AstralSummonsAltarProps, NoviceGuideTracker(), AccountChoiceModal, ColosseumModal, CoopModal, DashTrailFx, DungeonModal (+19 more)
 
 ### Community 1 - "BattleArena.tsx"
-Cohesion: 0.08
-Nodes (42): AnimeElementalSlash(), AnimeElementalSlashProps, AttackArchetype, BattleArena(), BattleArenaProps, computeDefMitigation(), getUnarmedFallbackWeapon(), BossStrikeData (+34 more)
+Cohesion: 0.11
+Nodes (36): BattleArena(), BattleArenaProps, computeDefMitigation(), getUnarmedFallbackWeapon(), BossStrikeVisual(), DamagePopup(), DamagePopupProps, SpriteCastHitEffect() (+28 more)
 
 ### Community 3 - "bigMaps.ts"
-Cohesion: 0.08
-Nodes (43): PmdTilemapCanvas(), init(), PmdTilemapCanvasProps, MapArchetype, PmdTilesetId, PropTheme, AUTUMN_GOLD_TILESETS, buildBigMap() (+35 more)
+Cohesion: 0.14
+Nodes (22): PmdTilemapCanvas(), init(), AutotiledCell, computeAutotileGrid(), imageCache, loadImageCached(), loadPmdManifest(), MAP_GRID_COLS (+14 more)
 
 ### Community 4 - "buried-relic-3"
-Cohesion: 0.12
-Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
+Cohesion: 0.13
+Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
 
 ### Community 5 - "react"
-Cohesion: 0.14
-Nodes (28): AnimatedWeaponIcon(), ClassIcon(), SpriteRenderer(), ColosseumModal(), ColosseumModalProps, ColosseumView, getRankBadge(), OPPONENT_NAMES (+20 more)
+Cohesion: 0.11
+Nodes (36): lucide-react, CLASS_CONFIGS, ClassConfig, ClassIcon(), SpriteRenderer(), AccountChoiceModal, ColosseumModal, HuntersCodexModal (+28 more)
 
 ### Community 6 - "package.json"
 Cohesion: 0.11
@@ -208,24 +206,24 @@ Cohesion: 0.06
 Nodes (25): atlasBuf, atlasPath, baseSparkleRgb, baseWaterRgb, bitmaskToTileIndex, extractedRegistry, fs, getPixel() (+17 more)
 
 ### Community 8 - "audioManager.ts"
-Cohesion: 0.11
-Nodes (22): lucide-react, Props, State, AccountChoiceModal, ColosseumModal, HuntersCodexModal, ProfileModal, QuickGuideModal (+14 more)
+Cohesion: 0.09
+Nodes (19): NoviceGuideTrackerProps, CodexTab, HuntersCodexModalProps, MaterialVendorModal(), MaterialVendorModalProps, RARITY_STYLES, QuestModal(), QuestModalProps (+11 more)
 
 ### Community 9 - "deploy.yml"
 Cohesion: 0.07
 Nodes (30): runs-on, steps, concurrency, cancel-in-progress, group, environment, needs, runs-on (+22 more)
 
 ### Community 10 - "WorldAtlasBigMapModal.tsx"
-Cohesion: 0.06
-Nodes (49): RealmPortal(), RealmPortalProps, CATEGORIES, RealmTravelModal(), RealmTravelModalProps, getElementIcon(), WorldAtlasBigMapModal(), WorldAtlasBigMapModalProps (+41 more)
+Cohesion: 0.10
+Nodes (32): RealmTravelModal(), getElementIcon(), WorldAtlasBigMapModal(), WorldAtlasBigMapModalProps, buildUnifiedContinentWorld(), CATEGORY_TO_PROVINCE, CONTINENT_HIGHWAYS, CONTINENT_MAP_NODES (+24 more)
 
 ### Community 11 - "react"
-Cohesion: 0.16
-Nodes (16): DungeonModal(), DungeonModalProps, InventorySortField, LoadoutModal(), DUNGEONS, DungeonDefinition, calculateBattleRewards(), ComputedBattleRewards (+8 more)
+Cohesion: 0.19
+Nodes (14): DungeonModal(), DungeonModalProps, InventorySortField, LoadoutModal(), calculateBattleRewards(), ComputedBattleRewards, EnemyScaleRole, getDungeonMinEntryLevel() (+6 more)
 
 ### Community 12 - "ground"
 Cohesion: 0.27
-Nodes (20): colors, colors, ground, wall, water, colors, colors, colors (+12 more)
+Nodes (20): colors, colors, colors, ground, wall, water, colors, colors (+12 more)
 
 ### Community 13 - "ref_fs"
 Cohesion: 0.08
@@ -233,15 +231,15 @@ Nodes (15): pngRefs, searchPngs(), code, lines, content, fs, notFound, content (
 
 ### Community 14 - "useGameStore.ts"
 Cohesion: 0.09
-Nodes (28): 3.1 State Management (`src/state/useGameStore.ts`), NoviceGuideTrackerProps, ALL_CUSTOMIZATION_PARTS, CustomizationPart, DEFAULT_UNLOCKED_PARTS, PART_MAP, PartCategory, NOVICE_GUIDE_STEPS (+20 more)
+Nodes (32): ClassIconProps, ALL_CUSTOMIZATION_PARTS, CustomizationPart, DEFAULT_UNLOCKED_PARTS, PART_MAP, PartCategory, Quest, QUEST_LOCKED_WEAPON_ID_SET (+24 more)
 
 ### Community 15 - "generate_authentic_pixel_tiles.js"
 Cohesion: 0.09
 Nodes (21): abyssGrid, abyssLookup, abyssPNG, AP, cobbleGrid, cobbleLookup, cobblePNG, CP (+13 more)
 
 ### Community 16 - "react"
-Cohesion: 0.19
-Nodes (13): react, AstralSummonsAltar(), AstralSummonsAltarProps, CLASS_CONFIGS, ClassConfig, ClassIconProps, ALL_HERO_SKINS, DEFAULT_EQUIPPED_SKINS (+5 more)
+Cohesion: 0.13
+Nodes (15): react, AnimeElementalSlash(), AnimeElementalSlashProps, AttackArchetype, Props, State, BossStrikeData, ELEMENT_PALETTES (+7 more)
 
 ### Community 17 - "Game Design & Technical Architecture Document"
 Cohesion: 0.09
@@ -268,12 +266,12 @@ Cohesion: 0.38
 Nodes (20): gen_brazier_fire(), gen_cactus(), gen_crater_boulder(), gen_dead_tree(), gen_desert_pillar(), gen_fox_statue(), gen_ice_crystal(), gen_jizo_statue() (+12 more)
 
 ### Community 23 - "frosty-forest"
-Cohesion: 0.13
-Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
+Cohesion: 0.12
+Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
 
 ### Community 24 - "ref_zlib"
 Cohesion: 0.07
-Nodes (13): img, fs, img, zlib, fs, img, yLines, zlib (+5 more)
+Nodes (15): img, findExact(), readPNG(), target, matchInImage(), readPNG(), target, fs (+7 more)
 
 ### Community 25 - "process_map_assets.cjs"
 Cohesion: 0.11
@@ -304,36 +302,36 @@ Cohesion: 0.13
 Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
 
 ### Community 32 - "great-canyon"
-Cohesion: 0.13
-Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
+Cohesion: 0.12
+Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
 
 ### Community 33 - "game.ts"
 Cohesion: 0.09
-Nodes (25): AnimatedWeaponIconProps, EXTRA_FIVE_STAR_SWORDS, MYTHIC_CLASS_WEAPONS, MYTHIC_STARTER_IDS, MYTHIC_WEAPON_BY_JOB, SUMMON_NIGHT_WEAPONS, ALL_WEAPONS, CORE_WEAPONS (+17 more)
+Nodes (23): DUNGEONS, GameState, ActiveBuff, AIHunter, AIHunterState, BattleInstance, CharacterCustomization, ClassPath (+15 more)
 
 ### Community 34 - "generate_hd_torii.cjs"
 Cohesion: 0.16
 Nodes (15): buf, crc32(), crcTable, CX, encodePng(), makeChunk(), fillRect(), fs (+7 more)
 
 ### Community 35 - "3. Core Systems & Architecture"
-Cohesion: 0.13
-Nodes (14): 1. Executive Summary & Vision, 2. Directory Structure & File Map, 3.2 Combat System (`src/components/battle/BattleArena.tsx`), 3.3 Overworld & Tilemap Engine (`src/utils/pmdTileEngine.ts`), 3.4 Job & Evolution System (`src/data/jobs.ts`), 3.5 Weapons & Forge System (`src/data/weapons.ts` & `src/components/modals/LoadoutModal.tsx`), 3.6 Audio Engine (`src/utils/audioManager.ts`), 3.7 P2P Co-op & Cloud Sync (`src/services/coopMultiplayer.ts`) (+6 more)
+Cohesion: 0.12
+Nodes (15): 1. Executive Summary & Vision, 2. Directory Structure & File Map, 3.1 State Management (`src/state/useGameStore.ts`), 3.2 Combat System (`src/components/battle/BattleArena.tsx`), 3.3 Overworld & Tilemap Engine (`src/utils/pmdTileEngine.ts`), 3.4 Job & Evolution System (`src/data/jobs.ts`), 3.5 Weapons & Forge System (`src/data/weapons.ts` & `src/components/modals/LoadoutModal.tsx`), 3.6 Audio Engine (`src/utils/audioManager.ts`) (+7 more)
 
 ### Community 36 - "inspect_palette_grid.cjs"
 Cohesion: 0.33
 Nodes (3): fs, img, zlib
 
 ### Community 37 - "mt-freeze"
-Cohesion: 0.12
-Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
+Cohesion: 0.13
+Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
 
 ### Community 38 - "desert-region"
 Cohesion: 0.13
 Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
 
 ### Community 39 - "coopMultiplayer.ts"
-Cohesion: 0.11
-Nodes (26): CoopModal(), CoopModalProps, QUICK_LOBBIES, getRealmById(), CoopBattleHealEvent, CoopBattleHitEvent, CoopEmoteEvent, CoopState (+18 more)
+Cohesion: 0.08
+Nodes (32): AuthMode, CoopBattleHealEvent, CoopBattleHitEvent, CoopEmoteEvent, CoopState, emoteListeners, handleIncomingLeave(), handleIncomingPresence() (+24 more)
 
 ### Community 40 - "howling-forest-1"
 Cohesion: 0.13
@@ -343,9 +341,9 @@ Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, 
 Cohesion: 0.13
 Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
 
-### Community 42 - "QuestModal.tsx"
-Cohesion: 0.27
-Nodes (7): MaterialVendorModal(), MaterialVendorModalProps, RARITY_STYLES, QuestModalProps, CRAFTING_MATERIALS, MaterialItem, WEAPON_MAP
+### Community 42 - "weapons.ts"
+Cohesion: 0.17
+Nodes (12): AnimatedWeaponIconProps, BottomDockProps, EXTRA_FIVE_STAR_SWORDS, MYTHIC_CLASS_WEAPONS, MYTHIC_STARTER_IDS, MYTHIC_WEAPON_BY_JOB, SUMMON_NIGHT_WEAPONS, ALL_WEAPONS (+4 more)
 
 ### Community 43 - "joyous-tower"
 Cohesion: 0.13
@@ -363,9 +361,9 @@ Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id
 Cohesion: 0.12
 Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
 
-### Community 47 - "inspect_right_side.cjs"
-Cohesion: 0.33
-Nodes (3): fs, img, zlib
+### Community 47 - "bigMaps.ts"
+Cohesion: 0.10
+Nodes (27): PmdTilemapCanvasProps, PmdWeatherOverlayProps, ALL_BATTLEGROUNDS, BATTLEGROUND_MAP, BattlegroundDefinition, MapArchetype, PmdTilesetId, PropTheme (+19 more)
 
 ### Community 48 - "meteor-cave"
 Cohesion: 0.12
@@ -415,6 +413,10 @@ Nodes (9): readPNG(), scanDir(), scanPng(), strawPixels, target, readPNG(), scan
 Cohesion: 0.15
 Nodes (21): AnimatedBossSprite(), AnimatedCharacterSprite(), AnimatedEnemySprite(), BOSS_CONFIGS, BossConfig, ENEMY_CONFIGS, EnemyConfig, normalizeJobKey() (+13 more)
 
+### Community 60 - "RealmTravelModal.tsx"
+Cohesion: 0.12
+Nodes (16): RealmPortal(), RealmPortalProps, CATEGORIES, RealmTravelModalProps, ENEMY_TEMPLATES, ALL_BATTLEGROUND_REALMS, battlegroundToRealm(), FROST_TILESETS (+8 more)
+
 ### Community 61 - "extract_suikoden_monsters.py"
 Cohesion: 0.24
 Nodes (4): clean_frame(), get_sorted_anim_frames(), measure_fg_rgb(), pack_monster()
@@ -424,12 +426,12 @@ Cohesion: 0.41
 Nodes (8): extract_embers(), extract_fog(), extract_hail(), extract_misc(), extract_rain(), extract_sunny(), main(), strip_solid_bg()
 
 ### Community 63 - "PmdWeatherOverlay.tsx"
-Cohesion: 0.24
-Nodes (11): buildParticles(), imageCache, loadWeatherImage(), PetalOrSpark, PmdWeatherOverlay(), PmdWeatherOverlayProps, tileImage(), tileSpriteSheetFrame() (+3 more)
+Cohesion: 0.27
+Nodes (10): buildParticles(), imageCache, loadWeatherImage(), PetalOrSpark, PmdWeatherOverlay(), tileImage(), tileSpriteSheetFrame(), WEATHER_SPECS (+2 more)
 
 ### Community 64 - "omggif"
-Cohesion: 0.07
-Nodes (23): omggif@^1.0.10, omggif, buf, canvas, reader, buf, canvas, phases (+15 more)
+Cohesion: 0.06
+Nodes (25): omggif@^1.0.10, omggif, buf, canvas, reader, buf, canvas, phases (+17 more)
 
 ### Community 65 - "extract_shorelines.cjs"
 Cohesion: 0.22
@@ -447,9 +449,9 @@ Nodes (8): bitmaskSet, canonicalSet, fs, getPixel(), img, legendMap, sampleBlock
 Cohesion: 0.20
 Nodes (7): cropBuf, cropH, cropW, cropX0, cropY0, img, writePNG()
 
-### Community 69 - "find_straw.js"
-Cohesion: 0.67
-Nodes (3): matchInImage(), readPNG(), target
+### Community 69 - "find_y_lines.cjs"
+Cohesion: 0.29
+Nodes (4): fs, img, yLines, zlib
 
 ### Community 70 - "build_portal_spritesheets.js"
 Cohesion: 0.22
@@ -560,8 +562,8 @@ Cohesion: 0.38
 Nodes (5): buf, decoded, extractBox(), getPx(), writePNG()
 
 ### Community 97 - "accountSyncService.ts"
-Cohesion: 0.07
-Nodes (60): accountState, AccountUserInfo, activateAccountSession(), AuthMode, base64ToBytes(), bigIntToBytes32(), bytesToBase64(), bytesToBigInt() (+52 more)
+Cohesion: 0.05
+Nodes (75): AccountChoiceModal, App(), BattleArena, GachaModal, HeroOnboardingModal, JobModal, LoadoutModal, ViewLoadingFallback() (+67 more)
 
 ### Community 98 - "generate_grand_taiko_bridge.js"
 Cohesion: 0.33
@@ -619,9 +621,9 @@ Nodes (6): category, id, name, tilesets, normal-maze, tileSize
 Cohesion: 0.29
 Nodes (6): fs, getPixel(), groupNames, img, isTilePresent(), zlib
 
-### Community 112 - "performanceMode.ts"
-Cohesion: 0.22
-Nodes (13): GameSettings, PerformanceMode, applyDomClasses(), computePerformanceProfile(), currentSettingsSnapshot, detectPhoneViewport(), detectPoorHardware(), getPerformanceProfile() (+5 more)
+### Community 112 - "find_grid_lines.cjs"
+Cohesion: 0.33
+Nodes (3): fs, img, zlib
 
 ### Community 113 - "crop_pmd_zoom.js"
 Cohesion: 0.20
@@ -639,9 +641,9 @@ Nodes (4): buf, createPNG(), cropToPNG(), { width, height, data }
 Cohesion: 0.25
 Nodes (6): buf, decoded, greenCols, greenRows, redCols, redRows
 
-### Community 117 - "App.tsx"
-Cohesion: 0.13
-Nodes (18): AccountChoiceModal, App(), BattleArena, GachaModal, HeroOnboardingModal, JobModal, LoadoutModal, ViewLoadingFallback() (+10 more)
+### Community 117 - "inspect_legend.cjs"
+Cohesion: 0.33
+Nodes (3): fs, img, zlib
 
 ### Community 118 - "pmd_weather/manifest.json"
 Cohesion: 0.40
@@ -683,10 +685,6 @@ Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, 
 Cohesion: 0.33
 Nodes (6): scripts, build, dev, graphify, graphify:watch, preview
 
-### Community 140 - "find_exact_straw.js"
-Cohesion: 0.67
-Nodes (3): findExact(), readPNG(), target
-
 ### Community 142 - "extract_mythic_swords.py"
 Cohesion: 0.43
 Nodes (4): extract_row_frames(), flood_fill_black_to_alpha(), main(), render_aligned_32x32_strip()
@@ -695,27 +693,23 @@ Nodes (4): extract_row_frames(), flood_fill_black_to_alpha(), main(), render_ali
 Cohesion: 0.33
 Nodes (3): fs, img, zlib
 
-### Community 144 - "test_shoreline_assembly.cjs"
-Cohesion: 0.40
-Nodes (3): content, fs, zlib
-
 ## Knowledge Gaps
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `OverworldMap.tsx`, `BattleArena.tsx`, `game.ts`, `bigMaps.ts`, `react`, `package.json`, `coopMultiplayer.ts`, `audioManager.ts`, `WorldAtlasBigMapModal.tsx`, `react`, `QuestModal.tsx`, `useGameStore.ts`, `performanceMode.ts`, `App.tsx`, `SpriteRenderer.tsx`, `dependencies`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `OverworldMap.tsx`, `accountSyncService.ts`, `BattleArena.tsx`, `bigMaps.ts`, `react`, `package.json`, `coopMultiplayer.ts`, `audioManager.ts`, `weapons.ts`, `react`, `WorldAtlasBigMapModal.tsx`, `RealmTravelModal.tsx`, `useGameStore.ts`, `SpriteRenderer.tsx`, `dependencies`, `PmdWeatherOverlay.tsx`?**
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **Should `OverworldMap.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `decode_sequential.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+  _Cohesion score 0.13793103448275862 - nodes in this community are weakly interconnected._
+- **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `extract_arcane_grid.js`?**
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.0783744557329463 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.10695499707773232 - nodes in this community are weakly interconnected._
 - **Should `bigMaps.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07890070921985816 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14461538461538462 - nodes in this community are weakly interconnected._

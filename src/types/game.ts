@@ -261,6 +261,28 @@ export interface BattleInstance {
   dungeonId?: string;
   currentWave?: number;
   totalWaves?: number;
+  rewardsGranted?: boolean;
+}
+
+export interface VictoryLootSummary {
+  battleId: string;
+  exp: number;
+  gold: number;
+  shards: number;
+  bonusGold: number;
+  bonusShards: number;
+  materials: Array<{ id: string; count: number }>;
+  weapon?: {
+    id: string;
+    name: string;
+    rarity: number;
+    element: ElementType;
+    icon?: string;
+    animatedIcon?: string;
+    isMythic?: boolean;
+    isNew: boolean;
+    autoEquipped: boolean;
+  };
 }
 
 export interface DamagePopupItem {

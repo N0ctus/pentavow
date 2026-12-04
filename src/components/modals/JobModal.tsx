@@ -128,8 +128,8 @@ export const JobModal: React.FC = () => {
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-2.5">
                   {/* Sprite Preview with equipped skin */}
-                  <div className="w-14 h-16 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center p-1 overflow-hidden shrink-0 shadow-inner">
-                    <SpriteRenderer job={jobType} skin={player.equippedSkins?.[jobType]} scale={0.65} />
+                  <div className="w-20 h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                    <SpriteRenderer job={jobType} skin={player.equippedSkins?.[jobType]} scale={1.1} />
                   </div>
 
                   <div>
@@ -222,8 +222,8 @@ export const JobModal: React.FC = () => {
                               : 'bg-slate-950/80 border-slate-900 opacity-60'
                           }`}
                         >
-                          <div className="w-14 h-16 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-                            <SpriteRenderer job={jobType} skin={skin.folderName} scale={0.65} />
+                          <div className="w-20 h-20 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-center overflow-hidden shrink-0">
+                            <SpriteRenderer job={jobType} skin={skin.folderName} scale={1.1} />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center space-x-1">
