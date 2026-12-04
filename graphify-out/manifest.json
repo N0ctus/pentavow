@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796418845.563325,
-    "seen": 1796418894.3602722,
-    "ast_hash": "5815578e72a8c154c082aeb1e6e45d15",
+    "mtime": 1796425562.809264,
+    "seen": 1796425691.090675,
+    "ast_hash": "3f1dde6d7d48dffa26f62a265c155b85",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1796418844.6094313,
-    "seen": 1796418894.3602722,
-    "ast_hash": "c1e64e07621e660f38dd6fefc6ef778d",
+    "mtime": 1796425633.3452384,
+    "seen": 1796425691.090675,
+    "ast_hash": "1d248b164e6ce276ba20a15aefefbc8f",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {
@@ -810,9 +810,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/LoadoutModal.tsx": {
-    "mtime": 1796418124.938733,
-    "seen": 1796418341.645422,
-    "ast_hash": "0f349ed25b5f72f92fba48d22fe2124b",
+    "mtime": 1796425633.555606,
+    "seen": 1796425691.090675,
+    "ast_hash": "9b645a91ee92f573562f2b1cd18270f3",
     "semantic_hash": ""
   },
   "src/components/modals/ProfileModal.tsx": {
@@ -822,9 +822,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/QuestModal.tsx": {
-    "mtime": 1795616234.0747983,
-    "seen": 1795737267.7701304,
-    "ast_hash": "8bfb0a157bcf7656aebccbd82379ab04",
+    "mtime": 1796425563.161487,
+    "seen": 1796425691.090675,
+    "ast_hash": "ffb0d7d8778385fc45e772af8a86d7cd",
     "semantic_hash": ""
   },
   "src/components/modals/RealmTravelModal.tsx": {
@@ -846,9 +846,9 @@
     "semantic_hash": ""
   },
   "src/data/bigMaps.ts": {
-    "mtime": 1796418277.0649986,
-    "seen": 1796418341.645422,
-    "ast_hash": "cd65e1cb1d2c2df9ba4ed238c1b8e84a",
+    "mtime": 1796425596.8006034,
+    "seen": 1796425691.090675,
+    "ast_hash": "e0fec0e0d12ff14181274c3a7c6dada7",
     "semantic_hash": ""
   },
   "src/data/customizationParts.ts": {
@@ -882,9 +882,9 @@
     "semantic_hash": ""
   },
   "src/data/materials.ts": {
-    "mtime": 1795189269.546429,
-    "seen": 1795737267.7701304,
-    "ast_hash": "1782a9c7aa130e61b5bc5b8099e441bb",
+    "mtime": 1796425561.3394892,
+    "seen": 1796425691.090675,
+    "ast_hash": "85bac3dbeb4bb5845b9fa0073c37be05",
     "semantic_hash": ""
   },
   "src/data/mythicWeapons.ts": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796418174.5730515,
-    "seen": 1796418341.6464243,
-    "ast_hash": "33ee13dd1ff6b35e49b95170dfd71132",
+    "mtime": 1796425655.8022933,
+    "seen": 1796425691.090675,
+    "ast_hash": "a7007cc6607e7b85da98f0cc7e99672d",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "src/utils/combatUtils.ts": {
-    "mtime": 1796418173.2016375,
-    "seen": 1796418341.6464243,
-    "ast_hash": "fc85914f855356f0b6d864aadbccf267",
+    "mtime": 1796425561.524773,
+    "seen": 1796425691.090675,
+    "ast_hash": "534e3f29bc823201cafd0bcff655bd5f",
     "semantic_hash": ""
   },
   "src/utils/cookiePersistence.ts": {
@@ -19635,6 +19635,42 @@
     "mtime": 1796296980.70031,
     "seen": 1796297405.6156747,
     "ast_hash": "8d13e66773a9c49f8d29a867ddde466f",
+    "semantic_hash": ""
+  },
+  "src/components/modals/MaterialVendorModal.tsx": {
+    "mtime": 1796425589.5937235,
+    "seen": 1796425691.090675,
+    "ast_hash": "d9a4997d6e576be8dfa6e4f21a3ceb2e",
+    "semantic_hash": ""
+  },
+  "public/map/prop_merchant_stall.png": {
+    "mtime": 1796425483.1409123,
+    "seen": 1796425691.1152117,
+    "ast_hash": "4097c23b23c57c7e36aefe1c28ef67cd",
+    "semantic_hash": ""
+  },
+  "public/materials/dragon_core.png": {
+    "mtime": 1796425481.0602796,
+    "seen": 1796425691.1162212,
+    "ast_hash": "1a9b7ecd95edb88cd68067c96ed6a9c7",
+    "semantic_hash": ""
+  },
+  "public/materials/gale_feather.png": {
+    "mtime": 1796425478.9608226,
+    "seen": 1796425691.1162212,
+    "ast_hash": "f0a88c994de9cb30a28da9a66a3db10d",
+    "semantic_hash": ""
+  },
+  "public/materials/slime_essence.png": {
+    "mtime": 1796425474.8495467,
+    "seen": 1796425691.1162212,
+    "ast_hash": "d0b4bf7a73cf85659a95550822c9cc31",
+    "semantic_hash": ""
+  },
+  "public/materials/thorn_fang.png": {
+    "mtime": 1796425476.7612572,
+    "seen": 1796425691.1162212,
+    "ast_hash": "4b4b2262a7ac225428abbe30141a08ae",
     "semantic_hash": ""
   },
   "package-lock.json": {

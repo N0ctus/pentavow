@@ -25,7 +25,7 @@ import {
   TILE_WALL,
   TILE_WATER,
 } from '../../utils/pmdTileEngine';
-import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap, Trophy } from 'lucide-react';
+import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap, Trophy, ShoppingBag } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
 import {
   broadcastCoopEmote,
@@ -54,6 +54,7 @@ const AccountChoiceModal = lazy(() => import('../modals/AccountChoiceModal').the
 const HuntersCodexModal = lazy(() => import('../modals/HuntersCodexModal').then(m => ({ default: m.HuntersCodexModal })));
 const QuickGuideModal = lazy(() => import('../modals/QuickGuideModal').then(m => ({ default: m.QuickGuideModal })));
 const ColosseumModal = lazy(() => import('../modals/ColosseumModal').then(m => ({ default: m.ColosseumModal })));
+const MaterialVendorModal = lazy(() => import('../modals/MaterialVendorModal').then(m => ({ default: m.MaterialVendorModal })));
 import { NoviceGuideTracker } from '../common/NoviceGuideTracker';
 
 const PROP_IMAGE_MAP: Record<MapPropKind, string> = {
@@ -266,6 +267,7 @@ export const OverworldMap: React.FC = () => {
   const [showCodexModal, setShowCodexModal] = useState(false);
   const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
   const [showColosseumModal, setShowColosseumModal] = useState(false);
+  const [showVendorModal, setShowVendorModal] = useState(false);
   const [sanctuaryNotice, setSanctuaryNotice] = useState<string | null>(null);
   const [revealedBossId, setRevealedBossId] = useState<string | null>(null);
   const [bossEncounterBanner, setBossEncounterBanner] = useState<{
@@ -458,11 +460,17 @@ export const OverworldMap: React.FC = () => {
       soundManager.playSample('map_2.wav', { volume: 0.5 });
       setShowRealmModal(true);
     };
+    const handleOpenVendor = () => {
+      soundManager.playQuestOpen();
+      setShowVendorModal(true);
+    };
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('open-world-atlas', handleOpenAtlas);
+    window.addEventListener('open-material-vendor', handleOpenVendor);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('open-world-atlas', handleOpenAtlas);
+      window.removeEventListener('open-material-vendor', handleOpenVendor);
     };
   }, []);
 
@@ -1133,6 +1141,34 @@ export const OverworldMap: React.FC = () => {
             />
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
               <SpriteRenderer job="WARRIOR" skin="warrior_saito" scale={1.02} />
+            </div>
+          </div>
+        </div>
+
+        {/* STATION 3B: GOEMON'S SHARD SUPPLY STALL (Haven Bazaar - East-Center Wing) */}
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            soundManager.playQuestOpen();
+            setShowVendorModal(true);
+          }}
+          className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
+          style={{ left: '1665px', top: '2475px' }}
+        >
+          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-teal-900 to-slate-900 border-2 border-cyan-400 text-cyan-100 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
+            <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
+            <span>SHARD VENDOR</span>
+            <span className="text-[8px] bg-cyan-500/30 text-cyan-200 px-1.5 py-0.2 rounded-full border border-cyan-400/50">Materials</span>
+          </div>
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
+            <img
+              src="/map/prop_merchant_stall.png"
+              alt="Shard Material Stall"
+              className="w-16 h-16 object-contain pointer-events-none drop-shadow-[0_6px_12px_rgba(6,182,212,0.45)]"
+              style={{ imageRendering: 'pixelated' }}
+            />
+            <div style={{ filter: 'drop-shadow(0 0 12px rgba(34, 211, 238, 0.85))' }}>
+              <SpriteRenderer job="ROGUE" skin="rogue_goemon" scale={0.98} />
             </div>
           </div>
         </div>
@@ -2053,6 +2089,15 @@ export const OverworldMap: React.FC = () => {
           <AccountChoiceModal forceOpen={true} onClose={() => setShowAccountModal(false)} />
         )}
         {showColosseumModal && <ColosseumModal onClose={() => setShowColosseumModal(false)} />}
+        {showVendorModal && (
+          <MaterialVendorModal
+            onClose={() => setShowVendorModal(false)}
+            onGoToForge={() => {
+              setShowVendorModal(false);
+              gameActions.setActiveTab('EQUIP', 'FORGE');
+            }}
+          />
+        )}
         {showGachaModal && (
           <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex flex-col p-2 animate-fadeIn">
             <div className="flex justify-end p-1">

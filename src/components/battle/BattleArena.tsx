@@ -689,15 +689,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const mainWeapon = (mainWeaponId && WEAPON_MAP[mainWeaponId]) || getUnarmedFallbackWeapon(playerCombatant.job);
 
     const upg = mainWeapon.id === '__unarmed__' ? 0 : (store.player.weaponUpgrades[mainWeapon.id] || 0);
-    const perks = getWeaponRefinementPerks(upg);
+    const perks = getWeaponRefinementPerks(upg, mainWeapon.isMythic);
     const elemMult = getElementalMultiplier(mainWeapon.element, battle.enemy.element, playerCombatant.job);
     const comboBonus = 1.0 + Math.min(0.30, comboCount * 0.01);
     const staggerBonus = isBossStaggered ? 2.0 : 1.0;
     const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
-    const isCrit = Math.random() < (playerCombatant.critRate + holyCrit);
+    const isCrit = Math.random() < (playerCombatant.critRate + holyCrit + perks.mythicCritRateBonus);
     const critMult = 1.5 + perks.critDamageBonus;
     const offensivePower = mainWeapon.id === '__unarmed__' ? Math.max(playerCombatant.atk, playerCombatant.matk) : playerCombatant.atk;
-    const rawDmg = Math.max(5, Math.floor(offensivePower * elemMult * comboBonus * staggerBonus * (isCrit ? critMult : 1.0)));
+    const rawDmg = Math.max(5, Math.floor(offensivePower * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus) * (isCrit ? critMult : 1.0)));
     const dmg = applyDamageToEnemy(rawDmg, mainWeapon.element, isCrit, mainWeapon.category, true);
 
     const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
@@ -736,7 +736,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const currentCd = playerCombatant.cooldowns[weaponId] || 0;
 
     const weaponUpg = store.player.weaponUpgrades[weaponId] || 0;
-    const perks = getWeaponRefinementPerks(weaponUpg);
+    const perks = getWeaponRefinementPerks(weaponUpg, weapon.isMythic);
 
     // Check if Ultimate is ready (100% Ether)
     if (currentEther >= 100) {
@@ -792,13 +792,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         const elemMult = getElementalMultiplier(weapon.element, battle.enemy.element, playerCombatant.job);
         const comboBonus = 1.0 + Math.min(0.30, comboCount * 0.01);
         const staggerBonus = isBossStaggered ? 2.0 : 1.0;
-        const baseDmg = Math.max(10, Math.floor((playerCombatant.atk + playerCombatant.matk * 0.8) * (weapon.ultimateMultiplier / hits) * elemMult * comboBonus * staggerBonus));
+        const baseDmg = Math.max(10, Math.floor((playerCombatant.atk + playerCombatant.matk * 0.8) * (weapon.ultimateMultiplier / hits) * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus)));
 
         for (let i = 0; i < hits; i++) {
           setTimeout(() => {
             if (!isMountedRef.current || !battle.active || battleResultRef.current || battle.enemy.hp <= 0) return;
             const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
-            const isCrit = Math.random() < (playerCombatant.critRate + 0.25 + holyCrit);
+            const isCrit = Math.random() < (playerCombatant.critRate + 0.25 + holyCrit + perks.mythicCritRateBonus);
             const critMult = 1.75 + perks.critDamageBonus;
             const rawHitDmg = Math.floor(baseDmg * (isCrit ? critMult : 1.0));
             const hitDmg = applyDamageToEnemy(rawHitDmg, weapon.element, isCrit, weapon.category, true);
@@ -827,7 +827,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       soundManager.playElementalSpellCast(weapon.element);
       const effCd = Math.max(1.0, weapon.cooldownSec - perks.cooldownReductionSec);
       playerCombatant.cooldowns[weaponId] = effCd;
-      playerCombatant.ether[weaponId] = Math.min(100, currentEther + weapon.etherGain);
+      const effEtherGain = Math.round(weapon.etherGain * (1 + perks.mythicEtherGainBonus));
+      playerCombatant.ether[weaponId] = Math.min(100, currentEther + effEtherGain);
 
       triggerAttackerAnim(playerCombatant.id, 400);
 
@@ -884,11 +885,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         // Damage Active
         const elemMult = getElementalMultiplier(weapon.element, battle.enemy.element, playerCombatant.job);
         const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
-        const isCrit = Math.random() < (playerCombatant.critRate + holyCrit);
+        const isCrit = Math.random() < (playerCombatant.critRate + holyCrit + perks.mythicCritRateBonus);
         const critMult = 1.5 + perks.critDamageBonus;
         const comboBonus = 1.0 + Math.min(0.30, comboCount * 0.01);
         const staggerBonus = isBossStaggered ? 2.0 : 1.0;
-        const rawDmg = Math.max(10, Math.floor((playerCombatant.atk + playerCombatant.matk * 0.7) * weapon.activeMultiplier * elemMult * comboBonus * staggerBonus * (isCrit ? critMult : 1.0)));
+        const rawDmg = Math.max(10, Math.floor((playerCombatant.atk + playerCombatant.matk * 0.7) * weapon.activeMultiplier * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus) * (isCrit ? critMult : 1.0)));
 
         const dmg = applyDamageToEnemy(rawDmg, weapon.element, isCrit, weapon.category, true);
         const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
@@ -904,15 +905,22 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
         battle.combatLogs.push(`[ATTACK] ${playerCombatant.name} used ${weapon.activeSkillName} (${dmg} DMG)`);
 
-        // Refinement Milestone Perk +10: Awakened Double-Strike
-        if (perks.awakenedDoubleStrike && Math.random() < 0.15) {
+        // Refinement Milestone Perk +10: Awakened Double-Strike / Mythic Overdrive
+        if (perks.awakenedDoubleStrike && Math.random() < perks.echoChance) {
           setTimeout(() => {
             if (!isMountedRef.current || !battle.active || battleResultRef.current || battle.enemy.hp <= 0) return;
-            const echoDmg = Math.floor(dmg * 0.7);
+            const echoDmg = Math.floor(dmg * perks.echoDamageScale);
             applyDamageToEnemy(echoDmg, weapon.element, true, weapon.category);
-            addPopup(`⚡ ECHO: ${echoDmg}`, 'crit', 20, 46, weapon.element);
-            soundManager.playCrit();
-            battle.combatLogs.push(`[AWAKENED] ⚡ ${weapon.name} triggered an Awakened Double-Strike!`);
+            if (perks.mythicOverdrive) {
+              playerCombatant.ether[weaponId] = Math.min(100, (playerCombatant.ether[weaponId] || 0) + 12);
+              addPopup(`✦ OVERDRIVE: ${echoDmg}`, 'crit', 20, 46, weapon.element);
+              soundManager.playCrit();
+              battle.combatLogs.push(`[MYTHIC OVERDRIVE] 👑 ${weapon.name} unleashed a Full Echo Strike & refunded +12 Ether!`);
+            } else {
+              addPopup(`⚡ ECHO: ${echoDmg}`, 'crit', 20, 46, weapon.element);
+              soundManager.playCrit();
+              battle.combatLogs.push(`[AWAKENED] ⚡ ${weapon.name} triggered an Awakened Double-Strike!`);
+            }
           }, 180);
         }
       }
@@ -1057,7 +1065,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         // Tick Auto-Attack (scales with refinement Haste perk, falls back cleanly to Unarmed Strike)
         const mainWeapon = hunter.equippedWeapons[0] || getUnarmedFallbackWeapon(hunter.job);
         const upg = hunter.isPlayer && mainWeapon.id !== '__unarmed__' ? (store.player.weaponUpgrades[mainWeapon.id] || 0) : 0;
-        const perks = getWeaponRefinementPerks(upg);
+        const perks = getWeaponRefinementPerks(upg, mainWeapon.isMythic);
         const attackInterval = 2.0 * (1 - perks.hasteBonus);
 
         hunter.autoAttackTimer += dt;
@@ -1072,9 +1080,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           const baseStat = mainWeapon.id === '__unarmed__' ? Math.max(hunter.atk || 40, hunter.matk || 40) : (hunter.atk || 40);
           for (let h = 0; h < hits; h++) {
             const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
-            const isCrit = Math.random() < ((hunter.critRate || 0.05) + holyCrit);
+            const isCrit = Math.random() < ((hunter.critRate || 0.05) + holyCrit + perks.mythicCritRateBonus);
             const critMult = 1.5 + perks.critDamageBonus;
-            const rawDmg = Math.max(5, Math.floor(baseStat * elemMult * comboBonus * staggerBonus * (isCrit ? critMult : 1.0)));
+            const rawDmg = Math.max(5, Math.floor(baseStat * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus) * (isCrit ? critMult : 1.0)));
             const dmg = applyDamageToEnemy(rawDmg, mainWeapon.element, isCrit, mainWeapon.category, hunter.isPlayer);
 
             const threatMod = hunter.job === 'VANGUARD' ? 2.5 : 1.0;

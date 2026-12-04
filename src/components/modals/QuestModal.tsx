@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { QUESTS } from '../../data/quests';
 import { WEAPON_MAP } from '../../data/weapons';
+import { CRAFTING_MATERIALS } from '../../data/materials';
 import { soundManager } from '../../utils/audioManager';
 import { Scroll, Check, Coins, Gem, X, Swords } from 'lucide-react';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
@@ -225,6 +226,26 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                       <Gem className="w-3 h-3 text-cyan-400" />
                       <span>+{q.rewardShards}</span>
                     </div>
+                    {q.rewardMaterials &&
+                      Object.entries(q.rewardMaterials).map(([matId, count]) => {
+                        const mat = CRAFTING_MATERIALS[matId];
+                        if (!mat || !count) return null;
+                        return (
+                          <div
+                            key={matId}
+                            className="flex items-center space-x-1 bg-slate-950/80 border border-slate-800 px-1.5 py-0.5 rounded text-slate-200 font-mono font-bold"
+                            title={mat.name}
+                          >
+                            <img
+                              src={mat.icon}
+                              alt={mat.name}
+                              className="w-3.5 h-3.5 object-contain"
+                              style={{ imageRendering: 'pixelated' }}
+                            />
+                            <span>+{count}</span>
+                          </div>
+                        );
+                      })}
                   </div>
 
                   {isReadyToClaim && (

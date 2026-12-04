@@ -11,6 +11,7 @@ import {
   ScreenDisplayMode
 } from '../types/game';
 import { ALL_WEAPONS, WEAPON_MAP, STARTER_LOADOUTS } from '../data/weapons';
+import { CRAFTING_MATERIALS } from '../data/materials';
 import { MYTHIC_WEAPON_BY_JOB } from '../data/mythicWeapons';
 import { JOB_DEFINITIONS, EXP_TABLE, CLASS_MASTERY_LEVEL, MAX_JOB_LEVEL } from '../data/jobs';
 import { getEffectivePlayerLevel, getRealmRequiredLevel, isRealmUnlocked } from '../data/realmGates';
@@ -1693,7 +1694,35 @@ export const gameActions = {
     // Deduct resources
     state.player.gold -= goldCost;
     state.player.materials[reqMatId] -= reqCount;
-    state.player.weaponUpgrades[weaponId] = curLevel + 1;
+    const nextLevel = curLevel + 1;
+    state.player.weaponUpgrades[weaponId] = nextLevel;
+
+    const upgradedWeapon = WEAPON_MAP[weaponId];
+    if (upgradedWeapon?.isMythic && [3, 5, 7, 10].includes(nextLevel)) {
+      const tierMsg =
+        nextLevel === 3
+          ? 'Crimson Flow (+15% Ether Gain)'
+          : nextLevel === 5
+          ? 'Sovereign Edge (+12% DMG Surge)'
+          : nextLevel === 7
+          ? 'Celestial Tempest (+12% Crit Rate)'
+          : 'Pentavow Overdrive (35% Full Echo + Ether Refund)';
+      this.addNotification(`✦ MYTHIC ANVIL AWAKENING (+${nextLevel}): ${upgradedWeapon.name} unlocked ${tierMsg}!`, 3500);
+    }
+
+    notify();
+    return true;
+  },
+
+  buyMaterialWithShards(matId: string, quantity = 1): boolean {
+    const qty = Math.max(1, Math.floor(quantity));
+    const mat = CRAFTING_MATERIALS[matId];
+    if (!mat) return false;
+    const totalCost = mat.shardCost * qty;
+    if (state.player.tesseraShards < totalCost) return false;
+
+    state.player.tesseraShards -= totalCost;
+    state.player.materials[matId] = (state.player.materials[matId] || 0) + qty;
     notify();
     return true;
   },

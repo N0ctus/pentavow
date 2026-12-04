@@ -201,12 +201,55 @@ export const REFINEMENT_MILESTONES: RefinementMilestone[] = [
   }
 ];
 
-export function getWeaponRefinementPerks(upgradeLevel: number) {
+export const MYTHIC_FORGE_BLESSINGS: RefinementMilestone[] = [
+  {
+    level: 3,
+    name: 'Crimson Flow',
+    jpName: '紅蓮の流動',
+    description: '+15% Ether Charge Gain per skill on this Mythic relic',
+    icon: '🔮',
+    badgeClass: 'bg-rose-950/85 text-rose-200 border-rose-400/60'
+  },
+  {
+    level: 5,
+    name: 'Sovereign Edge',
+    jpName: '覇王の刃',
+    description: '+12% All Attack, Skill & Ultimate Power Surge',
+    icon: '⚔️',
+    badgeClass: 'bg-fuchsia-950/85 text-fuchsia-200 border-fuchsia-400/60'
+  },
+  {
+    level: 7,
+    name: 'Celestial Tempest',
+    jpName: '天嵐の威光',
+    description: '+12% Bonus Critical Strike Rate when wielding this Mythic',
+    icon: '🌠',
+    badgeClass: 'bg-amber-950/85 text-amber-200 border-amber-400/70'
+  },
+  {
+    level: 10,
+    name: 'Pentavow Overdrive',
+    jpName: '五誓超越',
+    description: '35% Echo Strike at 100% DMG + refunds +12 Ether on proc!',
+    icon: '👑',
+    badgeClass: 'bg-gradient-to-r from-rose-950 via-amber-950 to-rose-950 text-amber-200 border-amber-300 shadow-[0_0_14px_rgba(244,63,94,0.65)]'
+  }
+];
+
+export function getWeaponRefinementPerks(upgradeLevel: number, isMythic = false) {
+  const mythic = Boolean(isMythic);
+  const mythicOverdrive = mythic && upgradeLevel >= 10;
   return {
     hasteBonus: upgradeLevel >= 3 ? 0.10 : 0,
     cooldownReductionSec: upgradeLevel >= 5 ? 1.0 : 0,
     critDamageBonus: upgradeLevel >= 7 ? 0.20 : 0,
-    awakenedDoubleStrike: upgradeLevel >= 10
+    awakenedDoubleStrike: upgradeLevel >= 10,
+    mythicEtherGainBonus: mythic && upgradeLevel >= 3 ? 0.15 : 0,
+    mythicDamageBonus: mythic && upgradeLevel >= 5 ? 0.12 : 0,
+    mythicCritRateBonus: mythic && upgradeLevel >= 7 ? 0.12 : 0,
+    mythicOverdrive,
+    echoChance: mythicOverdrive ? 0.35 : 0.15,
+    echoDamageScale: mythicOverdrive ? 1.0 : 0.7,
   };
 }
 

@@ -4,7 +4,7 @@ import { JOB_DEFINITIONS } from '../../data/jobs';
 import { WEAPON_MAP } from '../../data/weapons';
 import { CRAFTING_MATERIALS } from '../../data/materials';
 import { Weapon } from '../../types/game';
-import { getElementBgClass, getElementColor, getRarityBorderClass, REFINEMENT_MILESTONES } from '../../utils/combatUtils';
+import { getElementBgClass, getElementColor, getRarityBorderClass, MYTHIC_FORGE_BLESSINGS, REFINEMENT_MILESTONES } from '../../utils/combatUtils';
 import { soundManager } from '../../utils/audioManager';
 import { Shield, Swords, Plus, Sparkles, Check, Hammer, Coins, Flame, ArrowDownUp, ArrowDown, ArrowUp, Search } from 'lucide-react';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
@@ -453,8 +453,14 @@ export const LoadoutModal: React.FC = () => {
                           <Swords className="w-5 h-5" style={{ color: elemColor }} />
                         )}
                         {upg > 0 && (
-                          <span className="absolute -top-1 -right-1 text-[8px] font-black text-cyan-300 bg-cyan-950 px-1 rounded border border-cyan-400">
-                            +{upg}
+                          <span
+                            className={`absolute -top-1 -right-1 text-[8px] font-black px-1 rounded border ${
+                              w.isMythic && upg >= 3
+                                ? 'text-rose-200 bg-rose-950 border-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.6)]'
+                                : 'text-cyan-300 bg-cyan-950 border-cyan-400'
+                            }`}
+                          >
+                            {w.isMythic && upg >= 3 ? `✦+${upg}` : `+${upg}`}
                           </span>
                         )}
                       </div>
@@ -542,16 +548,42 @@ export const LoadoutModal: React.FC = () => {
         <div className="flex-1 flex flex-col space-y-3 pb-6">
           {/* Material Stock Bar */}
           <div className="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 block">
-              Refinement Material Reserves
-            </span>
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                Refinement Material Reserves
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  gameActions.setActiveTab('MAP');
+                  setTimeout(() => window.dispatchEvent(new CustomEvent('open-material-vendor')), 60);
+                }}
+                className="text-[9.5px] font-black text-cyan-300 hover:text-cyan-100 bg-cyan-950/80 border border-cyan-500/45 px-2 py-0.5 rounded-full transition-colors active:scale-95"
+              >
+                + Buy w/ Shards
+              </button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               {Object.values(CRAFTING_MATERIALS).map(m => (
-                <div key={m.id} className="bg-slate-950/80 rounded-lg p-1.5 border border-slate-800 text-center">
-                  <span className="text-[9px] font-semibold text-slate-300 truncate block">{m.name}</span>
-                  <span className="text-xs font-black text-cyan-400 font-mono">
-                    x{player.materials[m.id] || 0}
-                  </span>
+                <div
+                  key={m.id}
+                  className="bg-slate-950/85 rounded-lg p-1.5 border border-slate-800 hover:border-cyan-500/40 flex items-center space-x-2 transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-slate-900/95 border border-slate-700/80 flex items-center justify-center shrink-0">
+                    <img
+                      src={m.icon}
+                      alt={m.name}
+                      className="w-6 h-6 object-contain"
+                      style={{ imageRendering: 'pixelated' }}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 text-left">
+                    <span className="text-[9.5px] font-semibold text-slate-200 truncate block">{m.name}</span>
+                    <span className="text-xs font-black text-cyan-400 font-mono">
+                      x{player.materials[m.id] || 0}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -559,36 +591,64 @@ export const LoadoutModal: React.FC = () => {
 
           {/* Selected Weapon Refinement Anvil */}
           {selectedForgeWeapon && (
-            <div className={`bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 rounded-2xl p-4 border border-cyan-500/40 shadow-xl relative overflow-hidden ${
-              forgeSuccessAnim ? 'animate-pulse ring-4 ring-amber-400' : ''
-            }`}>
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center space-x-2">
+            <div
+              className={`rounded-2xl p-4 border shadow-xl relative overflow-hidden transition-all ${
+                selectedForgeWeapon.isMythic
+                  ? 'bg-gradient-to-br from-rose-950/85 via-slate-950 to-amber-950/60 border-rose-400/75 shadow-[0_0_26px_rgba(244,63,94,0.28)]'
+                  : 'bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 border-cyan-500/40'
+              } ${forgeSuccessAnim ? 'animate-pulse ring-4 ring-amber-400' : ''}`}
+            >
+              {/* Subtle Mythic Aura Overlay & Forge Temper Flash */}
+              {selectedForgeWeapon.isMythic && (
+                <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-rose-500/15 blur-2xl" />
+              )}
+              {forgeSuccessAnim && selectedForgeWeapon.isMythic && (
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-rose-500/20 via-amber-400/25 to-rose-500/20 animate-pulse" />
+              )}
+
+              <div className="flex items-center justify-between mb-2 relative z-10">
+                <div className="flex items-center space-x-2.5">
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center border"
+                    className={`w-14 h-14 rounded-xl flex items-center justify-center border relative ${
+                      selectedForgeWeapon.isMythic
+                        ? 'shadow-[0_0_18px_rgba(244,63,94,0.65)] ring-1 ring-amber-400/50'
+                        : ''
+                    }`}
                     style={{
-                      backgroundColor: `${getElementColor(selectedForgeWeapon.element)}20`,
-                      borderColor: getElementColor(selectedForgeWeapon.element)
+                      backgroundColor: `${getElementColor(selectedForgeWeapon.element)}24`,
+                      borderColor: selectedForgeWeapon.isMythic ? '#fb7185' : getElementColor(selectedForgeWeapon.element)
                     }}
                   >
+                    {selectedForgeWeapon.isMythic && (
+                      <span
+                        className="absolute inset-0.5 rounded-lg border border-dashed border-amber-300/60 animate-spin pointer-events-none"
+                        style={{ animationDuration: '9s' }}
+                      />
+                    )}
                     {selectedForgeWeapon.icon || selectedForgeWeapon.animatedIcon ? (
                       <AnimatedWeaponIcon
                         weapon={selectedForgeWeapon}
-                        className="w-9 h-9 filter drop-shadow-[0_0_6px_rgba(255,255,255,0.5)]"
+                        className="w-10 h-10 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]"
                       />
                     ) : (
                       <Hammer className="w-6 h-6 text-amber-400" />
                     )}
                   </div>
                   <div>
-                    <div className="flex items-center space-x-1.5">
+                    <div className="flex items-center space-x-1.5 flex-wrap">
                       <h3 className="font-black text-sm text-slate-100">{selectedForgeWeapon.name}</h3>
-                      <span className="text-xs font-black text-cyan-300 bg-cyan-950 border border-cyan-400 px-1.5 py-0.5 rounded">
+                      <span
+                        className={`text-xs font-black px-1.5 py-0.5 rounded border ${
+                          selectedForgeWeapon.isMythic
+                            ? 'text-rose-200 bg-rose-950 border-rose-400'
+                            : 'text-cyan-300 bg-cyan-950 border-cyan-400'
+                        }`}
+                      >
                         +{forgeUpgLevel}
                       </span>
                     </div>
                     <span className={`text-[10px] font-bold ${selectedForgeWeapon.isMythic ? 'text-rose-300' : 'text-amber-400'}`}>
-                      {selectedForgeWeapon.isMythic ? '✦ MYTHIC' : `${selectedForgeWeapon.rarity}-Star`} - {selectedForgeWeapon.category}
+                      {selectedForgeWeapon.isMythic ? '✦ MYTHIC ANVIL RESONANCE ACTIVE' : `${selectedForgeWeapon.rarity}-Star`} - {selectedForgeWeapon.category}
                     </span>
                   </div>
                 </div>
@@ -669,6 +729,51 @@ export const LoadoutModal: React.FC = () => {
                 </div>
               </div>
 
+              {/* Mythic-Exclusive Transcendent Forge Effects */}
+              {selectedForgeWeapon.isMythic ? (
+                <div className="mb-3">
+                  <span className="text-[10px] font-black text-rose-300 uppercase tracking-wider mb-1.5 flex items-center space-x-1">
+                    <Sparkles className="w-3 h-3 text-amber-300" />
+                    <span>✦ Mythic Transcendent Effects</span>
+                  </span>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {MYTHIC_FORGE_BLESSINGS.map(b => {
+                      const isUnlocked = forgeUpgLevel >= b.level;
+                      return (
+                        <div
+                          key={`mythic-perk-${b.level}`}
+                          className={`rounded-lg p-2 border transition-all ${
+                            isUnlocked
+                              ? `${b.badgeClass} ring-1 ring-rose-400/50`
+                              : 'bg-slate-950/60 text-slate-500 border-rose-950/60'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-0.5">
+                            <span className="text-[10px] font-black flex items-center space-x-1">
+                              <span>{b.icon}</span>
+                              <span>{b.name}</span>
+                            </span>
+                            <span
+                              className={`text-[9px] font-black font-mono px-1 rounded ${
+                                isUnlocked ? 'bg-rose-400 text-slate-950' : 'bg-slate-800 text-slate-400'
+                              }`}
+                            >
+                              +{b.level}
+                            </span>
+                          </div>
+                          <p className="text-[8px] leading-tight opacity-90">{b.description}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="mb-3 px-2.5 py-1.5 rounded-lg bg-rose-950/25 border border-rose-500/25 text-[9px] text-rose-200/80 flex items-center space-x-1.5">
+                  <Sparkles className="w-3 h-3 text-rose-300 shrink-0" />
+                  <span>Tip: Forging a ✦ Mythic Class Relic unlocks 4 additional Crimson Resonance combat effects!</span>
+                </div>
+              )}
+
               {/* Cost & Refine Button */}
               {forgeUpgLevel < 10 ? (
                 <div className="flex flex-col space-y-2">
@@ -680,7 +785,15 @@ export const LoadoutModal: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-center space-x-1">
+                    <div className="flex items-center space-x-1.5">
+                      {matDef?.icon && (
+                        <img
+                          src={matDef.icon}
+                          alt={matDef.name}
+                          className="w-4 h-4 object-contain"
+                          style={{ imageRendering: 'pixelated' }}
+                        />
+                      )}
                       <span className="text-slate-400">{matDef?.name}:</span>
                       <span className={currentMatStock >= reqCount ? 'text-cyan-300 font-mono font-bold' : 'text-rose-400 font-mono font-bold'}>
                         {currentMatStock} / {reqCount}
@@ -693,12 +806,14 @@ export const LoadoutModal: React.FC = () => {
                     onClick={handleRefine}
                     className={`w-full py-2.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg transition-all flex items-center justify-center space-x-1.5 ${
                       canRefine
-                        ? 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-cyan-500 text-white hover:brightness-110 active:scale-95'
+                        ? selectedForgeWeapon.isMythic
+                          ? 'bg-gradient-to-r from-rose-600 via-amber-500 to-rose-600 text-slate-950 hover:brightness-110 active:scale-95'
+                          : 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-cyan-500 text-white hover:brightness-110 active:scale-95'
                         : 'bg-slate-800 text-slate-500 cursor-not-allowed'
                     }`}
                   >
                     <Hammer className="w-4 h-4" />
-                    <span>Forge & Refine Weapon</span>
+                    <span>{selectedForgeWeapon.isMythic ? 'Temper Mythic Relic' : 'Forge & Refine Weapon'}</span>
                   </button>
                 </div>
               ) : (

@@ -1322,6 +1322,7 @@ function buildBigMap(
     { x: 1452, y: 2545 }, // Sanctuary Miko
     { x: 1030, y: 2475 }, // Bushido Dojo
     { x: 1874, y: 2475 }, // Muramasa Forge
+    { x: 1665, y: 2475 }, // Safe Haven Shard Vendor
     { x: 1240, y: 2475 }, // Colosseum
     { x: 1452, y: 2395 }, // Master Classes
     { x: 1030, y: 2725 }, // Bounties
