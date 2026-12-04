@@ -201,6 +201,62 @@ export const REFINEMENT_MILESTONES: RefinementMilestone[] = [
   }
 ];
 
+export interface ForgeUpgradeRecipe {
+  goldCost: number;
+  shardCost: number;
+  materials: Array<{ matId: string; count: number }>;
+  isMythicOverforge: boolean;
+}
+
+export function getMaxWeaponUpgradeLevel(isMythic?: boolean): number {
+  return isMythic ? 15 : 10;
+}
+
+export function getWeaponUpgradeStatMultiplier(upgradeLevel: number, isMythic?: boolean): number {
+  const lvl = Math.max(0, upgradeLevel);
+  if (!isMythic || lvl <= 10) {
+    return 1 + lvl * 0.1;
+  }
+  return 2.0 + (lvl - 10) * 0.2;
+}
+
+export function getWeaponUpgradeRecipe(curLevel: number, isMythic?: boolean): ForgeUpgradeRecipe {
+  if (curLevel >= 10 && isMythic) {
+    const stage = Math.max(1, curLevel - 9); // 1 (+11) .. 5 (+15)
+    return {
+      goldCost: 3500 + stage * 1500,
+      shardCost: 15 + stage * 10,
+      isMythicOverforge: true,
+      materials: [
+        { matId: 'mat-slime-essence', count: 3 + stage },
+        { matId: 'mat-thorn-fang', count: 2 + stage },
+        { matId: 'mat-gale-feather', count: 2 + stage },
+        { matId: 'mat-abyssal-core', count: stage },
+      ],
+    };
+  }
+
+  let reqMatId = 'mat-slime-essence';
+  let reqCount = 2;
+  if (curLevel >= 8) {
+    reqMatId = 'mat-abyssal-core';
+    reqCount = 1;
+  } else if (curLevel >= 5) {
+    reqMatId = 'mat-gale-feather';
+    reqCount = 2;
+  } else if (curLevel >= 3) {
+    reqMatId = 'mat-thorn-fang';
+    reqCount = 2;
+  }
+
+  return {
+    goldCost: (curLevel + 1) * 350,
+    shardCost: 0,
+    isMythicOverforge: false,
+    materials: [{ matId: reqMatId, count: reqCount }],
+  };
+}
+
 export const MYTHIC_FORGE_BLESSINGS: RefinementMilestone[] = [
   {
     level: 3,
@@ -233,23 +289,42 @@ export const MYTHIC_FORGE_BLESSINGS: RefinementMilestone[] = [
     description: '35% Echo Strike at 100% DMG + refunds +12 Ether on proc!',
     icon: '👑',
     badgeClass: 'bg-gradient-to-r from-rose-950 via-amber-950 to-rose-950 text-amber-200 border-amber-300 shadow-[0_0_14px_rgba(244,63,94,0.65)]'
+  },
+  {
+    level: 12,
+    name: 'Astral Apotheosis',
+    jpName: '星界昇華',
+    description: 'Mythic Surge +22% DMG, +25% Bonus Crit DMG & +15% Attack Haste',
+    icon: '💠',
+    badgeClass: 'bg-gradient-to-r from-purple-950 via-rose-950 to-indigo-950 text-cyan-200 border-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.55)]'
+  },
+  {
+    level: 15,
+    name: 'Sovereign Infinity',
+    jpName: '極限無双',
+    description: '3.0x Base Stats, +35% DMG, +20% Crit Rate, -1.5s CD & 50% Full Overdrive (+18 Ether)',
+    icon: '🌟',
+    badgeClass: 'bg-gradient-to-r from-amber-500/30 via-rose-600/35 to-amber-500/30 text-amber-100 border-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.75)]'
   }
 ];
 
 export function getWeaponRefinementPerks(upgradeLevel: number, isMythic = false) {
   const mythic = Boolean(isMythic);
   const mythicOverdrive = mythic && upgradeLevel >= 10;
+  const mythicApotheosis = mythic && upgradeLevel >= 12;
+  const mythicInfinity = mythic && upgradeLevel >= 15;
   return {
-    hasteBonus: upgradeLevel >= 3 ? 0.10 : 0,
-    cooldownReductionSec: upgradeLevel >= 5 ? 1.0 : 0,
-    critDamageBonus: upgradeLevel >= 7 ? 0.20 : 0,
+    hasteBonus: mythicInfinity ? 0.22 : mythicApotheosis ? 0.16 : upgradeLevel >= 3 ? 0.10 : 0,
+    cooldownReductionSec: mythicInfinity ? 1.5 : upgradeLevel >= 5 ? 1.0 : 0,
+    critDamageBonus: mythicApotheosis ? 0.45 : upgradeLevel >= 7 ? 0.20 : 0,
     awakenedDoubleStrike: upgradeLevel >= 10,
-    mythicEtherGainBonus: mythic && upgradeLevel >= 3 ? 0.15 : 0,
-    mythicDamageBonus: mythic && upgradeLevel >= 5 ? 0.12 : 0,
-    mythicCritRateBonus: mythic && upgradeLevel >= 7 ? 0.12 : 0,
+    mythicEtherGainBonus: mythicInfinity ? 0.28 : mythic && upgradeLevel >= 3 ? 0.15 : 0,
+    mythicDamageBonus: mythicInfinity ? 0.35 : mythicApotheosis ? 0.22 : mythic && upgradeLevel >= 5 ? 0.12 : 0,
+    mythicCritRateBonus: mythicInfinity ? 0.20 : mythic && upgradeLevel >= 7 ? 0.12 : 0,
     mythicOverdrive,
-    echoChance: mythicOverdrive ? 0.35 : 0.15,
-    echoDamageScale: mythicOverdrive ? 1.0 : 0.7,
+    echoChance: mythicInfinity ? 0.50 : mythicOverdrive ? 0.35 : 0.15,
+    echoDamageScale: mythicInfinity ? 1.25 : mythicOverdrive ? 1.0 : 0.7,
+    echoEtherRefund: mythicInfinity ? 18 : mythicOverdrive ? 12 : 0,
   };
 }
 

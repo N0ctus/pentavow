@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796426582.4374938,
-    "seen": 1796426612.6301742,
-    "ast_hash": "dcdb4fb474199edc8f9dcef804722fc8",
+    "mtime": 1796427484.8108685,
+    "seen": 1796427528.9897728,
+    "ast_hash": "11f765dd838e7c6ffca169a02060949b",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -810,9 +810,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/LoadoutModal.tsx": {
-    "mtime": 1796425633.555606,
-    "seen": 1796425691.090675,
-    "ast_hash": "9b645a91ee92f573562f2b1cd18270f3",
+    "mtime": 1796427486.4705138,
+    "seen": 1796427528.9897728,
+    "ast_hash": "89223358c950e2c9f6cbb9b4b6cf74f3",
     "semantic_hash": ""
   },
   "src/components/modals/ProfileModal.tsx": {
@@ -942,15 +942,15 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796426744.6671336,
-    "seen": 1796426778.925346,
-    "ast_hash": "ab22fa42530acead22523a05cc83e3bf",
+    "mtime": 1796427484.574685,
+    "seen": 1796427528.9897728,
+    "ast_hash": "c947dfed9cef7d849b54108e1c3cbfad",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
-    "mtime": 1796426498.6313796,
-    "seen": 1796426612.6301742,
-    "ast_hash": "ae5baf6ec3aabd3b55dff0210a7b0360",
+    "mtime": 1796427483.727553,
+    "seen": 1796427528.9897728,
+    "ast_hash": "3c348ca1124df55e380843cf426c544d",
     "semantic_hash": ""
   },
   "src/utils/audioManager.ts": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "src/utils/combatUtils.ts": {
-    "mtime": 1796425561.524773,
-    "seen": 1796425691.090675,
-    "ast_hash": "534e3f29bc823201cafd0bcff655bd5f",
+    "mtime": 1796427483.9447584,
+    "seen": 1796427528.9897728,
+    "ast_hash": "227fb11f7835e4c8cacd156e9631c50d",
     "semantic_hash": ""
   },
   "src/utils/cookiePersistence.ts": {

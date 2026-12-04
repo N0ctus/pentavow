@@ -915,10 +915,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             const echoDmg = Math.floor(dmg * perks.echoDamageScale);
             applyDamageToEnemy(echoDmg, weapon.element, true, weapon.category);
             if (perks.mythicOverdrive) {
-              playerCombatant.ether[weaponId] = Math.min(100, (playerCombatant.ether[weaponId] || 0) + 12);
+              const etherGain = perks.echoEtherRefund || 12;
+              playerCombatant.ether[weaponId] = Math.min(100, (playerCombatant.ether[weaponId] || 0) + etherGain);
               addPopup(`✦ OVERDRIVE: ${echoDmg}`, 'crit', 20, 46, weapon.element);
               soundManager.playCrit();
-              battle.combatLogs.push(`[MYTHIC OVERDRIVE] 👑 ${weapon.name} unleashed a Full Echo Strike & refunded +12 Ether!`);
+              battle.combatLogs.push(`[MYTHIC OVERDRIVE] 👑 ${weapon.name} unleashed a Full Echo Strike & refunded +${etherGain} Ether!`);
             } else {
               addPopup(`⚡ ECHO: ${echoDmg}`, 'crit', 20, 46, weapon.element);
               soundManager.playCrit();

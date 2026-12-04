@@ -34,7 +34,9 @@ import {
   calculateBattleRewards,
   EnemyScaleRole,
   getDungeonMinEntryLevel,
+  getMaxWeaponUpgradeLevel,
   getScaledBossHp,
+  getWeaponUpgradeRecipe,
   scaleEnemyStatsByLevel,
 } from '../utils/combatUtils';
 import { getCoopState } from '../services/coopMultiplayer';
@@ -485,9 +487,17 @@ export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStat
 
   equippedWeapons.forEach(w => {
     const upg = profile.weaponUpgrades?.[w.id] || 0;
-    const statMult = 0.4 + upg * 0.06 + lvlDelta * 0.01;
+    const isOverforgedMythic = Boolean(w.isMythic && upg > 10);
+    const statMult = isOverforgedMythic
+      ? 0.4 + 10 * 0.06 + (upg - 10) * 0.14 + lvlDelta * 0.01
+      : 0.4 + upg * 0.06 + lvlDelta * 0.01;
     atk += Math.floor(w.baseAtk * statMult);
     matk += Math.floor(w.baseMatk * statMult);
+    if (isOverforgedMythic) {
+      maxHp += (upg - 10) * 140;
+      if (upg >= 12) critRate += 0.04;
+      if (upg >= 15) critRate += 0.05;
+    }
     if (w.critBonus) critRate += w.critBonus * 0.1;
     if (upg >= 5) critRate += 0.03;
   });
@@ -1673,36 +1683,31 @@ export const gameActions = {
   },
 
   upgradeWeapon(weaponId: string): boolean {
+    const weapon = WEAPON_MAP[weaponId];
+    const maxLevel = getMaxWeaponUpgradeLevel(weapon?.isMythic);
     const curLevel = state.player.weaponUpgrades[weaponId] || 0;
-    if (curLevel >= 10) return false;
+    if (curLevel >= maxLevel) return false;
 
-    const goldCost = (curLevel + 1) * 350;
-    if (state.player.gold < goldCost) return false;
+    const recipe = getWeaponUpgradeRecipe(curLevel, weapon?.isMythic);
+    if (state.player.gold < recipe.goldCost) return false;
+    if (state.player.tesseraShards < recipe.shardCost) return false;
 
-    let reqMatId = 'mat-slime-essence';
-    let reqCount = 2;
-    if (curLevel >= 8) {
-      reqMatId = 'mat-abyssal-core';
-      reqCount = 1;
-    } else if (curLevel >= 5) {
-      reqMatId = 'mat-gale-feather';
-      reqCount = 2;
-    } else if (curLevel >= 3) {
-      reqMatId = 'mat-thorn-fang';
-      reqCount = 2;
-    }
+    const hasAllMats = recipe.materials.every(
+      req => (state.player.materials[req.matId] || 0) >= req.count
+    );
+    if (!hasAllMats) return false;
 
-    const currentMatCount = state.player.materials[reqMatId] || 0;
-    if (currentMatCount < reqCount) return false;
+    // Deduct multi-resource cost
+    state.player.gold -= recipe.goldCost;
+    state.player.tesseraShards -= recipe.shardCost;
+    recipe.materials.forEach(req => {
+      state.player.materials[req.matId] = Math.max(0, (state.player.materials[req.matId] || 0) - req.count);
+    });
 
-    // Deduct resources
-    state.player.gold -= goldCost;
-    state.player.materials[reqMatId] -= reqCount;
     const nextLevel = curLevel + 1;
     state.player.weaponUpgrades[weaponId] = nextLevel;
 
-    const upgradedWeapon = WEAPON_MAP[weaponId];
-    if (upgradedWeapon?.isMythic && [3, 5, 7, 10].includes(nextLevel)) {
+    if (weapon?.isMythic && [3, 5, 7, 10, 12, 15].includes(nextLevel)) {
       const tierMsg =
         nextLevel === 3
           ? 'Crimson Flow (+15% Ether Gain)'
@@ -1710,8 +1715,14 @@ export const gameActions = {
           ? 'Sovereign Edge (+12% DMG Surge)'
           : nextLevel === 7
           ? 'Celestial Tempest (+12% Crit Rate)'
-          : 'Pentavow Overdrive (35% Full Echo + Ether Refund)';
-      this.addNotification(`✦ MYTHIC ANVIL AWAKENING (+${nextLevel}): ${upgradedWeapon.name} unlocked ${tierMsg}!`, 3500);
+          : nextLevel === 10
+          ? 'Pentavow Overdrive (35% Full Echo + Ether Refund)'
+          : nextLevel === 12
+          ? 'Astral Apotheosis (+22% DMG, +45% Crit DMG, +16% Haste)'
+          : 'Sovereign Infinity (3.0x Stats, +35% DMG, 50% Full Overdrive!)';
+      this.addNotification(`✦ MYTHIC ANVIL AWAKENING (+${nextLevel}): ${weapon.name} unlocked ${tierMsg}!`, 3500);
+    } else if (weapon?.isMythic && nextLevel > 10) {
+      this.addNotification(`✦ MYTHIC OVER-FORGE (+${nextLevel}): ${weapon.name} base power jumped +20%!`, 2800);
     }
 
     notify();

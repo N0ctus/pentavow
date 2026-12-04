@@ -426,7 +426,7 @@ export interface PlayerProfile {
     AURA: string[];
   };
   inventory: Weapon[];
-  weaponUpgrades: Record<string, number>; // weaponId -> upgrade level (0..10)
+  weaponUpgrades: Record<string, number>; // weaponId -> upgrade level (0..10 standard, 0..15 Mythic)
   materials: Record<string, number>;      // materialId -> count
   questProgress: Record<string, number>;  // questId -> primary objective count
   questSecondaryProgress?: Record<string, number>; // questId -> secondary objective count

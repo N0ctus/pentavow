@@ -4,9 +4,18 @@ import { JOB_DEFINITIONS } from '../../data/jobs';
 import { WEAPON_MAP } from '../../data/weapons';
 import { CRAFTING_MATERIALS } from '../../data/materials';
 import { Weapon } from '../../types/game';
-import { getElementBgClass, getElementColor, getRarityBorderClass, MYTHIC_FORGE_BLESSINGS, REFINEMENT_MILESTONES } from '../../utils/combatUtils';
+import {
+  getElementBgClass,
+  getElementColor,
+  getMaxWeaponUpgradeLevel,
+  getRarityBorderClass,
+  getWeaponUpgradeRecipe,
+  getWeaponUpgradeStatMultiplier,
+  MYTHIC_FORGE_BLESSINGS,
+  REFINEMENT_MILESTONES
+} from '../../utils/combatUtils';
 import { soundManager } from '../../utils/audioManager';
-import { Shield, Swords, Plus, Sparkles, Check, Hammer, Coins, Flame, ArrowDownUp, ArrowDown, ArrowUp, Search } from 'lucide-react';
+import { Shield, Swords, Plus, Sparkles, Check, Hammer, Coins, Gem, Flame, ArrowDownUp, ArrowDown, ArrowUp, Search } from 'lucide-react';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
 
 export type InventorySortField = 'NONE' | 'ATK' | 'MATK' | 'CD';
@@ -88,10 +97,12 @@ export const LoadoutModal: React.FC = () => {
     if (sortField === 'NONE') return 0;
     const upgA = player.weaponUpgrades[a.id] || 0;
     const upgB = player.weaponUpgrades[b.id] || 0;
-    const atkA = Math.floor(a.baseAtk * (1 + upgA * 0.1));
-    const atkB = Math.floor(b.baseAtk * (1 + upgB * 0.1));
-    const matkA = Math.floor(a.baseMatk * (1 + upgA * 0.1));
-    const matkB = Math.floor(b.baseMatk * (1 + upgB * 0.1));
+    const multA = getWeaponUpgradeStatMultiplier(upgA, a.isMythic);
+    const multB = getWeaponUpgradeStatMultiplier(upgB, b.isMythic);
+    const atkA = Math.floor(a.baseAtk * multA);
+    const atkB = Math.floor(b.baseAtk * multB);
+    const matkA = Math.floor(a.baseMatk * multA);
+    const matkB = Math.floor(b.baseMatk * multB);
 
     if (sortField === 'ATK') {
       const diff = atkB - atkA;
@@ -110,25 +121,15 @@ export const LoadoutModal: React.FC = () => {
 
   const selectedForgeWeapon = WEAPON_MAP[selectedForgeWeaponId] || player.inventory[0];
   const forgeUpgLevel = player.weaponUpgrades[selectedForgeWeapon?.id] || 0;
+  const maxForgeLevel = getMaxWeaponUpgradeLevel(selectedForgeWeapon?.isMythic);
 
-  // Forge requirements calculation
-  const forgeGoldCost = (forgeUpgLevel + 1) * 350;
-  let reqMatId = 'mat-slime-essence';
-  let reqCount = 2;
-  if (forgeUpgLevel >= 8) {
-    reqMatId = 'mat-abyssal-core';
-    reqCount = 1;
-  } else if (forgeUpgLevel >= 5) {
-    reqMatId = 'mat-gale-feather';
-    reqCount = 2;
-  } else if (forgeUpgLevel >= 3) {
-    reqMatId = 'mat-thorn-fang';
-    reqCount = 2;
-  }
-
-  const matDef = CRAFTING_MATERIALS[reqMatId];
-  const currentMatStock = player.materials[reqMatId] || 0;
-  const canRefine = forgeUpgLevel < 10 && player.gold >= forgeGoldCost && currentMatStock >= reqCount;
+  // Forge requirements calculation (supports multi-resource Mythic +11..+15 Over-Forge)
+  const forgeRecipe = getWeaponUpgradeRecipe(forgeUpgLevel, selectedForgeWeapon?.isMythic);
+  const canRefine =
+    forgeUpgLevel < maxForgeLevel &&
+    player.gold >= forgeRecipe.goldCost &&
+    player.tesseraShards >= forgeRecipe.shardCost &&
+    forgeRecipe.materials.every(req => (player.materials[req.matId] || 0) >= req.count);
 
   const handleRefine = () => {
     if (!canRefine || !selectedForgeWeapon) return;
@@ -287,7 +288,7 @@ export const LoadoutModal: React.FC = () => {
                         {weapon.name}
                       </span>
                       <span className="text-[8px] text-slate-400 font-mono">
-                        +{Math.floor((weapon.baseAtk || weapon.baseMatk) * (1 + upg * 0.1))}
+                        +{Math.floor((weapon.baseAtk || weapon.baseMatk) * getWeaponUpgradeStatMultiplier(upg, weapon.isMythic))}
                       </span>
                     </div>
 
@@ -484,7 +485,7 @@ export const LoadoutModal: React.FC = () => {
                                 : ''
                             }
                           >
-                            ATK: +{Math.floor(w.baseAtk * (1 + upg * 0.1))}
+                            ATK: +{Math.floor(w.baseAtk * getWeaponUpgradeStatMultiplier(upg, w.isMythic))}
                           </span>
                           <span
                             className={
@@ -493,7 +494,7 @@ export const LoadoutModal: React.FC = () => {
                                 : ''
                             }
                           >
-                            MATK: +{Math.floor(w.baseMatk * (1 + upg * 0.1))}
+                            MATK: +{Math.floor(w.baseMatk * getWeaponUpgradeStatMultiplier(upg, w.isMythic))}
                           </span>
                           <span
                             className={
@@ -654,9 +655,11 @@ export const LoadoutModal: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400">Next Level</span>
-                  <div className="text-sm font-black text-emerald-400">
-                    +{forgeUpgLevel < 10 ? forgeUpgLevel + 1 : 'MAX'}
+                  <span className="text-[10px] text-slate-400">
+                    {forgeRecipe.isMythicOverforge ? 'Mythic Over-Forge' : 'Next Level'}
+                  </span>
+                  <div className={`text-sm font-black ${forgeRecipe.isMythicOverforge ? 'text-rose-300' : 'text-emerald-400'}`}>
+                    {forgeUpgLevel < maxForgeLevel ? `+${forgeUpgLevel + 1} / +${maxForgeLevel}` : `MAX (+${maxForgeLevel})`}
                   </div>
                 </div>
               </div>
@@ -666,12 +669,12 @@ export const LoadoutModal: React.FC = () => {
                 <div>
                   <span className="text-slate-400 text-[10px]">Physical ATK</span>
                   <div className="font-mono font-bold text-slate-100 flex items-center space-x-1">
-                    <span>{Math.floor(selectedForgeWeapon.baseAtk * (1 + forgeUpgLevel * 0.1))}</span>
-                    {forgeUpgLevel < 10 && (
+                    <span>{Math.floor(selectedForgeWeapon.baseAtk * getWeaponUpgradeStatMultiplier(forgeUpgLevel, selectedForgeWeapon.isMythic))}</span>
+                    {forgeUpgLevel < maxForgeLevel && (
                       <>
                         <span className="text-slate-500">-&gt;</span>
-                        <span className="text-emerald-400">
-                          {Math.floor(selectedForgeWeapon.baseAtk * (1 + (forgeUpgLevel + 1) * 0.1))}
+                        <span className={forgeRecipe.isMythicOverforge ? 'text-amber-300' : 'text-emerald-400'}>
+                          {Math.floor(selectedForgeWeapon.baseAtk * getWeaponUpgradeStatMultiplier(forgeUpgLevel + 1, selectedForgeWeapon.isMythic))}
                         </span>
                       </>
                     )}
@@ -681,12 +684,12 @@ export const LoadoutModal: React.FC = () => {
                 <div>
                   <span className="text-slate-400 text-[10px]">Magic MATK</span>
                   <div className="font-mono font-bold text-slate-100 flex items-center space-x-1">
-                    <span>{Math.floor(selectedForgeWeapon.baseMatk * (1 + forgeUpgLevel * 0.1))}</span>
-                    {forgeUpgLevel < 10 && (
+                    <span>{Math.floor(selectedForgeWeapon.baseMatk * getWeaponUpgradeStatMultiplier(forgeUpgLevel, selectedForgeWeapon.isMythic))}</span>
+                    {forgeUpgLevel < maxForgeLevel && (
                       <>
                         <span className="text-slate-500">-&gt;</span>
-                        <span className="text-emerald-400">
-                          {Math.floor(selectedForgeWeapon.baseMatk * (1 + (forgeUpgLevel + 1) * 0.1))}
+                        <span className={forgeRecipe.isMythicOverforge ? 'text-amber-300' : 'text-emerald-400'}>
+                          {Math.floor(selectedForgeWeapon.baseMatk * getWeaponUpgradeStatMultiplier(forgeUpgLevel + 1, selectedForgeWeapon.isMythic))}
                         </span>
                       </>
                     )}
@@ -770,34 +773,69 @@ export const LoadoutModal: React.FC = () => {
               ) : (
                 <div className="mb-3 px-2.5 py-1.5 rounded-lg bg-rose-950/25 border border-rose-500/25 text-[9px] text-rose-200/80 flex items-center space-x-1.5">
                   <Sparkles className="w-3 h-3 text-rose-300 shrink-0" />
-                  <span>Tip: Forging a ✦ Mythic Class Relic unlocks 4 additional Crimson Resonance combat effects!</span>
+                  <span>Tip: ✦ Mythic Class Relics unlock 6 Crimson Resonance perks &amp; Multi-Resource Over-Forge up to +15 (3.0x Power)!</span>
                 </div>
               )}
 
               {/* Cost & Refine Button */}
-              {forgeUpgLevel < 10 ? (
+              {forgeUpgLevel < maxForgeLevel ? (
                 <div className="flex flex-col space-y-2">
-                  <div className="flex items-center justify-between text-[11px] bg-slate-950/60 p-2 rounded-lg border border-slate-800">
-                    <div className="flex items-center space-x-1">
-                      <Coins className="w-3.5 h-3.5 text-amber-400" />
-                      <span className={player.gold >= forgeGoldCost ? 'text-amber-300 font-mono font-bold' : 'text-rose-400 font-mono font-bold'}>
-                        {forgeGoldCost.toLocaleString()} Gold
-                      </span>
+                  <div className="bg-slate-950/75 p-2.5 rounded-xl border border-slate-800 space-y-2">
+                    <div className="flex items-center justify-between text-[11px] flex-wrap gap-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="flex items-center space-x-1">
+                          <Coins className="w-3.5 h-3.5 text-amber-400" />
+                          <span className={player.gold >= forgeRecipe.goldCost ? 'text-amber-300 font-mono font-bold' : 'text-rose-400 font-mono font-bold'}>
+                            {forgeRecipe.goldCost.toLocaleString()} Gold
+                          </span>
+                        </div>
+                        {forgeRecipe.shardCost > 0 && (
+                          <div className="flex items-center space-x-1">
+                            <Gem className="w-3.5 h-3.5 text-cyan-400" />
+                            <span className={player.tesseraShards >= forgeRecipe.shardCost ? 'text-cyan-300 font-mono font-bold' : 'text-rose-400 font-mono font-bold'}>
+                              {forgeRecipe.shardCost} Shards
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      {forgeRecipe.isMythicOverforge && (
+                        <span className="text-[9px] font-black uppercase text-rose-300 bg-rose-950/80 border border-rose-400/50 px-1.5 py-0.5 rounded">
+                          ✦ Multi-Resource Over-Forge (+20%/lv)
+                        </span>
+                      )}
                     </div>
 
-                    <div className="flex items-center space-x-1.5">
-                      {matDef?.icon && (
-                        <img
-                          src={matDef.icon}
-                          alt={matDef.name}
-                          className="w-4 h-4 object-contain"
-                          style={{ imageRendering: 'pixelated' }}
-                        />
-                      )}
-                      <span className="text-slate-400">{matDef?.name}:</span>
-                      <span className={currentMatStock >= reqCount ? 'text-cyan-300 font-mono font-bold' : 'text-rose-400 font-mono font-bold'}>
-                        {currentMatStock} / {reqCount}
-                      </span>
+                    <div className={`grid gap-1.5 ${forgeRecipe.materials.length > 1 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1'}`}>
+                      {forgeRecipe.materials.map(req => {
+                        const mDef = CRAFTING_MATERIALS[req.matId];
+                        const stock = player.materials[req.matId] || 0;
+                        const enough = stock >= req.count;
+                        return (
+                          <div
+                            key={req.matId}
+                            className={`flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg border text-[10px] ${
+                              enough
+                                ? 'bg-slate-900/90 border-slate-700/80'
+                                : 'bg-rose-950/25 border-rose-500/40'
+                            }`}
+                          >
+                            <div className="flex items-center space-x-1.5 min-w-0">
+                              {mDef?.icon && (
+                                <img
+                                  src={mDef.icon}
+                                  alt={mDef.name}
+                                  className="w-4 h-4 object-contain shrink-0"
+                                  style={{ imageRendering: 'pixelated' }}
+                                />
+                              )}
+                              <span className="text-slate-300 truncate">{mDef?.name}</span>
+                            </div>
+                            <span className={`font-mono font-bold shrink-0 ${enough ? 'text-cyan-300' : 'text-rose-400'}`}>
+                              {stock}/{req.count}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -813,12 +851,20 @@ export const LoadoutModal: React.FC = () => {
                     }`}
                   >
                     <Hammer className="w-4 h-4" />
-                    <span>{selectedForgeWeapon.isMythic ? 'Temper Mythic Relic' : 'Forge & Refine Weapon'}</span>
+                    <span>
+                      {forgeRecipe.isMythicOverforge
+                        ? `✦ Over-Forge Mythic (+${forgeUpgLevel + 1})`
+                        : selectedForgeWeapon.isMythic
+                        ? 'Temper Mythic Relic'
+                        : 'Forge & Refine Weapon'}
+                    </span>
                   </button>
                 </div>
               ) : (
                 <div className="text-center py-2 text-xs font-black text-amber-400 uppercase tracking-widest bg-amber-950/40 border border-amber-500/40 rounded-xl">
-                  MAXIMUM REFINEMENT ACHIEVED
+                  {selectedForgeWeapon.isMythic
+                    ? '✦ SOVEREIGN MYTHIC (+15) OVER-FORGE MAXED'
+                    : 'MAXIMUM REFINEMENT (+10) ACHIEVED'}
                 </div>
               )}
             </div>
