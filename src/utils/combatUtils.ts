@@ -254,7 +254,12 @@ export function scaleEnemyStatsByLevel(params: {
     roleDef = 1.35;
   }
 
-  const hpScale = (1 + mobDelta * 0.16) * roleHp;
+  const earlyNormalHpFloor =
+    params.role === 'NORMAL' && params.level <= 11
+      ? 1 + (12 - Math.max(1, params.level)) * 0.05
+      : 1.0;
+
+  const hpScale = (1 + mobDelta * 0.16) * roleHp * earlyNormalHpFloor;
   const offScale = (1 + mobDelta * 0.095) * roleOff;
   const defScale = (1 + mobDelta * 0.09) * roleDef;
 

@@ -65,12 +65,16 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
   };
 
   return (
-    <div className="w-full px-2.5 pt-2 z-20 pointer-events-none select-none animate-fadeIn">
+    <div
+      onClick={e => e.stopPropagation()}
+      onPointerDown={e => e.stopPropagation()}
+      className="w-full px-2 sm:px-2.5 pt-1.5 z-30 pointer-events-auto select-none animate-fadeIn"
+    >
       <div
-        className={`w-full pointer-events-auto rounded-xl border transition-all duration-300 shadow-xl backdrop-blur-md ${
+        className={`w-full rounded-xl border transition-all duration-300 shadow-2xl backdrop-blur-md ${
           isCurrentCompleted && !isCurrentClaimed
-            ? 'bg-gradient-to-r from-amber-950/90 via-slate-900/95 to-amber-950/90 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)]'
-            : 'bg-slate-900/90 border-slate-800/90 hover:border-slate-700'
+            ? 'bg-gradient-to-r from-amber-950/[0.97] via-slate-950/[0.98] to-amber-950/[0.97] border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+            : 'bg-slate-950/[0.96] border-slate-700/90 hover:border-slate-600'
         }`}
       >
         {/* Top Header Row */}

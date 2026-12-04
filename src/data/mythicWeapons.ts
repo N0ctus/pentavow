@@ -31,7 +31,7 @@ export const MYTHIC_CLASS_WEAPONS: Weapon[] = [
     hits: 3,
     ultHits: 6,
     critBonus: 0.3,
-    description: 'Ancient paper-talisman odachi blazing with Warsong flame. Signature Mythic sword of the Bushido Samurai.'
+    description: 'Ancient paper-talisman odachi blazing with Oni-forged crimson flame. Signature Mythic blade of the Bushido Samurai.'
   },
   {
     id: 'w-mythic-guardian',

@@ -159,6 +159,21 @@ class SoundManager {
         this.bgmFilterNode.frequency.setValueAtTime(3200, this.ctx.currentTime);
         this.bgmFilterNode.Q.setValueAtTime(0.7, this.ctx.currentTime);
         this.bgmFilterNode.connect(this.bgmGainNode);
+
+        // Warm ambient stereo delay tail on non-Eco devices so BGM breathes cleanly
+        if (!isEcoModeActive()) {
+          const delay = this.ctx.createDelay(0.6);
+          delay.delayTime.setValueAtTime(0.24, this.ctx.currentTime);
+          const feedback = this.ctx.createGain();
+          feedback.gain.setValueAtTime(0.22, this.ctx.currentTime);
+          const wet = this.ctx.createGain();
+          wet.gain.setValueAtTime(0.14, this.ctx.currentTime);
+          this.bgmFilterNode.connect(delay);
+          delay.connect(feedback);
+          feedback.connect(delay);
+          delay.connect(wet);
+          wet.connect(this.bgmGainNode);
+        }
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {

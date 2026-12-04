@@ -41,7 +41,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             }`}
           >
             <Map className="w-5 h-5 mb-1" />
-            <span className="text-[11px]">{store.activeTab === 'MAP' ? 'Atlas [M]' : 'Map'}</span>
+            <span className="text-[11px]">{store.activeTab === 'MAP' ? 'Atlas' : 'Map'}</span>
           </button>
 
           <button
@@ -280,7 +280,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                     style={{ color: isReadyUlt ? '#fbbf24' : elemColor }}
                   />
                 )}
-                <span className={`text-[8.5px] font-black truncate w-full leading-tight ${isReadyUlt ? 'text-amber-200' : 'text-slate-100'}`}>
+                <span
+                  className={`text-[8px] font-black w-full leading-[1.1] line-clamp-2 overflow-hidden break-words px-0.5 ${
+                    isReadyUlt ? 'text-amber-200' : 'text-slate-100'
+                  }`}
+                >
                   {isReadyUlt ? weapon.ultimateSkillName : weapon.activeSkillName}
                 </span>
               </div>

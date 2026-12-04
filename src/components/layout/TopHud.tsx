@@ -80,8 +80,8 @@ export const TopHud: React.FC = () => {
                 [{player.customization.title || 'Novice Hunter'}]
               </span>
               <div className="flex items-center space-x-1 min-w-0">
-                <span className="text-[11px] font-bold text-slate-100 truncate max-w-[55px] sm:max-w-[80px]">{player.name}</span>
-                <span className="text-[8px] font-mono font-bold text-slate-400 bg-slate-950/80 border border-slate-700/60 px-1 py-0.2 rounded shrink-0" title={`Unique Hunter ID: ${player.name}#${player.hunterTag || '1000'}`}>
+                <span className="text-[11px] font-bold text-slate-100 truncate max-w-[96px] sm:max-w-[120px]">{player.name}</span>
+                <span className="text-[8px] font-mono font-bold text-slate-400 bg-slate-950/80 border border-slate-700/60 px-1 py-0.2 rounded shrink-0 hidden sm:inline" title={`Unique Hunter ID: ${player.name}#${player.hunterTag || '1000'}`}>
                   #{player.hunterTag || '1000'}
                 </span>
                 <span className="text-[8px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-0.5 rounded shrink-0">
@@ -175,7 +175,7 @@ export const TopHud: React.FC = () => {
                   ? 'Widescreen (980px) - Click for Full Window'
                   : 'Full Window - Click for Compact'
               }`}
-              className="p-1 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 flex items-center justify-center shadow-sm"
+              className="hidden sm:flex p-1 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
             >
               {store.player.settings?.screenSize === 'COMPACT' ? (
                 <Smartphone className="w-3 h-3 text-slate-400" />

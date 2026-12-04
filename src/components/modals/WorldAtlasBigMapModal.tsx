@@ -319,14 +319,20 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
   return (
     <div
       ref={overlayRef}
-      className={`absolute inset-0 w-full max-w-full overflow-hidden z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md animate-fadeIn select-none ${
+      onScroll={e => {
+        if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+      }}
+      className={`absolute inset-0 w-full max-w-full overflow-clip z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md animate-fadeIn select-none ${
         isNarrow ? 'p-1.5' : 'p-4'
       }`}
     >
       <div
-        className={`w-full max-w-full min-w-0 bg-slate-900 border-2 border-amber-500/70 shadow-2xl overflow-hidden flex flex-col ${
+        onScroll={e => {
+          if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+        }}
+        className={`w-full max-w-full min-w-0 bg-slate-900 border-2 border-amber-500/70 shadow-2xl overflow-clip flex flex-col ${
           isNarrow
-            ? 'rounded-2xl h-[96%]'
+            ? 'rounded-2xl h-[96%] max-h-[96%]'
             : 'max-w-6xl rounded-3xl max-h-[95%]'
         }`}
       >
@@ -446,9 +452,19 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
         </div>
 
         {/* Pixel Art Continent Body */}
-        <div className={`flex-1 flex overflow-hidden bg-slate-950 min-h-0 min-w-0 ${isNarrow ? 'flex-col' : 'flex-row'}`}>
+        <div
+          onScroll={e => {
+            if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+          }}
+          className={`flex-1 flex overflow-clip bg-slate-950 min-h-0 min-w-0 ${isNarrow ? 'flex-col' : 'flex-row'}`}
+        >
           {/* Unified Continent Map Area */}
-          <div className={`flex-1 flex flex-col overflow-hidden min-h-0 min-w-0 ${isNarrow ? '' : 'border-r border-slate-800'}`}>
+          <div
+            onScroll={e => {
+              if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+            }}
+            className={`flex-1 flex flex-col overflow-clip min-h-0 min-w-0 ${isNarrow ? '' : 'border-r border-slate-800'}`}
+          >
             {/* Province Quick-Filter Bar */}
             <div className={`w-full max-w-full min-w-0 px-2.5 py-1.5 bg-slate-900/90 border-b border-slate-800 flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0 ${isNarrow ? 'flex-nowrap' : 'flex-wrap'}`}>
               <button
@@ -497,7 +513,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
             </div>
 
             {atlasViewMode === 'LIST' ? (
-              <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5 bg-[#061325]">
+              <div className="flex-1 min-h-0 overflow-y-auto dark-scrollbar p-2.5 space-y-1.5 bg-[#061325]">
                 {CONTINENT_MAP_NODES.filter(n => matchingContinentIds.has(n.id))
                   .sort((a, b) => getRealmRequiredLevel(a.id) - getRealmRequiredLevel(b.id))
                   .map(node => {
@@ -1092,6 +1108,9 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 <div className="min-w-0">
                   <div className="flex items-center space-x-1.5">
                     {getElementIcon(selectedRealm.element, 'w-3 h-3 shrink-0')}
+                    <span className="text-[9px] font-bold uppercase text-amber-400 shrink-0">
+                      {selectedRealmId === currentRealmId ? 'Now:' : 'Target:'}
+                    </span>
                     <span className="text-xs font-black text-slate-100 truncate">{selectedRealm.name}</span>
                   </div>
                   <div className="text-[9px] text-slate-400 font-mono truncate">
@@ -1143,7 +1162,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     ? 'flex max-h-[42%] w-full border-t p-3'
                     : 'hidden'
                   : 'flex w-80 border-l p-4'
-              } bg-slate-900/95 flex-col justify-between border-slate-800 overflow-y-auto shrink-0`}
+              } bg-slate-900/95 flex-col justify-between border-slate-800 overflow-y-auto dark-scrollbar shrink-0`}
             >
               <div className="space-y-3">
                 {/* Active Realm Exit Seal Banner */}

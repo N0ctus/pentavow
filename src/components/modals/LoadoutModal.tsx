@@ -156,7 +156,7 @@ export const LoadoutModal: React.FC = () => {
           </h2>
           <p className="text-[10px] text-slate-400">
             {activeSubTab === 'EQUIP'
-              ? `${jobDef.name} allowed: ${jobDef.allowedWeapons.join(', ')}`
+              ? `${jobDef.name} Equips: ${jobDef.allowedWeapons.join(', ')}`
               : 'Refine weapons up to +10 using monster drops'}
           </p>
         </div>
@@ -383,7 +383,7 @@ export const LoadoutModal: React.FC = () => {
                   type="text"
                   value={weaponSearch}
                   onChange={e => setWeaponSearch(e.target.value)}
-                  placeholder="Search blades, axes, spears, bows, element..."
+                  placeholder="Search weapon, skill, element..."
                   className="w-full bg-slate-900/90 border border-slate-800 rounded-lg pl-8 pr-2.5 py-1 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
                 />
               </div>

@@ -901,7 +901,10 @@ export const OverworldMap: React.FC = () => {
           {/* ============================================================== */}
           {/* LAYER 3: NORTH BOSS SANCTUM ZONE MARKER (Name Hidden Until Near) */}
           {/* ============================================================== */}
-          <div className="absolute left-[1248px] top-[280px] w-[408px] h-[280px] flex items-center justify-center select-none pointer-events-none z-15">
+          <div
+            className="absolute w-[408px] h-[280px] flex items-center justify-center select-none pointer-events-none z-15"
+            style={{ left: `${bigMap.bossCoords.x - 204}px`, top: `${bigMap.bossCoords.y - 140}px` }}
+          >
             <div className="absolute bottom-2 text-center pointer-events-none">
               <span
                 className="text-[10px] font-black tracking-widest text-slate-300/90 uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] bg-slate-950/80 px-3 py-0.5 rounded-full flex items-center gap-1.5"
@@ -953,7 +956,7 @@ export const OverworldMap: React.FC = () => {
             </div>
 
             <p className="text-[10px] text-emerald-200/90 font-semibold text-center pb-1 drop-shadow">
-              Safe Haven - Heal, Refine Blades, Train Jobs & Travel Across 72 Realms
+              Safe Haven - Heal, Refine Blades, Train Jobs & Travel Across 78 Realms
             </p>
           </div>
 
@@ -969,6 +972,17 @@ export const OverworldMap: React.FC = () => {
               style={{ imageRendering: 'pixelated', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.6))' }}
             />
           </div>
+
+          {/* First-Run Haven North Gate Waypoint Beacon (Guides new joiners into Wild Grounds for Step 1) */}
+          {!player.noviceGuide?.completedSteps?.includes(1) && (
+            <div
+              className="absolute left-[1452px] top-[2092px] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20 flex flex-col items-center animate-bounce"
+            >
+              <div className="bg-amber-950/95 border-2 border-amber-400 text-amber-200 px-3 py-1 rounded-full text-[9.5px] font-black tracking-wide shadow-[0_0_18px_rgba(245,158,11,0.85)] whitespace-nowrap">
+                WALK NORTH TO WILD GROUNDS ▲
+              </div>
+            </div>
+          )}
         </div>
 
         {/* ============================================================== */}
@@ -982,7 +996,7 @@ export const OverworldMap: React.FC = () => {
               setShowDungeonModal(true);
             }}
             className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
-            style={{ left: '1452px', top: '156px' }}
+            style={{ left: `${bigMap.dungeonCoords.x}px`, top: `${bigMap.dungeonCoords.y}px` }}
           >
             <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-2 border-amber-400 text-amber-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_20px_rgba(245,158,11,0.85)] group-hover:scale-105 transition-transform animate-pulse z-30 whitespace-nowrap">
               <Castle className="w-3.5 h-3.5 text-amber-300 pointer-events-none" />
@@ -1036,7 +1050,7 @@ export const OverworldMap: React.FC = () => {
               triggerNotice(`🔒 CELESTIAL DUNGEON SEALED: Slay the North End World Boss to unlock!`);
             }}
             className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 opacity-85 hover:opacity-100 transition-opacity touch-manipulation select-none"
-            style={{ left: '1452px', top: '156px' }}
+            style={{ left: `${bigMap.dungeonCoords.x}px`, top: `${bigMap.dungeonCoords.y}px` }}
           >
             <div className="mb-1 flex items-center space-x-1.5 bg-slate-950/95 border-2 border-red-900 text-red-300 px-3 py-0.5 rounded-full text-[9px] font-bold shadow-[0_0_15px_rgba(239,68,68,0.5)] z-30 whitespace-nowrap">
               <Lock className="w-3 h-3 text-red-400 pointer-events-none" />
@@ -1306,10 +1320,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: `${shrinePos.x}px`, top: `${shrinePos.y}px` }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-blue-900 to-indigo-950 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 bg-slate-950/90 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
             <Zap className="w-3.5 h-3.5 text-cyan-300 fill-cyan-400" />
             <span>ANCIENT SHRINE</span>
-            <span className="text-[7.5px] bg-cyan-500/30 text-cyan-300 px-1 py-0.2 rounded border border-cyan-400/40">Full Heal & Empower</span>
+            <span className="text-[7.5px] bg-cyan-500/20 text-cyan-200 px-1 py-0.2 rounded border border-cyan-400/50">Full Heal & Empower</span>
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
             <img
@@ -1456,7 +1470,7 @@ export const OverworldMap: React.FC = () => {
                   gameActions.startPlayerBattle(enemy.id);
                 }
               }}
-              className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-[18]"
+              className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-[21]"
               style={{ left: `${enemy.x}px`, top: `${enemy.y}px` }}
             >
               {hasBattle ? (
@@ -1866,7 +1880,7 @@ export const OverworldMap: React.FC = () => {
           soundManager.playSample('map_2.wav', { volume: 0.5 });
           setShowRealmModal(true);
         }}
-        className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-24 sm:w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-1 sm:p-1.5 shadow-2xl z-20 flex flex-col items-center select-none cursor-pointer hover:scale-105 active:scale-95 transition-all group pointer-events-auto touch-manipulation"
+        className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-20 sm:w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-1 sm:p-1.5 shadow-2xl z-20 flex flex-col items-center select-none cursor-pointer hover:scale-105 active:scale-95 transition-all group pointer-events-auto touch-manipulation"
       >
         <div className="w-full flex items-center justify-between text-[8px] text-amber-300 px-0.5 mb-0.5 font-bold">
           <div className="flex items-center space-x-1">
@@ -1880,7 +1894,7 @@ export const OverworldMap: React.FC = () => {
           </span>
         </div>
 
-        <div className="relative w-full h-[72px] sm:h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner pointer-events-none">
+        <div className="relative w-full h-[60px] sm:h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner pointer-events-none">
           <canvas
             ref={radarCanvasRef}
             width={MAP_GRID_COLS}
@@ -1941,14 +1955,15 @@ export const OverworldMap: React.FC = () => {
           />
         </div>
 
-        <div className="mt-1 flex items-center space-x-1 text-[8px] font-black text-amber-300 uppercase tracking-wider group-hover:text-amber-200 pointer-events-none">
-          <MapIcon className="w-2.5 h-2.5 text-amber-400" />
-          <span>World Atlas</span>
+        <div className="mt-1 flex items-center space-x-1 text-[8px] font-black text-amber-300 uppercase tracking-wider group-hover:text-amber-200 pointer-events-none whitespace-nowrap">
+          <MapIcon className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+          <span className="sm:hidden">Atlas</span>
+          <span className="hidden sm:inline">World Atlas</span>
         </div>
       </div>
 
       {/* Floating Zero-Cost Co-op Party Room & Quick Emote Controls */}
-      <div className="absolute top-[130px] sm:top-[160px] right-2.5 sm:right-3 z-20 flex flex-col items-end space-y-1">
+      <div className="absolute top-[122px] sm:top-[160px] right-2.5 sm:right-3 z-20 flex flex-col items-end space-y-1">
         <div className="flex items-center space-x-1">
           <button
             type="button"
@@ -2002,8 +2017,10 @@ export const OverworldMap: React.FC = () => {
       </div>
 
       {/* Novice Hunter's Guide Objective Tracker */}
-      <div className="absolute bottom-2 left-2 right-2 z-20 pointer-events-none">
-        <NoviceGuideTracker onOpenCodex={() => setShowQuickGuideModal(true)} />
+      <div className="absolute bottom-2 left-2 right-2 z-30 pointer-events-none">
+        <div className="pointer-events-auto max-w-md mx-auto">
+          <NoviceGuideTracker onOpenCodex={() => setShowQuickGuideModal(true)} />
+        </div>
       </div>
 
       {/* Vignette (omitted in Phone Eco Mode to avoid full-screen mix-blend pass) */}

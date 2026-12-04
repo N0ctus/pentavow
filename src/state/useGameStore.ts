@@ -146,6 +146,7 @@ const INITIAL_AI_HUNTERS: AIHunter[] = [
 
 export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
   const realm = getRealmById(realmId);
+  const bigMap = getBigMapForRealm(realm.id);
   const bossTemplate = ENEMY_TEMPLATES[realm.bossTemplateId] || ENEMY_TEMPLATES['guardian-seiryu'];
   const scaledBoss = scaleEnemyStatsByLevel({
     baseHp: bossTemplate.maxHp,
@@ -157,14 +158,14 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
   });
 
   const enemies: OverworldEnemy[] = [
-    // Dedicated Realm World Boss stationed at the FAR END (North Sanctum) of the 120x120 map
+    // Dedicated Realm World Boss stationed at the Archetype Sanctum North End of the 120x120 map
     {
       id: `mob-boss-${realm.id}`,
       templateId: bossTemplate.id,
       name: bossTemplate.name,
       element: bossTemplate.element,
-      x: realm.bossCoords.x,
-      y: realm.bossCoords.y,
+      x: bigMap.bossCoords.x,
+      y: bigMap.bossCoords.y,
       currentHp: scaledBoss.maxHp,
       maxHp: scaledBoss.maxHp,
       isBoss: true,
@@ -174,7 +175,6 @@ export function generateRealmEnemies(realmId: string): OverworldEnemy[] {
   ];
 
   // 20 guaranteed walkable add packs across the 120x120 world (final 4 are Vanguard Elites)
-  const bigMap = getBigMapForRealm(realm.id);
   const FIELD_SPAWNS = bigMap.mobSpawns;
 
   FIELD_SPAWNS.forEach((pos, idx) => {
@@ -1384,10 +1384,20 @@ export const gameActions = {
       state.player.jobs[chosenJob] = { level: 1, exp: 0 };
     }
 
+    const starterWeaponByJob: Record<'WARRIOR' | 'MAGE' | 'PRIEST', string> = {
+      WARRIOR: 'w-iron-greatsword',
+      MAGE: 'w-apprentice-wand',
+      PRIEST: 'w-prayer-beads',
+    };
+    const starterWeaponDef = WEAPON_MAP[starterWeaponByJob[chosenJob]];
+    if (starterWeaponDef && !state.player.inventory.some(w => w.id === starterWeaponDef.id)) {
+      state.player.inventory.push(starterWeaponDef);
+    }
+
     const jobDef = JOB_DEFINITIONS[chosenJob];
     const allowed = jobDef.allowedWeapons;
     const ownedIds = new Set(state.player.inventory.map(w => w.id));
-    const starterIds = (STARTER_LOADOUTS[chosenJob] || []).filter(id => ownedIds.has(id));
+    const starterIds = [starterWeaponByJob[chosenJob], ...(STARTER_LOADOUTS[chosenJob] || [])].filter(id => ownedIds.has(id));
     const fallbackIds = state.player.inventory
       .filter(w => allowed.includes(w.category))
       .map(w => w.id);
@@ -1980,11 +1990,13 @@ export const gameActions = {
   },
 
 
-  // AI drops into an existing ongoing battle
+  // AI drops into an existing ongoing battle (held back on a newcomer's very first non-boss tutorial fight)
   aiJoinBattle(aiId: string, battleId: string) {
     const ai = state.aiHunters.find(h => h.id === aiId);
     const battle = state.battles[battleId];
     if (!ai || !battle || !battle.active || battle.isTrueSolo) return;
+    const isStarterTutorialFight = !battle.isBoss && !state.player.noviceGuide?.completedSteps?.includes(3);
+    if (isStarterTutorialFight && battle.participants.some(p => p && p.isPlayer)) return;
     if (!Array.isArray(battle.participants)) battle.participants = [];
     if (!Array.isArray(battle.combatLogs)) battle.combatLogs = [];
     if (battle.participants.length >= 5) return;

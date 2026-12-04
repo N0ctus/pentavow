@@ -1018,9 +1018,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         }
       }
 
-      // 1. Tick Drop-In mechanism for AI Allies (disabled in True Solo Dungeons)
+      // 1. Tick Drop-In mechanism for AI Allies (disabled in True Solo Dungeons and starter tutorial fight)
+      const isStarterTutorial =
+        !battle.isBoss && !gameActions.getState().player.noviceGuide?.completedSteps?.includes(3);
       dropInTimerRef.current += dt;
-      if (!battle.isTrueSolo && dropInTimerRef.current >= 4.5 && (battle.participants || []).length < 5) {
+      if (!battle.isTrueSolo && !isStarterTutorial && dropInTimerRef.current >= 4.5 && (battle.participants || []).length < 5) {
         dropInTimerRef.current = 0;
         const freeAI = (aiHuntersRef.current || []).find(h => h && h.state !== 'IN_BATTLE');
         if (freeAI) {
@@ -1604,7 +1606,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               </div>
 
               <div className="p-2 rounded-lg bg-slate-950/70 border border-amber-500/30">
-                <strong className="text-amber-300 block mb-0.5">2. Exploit Weakness (+75% DMG)</strong>
+                <strong className="text-amber-300 block mb-0.5">2. Exploit Weakness (+50% DMG / 1.5x)</strong>
                 <span className="font-mono text-cyan-300 block text-[9px] mb-0.5">Fire &gt; Wind &gt; Earth &gt; Thunder &gt; Water &gt; Fire</span>
                 <span>Current Enemy Weakness: <strong className="text-amber-400 uppercase">{bossWeakness}</strong></span>
               </div>
@@ -1634,7 +1636,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           <div className="flex items-center space-x-1.5 min-w-0 pr-1">
             <span className="text-amber-400 font-bold shrink-0">💡 Quick Tip:</span>
             <span className="text-slate-200 truncate">
-              Tap weapon cards below to strike! Match <strong className="text-amber-300">{bossWeakness}</strong> for <strong className="text-emerald-400">+75% DMG</strong>.
+              Tap weapon cards below to strike! Match <strong className="text-amber-300">{bossWeakness}</strong> for <strong className="text-emerald-400">+50% DMG (1.5x)</strong>.
             </span>
           </div>
           <button
@@ -1653,9 +1655,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* Dynamic Combat Floating Combo Counter (Prominently centered in upper battlefield) */}
+      {/* Dynamic Combat Floating Combo Counter (Shifts cleanly below Quick Tip banner when open) */}
       {comboCount > 1 && (
-        <div className="absolute top-12 left-1/2 transform -translate-x-1/2 z-30 pointer-events-none flex items-center space-x-1.5 bg-gradient-to-r from-amber-950/90 via-yellow-950/95 to-amber-950/90 border-2 border-amber-400/90 px-3 py-0.5 rounded-full shadow-[0_0_16px_rgba(245,158,11,0.8)] animate-bounce">
+        <div
+          className={`absolute ${showCombatTip ? 'top-[78px]' : 'top-12'} left-1/2 transform -translate-x-1/2 z-30 pointer-events-none flex items-center space-x-1.5 bg-gradient-to-r from-amber-950/90 via-yellow-950/95 to-amber-950/90 border-2 border-amber-400/90 px-3 py-0.5 rounded-full shadow-[0_0_16px_rgba(245,158,11,0.8)] animate-bounce`}
+        >
           <Zap className="w-3.5 h-3.5 text-amber-400" />
           <span className="text-[11px] font-black text-amber-300 font-mono tracking-wider">
             {comboCount} HITS! (+{Math.min(30, Math.floor(comboCount * 1.5))}%)
@@ -1670,13 +1674,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* Mid-Battle Drop-In Toast Alerts */}
+      {/* Mid-Battle Drop-In Toast Alerts (Docked right to avoid center combo collisions) */}
       {store.dropInNotifications.length > 0 && (
-        <div className="absolute top-20 left-1/2 transform -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center space-y-1">
+        <div className="absolute top-24 right-3 z-30 pointer-events-none flex flex-col items-end space-y-1 max-w-[280px]">
           {store.dropInNotifications.slice(-1).map((msg, i) => (
             <div
               key={i}
-              className="bg-cyan-950/95 border border-cyan-400/80 text-cyan-200 text-[10px] font-bold px-3 py-1 rounded-full shadow-[0_0_12px_rgba(6,182,212,0.6)] animate-bounce"
+              className="bg-cyan-950/95 border border-cyan-400/80 text-cyan-200 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(6,182,212,0.6)] animate-fadeIn whitespace-normal text-right leading-tight"
             >
               {msg}
             </div>
@@ -1827,7 +1831,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               <SpriteRenderer
                 spriteType={battle.enemy.spriteType}
                 element={battle.enemy.element}
-                scale={battle.isBoss ? 1.4 : 1.2}
+                scale={battle.isBoss ? 1.4 : 1.32}
                 isEnraged={battle.enemy.isBoss && (battle.enemy.hp < battle.enemy.maxHp * 0.5 || hasEnragedRef.current)}
                 isAttacking={!!battle.enemy.currentCast || battle.enemy.attackTimer <= 0.4}
                 isDead={battle.enemy.hp <= 0}

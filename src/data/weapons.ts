@@ -8,7 +8,7 @@ const CORE_WEAPONS: Weapon[] = [
   {
     id: 'w-gorehowl',
     icon: '/swords/sword_1.png',
-    name: 'Gorehowl of the Warsong',
+    name: 'Oni-Howl Cleaver of Kamigawa',
     rarity: 5,
     element: 'FIRE',
     category: 'GREATBLADE',
@@ -23,12 +23,12 @@ const CORE_WEAPONS: Weapon[] = [
     effectType: 'DAMAGE',
     hits: 2,
     ultHits: 6,
-    description: 'Iconic heavy curved battle-katana of the Warsong Clan. Emits a piercing wolf-howl that shatters enemy armor on impact.'
+    description: 'Heavy curved battle-cleaver forged in the Kamigawa ironworks. Emits a fierce war-howl that shatters enemy armor on impact.'
   },
   {
     id: 'w-bulwark-azzinoth',
     icon: '/swords/sword_2.png',
-    name: 'Bulwark of Azzinoth',
+    name: 'Bulwark of the Abyssal Gate',
     rarity: 5,
     element: 'DARK',
     category: 'SHIELD',
@@ -36,19 +36,19 @@ const CORE_WEAPONS: Weapon[] = [
     baseMatk: 30,
     cooldownSec: 8,
     etherGain: 40,
-    activeSkillName: 'Demon Shell',
+    activeSkillName: 'Abyssal Shell',
     activeMultiplier: 0.45,
-    ultimateSkillName: 'Aegis of the Black Temple',
+    ultimateSkillName: 'Aegis of the Obsidian Vault',
     ultimateMultiplier: 0.85,
     effectType: 'BUFF_DEF',
     hits: 1,
     ultHits: 1,
-    description: 'Spiked demonic heavy tower shield crafted from the skull of a demonic commander. Grants absolute physical and magic immunity.'
+    description: 'Spiked obsidian heavy tower shield reclaimed from the Abyssal Gatekeeper. Grants near-absolute physical and magic resilience.'
   },
   {
     id: 'w-ashkandi',
     icon: '/swords/sword_3.png',
-    name: 'Ashkandi, Greatsword of Brotherhood',
+    name: 'Ashkandi, Greatsword of Vows',
     rarity: 5,
     element: 'FIRE',
     category: 'GREATBLADE',
@@ -110,7 +110,7 @@ const CORE_WEAPONS: Weapon[] = [
   {
     id: 'w-thoridal',
     icon: '/swords/sword_6.png',
-    name: "Thori'dal, the Stars' Fury",
+    name: 'Starbow of Celestial Dawn',
     rarity: 5,
     element: 'LIGHT',
     category: 'BOW',
@@ -191,7 +191,7 @@ const CORE_WEAPONS: Weapon[] = [
   {
     id: 'w-shadowmourne',
     icon: '/swords/sword_10.png',
-    name: 'Shadowmourne, Frozen Throne',
+    name: 'Duskcleaver, Frostbound Edge',
     rarity: 5,
     element: 'DARK',
     category: 'GREATBLADE',
@@ -206,12 +206,12 @@ const CORE_WEAPONS: Weapon[] = [
     effectType: 'DAMAGE',
     hits: 2,
     ultHits: 5,
-    description: 'Two-handed greataxe born of sacred and corrupt powers, host to a thousand dead souls awaiting liberation.'
+    description: 'Two-handed frost-forged greataxe born of sacred and shadowy vows, host to lingering ancient spirits.'
   },
   {
     id: 'w-warglaives-azzinoth',
     icon: '/swords/sword_11.png',
-    name: 'Twin Warglaives of Azzinoth',
+    name: 'Twin Crescent Glaives of Ruin',
     rarity: 5,
     element: 'FIRE',
     category: 'DAGGERS',
@@ -221,18 +221,18 @@ const CORE_WEAPONS: Weapon[] = [
     etherGain: 35,
     activeSkillName: 'Chaos Nova',
     activeMultiplier: 2.7,
-    ultimateSkillName: 'Eye Beam Metamorphosis',
+    ultimateSkillName: 'Crimson Eclipse Metamorphosis',
     ultimateMultiplier: 9.0,
     effectType: 'DAMAGE',
     hits: 4,
     ultHits: 8,
     critBonus: 0.40,
-    description: 'Paired fel curved warblades wrested from the doomguard commander Azzinoth. Slices reality with demon flame.'
+    description: 'Paired curved crescent warblades tempered in demon-forge embers. Slices through battlefield armor with crimson flame.'
   },
   {
     id: 'w-tuure',
     icon: '/swords/sword_12.png',
-    name: "T'uure, Beacon of the Naaru",
+    name: 'Lumina, Beacon of the Astrals',
     rarity: 5,
     element: 'LIGHT',
     category: 'RELIC',
@@ -247,12 +247,12 @@ const CORE_WEAPONS: Weapon[] = [
     effectType: 'HEAL',
     hits: 1,
     ultHits: 1,
-    description: 'Crystalline fragment of the celestial Naaru. Emanates comforting divine light that washes away all corruption.'
+    description: 'Crystalline prism of celestial starlight. Emanates gentle purifying warmth that washes away battle wounds.'
   },
   {
     id: 'w-ashbringer',
     icon: '/swords/sword_13.png',
-    name: 'The Ashbringer, Blade of the Light',
+    name: 'Solariel, Blade of the Dawn',
     rarity: 5,
     element: 'LIGHT',
     category: 'GREATBLADE',
@@ -292,7 +292,7 @@ const CORE_WEAPONS: Weapon[] = [
   {
     id: 'w-doomhammer',
     icon: '/swords/sword_15.png',
-    name: 'Doomhammer, Weapon of Elements',
+    name: 'Tempest Maul of the Five Realms',
     rarity: 5,
     element: 'WIND',
     category: 'MACE',
@@ -307,7 +307,7 @@ const CORE_WEAPONS: Weapon[] = [
     effectType: 'DAMAGE',
     hits: 2,
     ultHits: 6,
-    description: 'Warhammer forged in elemental magma on Draenor. Calls down crashing lightning and sundered earth on command.'
+    description: 'Warhammer forged in storm-kissed magma across the Pentavow peaks. Calls down crashing lightning on command.'
   },
   {
     id: 'w-sheilun',

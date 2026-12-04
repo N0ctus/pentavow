@@ -996,6 +996,8 @@ const ENEMY_CONFIGS: Record<string, EnemyConfig> = {
   }
 };
 
+const preloadedEnemyFolders = new Set<string>();
+
 const AnimatedEnemySprite: React.FC<{
   enemyType: string;
   scale?: number;
@@ -1014,6 +1016,21 @@ const AnimatedEnemySprite: React.FC<{
   className = ''
 }) => {
   const config = ENEMY_CONFIGS[enemyType] || ENEMY_CONFIGS.enemy_sasquatch;
+
+  // Preload enemy idle and attack frames once per folder (skipped in Eco Mode)
+  useEffect(() => {
+    if (isEcoModeActive()) return;
+    if (preloadedEnemyFolders.has(config.folder)) return;
+    preloadedEnemyFolders.add(config.folder);
+    for (let i = 0; i < config.idleCount; i++) {
+      const img = new Image();
+      img.src = `/enemies/${config.folder}/idle_${i}.png`;
+    }
+    for (let i = 0; i < config.attackCount; i++) {
+      const img = new Image();
+      img.src = `/enemies/${config.folder}/attack_${i}.png`;
+    }
+  }, [config.folder, config.idleCount, config.attackCount]);
 
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const frameCount = isAttacking ? config.attackCount : isWalking ? config.runCount : config.idleCount;
@@ -1133,7 +1150,7 @@ const AnimatedCharacterSprite: React.FC<{
   const intervalMs = isAttacking ? 80 : isWalking ? 110 : 200;
   const buildSrc = (f: number) => `/characters/${skinFolder}/${action}_${f}.png`;
 
-  // Preload walk frames once per skin folder without triggering mid-navigation aborts (skip in Phone Eco mode to save RAM/network)
+  // Preload walk & attack frames once per skin folder without triggering mid-navigation aborts (skip in Phone Eco mode to save RAM/network)
   useEffect(() => {
     if (isEcoModeActive()) return;
     if (preloadedSkinFolders.has(skinFolder)) return;
@@ -1141,6 +1158,10 @@ const AnimatedCharacterSprite: React.FC<{
     for (let i = 0; i < 4; i++) {
       const preload = new Image();
       preload.src = `/characters/${skinFolder}/run_${i}.png`;
+    }
+    for (let i = 0; i < 5; i++) {
+      const preloadAtk = new Image();
+      preloadAtk.src = `/characters/${skinFolder}/attack_${i}.png`;
     }
   }, [skinFolder]);
 

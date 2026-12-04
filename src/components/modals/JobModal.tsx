@@ -40,7 +40,7 @@ export const JobModal: React.FC = () => {
             <span>Class Evolution & Specializations</span>
           </h2>
           <p className="text-[10px] text-slate-400">
-            WoW-inspired classes with Japanese Samurai arts. Master at Lv. {CLASS_MASTERY_LEVEL} to advance, level up to Lv. {MAX_JOB_LEVEL}!
+            17 Pentavow Samurai-Fantasy classes. Master at Lv. {CLASS_MASTERY_LEVEL} to advance, level up to Lv. {MAX_JOB_LEVEL}!
           </p>
         </div>
       </div>
@@ -291,7 +291,7 @@ export const JobModal: React.FC = () => {
                       />
                       <div className="flex flex-col min-w-0">
                         <span className="text-[8px] font-black text-rose-300 uppercase tracking-widest">
-                          ✦ CLASS MYTHIC SWORD
+                          ✦ CLASS MYTHIC RELIC
                         </span>
                         <span className="text-[10px] font-black text-slate-100 truncate max-w-[185px]">
                           {mythicWeapon.name}

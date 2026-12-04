@@ -143,12 +143,14 @@ export const App: React.FC = () => {
     }
   };
 
+  const showBlockingOnboarding = !accountChosen || store.player.hasCompletedOnboarding === false;
+
   return (
     <div className="w-screen h-screen bg-slate-950 flex items-center justify-center overflow-hidden">
       {/* Dynamic Desktop/Mobile Responsive Viewport Frame */}
       <main className={`${getScreenContainerClass(screenMode)} mx-auto overflow-hidden flex flex-col bg-slate-950 relative transition-all duration-300`}>
-        {/* Persistent Top HUD (64px) */}
-        <TopHud />
+        {/* Persistent Top HUD (hidden during initial welcome/hero creation to avoid stale placeholder clutter) */}
+        {!showBlockingOnboarding && <TopHud />}
 
         {/* Dynamic Main Viewport (flex-1) */}
         <div className="flex-1 w-full relative overflow-hidden flex flex-col">

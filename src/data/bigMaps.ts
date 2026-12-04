@@ -492,10 +492,24 @@ function buildBigMap(
   };
 
   // Key Landmarks on Huge 120x120 Map (2880 x 2880 px):
-  // - Boss Sanctum sits at the FAR NORTH END (ty = 16 -> y = 396px)!
+  // - Boss Sanctum sits at the FAR NORTH END, varied laterally (West/Center/East) by map archetype!
   // - Celestial Dungeon Torii sits right behind Boss at ty = 6 -> y = 156px!
   // - Spacious Safe Haven Sanctuary sits at the FAR SOUTH END (ty = 98..117, spawn = 109 -> y = 2628px)!
   const cx = 60;
+  const bossX =
+    bg.archetype === 'LAVA_CANYON' ||
+    bg.archetype === 'CASTLE_HALL' ||
+    bg.archetype === 'FROZEN_CITADEL' ||
+    bg.archetype === 'SNOW_PEAKS' ||
+    bg.archetype === 'COASTAL_CLIFFS'
+      ? 86
+      : bg.archetype === 'FOREST_GROVE' ||
+          bg.archetype === 'ROOT_TUNNEL' ||
+          bg.archetype === 'MARSH_BOARDWALK' ||
+          bg.archetype === 'LAKESIDE_SHORE' ||
+          bg.archetype === 'VOID_ISLANDS'
+        ? 34
+        : 60;
   const bossY = 17;
   const midY = 56;
   const havenY = 109;
@@ -1037,59 +1051,64 @@ function buildBigMap(
   fillRect(37, 96, 17, 1, TILE_WALL);
   fillRect(67, 96, 17, 1, TILE_WALL);
 
-  // Far-North Boss Arena (tx 46..74, ty 9..24) + Dungeon Torii Dais behind it (tx 53..67, ty 3..9)
-  fillRect(46, 10, 29, 15, TILE_COURTYARD);
-  fillRect(52, 3, 17, 7, TILE_COURTYARD);
+    // Far-North Boss Arena (centered at bossX, ty 10..24) + Dungeon Torii Dais behind it (ty 3..9)
+    fillRect(bossX - 14, 10, 29, 15, TILE_COURTYARD);
+    fillRect(bossX - 8, 3, 17, 7, TILE_COURTYARD);
 
-  // Guaranteed Continuous Central Grand Spine: Safe Haven (98) -> Midlands -> Boss End (17) -> Dungeon (6)
-  drawRoadOrBridge(cx, 6, cx, 98, 2);
+    // Guaranteed Continuous Spine: Safe Haven (cx, 98) -> Midlands -> Branch (bossX, 40) -> Boss (bossX, 6)
+    drawRoadOrBridge(cx, 40, cx, 98, 2);
+    if (bossX !== cx) {
+      drawRoadOrBridge(Math.min(cx, bossX), 40, Math.max(cx, bossX), 40, 2);
+    }
+    drawRoadOrBridge(bossX, 6, bossX, 40, 2);
 
-  // Keep Boss Spawn & Surroundings cleanly walkable
-  for (let y = bossY - 5; y <= bossY + 5; y++) {
-    for (let x = cx - 6; x <= cx + 6; x++) {
-      if (get(x, y) === TILE_WALL || get(x, y) === TILE_WATER) {
-        set(x, y, TILE_COURTYARD);
+    // Keep Boss Spawn & Surroundings cleanly walkable
+    for (let y = bossY - 5; y <= bossY + 5; y++) {
+      for (let x = bossX - 6; x <= bossX + 6; x++) {
+        if (get(x, y) === TILE_WALL || get(x, y) === TILE_WATER) {
+          set(x, y, TILE_COURTYARD);
+        }
       }
     }
-  }
 
-  // ------------------------------------------------------------------
-  // 2B. 4 CORNER GUARDIAN ARENAS (Hold Exclusive 5★ Corner Swords!)
-  // ------------------------------------------------------------------
-  const cornerTiles: Array<[number, number]> = [
-    [11, 12],   // NW Corner
-    [109, 12],  // NE Corner
-    [11, 107],  // SW Corner
-    [109, 107], // SE Corner
-  ];
-  cornerTiles.forEach(([kx, ky]) => {
-    fillRect(kx - 3, ky - 3, 7, 7, TILE_COURTYARD);
-  });
-  drawRoadOrBridge(14, 12, 46, 17, 1);
-  drawRoadOrBridge(106, 12, 74, 17, 1);
-  drawRoadOrBridge(14, 107, 35, 92, 1);
-  drawRoadOrBridge(106, 107, 85, 92, 1);
+    // ------------------------------------------------------------------
+    // 2B. 4 CORNER GUARDIAN ARENAS (Hold Exclusive 5★ Corner Swords!)
+    // ------------------------------------------------------------------
+    const cornerTiles: Array<[number, number]> = [
+      [11, 12],   // NW Corner
+      [109, 12],  // NE Corner
+      [11, 107],  // SW Corner
+      [109, 107], // SE Corner
+    ];
+    cornerTiles.forEach(([kx, ky]) => {
+      fillRect(kx - 3, ky - 3, 7, 7, TILE_COURTYARD);
+    });
+    drawRoadOrBridge(14, 12, bossX - 14, 17, 1);
+    drawRoadOrBridge(106, 12, bossX + 14, 17, 1);
+    drawRoadOrBridge(14, 107, 35, 92, 1);
+    drawRoadOrBridge(106, 107, 85, 92, 1);
 
-  // ------------------------------------------------------------------
-  // 2D. 5 CONTINENTAL HIGHWAY GATES (North, South, East, West & Nexus Pads)
-  // ------------------------------------------------------------------
-  const gatePads: Array<[number, number]> = [
-    [74, 10],   // North Gate (1776, 240) - clear of Celestial Torii (1452, 156)
-    [60, 114],  // South Gate (1440, 2736) - clear of Summon Altar (1240, 2725)
-    [111, 60],  // East Gate  (2664, 1440)
-    [9, 60],    // West Gate  (216, 1440)
-    [69, 108],  // Nexus Trail Gate (1660, 2595)
-  ];
-  gatePads.forEach(([gx, gy]) => {
-    fillRect(gx - 3, gy - 3, 7, 7, TILE_COURTYARD);
-  });
-  drawRoadOrBridge(74, 10, 74, 16, 1);
-  drawRoadOrBridge(60, 16, 74, 16, 1);
-  drawRoadOrBridge(60, 16, 60, bossY + 12, 1);
-  drawRoadOrBridge(60, 114, 60, havenY, 1);
-  drawRoadOrBridge(9, 60, 50, 60, 1);
-  drawRoadOrBridge(111, 60, 70, 60, 1);
-  drawRoadOrBridge(69, 108, 69, havenY, 1);
+    // ------------------------------------------------------------------
+    // 2D. 5 CONTINENTAL HIGHWAY GATES (North, South, East, West & Nexus Pads)
+    // ------------------------------------------------------------------
+    const northGateX = bossX === 86 ? 46 : 74;
+    const gatePads: Array<[number, number]> = [
+      [northGateX, 10], // North Gate (clear of Boss & Celestial Torii)
+      [60, 114],  // South Gate (1440, 2736) - clear of Summon Altar (1240, 2725)
+      [111, 60],  // East Gate  (2664, 1440)
+      [9, 60],    // West Gate  (216, 1440)
+      [69, 108],  // Nexus Trail Gate (1660, 2595)
+    ];
+    gatePads.forEach(([gx, gy]) => {
+      fillRect(gx - 3, gy - 3, 7, 7, TILE_COURTYARD);
+    });
+    drawRoadOrBridge(northGateX, 10, northGateX, 16, 1);
+    drawRoadOrBridge(Math.min(bossX, northGateX), 16, Math.max(bossX, northGateX), 16, 1);
+    drawRoadOrBridge(bossX, 16, bossX, bossY + 12, 1);
+    drawRoadOrBridge(60, 114, 60, havenY, 1);
+    drawRoadOrBridge(9, 60, 50, 60, 1);
+    drawRoadOrBridge(111, 60, 70, 60, 1);
+    drawRoadOrBridge(69, 108, 69, havenY, 1);
   const gateWorldPads = gatePads.map(([gx, gy]) => ({
     x: gx * ts + 12,
     y: gy * ts + 12,
@@ -1146,7 +1165,7 @@ function buildBigMap(
               const wy = ny * ts + 12;
               const tooCloseToOther = mobSpawns.some(m => Math.hypot(m.x - wx, m.y - wy) < 180);
               const tooCloseToGate = gateWorldPads.some(gp => Math.hypot(gp.x - wx, gp.y - wy) < 220);
-              if (!tooCloseToOther && !tooCloseToGate && Math.hypot(nx - cx, ny - bossY) > 7) {
+              if (!tooCloseToOther && !tooCloseToGate && Math.hypot(nx - bossX, ny - bossY) > 7) {
                 found = { x: wx, y: wy };
               }
             }
@@ -1298,8 +1317,8 @@ function buildBigMap(
     ...gateWorldPads,
     chestCoords,
     shrineCoords,
-    { x: cx * ts + 12, y: bossY * ts + 12 },
-    { x: 1452, y: 156 },  // Celestial Torii Dungeon
+    { x: bossX * ts + 12, y: bossY * ts + 12 },
+    { x: bossX * ts + 12, y: 6 * ts + 12 },  // Celestial Torii Dungeon
     { x: 1452, y: 2545 }, // Sanctuary Miko
     { x: 1030, y: 2475 }, // Bushido Dojo
     { x: 1874, y: 2475 }, // Muramasa Forge
@@ -1426,13 +1445,13 @@ function buildBigMap(
     props,
     mobSpawns,
     cornerSpawns,
-    bossCoords: { x: cx * ts + 12, y: bossY * ts + 12 },       // { x: 1452, y: 420 } - End of Map!
+    bossCoords: { x: bossX * ts + 12, y: bossY * ts + 12 },
     spawnCoords: { x: cx * ts + 12, y: havenY * ts + 12 },     // { x: 1452, y: 2628 } - South Safe Haven!
-    dungeonCoords: { x: cx * ts + 12, y: 6 * ts + 12 },        // { x: 1452, y: 156 } - Behind Boss at North Tip!
+    dungeonCoords: { x: bossX * ts + 12, y: 6 * ts + 12 },
     chestCoords,
     shrineCoords,
     zoneLabels: [
-      { text: (overrideName || bg.name).toUpperCase(), x: cx * ts + 12, y: (bossY + 8) * ts },
+      { text: (overrideName || bg.name).toUpperCase(), x: bossX * ts + 12, y: (bossY + 8) * ts },
     ],
   };
 }
