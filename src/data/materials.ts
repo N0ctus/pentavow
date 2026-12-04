@@ -3,7 +3,7 @@ export interface MaterialItem {
   name: string;
   icon: string;
   shardCost: number;
-  rarity: 1 | 2 | 3 | 4;
+  rarity: 1 | 2 | 3 | 4 | 5;
   description: string;
   dropSource: string;
 }
@@ -44,5 +44,14 @@ export const CRAFTING_MATERIALS: Record<string, MaterialItem> = {
     rarity: 4,
     description: 'Pulsing condensed azure matter from Guardian Deity Seiryu. Required to forge masterwork relics.',
     dropSource: 'Guardian Deity Seiryu World Boss'
+  },
+  'mat-sovereign-crest': {
+    id: 'mat-sovereign-crest',
+    name: 'Sovereign Starlight Crest',
+    icon: '/materials/sovereign_crest.png',
+    shardCost: 180,
+    rarity: 5,
+    description: 'Rare crimson-gold astral relic dropped by powerful World Bosses & Dungeons. Essential to Over-Forge Mythic weapons (+11 to +15).',
+    dropSource: 'Lv.15+ World Bosses & Celestial Dungeons'
   }
 };

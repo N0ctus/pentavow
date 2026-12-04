@@ -810,9 +810,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/LoadoutModal.tsx": {
-    "mtime": 1796427486.4705138,
-    "seen": 1796427528.9897728,
-    "ast_hash": "89223358c950e2c9f6cbb9b4b6cf74f3",
+    "mtime": 1796427915.2781684,
+    "seen": 1796427956.3506181,
+    "ast_hash": "dafbd29db19335a34520a82e4d77485e",
     "semantic_hash": ""
   },
   "src/components/modals/ProfileModal.tsx": {
@@ -882,9 +882,9 @@
     "semantic_hash": ""
   },
   "src/data/materials.ts": {
-    "mtime": 1796425561.3394892,
-    "seen": 1796425691.090675,
-    "ast_hash": "85bac3dbeb4bb5845b9fa0073c37be05",
+    "mtime": 1796427913.6024783,
+    "seen": 1796427956.3506181,
+    "ast_hash": "4d9a7dca99b2a93dff0209b1b4d5089f",
     "semantic_hash": ""
   },
   "src/data/mythicWeapons.ts": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796427484.574685,
-    "seen": 1796427528.9897728,
-    "ast_hash": "c947dfed9cef7d849b54108e1c3cbfad",
+    "mtime": 1796427914.7155156,
+    "seen": 1796427956.3506181,
+    "ast_hash": "27291efa9997c5bf7123e0ef9cc1860e",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "src/utils/combatUtils.ts": {
-    "mtime": 1796427483.9447584,
-    "seen": 1796427528.9897728,
-    "ast_hash": "227fb11f7835e4c8cacd156e9631c50d",
+    "mtime": 1796427914.150897,
+    "seen": 1796427956.3506181,
+    "ast_hash": "1b5e143f974fbea599ef224f42957a13",
     "semantic_hash": ""
   },
   "src/utils/cookiePersistence.ts": {
@@ -19638,9 +19638,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/MaterialVendorModal.tsx": {
-    "mtime": 1796425589.5937235,
-    "seen": 1796425691.090675,
-    "ast_hash": "d9a4997d6e576be8dfa6e4f21a3ceb2e",
+    "mtime": 1796427913.879851,
+    "seen": 1796427956.3506181,
+    "ast_hash": "a300e4a31563b824070b604c120f242b",
     "semantic_hash": ""
   },
   "public/map/prop_merchant_stall.png": {
@@ -19671,6 +19671,12 @@
     "mtime": 1796425476.7612572,
     "seen": 1796425691.1162212,
     "ast_hash": "4b4b2262a7ac225428abbe30141a08ae",
+    "semantic_hash": ""
+  },
+  "public/materials/sovereign_crest.png": {
+    "mtime": 1796427860.4093661,
+    "seen": 1796427956.3540194,
+    "ast_hash": "dffd1f40c9d6547d1ff75c7b76b09d54",
     "semantic_hash": ""
   },
   "package-lock.json": {

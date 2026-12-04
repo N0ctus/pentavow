@@ -565,11 +565,15 @@ export const LoadoutModal: React.FC = () => {
                 + Buy w/ Shards
               </button>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
               {Object.values(CRAFTING_MATERIALS).map(m => (
                 <div
                   key={m.id}
-                  className="bg-slate-950/85 rounded-lg p-1.5 border border-slate-800 hover:border-cyan-500/40 flex items-center space-x-2 transition-colors"
+                  className={`bg-slate-950/85 rounded-lg p-1.5 border flex items-center space-x-2 transition-colors ${
+                    m.rarity === 5
+                      ? 'border-rose-500/60 hover:border-amber-400 shadow-[0_0_10px_rgba(244,63,94,0.18)]'
+                      : 'border-slate-800 hover:border-cyan-500/40'
+                  }`}
                 >
                   <div className="w-8 h-8 rounded-lg bg-slate-900/95 border border-slate-700/80 flex items-center justify-center shrink-0">
                     <img
@@ -805,7 +809,7 @@ export const LoadoutModal: React.FC = () => {
                       )}
                     </div>
 
-                    <div className={`grid gap-1.5 ${forgeRecipe.materials.length > 1 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1'}`}>
+                    <div className={`grid gap-1.5 ${forgeRecipe.materials.length > 1 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1'}`}>
                       {forgeRecipe.materials.map(req => {
                         const mDef = CRAFTING_MATERIALS[req.matId];
                         const stock = player.materials[req.matId] || 0;

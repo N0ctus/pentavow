@@ -9,7 +9,7 @@ interface MaterialVendorModalProps {
   onGoToForge?: () => void;
 }
 
-const RARITY_STYLES: Record<1 | 2 | 3 | 4, { badge: string; border: string; tierLabel: string }> = {
+const RARITY_STYLES: Record<1 | 2 | 3 | 4 | 5, { badge: string; border: string; tierLabel: string }> = {
   1: {
     badge: 'text-emerald-300 bg-emerald-950/90 border-emerald-500/40',
     border: 'border-emerald-500/35 hover:border-emerald-400/65',
@@ -26,9 +26,14 @@ const RARITY_STYLES: Record<1 | 2 | 3 | 4, { badge: string; border: string; tier
     tierLabel: 'Tier III • +6 to +8',
   },
   4: {
-    badge: 'text-rose-200 bg-rose-950/90 border-rose-400/60',
-    border: 'border-rose-500/45 hover:border-rose-400/80',
+    badge: 'text-purple-200 bg-purple-950/90 border-purple-400/60',
+    border: 'border-purple-500/45 hover:border-purple-400/80',
     tierLabel: 'Tier IV • +9 to +10 Masterwork',
+  },
+  5: {
+    badge: 'text-amber-200 bg-gradient-to-r from-rose-950 to-amber-950 border-rose-400/75',
+    border: 'border-rose-400/70 hover:border-amber-300 shadow-[0_0_16px_rgba(244,63,94,0.2)]',
+    tierLabel: 'Tier V Mythic • +11 to +15 Over-Forge (Boss Drop Recommended)',
   },
 };
 

@@ -232,6 +232,7 @@ export function getWeaponUpgradeRecipe(curLevel: number, isMythic?: boolean): Fo
         { matId: 'mat-thorn-fang', count: 2 + stage },
         { matId: 'mat-gale-feather', count: 2 + stage },
         { matId: 'mat-abyssal-core', count: stage },
+        { matId: 'mat-sovereign-crest', count: stage },
       ],
     };
   }

@@ -2145,9 +2145,19 @@ export const gameActions = {
 
     let dropMatId = 'mat-slime-essence';
     let dropCount = isEliteMob ? 2 : 1;
+    let crestDropCount = 0;
     if (isBossOrGuardianLoot) {
       dropMatId = 'mat-abyssal-core';
       dropCount = battle.isDungeon ? 2 : 1;
+
+      // High-tier Bosses & Celestial Dungeons drop Sovereign Starlight Crests for Mythic +11..+15 Over-Forge
+      if (battle.isDungeon) {
+        crestDropCount = encLevel >= 25 ? 2 : 1;
+      } else if (encLevel >= 15) {
+        crestDropCount = 1;
+      } else if (Math.random() < 0.45) {
+        crestDropCount = 1;
+      }
     } else if (WOLF_IDS.has(tmpl.id)) {
       dropMatId = 'mat-thorn-fang';
       dropCount = isEliteMob || Math.random() < 0.6 ? 2 : 1;
@@ -2157,6 +2167,16 @@ export const gameActions = {
     }
 
     state.player.materials[dropMatId] = (state.player.materials[dropMatId] || 0) + dropCount;
+    const lootMaterials: Array<{ id: string; count: number }> = [{ id: dropMatId, count: dropCount }];
+    if (crestDropCount > 0) {
+      state.player.materials['mat-sovereign-crest'] =
+        (state.player.materials['mat-sovereign-crest'] || 0) + crestDropCount;
+      lootMaterials.push({ id: 'mat-sovereign-crest', count: crestDropCount });
+      gameActions.addNotification(
+        `🌟 BOSS RELIC DROP: +${crestDropCount} Sovereign Starlight Crest!`,
+        3200
+      );
+    }
 
     let bonusShards = 0;
     let bonusGold = 0;
@@ -2356,7 +2376,7 @@ export const gameActions = {
       shards: rewards.shards,
       bonusGold,
       bonusShards,
-      materials: [{ id: dropMatId, count: dropCount }],
+      materials: lootMaterials,
       weapon: droppedWeapon,
     };
     notify();
