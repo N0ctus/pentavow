@@ -32,10 +32,12 @@ import { getBattlegroundForCombat } from '../data/battlegrounds';
 import { getBigMapForRealm } from '../data/bigMaps';
 import {
   calculateBattleRewards,
+  DissolveYield,
   EnemyScaleRole,
   getDungeonMinEntryLevel,
   getMaxWeaponUpgradeLevel,
   getScaledBossHp,
+  getWeaponDissolveYield,
   getWeaponUpgradeRecipe,
   scaleEnemyStatsByLevel,
 } from '../utils/combatUtils';
@@ -1740,6 +1742,83 @@ export const gameActions = {
     state.player.materials[matId] = (state.player.materials[matId] || 0) + qty;
     notify();
     return true;
+  },
+
+  dissolveWeapon(weaponId: string): DissolveYield | null {
+    const idx = state.player.inventory.findIndex(w => w.id === weaponId);
+    if (idx === -1) return null;
+    const weapon = state.player.inventory[idx];
+    if (weapon.isMythic) return null;
+    if (state.player.equippedWeaponIds.includes(weaponId)) return null;
+    if (state.player.inventory.length <= 1) return null;
+
+    const upg = state.player.weaponUpgrades[weaponId] || 0;
+    const yieldRes = getWeaponDissolveYield(weapon, upg);
+
+    state.player.inventory.splice(idx, 1);
+    delete state.player.weaponUpgrades[weaponId];
+
+    state.player.gold += yieldRes.gold;
+    state.player.tesseraShards += yieldRes.shards;
+    if (!state.player.materials) state.player.materials = {};
+    yieldRes.materials.forEach(({ matId, count }) => {
+      state.player.materials[matId] = (state.player.materials[matId] || 0) + count;
+    });
+
+    const matNames = yieldRes.materials
+      .map(({ matId, count }) => `+${count} ${CRAFTING_MATERIALS[matId]?.name || matId}`)
+      .join(', ');
+    this.addNotification(`🔥 Dissolved ${weapon.name}: ${matNames}, +${yieldRes.gold} Gold!`, 2800);
+    notify();
+    return yieldRes;
+  },
+
+  dissolveSpareLowRarityWeapons(): { count: number; totalYield: DissolveYield } | null {
+    const equippedSet = new Set(state.player.equippedWeaponIds || []);
+    const candidates = state.player.inventory.filter(
+      w => !w.isMythic && !equippedSet.has(w.id) && w.rarity <= 2
+    );
+    // Always guarantee at least 1 weapon remains in inventory
+    const maxAllowedToRemove = Math.max(0, state.player.inventory.length - 1);
+    const toRemove = candidates.slice(0, maxAllowedToRemove);
+    if (toRemove.length === 0) return null;
+
+    const totalMatMap: Record<string, number> = {};
+    let totalGold = 0;
+    let totalShards = 0;
+    const removeIds = new Set(toRemove.map(w => w.id));
+
+    toRemove.forEach(w => {
+      const upg = state.player.weaponUpgrades[w.id] || 0;
+      const y = getWeaponDissolveYield(w, upg);
+      totalGold += y.gold;
+      totalShards += y.shards;
+      y.materials.forEach(({ matId, count }) => {
+        totalMatMap[matId] = (totalMatMap[matId] || 0) + count;
+      });
+      delete state.player.weaponUpgrades[w.id];
+    });
+
+    state.player.inventory = state.player.inventory.filter(w => !removeIds.has(w.id));
+    state.player.gold += totalGold;
+    state.player.tesseraShards += totalShards;
+    if (!state.player.materials) state.player.materials = {};
+    Object.entries(totalMatMap).forEach(([matId, count]) => {
+      state.player.materials[matId] = (state.player.materials[matId] || 0) + count;
+    });
+
+    const totalYield: DissolveYield = {
+      gold: totalGold,
+      shards: totalShards,
+      materials: Object.entries(totalMatMap).map(([matId, count]) => ({ matId, count })),
+    };
+
+    const matNames = totalYield.materials
+      .map(({ matId, count }) => `+${count} ${CRAFTING_MATERIALS[matId]?.name || matId}`)
+      .join(', ');
+    this.addNotification(`🔥 Batch Dissolved ${toRemove.length} spare items: ${matNames}, +${totalGold} Gold!`, 3200);
+    notify();
+    return { count: toRemove.length, totalYield };
   },
 
   // Start a Multi-Wave Elemental Dungeon Raid

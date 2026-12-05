@@ -1,4 +1,4 @@
-import { ElementType, JobType } from '../types/game';
+import { ElementType, JobType, Weapon } from '../types/game';
 import { EXP_TABLE, MAX_JOB_LEVEL } from '../data/jobs';
 
 export function getElementalMultiplier(attacker: ElementType, defender: ElementType, job?: JobType): number {
@@ -255,6 +255,67 @@ export function getWeaponUpgradeRecipe(curLevel: number, isMythic?: boolean): Fo
     shardCost: 0,
     isMythicOverforge: false,
     materials: [{ matId: reqMatId, count: reqCount }],
+  };
+}
+
+export interface DissolveYield {
+  gold: number;
+  shards: number;
+  materials: Array<{ matId: string; count: number }>;
+}
+
+/**
+ * Computes material, gold, and shard yield returned when dissolving an unneeded weapon.
+ */
+export function getWeaponDissolveYield(weapon: Weapon, upgradeLevel = 0): DissolveYield {
+  const matCounts: Record<string, number> = {};
+  const addMat = (matId: string, amt: number) => {
+    if (amt > 0) matCounts[matId] = (matCounts[matId] || 0) + amt;
+  };
+
+  let gold = 120;
+  let shards = 0;
+
+  if (weapon.rarity >= 5) {
+    gold = 1500;
+    shards = 20;
+    addMat('mat-gale-feather', 3);
+    addMat('mat-abyssal-core', 2);
+  } else if (weapon.rarity === 4) {
+    gold = 800;
+    shards = 10;
+    addMat('mat-gale-feather', 2);
+    addMat('mat-abyssal-core', 1);
+  } else if (weapon.rarity === 3) {
+    gold = 450;
+    shards = 5;
+    addMat('mat-thorn-fang', 2);
+    addMat('mat-gale-feather', 2);
+  } else if (weapon.rarity === 2) {
+    gold = 260;
+    shards = 2;
+    addMat('mat-slime-essence', 2);
+    addMat('mat-thorn-fang', 2);
+  } else {
+    gold = 120;
+    shards = 0;
+    addMat('mat-slime-essence', 2);
+  }
+
+  // Partial refinement material & gold refund if dissolved weapon had upgrades
+  const upg = Math.max(0, upgradeLevel);
+  if (upg > 0) {
+    gold += upg * 180;
+    addMat('mat-slime-essence', Math.min(4, upg));
+    if (upg >= 4) addMat('mat-thorn-fang', Math.min(4, upg - 3));
+    if (upg >= 6) addMat('mat-gale-feather', Math.min(4, upg - 5));
+    if (upg >= 9) addMat('mat-abyssal-core', 1);
+  }
+
+  return {
+    gold,
+    shards,
+    materials: Object.entries(matCounts).map(([matId, count]) => ({ matId, count })),
   };
 }
 

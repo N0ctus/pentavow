@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { JOB_DEFINITIONS } from '../../data/jobs';
 import { WEAPON_MAP } from '../../data/weapons';
@@ -9,6 +9,7 @@ import {
   getElementColor,
   getMaxWeaponUpgradeLevel,
   getRarityBorderClass,
+  getWeaponDissolveYield,
   getWeaponUpgradeRecipe,
   getWeaponUpgradeStatMultiplier,
   MYTHIC_FORGE_BLESSINGS,
@@ -37,6 +38,10 @@ export const LoadoutModal: React.FC = () => {
     player.equippedWeaponIds[0] || player.inventory[0]?.id || ''
   );
   const [forgeSuccessAnim, setForgeSuccessAnim] = useState(false);
+  const [confirmDissolveId, setConfirmDissolveId] = useState<string | null>(null);
+  const [confirmBatchDissolve, setConfirmBatchDissolve] = useState(false);
+  const [dissolveFeedback, setDissolveFeedback] = useState<string | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Inventory Sorting & Filter State (ATK, MATK, CD, Search, Rarity)
   const [sortField, setSortField] = useState<InventorySortField>('NONE');
@@ -119,9 +124,71 @@ export const LoadoutModal: React.FC = () => {
     return 0;
   });
 
-  const selectedForgeWeapon = WEAPON_MAP[selectedForgeWeaponId] || player.inventory[0];
+  const selectedForgeWeapon =
+    player.inventory.find(w => w.id === selectedForgeWeaponId) ||
+    WEAPON_MAP[player.equippedWeaponIds[0]] ||
+    player.inventory[0];
   const forgeUpgLevel = player.weaponUpgrades[selectedForgeWeapon?.id] || 0;
   const maxForgeLevel = getMaxWeaponUpgradeLevel(selectedForgeWeapon?.isMythic);
+  const isSelectedForgeEquipped = Boolean(selectedForgeWeapon && player.equippedWeaponIds.includes(selectedForgeWeapon.id));
+
+  const goToForgeWithWeapon = (weaponId: string) => {
+    soundManager.playClick();
+    setSelectedForgeWeaponId(weaponId);
+    setConfirmDissolveId(null);
+    setActiveSubTab('FORGE');
+    gameActions.setEquipSubTab('FORGE');
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const spareLowCount = player.inventory.filter(
+    w => !w.isMythic && !player.equippedWeaponIds.includes(w.id) && w.rarity <= 2
+  ).length;
+  const maxRemovable = Math.max(0, player.inventory.length - 1);
+  const batchDissolveCount = Math.min(spareLowCount, maxRemovable);
+
+  const handleDissolveWeapon = (weapon: Weapon) => {
+    if (confirmDissolveId !== weapon.id) {
+      soundManager.playClick();
+      setConfirmDissolveId(weapon.id);
+      return;
+    }
+    const y = gameActions.dissolveWeapon(weapon.id);
+    setConfirmDissolveId(null);
+    if (y) {
+      soundManager.playLootGain();
+      const summary = y.materials
+        .map(m => `+${m.count} ${CRAFTING_MATERIALS[m.matId]?.name || m.matId}`)
+        .join(', ');
+      setDissolveFeedback(`Dissolved ${weapon.name}: ${summary}, +${y.gold} Gold${y.shards > 0 ? `, +${y.shards} Shards` : ''}!`);
+      if (selectedForgeWeaponId === weapon.id) {
+        const nextFallback = player.equippedWeaponIds[0] || player.inventory.find(i => i.id !== weapon.id)?.id || '';
+        setSelectedForgeWeaponId(nextFallback);
+      }
+    }
+  };
+
+  const handleBatchDissolve = () => {
+    if (!confirmBatchDissolve) {
+      soundManager.playClick();
+      setConfirmBatchDissolve(true);
+      return;
+    }
+    const res = gameActions.dissolveSpareLowRarityWeapons();
+    setConfirmBatchDissolve(false);
+    if (res) {
+      soundManager.playLootGain();
+      const summary = res.totalYield.materials
+        .map(m => `+${m.count} ${CRAFTING_MATERIALS[m.matId]?.name || m.matId}`)
+        .join(', ');
+      setDissolveFeedback(
+        `Dissolved ${res.count} spare item${res.count > 1 ? 's' : ''}: ${summary}, +${res.totalYield.gold} Gold${
+          res.totalYield.shards > 0 ? `, +${res.totalYield.shards} Shards` : ''
+        }!`
+      );
+      setSelectedForgeWeaponId(player.equippedWeaponIds[0] || player.inventory[0]?.id || '');
+    }
+  };
 
   // Forge requirements calculation (supports multi-resource Mythic +11..+15 Over-Forge)
   const forgeRecipe = getWeaponUpgradeRecipe(forgeUpgLevel, selectedForgeWeapon?.isMythic);
@@ -143,10 +210,10 @@ export const LoadoutModal: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 w-full h-full flex flex-col bg-slate-950 p-3 overflow-y-auto select-none">
+    <div ref={scrollContainerRef} className="flex-1 w-full h-full flex flex-col bg-slate-950 p-3 overflow-y-auto dark-scrollbar select-none">
       {/* Header & Sub-Tab Switcher */}
-      <div className="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
-        <div>
+      <div className="flex items-center justify-between mb-3 border-b border-slate-800 pb-2 gap-2">
+        <div className="min-w-0">
           <h2 className="text-base font-black text-slate-100 flex items-center space-x-1.5">
             {activeSubTab === 'EQUIP' ? (
               <Swords className="w-4 h-4 text-amber-400" />
@@ -155,45 +222,77 @@ export const LoadoutModal: React.FC = () => {
             )}
             <span>{activeSubTab === 'EQUIP' ? 'Weapon Loadout' : 'Blacksmith Forge'}</span>
           </h2>
-          <p className="text-[10px] text-slate-400">
+          <p className="text-[10px] text-slate-400 truncate">
             {activeSubTab === 'EQUIP'
               ? `${jobDef.name} Equips: ${jobDef.allowedWeapons.join(', ')}`
-              : 'Refine weapons up to +10 using monster drops'}
+              : 'Temper up to +10 (+15 Mythic Over-Forge) or Dissolve spare gear'}
           </p>
         </div>
 
         {/* Sub-tab pills */}
-        <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5">
-          <button
-            onClick={() => {
-              soundManager.playClick();
-              setActiveSubTab('EQUIP');
-              gameActions.setEquipSubTab('EQUIP');
-            }}
-            className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all ${
-              activeSubTab === 'EQUIP'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Equip
-          </button>
-          <button
-            onClick={() => {
-              soundManager.playClick();
-              setActiveSubTab('FORGE');
-              gameActions.setEquipSubTab('FORGE');
-            }}
-            className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all ${
-              activeSubTab === 'FORGE'
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Forge
-          </button>
+        <div className="flex items-center space-x-1.5 shrink-0">
+          {activeSubTab === 'EQUIP' && selectedForgeWeapon && (
+            <button
+              type="button"
+              onClick={() => goToForgeWithWeapon(selectedForgeWeapon.id)}
+              title={`Open ${selectedForgeWeapon.name} directly in Blacksmith Forge`}
+              className="hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-200 text-[10px] font-black transition-all active:scale-95"
+            >
+              <Hammer className="w-3 h-3 text-cyan-300" />
+              <span className="truncate max-w-[110px]">Forge: {selectedForgeWeapon.name}</span>
+            </button>
+          )}
+          <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5">
+            <button
+              onClick={() => {
+                soundManager.playClick();
+                setConfirmDissolveId(null);
+                setActiveSubTab('EQUIP');
+                gameActions.setEquipSubTab('EQUIP');
+              }}
+              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all ${
+                activeSubTab === 'EQUIP'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Equip
+            </button>
+            <button
+              onClick={() => {
+                soundManager.playClick();
+                setConfirmDissolveId(null);
+                setActiveSubTab('FORGE');
+                gameActions.setEquipSubTab('FORGE');
+              }}
+              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all ${
+                activeSubTab === 'FORGE'
+                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Forge
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Dissolve Resource Recovery Banner */}
+      {dissolveFeedback && (
+        <div className="mb-3 px-3 py-2 rounded-xl bg-amber-950/85 border border-amber-400/70 text-[11px] font-bold text-amber-100 flex items-center justify-between gap-2 animate-fadeIn shrink-0">
+          <span className="flex items-center space-x-1.5">
+            <Flame className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <span>{dissolveFeedback}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setDissolveFeedback(null)}
+            className="text-amber-300 hover:text-white text-[10px] font-black px-1"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* SUB-TAB 1: EQUIP LOADOUT */}
       {activeSubTab === 'EQUIP' && (
@@ -240,6 +339,7 @@ export const LoadoutModal: React.FC = () => {
                     onClick={() => {
                       soundManager.playClick();
                       setSelectedSlot(slotIdx);
+                      setSelectedForgeWeaponId(weapon.id);
                     }}
                     className={`relative h-28 rounded-xl p-1.5 flex flex-col items-center justify-between border-2 transition-all shadow-md ${
                       isTarget
@@ -431,14 +531,24 @@ export const LoadoutModal: React.FC = () => {
                 const equippedSlot = player.equippedWeaponIds.indexOf(w.id);
                 const elemColor = getElementColor(w.element);
                 const upg = player.weaponUpgrades[w.id] || 0;
+                const isSelectedForForge = selectedForgeWeaponId === w.id;
+                const canDissolveItem = !isEquipped && !w.isMythic && player.inventory.length > 1;
+                const isConfirmingDissolve = confirmDissolveId === w.id;
+                const dissolveYield = canDissolveItem ? getWeaponDissolveYield(w, upg) : null;
 
                 return (
                   <div
                     key={w.id}
-                    className={`p-2.5 rounded-xl border bg-slate-900/80 flex items-center justify-between ${getRarityBorderClass(
-                      w.rarity,
-                      w.isMythic
-                    )}`}
+                    onClick={() => {
+                      soundManager.playClick();
+                      setSelectedForgeWeaponId(w.id);
+                      if (confirmDissolveId && confirmDissolveId !== w.id) setConfirmDissolveId(null);
+                    }}
+                    className={`p-2.5 rounded-xl border bg-slate-900/80 flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                      isSelectedForForge
+                        ? 'ring-2 ring-cyan-400/75 border-cyan-400'
+                        : getRarityBorderClass(w.rarity, w.isMythic)
+                    }`}
                   >
                     <div className="flex items-center space-x-2.5">
                       <div
@@ -515,24 +625,66 @@ export const LoadoutModal: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Equip Action */}
-                    <div className="flex flex-col items-end space-y-1">
-                      {isEquipped ? (
-                        <div className="flex items-center space-x-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2 py-1 rounded-md">
-                          <Check className="w-3 h-3" />
-                          <span>Slot {equippedSlot + 1}</span>
-                        </div>
-                      ) : (
+                    {/* Equip, Forge & Dissolve Actions */}
+                    <div className="flex flex-col items-end space-y-1 shrink-0">
+                      <div className="flex items-center space-x-1">
+                        {isEquipped ? (
+                          <div className="flex items-center space-x-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2 py-1 rounded-md">
+                            <Check className="w-3 h-3" />
+                            <span>Slot {equippedSlot + 1}</span>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={e => {
+                              e.stopPropagation();
+                              soundManager.playClick();
+                              const target = selectedSlot !== null ? selectedSlot : Math.min(4, player.equippedWeaponIds.length);
+                              gameActions.equipWeapon(w.id, target);
+                              setSelectedSlot(null);
+                              setSelectedForgeWeaponId(w.id);
+                            }}
+                            className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow transition-all active:scale-95"
+                          >
+                            Equip
+                          </button>
+                        )}
                         <button
-                          onClick={() => {
-                            soundManager.playClick();
-                            const target = selectedSlot !== null ? selectedSlot : Math.min(4, player.equippedWeaponIds.length);
-                            gameActions.equipWeapon(w.id, target);
-                            setSelectedSlot(null);
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            goToForgeWithWeapon(w.id);
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow transition-all active:scale-95"
+                          title={`Forge ${w.name}`}
+                          className="px-2 py-1 rounded-lg text-[10px] font-black bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-cyan-300 flex items-center space-x-1 transition-all active:scale-95"
                         >
-                          Equip
+                          <Hammer className="w-3 h-3" />
+                          <span>Forge</span>
+                        </button>
+                      </div>
+
+                      {canDissolveItem && dissolveYield && (
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            handleDissolveWeapon(w);
+                          }}
+                          title={`Dissolve for ${dissolveYield.materials
+                            .map(m => `+${m.count} ${CRAFTING_MATERIALS[m.matId]?.name || m.matId}`)
+                            .join(', ')}, +${dissolveYield.gold}G`}
+                          className={`px-2 py-0.5 rounded-md text-[9.5px] font-black border flex items-center space-x-1 transition-all active:scale-95 ${
+                            isConfirmingDissolve
+                              ? 'bg-rose-600 border-rose-300 text-white shadow-[0_0_10px_rgba(244,63,94,0.6)] animate-pulse'
+                              : 'bg-slate-950/85 hover:bg-rose-950/60 border-slate-700/80 hover:border-rose-400/70 text-rose-300'
+                          }`}
+                        >
+                          <Flame className="w-2.5 h-2.5" />
+                          <span>
+                            {isConfirmingDissolve
+                              ? `Confirm (+${dissolveYield.materials.reduce((s, m) => s + m.count, 0)} mats)`
+                              : 'Dissolve'}
+                          </span>
                         </button>
                       )}
                     </div>
@@ -549,21 +701,42 @@ export const LoadoutModal: React.FC = () => {
         <div className="flex-1 flex flex-col space-y-3 pb-6">
           {/* Material Stock Bar */}
           <div className="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-            <div className="flex items-center justify-between gap-2 mb-1.5">
+            <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                 Refinement Material Reserves
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  soundManager.playClick();
-                  gameActions.setActiveTab('MAP');
-                  setTimeout(() => window.dispatchEvent(new CustomEvent('open-material-vendor')), 60);
-                }}
-                className="text-[9.5px] font-black text-cyan-300 hover:text-cyan-100 bg-cyan-950/80 border border-cyan-500/45 px-2 py-0.5 rounded-full transition-colors active:scale-95"
-              >
-                + Buy w/ Shards
-              </button>
+              <div className="flex items-center gap-1.5">
+                {batchDissolveCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleBatchDissolve}
+                    className={`text-[9.5px] font-black px-2 py-0.5 rounded-full border transition-all active:scale-95 flex items-center space-x-1 ${
+                      confirmBatchDissolve
+                        ? 'bg-rose-600 text-white border-rose-300 animate-pulse'
+                        : 'text-rose-200 hover:text-white bg-rose-950/80 border-rose-500/50'
+                    }`}
+                    title="Dissolve all unequipped 1★ and 2★ weapons for refinement materials & Gold"
+                  >
+                    <Flame className="w-2.5 h-2.5" />
+                    <span>
+                      {confirmBatchDissolve
+                        ? `Confirm Dissolve ${batchDissolveCount}?`
+                        : `Dissolve ${batchDissolveCount} Spare 1★-2★`}
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playClick();
+                    gameActions.setActiveTab('MAP');
+                    setTimeout(() => window.dispatchEvent(new CustomEvent('open-material-vendor')), 60);
+                  }}
+                  className="text-[9.5px] font-black text-cyan-300 hover:text-cyan-100 bg-cyan-950/80 border border-cyan-500/45 px-2 py-0.5 rounded-full transition-colors active:scale-95"
+                >
+                  + Buy w/ Shards
+                </button>
+              </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
               {Object.values(CRAFTING_MATERIALS).map(m => (
@@ -871,6 +1044,52 @@ export const LoadoutModal: React.FC = () => {
                     : 'MAXIMUM REFINEMENT (+10) ACHIEVED'}
                 </div>
               )}
+
+              {/* Dissolve / Salvage Unneeded Weapon right inside Forge */}
+              {!isSelectedForgeEquipped && !selectedForgeWeapon.isMythic && player.inventory.length > 1 && (() => {
+                const fYield = getWeaponDissolveYield(selectedForgeWeapon, forgeUpgLevel);
+                const isConfirmForge = confirmDissolveId === selectedForgeWeapon.id;
+                return (
+                  <div className="mt-2.5 pt-2.5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center flex-wrap gap-1.5 text-[9.5px]">
+                      <span className="font-bold text-slate-400 uppercase">Dissolve Yield:</span>
+                      {fYield.materials.map(req => {
+                        const m = CRAFTING_MATERIALS[req.matId];
+                        return (
+                          <span
+                            key={`fy-${req.matId}`}
+                            className="inline-flex items-center space-x-1 bg-slate-950/80 border border-slate-800 px-1.5 py-0.5 rounded text-cyan-300 font-mono font-bold"
+                          >
+                            {m?.icon && (
+                              <img
+                                src={m.icon}
+                                alt={m.name}
+                                className="w-3.5 h-3.5 object-contain"
+                                style={{ imageRendering: 'pixelated' }}
+                              />
+                            )}
+                            <span>+{req.count}</span>
+                          </span>
+                        );
+                      })}
+                      <span className="text-amber-300 font-mono font-bold">+{fYield.gold}G</span>
+                      {fYield.shards > 0 && <span className="text-emerald-300 font-mono font-bold">+{fYield.shards}💎</span>}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDissolveWeapon(selectedForgeWeapon)}
+                      className={`px-3 py-1.5 rounded-lg text-[10px] font-black border flex items-center justify-center space-x-1 shrink-0 transition-all active:scale-95 ${
+                        isConfirmForge
+                          ? 'bg-rose-600 border-rose-300 text-white animate-pulse'
+                          : 'bg-rose-950/60 hover:bg-rose-900/70 border-rose-500/50 text-rose-200'
+                      }`}
+                    >
+                      <Flame className="w-3 h-3" />
+                      <span>{isConfirmForge ? 'Confirm Dissolve?' : 'Dissolve Unneeded Weapon'}</span>
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
