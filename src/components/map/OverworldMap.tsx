@@ -63,6 +63,7 @@ const PROP_IMAGE_MAP: Record<MapPropKind, string> = {
   TREE_PINE: '/map/stardew_tree_pine.png',
   TREE_DEAD: '/map/stardew_tree_dead.png',
   TREE_MAPLE: '/map/stardew_tree_maple.png',
+  TREE_SAKURA: '/map/stardew_tree_sakura.png',
   TREE_MYSTIC: '/map/stardew_tree_mystic.png',
   TREE_SUMMER_OAK: '/map/stardew_tree_summer_oak.png',
   TREE_SUMMER_MAPLE: '/map/stardew_tree_summer_maple.png',
@@ -860,6 +861,7 @@ export const OverworldMap: React.FC = () => {
                 return null;
               }
               const src = PROP_IMAGE_MAP[p.kind];
+              const isTreeProp = p.kind.startsWith('TREE_');
               const isLit =
                 !perf.ecoActive &&
                 (p.kind === 'LANTERN' ||
@@ -880,7 +882,7 @@ export const OverworldMap: React.FC = () => {
                   {!perf.ecoActive && (
                     <div
                       className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/50"
-                      style={{ width: `${Math.round(p.w * 0.72)}px`, height: '8px' }}
+                      style={{ width: `${Math.round(p.w * 0.62)}px`, height: '9px' }}
                     />
                   )}
                   {isLit && (
@@ -898,8 +900,15 @@ export const OverworldMap: React.FC = () => {
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain relative z-10"
-                    style={{ imageRendering: 'pixelated' }}
+                    className={`w-full h-full object-contain relative z-10 ${
+                      !perf.ecoActive && isTreeProp ? 'animate-tree-sway' : ''
+                    }`}
+                    style={{
+                      imageRendering: 'pixelated',
+                      ...(isTreeProp && !perf.ecoActive
+                        ? { animationDelay: `${-(idx % 7) * 0.65}s` }
+                        : undefined),
+                    }}
                   />
                 </div>
               );

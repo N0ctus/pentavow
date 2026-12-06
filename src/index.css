@@ -82,6 +82,17 @@
   50% { opacity: 0.85; transform: scale(1.1) translateY(-8px); }
 }
 
+@keyframes treeWindSway {
+  0%, 100% { transform: rotate(-1.1deg) skewX(-0.7deg); }
+  50% { transform: rotate(1.3deg) skewX(0.9deg); }
+}
+
+.animate-tree-sway {
+  transform-origin: 50% 96%;
+  animation: treeWindSway 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.25s ease-out forwards;
 }

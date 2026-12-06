@@ -1,7 +1,7 @@
 # Graph Report - Tessera_legacy  (2026-12-06)
 
 ## Corpus Check
-- 179 files · ~255,127 words
+- 179 files · ~255,158 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `55963b07`
+- Built from commit: `9630cb41`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -165,14 +165,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `3.1 State Management (`src/state/useGameStore.ts`)` --references--> `BattleInstance`  [INFERRED]
   PROJECT_ADVANCEMENT.md → src/types/game.ts
-- `MaterialVendorModal()` --calls--> `useGameStore()`  [EXTRACTED]
-  src/components/modals/MaterialVendorModal.tsx → src/state/useGameStore.ts
 - `AnimeElementalSlashProps` --references--> `ElementType`  [EXTRACTED]
   src/components/battle/AnimeElementalSlash.tsx → src/types/game.ts
 - `Quest` --references--> `JobType`  [EXTRACTED]
   src/data/quests.ts → src/types/game.ts
-- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
+- `MaterialVendorModal()` --calls--> `useGameStore()`  [EXTRACTED]
+  src/components/modals/MaterialVendorModal.tsx → src/state/useGameStore.ts
+- `resolveWalkableMove()` --calls--> `resolveEntityMove()`  [EXTRACTED]
+  src/components/map/OverworldMap.tsx → src/utils/pmdTileEngine.ts
 
 ## Import Cycles
 - None detected.
@@ -706,15 +706,15 @@ Nodes (3): fs, img, zlib
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `OverworldMap.tsx`, `BattleArena.tsx`, `bigMaps.ts`, `useGameStore`, `package.json`, `coopMultiplayer.ts`, `audioManager.ts`, `WorldAtlasBigMapModal.tsx`, `react`, `useGameStore.ts`, `dependencies`, `SpriteRenderer.tsx`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.134) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **Should `OverworldMap.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.10188261351052048 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.124) - this node is a cross-community bridge._
+  _High betweenness centrality (0.119) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.10365853658536585 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.10695499707773232 - nodes in this community are weakly interconnected._
 - **Should `buried-relic-3` be split into smaller, more focused modules?**
