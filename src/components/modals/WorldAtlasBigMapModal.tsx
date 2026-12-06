@@ -619,7 +619,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
             ) : (
             /* Interactive Pan/Zoom (Mouse + 1-Finger Touch Pan + 2-Finger Pinch Zoom) */
             <div
-              className="relative flex-1 w-full min-w-0 min-h-[240px] sm:min-h-[460px] overflow-hidden bg-[#061325] flex items-center justify-center cursor-grab active:cursor-grabbing"
+              className="relative flex-1 w-full min-w-0 min-h-[220px] sm:min-h-0 overflow-hidden bg-[#061325] flex items-center justify-center cursor-grab active:cursor-grabbing"
               style={{ touchAction: 'none' }}
               onWheel={(e) => {
                 e.preventDefault();
@@ -1241,7 +1241,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                     <span className="text-slate-400">Click to Warp</span>
                   </div>
 
-                  <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                  <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1 dark-scrollbar">
                     {selectedRealmGates.map((gate) => {
                       const targetRealm = getRealmById(gate.targetRealmId);
                       const gateReqLv = getRealmRequiredLevel(gate.targetRealmId);

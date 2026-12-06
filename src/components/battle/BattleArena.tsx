@@ -53,6 +53,21 @@ function computeDefMitigation(defStat: number): number {
   return Math.min(0.6, safeDef / (safeDef + 450));
 }
 
+const TANK_JOBS = new Set<string>(['VANGUARD', 'GUARDIAN', 'PALADIN']);
+function isTankJobRole(job: string): boolean {
+  return TANK_JOBS.has(job);
+}
+
+const CASTER_WEAPON_CATS = new Set<string>(['STAFF', 'TOME', 'RELIC', 'MACE']);
+function computeBasicAttackPower(hunter: { atk?: number; matk?: number }, weapon: Weapon): number {
+  const atk = hunter.atk || 40;
+  const matk = hunter.matk || 40;
+  if (weapon.id === '__unarmed__') return Math.max(atk, matk);
+  return CASTER_WEAPON_CATS.has(weapon.category)
+    ? Math.floor(matk + atk * 0.25)
+    : Math.floor(atk + matk * 0.25);
+}
+
 function getUnarmedFallbackWeapon(job: string): Weapon {
   const isMage = job === 'MAGE' || job === 'ARCHMAGE' || job === 'WARLOCK' || job === 'SPELLWEAVER';
   const isPriest = job === 'PRIEST' || job === 'PALADIN' || job === 'DRUID' || job === 'SHAMAN' || job === 'EVOKER' || job === 'LIGHTBEARER';
@@ -451,7 +466,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const applyDamageToEnemy = useCallback((rawDmg: number, element: ElementType, isCrit: boolean, weaponCat?: WeaponCategory, isPlayerHit: boolean = false): number => {
     if (!battle || battle.enemy.hp <= 0) return 0;
 
-    const enemyDefMit = computeEnemyArmorMitigation(battle.enemy.def || 0);
+    // Rupture enemy armor mitigation to 0 during Stagger Break (single canonical DEF mitigation pass)
+    const enemyDefMit = isBossStaggeredRef.current
+      ? 0
+      : computeEnemyArmorMitigation(battle.enemy.def || (battle.isBoss ? 120 : 40));
     const pLvl = store.player.jobs?.[store.player.currentJob]?.level || 1;
     const eLvl = battle.enemy.level ?? battle.enemyLevel ?? 5;
     const isHard = Boolean(battle.isBoss || battle.enemy.isBoss || battle.isCornerGuardian || battle.isElite);
@@ -488,7 +506,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         finalDmg = Math.floor(finalDmg * 1.5);
         addPopup('DIVINE SMITE! ☀️ +50%', 'crit', 19, 30, 'LIGHT');
         soundManager.playHeal();
-        const healAmt = Math.round(store.maxHp * 0.12);
+        const playerActor = battle.participants.find(p => p.isPlayer);
+        const healPowerMult = 1 + (playerActor?.healPowerBonus || 0);
+        const healAmt = Math.round(store.maxHp * 0.12 * healPowerMult);
         gameActions.syncPlayerHp(store.currentHp + healAmt);
         addPopup(`+${healAmt}`, 'heal', 76, 45);
         battle.combatLogs.push(`[COMBO] ☀️ Divine Smite activated! Light resonance healed party for +${healAmt} HP!`);
@@ -504,13 +524,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       } else if (element === 'LIGHT') {
         setElementalAffliction({ element: 'LIGHT', type: 'SACRED_MARK', durationSec: 6 });
       }
-    }
-
-    // Boss Armor Defense Mitigation (Ruptured to 0 during Stagger Break)
-    if (!isBossStaggeredRef.current) {
-      const enemyDef = battle.enemy.def || (battle.isBoss ? 450 : 80);
-      const defMitigation = 1000 / (1000 + enemyDef);
-      finalDmg = Math.max(1, Math.floor(finalDmg * defMitigation));
     }
 
     // Boss Level Disparity Mitigation: If boss is > 5 levels higher than player,
@@ -698,13 +711,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const staggerBonus = isBossStaggered ? 2.0 : 1.0;
     const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
     const isCrit = Math.random() < (playerCombatant.critRate + holyCrit + perks.mythicCritRateBonus);
-    const critMult = 1.5 + perks.critDamageBonus;
-    const offensivePower = mainWeapon.id === '__unarmed__' ? Math.max(playerCombatant.atk, playerCombatant.matk) : playerCombatant.atk;
+    const critMult = 1.5 + perks.critDamageBonus + (playerCombatant.critDamageBonus || 0);
+    const offensivePower = computeBasicAttackPower(playerCombatant, mainWeapon);
     const rawDmg = Math.max(5, Math.floor(offensivePower * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus) * (isCrit ? critMult : 1.0)));
     const dmg = applyDamageToEnemy(rawDmg, mainWeapon.element, isCrit, mainWeapon.category, true);
 
-    const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
-    playerCombatant.threat += dmg * (isTankJob ? 2.5 : 1.0);
+    playerCombatant.threat += dmg * (isTankJobRole(playerCombatant.job) ? 2.5 : 1.0);
     const isWeak = elemMult > 1.2;
     const isResist = elemMult < 0.9;
     const popupType = isWeak ? 'weakness' : isResist ? 'resist' : isCrit ? 'crit' : 'damage';
@@ -754,7 +766,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       if (weapon.effectType === 'HEAL') {
         soundManager.playHeal();
         setHolyAuraTimer(12.0); // Party holy crit buff
-        const healAmt = Math.floor(playerCombatant.maxHp * weapon.ultimateMultiplier);
+        const healPowerMult = 1 + (playerCombatant.healPowerBonus || 0);
+        const healAmt = Math.floor(playerCombatant.maxHp * weapon.ultimateMultiplier * healPowerMult);
         battle.participants.forEach(p => {
           if (p.isDead) {
             p.isDead = false;
@@ -802,7 +815,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             if (!isMountedRef.current || !battle.active || battleResultRef.current || battle.enemy.hp <= 0) return;
             const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
             const isCrit = Math.random() < (playerCombatant.critRate + 0.25 + holyCrit + perks.mythicCritRateBonus);
-            const critMult = 1.75 + perks.critDamageBonus;
+            const critMult = 1.75 + perks.critDamageBonus + (playerCombatant.critDamageBonus || 0);
             const rawHitDmg = Math.floor(baseDmg * (isCrit ? critMult : 1.0));
             const hitDmg = applyDamageToEnemy(rawHitDmg, weapon.element, isCrit, weapon.category, true);
 
@@ -813,8 +826,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             addPopup(hitDmg, popupType, 20 + (Math.random() - 0.5) * 5, 50 + (Math.random() - 0.5) * 5, weapon.element);
             executeAttackFeedback(weapon, 20, 50, elemMult, isCrit, true);
 
-            const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
-            const threatMod = isTankJob ? 2.5 : 1.0;
+            const threatMod = isTankJobRole(playerCombatant.job) ? 2.5 : 1.0;
             playerCombatant.threat += hitDmg * threatMod;
           }, i * 120);
         }
@@ -838,7 +850,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       if (weapon.effectType === 'HEAL') {
         soundManager.playHeal();
         setHolyAuraTimer(8.0); // Holy Cross buff
-        const healAmt = Math.floor(playerCombatant.maxHp * weapon.activeMultiplier);
+        const healPowerMult = 1 + (playerCombatant.healPowerBonus || 0);
+        const healAmt = Math.floor(playerCombatant.maxHp * weapon.activeMultiplier * healPowerMult);
 
         // Prioritize targeted ally (local AI or remote Co-op teammate)
         const targeted = battle.participants.find(p => p.id === selectedAllyId && !p.isDead);
@@ -889,14 +902,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         const elemMult = getElementalMultiplier(weapon.element, battle.enemy.element, playerCombatant.job);
         const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
         const isCrit = Math.random() < (playerCombatant.critRate + holyCrit + perks.mythicCritRateBonus);
-        const critMult = 1.5 + perks.critDamageBonus;
+        const critMult = 1.5 + perks.critDamageBonus + (playerCombatant.critDamageBonus || 0);
         const comboBonus = 1.0 + Math.min(0.30, comboCount * 0.01);
         const staggerBonus = isBossStaggered ? 2.0 : 1.0;
         const rawDmg = Math.max(10, Math.floor((playerCombatant.atk + playerCombatant.matk * 0.7) * weapon.activeMultiplier * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus) * (isCrit ? critMult : 1.0)));
 
         const dmg = applyDamageToEnemy(rawDmg, weapon.element, isCrit, weapon.category, true);
-        const isTankJob = ['VANGUARD', 'GUARDIAN', 'PALADIN'].includes(playerCombatant.job);
-        const threatMod = isTankJob ? 2.5 : 1.0;
+        const threatMod = isTankJobRole(playerCombatant.job) ? 2.5 : 1.0;
         playerCombatant.threat += dmg * threatMod;
 
         const isWeak = elemMult > 1.2;
@@ -1081,15 +1093,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
           // Shadowblade hits twice per passive
           const hits = hunter.job === 'SHADOWBLADE' ? 2 : 1;
-          const baseStat = mainWeapon.id === '__unarmed__' ? Math.max(hunter.atk || 40, hunter.matk || 40) : (hunter.atk || 40);
+          const baseStat = computeBasicAttackPower(hunter, mainWeapon);
           for (let h = 0; h < hits; h++) {
             const holyCrit = holyAuraTimer > 0 ? 0.25 : 0;
             const isCrit = Math.random() < ((hunter.critRate || 0.05) + holyCrit + perks.mythicCritRateBonus);
-            const critMult = 1.5 + perks.critDamageBonus;
+            const critMult = 1.5 + perks.critDamageBonus + (hunter.critDamageBonus || 0);
             const rawDmg = Math.max(5, Math.floor(baseStat * elemMult * comboBonus * staggerBonus * (1 + perks.mythicDamageBonus) * (isCrit ? critMult : 1.0)));
             const dmg = applyDamageToEnemy(rawDmg, mainWeapon.element, isCrit, mainWeapon.category, hunter.isPlayer);
 
-            const threatMod = hunter.job === 'VANGUARD' ? 2.5 : 1.0;
+            const threatMod = isTankJobRole(hunter.job) ? 2.5 : 1.0;
             hunter.threat = (hunter.threat || 0) + (dmg * threatMod);
 
             const isWeak = elemMult > 1.2;
@@ -1152,7 +1164,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 const elemMult = getElementalMultiplier(w.element, battle.enemy.element || 'FIRE', hunter.job);
                 const rawDmg = Math.floor((hunter.atk || 50) * (w.activeMultiplier || 1.4) * elemMult * (isBossStaggeredRef.current ? 2.0 : 1.0));
                 const dmg = applyDamageToEnemy(rawDmg, w.element, false, w.category);
-                hunter.threat = (hunter.threat || 0) + (dmg * (hunter.job === 'VANGUARD' ? 2.5 : 1.0));
+                hunter.threat = (hunter.threat || 0) + (dmg * (isTankJobRole(hunter.job) ? 2.5 : 1.0));
                 addPopup(dmg, elemMult > 1.2 ? 'weakness' : 'damage', 20, 50, w.element);
                 executeAttackFeedback(w, 20, 50, elemMult, false, false);
               }
@@ -1188,7 +1200,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
           if (skill.isAoE) {
             aliveHunters.forEach(h => {
-              let dmgRed = h.job === 'VANGUARD' ? 0.20 : 0.0;
+              let dmgRed = isTankJobRole(h.job) ? 0.20 : 0.0;
               const defBuff = (h.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
               const statMit = computeDefMitigation(h.mdef || 0);
@@ -1223,7 +1235,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           } else {
             const target = [...aliveHunters].sort((a, b) => (b.threat || 0) - (a.threat || 0))[0];
             if (target) {
-              let dmgRed = target.job === 'VANGUARD' ? 0.20 : 0.0;
+              let dmgRed = isTankJobRole(target.job) ? 0.20 : 0.0;
               const defBuff = (target.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
               const statMit = computeDefMitigation(target.def || 0);
@@ -1290,7 +1302,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
             const target = [...aliveHunters].sort((a, b) => (b.threat || 0) - (a.threat || 0))[0];
             if (target) {
-              let dmgRed = target.job === 'VANGUARD' ? 0.20 : 0.0;
+              let dmgRed = isTankJobRole(target.job) ? 0.20 : 0.0;
               const defBuff = (target.buffs || []).find(b => b.type === 'DEF');
               if (defBuff) dmgRed += defBuff.value;
               const statMit = computeDefMitigation(target.def || 0);
@@ -1735,13 +1747,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           </div>
 
           {/* Elemental Affinities & Weakness Clue Badge */}
-          <div className="w-full flex items-center space-x-1.5 mb-1 px-0.5 pointer-events-auto">
+          <div className="w-full flex items-center flex-wrap gap-1.5 mb-1 px-0.5 pointer-events-auto">
             <span className={`text-[8px] font-black px-1.5 py-0.2 rounded-full border shadow-sm ${getElementBgClass(battle.enemy.element)}`}>
               {battle.enemy.element}
             </span>
-            <span className="text-[7.5px] text-slate-400 font-bold uppercase tracking-wider">WEAK:</span>
+            <span className="text-[7.5px] text-slate-400 font-bold uppercase tracking-wider ml-0.5">WEAK:</span>
             <span
-              className="text-[8px] font-black px-1.5 py-0.2 rounded-full border shadow-sm animate-pulse flex items-center space-x-0.5"
+              className="text-[8px] font-black px-1.5 py-0.2 rounded-full border shadow-sm animate-pulse flex items-center space-x-1"
               style={{
                 backgroundColor: `${getElementColor(bossWeakness)}22`,
                 color: getElementColor(bossWeakness),
@@ -1894,7 +1906,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 }}
               >
                 {/* Hunter Status Bar (Fixed width to prevent horizontal layout reflow) */}
-                <div className="flex flex-col items-end w-32 shrink-0">
+                <div className="flex flex-col items-end w-36 sm:w-44 shrink-0">
                   <div className="h-3 flex items-center justify-end w-full mb-0.5">
                     {isTargeted ? (
                       <span className="text-[7px] font-black text-cyan-300 bg-cyan-950/95 border border-cyan-400 px-1 rounded flex items-center space-x-0.5 animate-pulse">
@@ -1902,7 +1914,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         <span>PRIORITY TARGET</span>
                       </span>
                     ) : hunter.title ? (
-                      <span className={`text-[7px] font-bold leading-none truncate max-w-[120px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
+                      <span className={`text-[7px] font-bold leading-none truncate max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
                         [{hunter.title}]
                       </span>
                     ) : null}
@@ -1914,7 +1926,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         AGGRO
                       </span>
                     )}
-                    <span className={`text-[10px] font-bold truncate max-w-[65px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
+                    <span className={`text-[10px] font-bold truncate max-w-[82px] sm:max-w-[96px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
                       {hunter.name}
                     </span>
                     {hunter.isPlayer && (

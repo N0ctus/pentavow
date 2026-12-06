@@ -461,6 +461,8 @@ export interface ComputedPlayerStats {
   def: number;
   mdef: number;
   critRate: number;
+  critDamageBonus: number;
+  healPowerBonus: number;
 }
 
 /**
@@ -482,6 +484,8 @@ export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStat
   let def = Math.round(jobDef.baseDef * defScale + lvlDelta * 5);
   let mdef = Math.round(jobDef.baseMdef * defScale + lvlDelta * 5);
   let critRate = Math.min(0.85, jobDef.baseCrit + lvlDelta * 0.0025);
+  let critDamageBonus = 0;
+  let healPowerBonus = 0;
 
   const equippedWeapons = (profile.equippedWeaponIds || [])
     .map(id => WEAPON_MAP[id])
@@ -491,7 +495,7 @@ export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStat
     const upg = profile.weaponUpgrades?.[w.id] || 0;
     const isOverforgedMythic = Boolean(w.isMythic && upg > 10);
     const statMult = isOverforgedMythic
-      ? 0.4 + 10 * 0.06 + (upg - 10) * 0.14 + lvlDelta * 0.01
+      ? 0.4 + 10 * 0.06 + (upg - 10) * 0.10 + lvlDelta * 0.01
       : 0.4 + upg * 0.06 + lvlDelta * 0.01;
     atk += Math.floor(w.baseAtk * statMult);
     matk += Math.floor(w.baseMatk * statMult);
@@ -504,20 +508,35 @@ export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStat
     if (upg >= 5) critRate += 0.03;
   });
 
+  // Sum cross-class percentage passives additively so unlocking all jobs scales cleanly without exponential cliffs
+  let hpBonusPct = 0;
+  let atkBonusPct = 0;
+  let matkBonusPct = 0;
+  let defBonusPct = 0;
+  let mdefBonusPct = 0;
+
   Object.entries(profile.jobs || {}).forEach(([jType, prog]) => {
     const defItem = JOB_DEFINITIONS[jType as JobType];
     if (defItem && defItem.unlockedLevelPassive) {
       const p = defItem.unlockedLevelPassive(Math.min(MAX_JOB_LEVEL, prog?.level || 1));
       if (p) {
-        if (p.stat === 'Max HP') maxHp = Math.floor(maxHp * (1 + p.bonus / 100));
-        if (p.stat === 'ATK') atk = Math.floor(atk * (1 + p.bonus / 100));
-        if (p.stat === 'MATK') matk = Math.floor(matk * (1 + p.bonus / 100));
-        if (p.stat === 'DEF') def = Math.floor(def * (1 + p.bonus / 100));
-        if (p.stat === 'MDEF') mdef = Math.floor(mdef * (1 + p.bonus / 100));
+        if (p.stat === 'Max HP') hpBonusPct += p.bonus;
+        if (p.stat === 'ATK') atkBonusPct += p.bonus;
+        if (p.stat === 'MATK') matkBonusPct += p.bonus;
+        if (p.stat === 'DEF') defBonusPct += p.bonus;
+        if (p.stat === 'MDEF') mdefBonusPct += p.bonus;
         if (p.stat === 'Crit Rate') critRate += p.bonus / 100;
+        if (p.stat === 'Crit DMG') critDamageBonus += p.bonus / 100;
+        if (p.stat === 'Heal Power') healPowerBonus += p.bonus / 100;
       }
     }
   });
+
+  maxHp = Math.floor(maxHp * (1 + hpBonusPct / 100));
+  atk = Math.floor(atk * (1 + atkBonusPct / 100));
+  matk = Math.floor(matk * (1 + matkBonusPct / 100));
+  def = Math.floor(def * (1 + defBonusPct / 100));
+  mdef = Math.floor(mdef * (1 + mdefBonusPct / 100));
 
   return {
     level,
@@ -527,6 +546,8 @@ export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStat
     def: Math.max(10, def),
     mdef: Math.max(10, mdef),
     critRate: Math.min(0.9, Math.max(0.01, critRate)),
+    critDamageBonus,
+    healPowerBonus,
   };
 }
 
@@ -878,6 +899,8 @@ export function createPlayerCombatant(profile: PlayerProfile, currentHp: number)
     def: stats.def,
     mdef: stats.mdef,
     critRate: stats.critRate,
+    critDamageBonus: stats.critDamageBonus,
+    healPowerBonus: stats.healPowerBonus,
     threat: 0,
     equippedWeapons,
     cooldowns,

@@ -18,12 +18,12 @@ const RARITY_STYLES: Record<1 | 2 | 3 | 4 | 5, { badge: string; border: string; 
   2: {
     badge: 'text-amber-300 bg-amber-950/90 border-amber-500/40',
     border: 'border-amber-500/35 hover:border-amber-400/65',
-    tierLabel: 'Tier II • +4 to +5',
+    tierLabel: 'Tier II • +4 to +6',
   },
   3: {
     badge: 'text-cyan-300 bg-cyan-950/90 border-cyan-500/40',
     border: 'border-cyan-500/35 hover:border-cyan-400/65',
-    tierLabel: 'Tier III • +6 to +8',
+    tierLabel: 'Tier III • +7 to +9',
   },
   4: {
     badge: 'text-purple-200 bg-purple-950/90 border-purple-400/60',
@@ -74,17 +74,17 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
               />
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm sm:text-base font-black text-cyan-200 tracking-wide uppercase flex items-center gap-1.5">
-                <ShoppingBag className="w-4 h-4 text-amber-300 shrink-0" />
-                <span className="truncate">Goemon&apos;s Shard Supply Stall</span>
+              <h2 className="text-xs sm:text-base font-black text-cyan-200 tracking-wide uppercase flex items-center gap-1.5 leading-tight">
+                <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+                <span>Goemon&apos;s Shard Bazaar</span>
               </h2>
-              <p className="text-[10px] text-slate-300 truncate">
-                Trade Tessera Shards for Forge Refinement &amp; Mythic Tempering Materials
+              <p className="text-[9.5px] sm:text-[10px] text-slate-300 leading-tight line-clamp-1">
+                Trade Tessera Shards for Forge Refinement Materials
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2 shrink-0">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
             <div className="flex items-center space-x-1 bg-slate-950/90 border border-cyan-400/50 px-2.5 py-1 rounded-full">
               <Gem className="w-3.5 h-3.5 text-cyan-300" />
               <span className="text-xs font-black text-cyan-200 font-mono">
@@ -97,7 +97,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
                 soundManager.playClick();
                 onClose();
               }}
-              className="p-1.5 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors touch-manipulation"
               aria-label="Close Merchant"
             >
               <X className="w-4 h-4" />

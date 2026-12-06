@@ -228,9 +228,9 @@ export function getWeaponUpgradeRecipe(curLevel: number, isMythic?: boolean): Fo
       shardCost: 15 + stage * 10,
       isMythicOverforge: true,
       materials: [
-        { matId: 'mat-slime-essence', count: 3 + stage },
-        { matId: 'mat-thorn-fang', count: 2 + stage },
-        { matId: 'mat-gale-feather', count: 2 + stage },
+        { matId: 'mat-slime-essence', count: stage },
+        { matId: 'mat-thorn-fang', count: 1 + stage },
+        { matId: 'mat-gale-feather', count: 1 + stage },
         { matId: 'mat-abyssal-core', count: stage },
         { matId: 'mat-sovereign-crest', count: stage },
       ],
@@ -410,9 +410,9 @@ export function scaleEnemyStatsByLevel(params: {
     const highDelta = Math.max(0, lv - 20);
     const dungeonMultHp = params.role === 'DUNGEON_BOSS' ? 1.38 : 1.0;
     const dungeonMultOff = params.role === 'DUNGEON_BOSS' ? 1.24 : 1.0;
-    const hpMult = (1 + highDelta * 0.045) * dungeonMultHp;
-    const offMult = (1 + highDelta * 0.032) * dungeonMultOff;
-    const defMult = (1 + highDelta * 0.03) * (params.role === 'DUNGEON_BOSS' ? 1.2 : 1.0);
+    const hpMult = (1 + highDelta * 0.072) * dungeonMultHp;
+    const offMult = (1 + highDelta * 0.045) * dungeonMultOff;
+    const defMult = (1 + highDelta * 0.04) * (params.role === 'DUNGEON_BOSS' ? 1.2 : 1.0);
     return {
       maxHp: Math.round(params.baseHp * hpMult),
       atk: Math.round(params.baseAtk * offMult),
@@ -429,9 +429,9 @@ export function scaleEnemyStatsByLevel(params: {
     roleOff = 1.38;
     roleDef = 1.25;
   } else if (params.role === 'CORNER') {
-    roleHp = 3.1;
-    roleOff = 1.55;
-    roleDef = 1.35;
+    roleHp = 2.35;
+    roleOff = 1.48;
+    roleDef = 1.3;
   }
 
   const earlyNormalHpFloor =

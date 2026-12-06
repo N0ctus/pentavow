@@ -85,6 +85,8 @@ export interface Combatant {
   def: number;
   mdef: number;
   critRate: number; // e.g. 0.15
+  critDamageBonus?: number;
+  healPowerBonus?: number;
   threat: number;
   equippedWeapons: Weapon[];
   cooldowns: Record<string, number>; // weaponId -> remaining seconds

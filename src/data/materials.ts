@@ -33,7 +33,7 @@ export const CRAFTING_MATERIALS: Record<string, MaterialItem> = {
     icon: '/materials/gale_feather.png',
     shardCost: 12,
     rarity: 3,
-    description: 'Razor-sharp razor plume vibrating with wind pressure from Gale Hawks. Used for advanced refinement (+7 to +9).',
+    description: 'Razor-sharp sky plume vibrating with wind pressure from Gale Hawks. Used for advanced refinement (+7 to +9).',
     dropSource: 'Gale Hawks'
   },
   'mat-abyssal-core': {

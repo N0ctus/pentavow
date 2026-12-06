@@ -200,14 +200,14 @@ export const GachaModal: React.FC = () => {
       </div>
 
       {/* Banner Selection Tabs */}
-      <div className="grid grid-cols-2 gap-2 mb-3">
+      <div className="grid grid-cols-2 gap-2 mb-2 shrink-0">
         <button
           onClick={() => {
             soundManager.playClick();
             setActiveBanner('HERO_SKINS');
             setShowFeatherShop(false);
           }}
-          className={`py-2 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
+          className={`py-1.5 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
             activeBanner === 'HERO_SKINS' && !showFeatherShop
               ? 'bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-amber-400 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
               : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
@@ -556,7 +556,7 @@ export const GachaModal: React.FC = () => {
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
           {/* Hero Skin Portal Banner with Animated Astral Altar */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-3 shadow-2xl mb-3 overflow-hidden">
+          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-2.5 shadow-2xl mb-2 overflow-hidden">
             <div className="absolute -top-6 -right-6 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex items-center justify-between">
@@ -623,8 +623,8 @@ export const GachaModal: React.FC = () => {
           </div>
 
           {/* Featured 5-Star Showcase */}
-          <div className="mb-3">
-            <h3 className="text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5 flex items-center space-x-1">
+          <div className="mb-2">
+            <h3 className="text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1 flex items-center space-x-1">
               <Award className="w-3.5 h-3.5 text-amber-400" />
               <span>5-Star Focus Spotlight</span>
             </h3>
@@ -637,24 +637,24 @@ export const GachaModal: React.FC = () => {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-slate-900/90 rounded-xl p-2 border border-amber-400/40 shadow-sm flex flex-col items-center text-center justify-between"
+                  className="bg-slate-900/90 rounded-xl p-1.5 sm:p-2 border border-amber-400/40 shadow-sm flex flex-col items-center text-center justify-between"
                 >
-                  <div className="w-full flex items-center justify-between text-[8px] mb-1">
+                  <div className="w-full flex items-center justify-between text-[8px] mb-0.5">
                     <span className="text-amber-400 font-black">5-Star</span>
                     <ClassIcon job={item.classType} size="xs" />
                   </div>
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-1 shadow-inner">
-                    <SpriteRenderer job={item.classType} skin={item.skin} scale={1.25} />
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-0.5 shadow-inner">
+                    <SpriteRenderer job={item.classType} skin={item.skin} scale={1.05} />
                   </div>
-                  <span className="text-[10px] font-black text-slate-100 truncate w-full">{item.name}</span>
-                  <span className="text-[8px] text-amber-300/90 truncate w-full">{item.title}</span>
+                  <span className="text-[9.5px] sm:text-[10px] font-black text-slate-100 truncate w-full">{item.name}</span>
+                  <span className="text-[7.5px] sm:text-[8px] text-amber-300/90 truncate w-full">{item.title}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Summon Buttons */}
-          <div className="grid grid-cols-2 gap-2 mb-3">
+          <div className="grid grid-cols-2 gap-2 pb-2">
             <button
               disabled={isSummoning || shards < 100}
               onClick={() => handleSummonSkins(1, 100)}

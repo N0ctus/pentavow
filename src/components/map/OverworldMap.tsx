@@ -1102,7 +1102,7 @@ export const OverworldMap: React.FC = () => {
             triggerNotice('🌸 SANCTUARY BLESSING: Full HP & MP Restored! You feel revitalized.');
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
-          style={{ left: '1452px', top: '2545px' }}
+          style={{ left: '1452px', top: '2565px' }}
         >
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 border-2 border-emerald-400 text-emerald-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(16,185,129,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
             <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-400" />
@@ -1153,7 +1153,7 @@ export const OverworldMap: React.FC = () => {
             setShowVendorModal(true);
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
-          style={{ left: '1665px', top: '2475px' }}
+          style={{ left: '1605px', top: '2475px' }}
         >
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-teal-900 to-slate-900 border-2 border-cyan-400 text-cyan-100 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
@@ -1210,7 +1210,7 @@ export const OverworldMap: React.FC = () => {
             setShowColosseumModal(true);
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
-          style={{ left: '1240px', top: '2475px' }}
+          style={{ left: '1295px', top: '2475px' }}
         >
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-yellow-500 border-2 border-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(245,158,11,0.9)] group-hover:scale-105 transition-transform animate-bounce whitespace-nowrap pointer-events-none">
             <Trophy className="w-3.5 h-3.5 text-slate-950" />
@@ -1239,7 +1239,7 @@ export const OverworldMap: React.FC = () => {
             setTimeout(() => gameActions.setActiveTab('JOBS'), 350);
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
-          style={{ left: '1452px', top: '2395px' }}
+          style={{ left: '1452px', top: '2365px' }}
         >
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 border-2 border-purple-400 text-purple-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Award className="w-3.5 h-3.5 text-purple-300" />
@@ -1581,7 +1581,11 @@ export const OverworldMap: React.FC = () => {
         {/* REMOTE CO-OP HUNTERS (P2P / MULTI-TAB REALTIME)                */}
         {/* ============================================================== */}
         {Object.values(coopState.peers)
-          .filter(peer => peer.realmId === store.currentRealmId)
+          .filter(
+            peer =>
+              peer.realmId === store.currentRealmId &&
+              (!store.player.hunterTag || peer.hunterTag !== store.player.hunterTag)
+          )
           .map(peer => {
             const peerHpPct = Math.max(0, Math.min(100, Math.round((peer.hp / Math.max(1, peer.maxHp)) * 100)));
             const isSelectedPeer = selectedCoopPeerId === peer.peerId;
@@ -1887,7 +1891,7 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowQuestModal(true);
             }}
-            className="bg-slate-900/90 border border-amber-500/70 text-amber-300 text-[10px] font-bold px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(245,158,11,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all"
+            className="min-h-[34px] sm:min-h-0 bg-slate-900/90 border border-amber-500/70 text-amber-300 text-[10px] font-bold px-3 py-1.5 sm:py-1 rounded-full shadow-[0_2px_8px_rgba(245,158,11,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all touch-manipulation"
           >
             <Scroll className="w-3.5 h-3.5 text-amber-400" />
             <span>Quests</span>
@@ -1900,7 +1904,7 @@ export const OverworldMap: React.FC = () => {
                 soundManager.playClick();
                 setShowDungeonModal(true);
               }}
-              className="bg-slate-900/90 border border-purple-500/70 text-purple-300 text-[10px] font-bold px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(168,85,247,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all animate-fadeIn"
+              className="min-h-[34px] sm:min-h-0 bg-slate-900/90 border border-purple-500/70 text-purple-300 text-[10px] font-bold px-3 py-1.5 sm:py-1 rounded-full shadow-[0_2px_8px_rgba(168,85,247,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all animate-fadeIn touch-manipulation"
             >
               <Castle className="w-3.5 h-3.5 text-purple-400" />
               <span>Dungeons</span>
@@ -2008,7 +2012,7 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowOverworldEmotes(prev => !prev);
             }}
-            className="px-2 py-1 rounded-full bg-slate-900/90 border border-amber-400/60 text-amber-200 font-bold text-[10px] shadow hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
+            className="min-h-[34px] min-w-[34px] sm:min-h-0 sm:min-w-0 px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-full bg-slate-900/90 border border-amber-400/60 text-amber-200 font-bold text-[10px] shadow hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation flex items-center justify-center"
             title="Send Co-op Emote"
           >
             💬
@@ -2019,7 +2023,7 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowCoopModal(true);
             }}
-            className="flex items-center space-x-1 px-2 sm:px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
+            className="min-h-[34px] sm:min-h-0 flex items-center space-x-1 px-2.5 py-1.5 sm:py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
             title="Open Co-op Multiplayer Room"
           >
             <Users className="w-3 h-3 text-cyan-300" />

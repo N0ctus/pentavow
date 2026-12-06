@@ -250,7 +250,7 @@ export const LoadoutModal: React.FC = () => {
                 setActiveSubTab('EQUIP');
                 gameActions.setEquipSubTab('EQUIP');
               }}
-              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all ${
+              className={`min-h-[32px] sm:min-h-0 px-3 py-1 rounded-md text-[10px] font-bold transition-all touch-manipulation ${
                 activeSubTab === 'EQUIP'
                   ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                   : 'text-slate-400 hover:text-slate-200'
@@ -265,7 +265,7 @@ export const LoadoutModal: React.FC = () => {
                 setActiveSubTab('FORGE');
                 gameActions.setEquipSubTab('FORGE');
               }}
-              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all ${
+              className={`min-h-[32px] sm:min-h-0 px-3 py-1 rounded-md text-[10px] font-bold transition-all touch-manipulation ${
                 activeSubTab === 'FORGE'
                   ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
                   : 'text-slate-400 hover:text-slate-200'
@@ -304,7 +304,7 @@ export const LoadoutModal: React.FC = () => {
               <span>Equipped Battle Slots (Tap to Change)</span>
             </h3>
 
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="flex sm:grid sm:grid-cols-5 gap-1.5 overflow-x-auto pb-1 sm:pb-0 dark-scrollbar">
               {Array.from({ length: 5 }).map((_, slotIdx) => {
                 const weapon = equippedWeapons[slotIdx];
                 const isMain = slotIdx === 0;
@@ -318,7 +318,7 @@ export const LoadoutModal: React.FC = () => {
                         soundManager.playClick();
                         setSelectedSlot(slotIdx);
                       }}
-                      className={`h-28 rounded-xl border-2 border-dashed flex flex-col items-center justify-center p-1 transition-all ${
+                      className={`min-w-[104px] sm:min-w-0 shrink-0 h-28 rounded-xl border-2 border-dashed flex flex-col items-center justify-center p-1 transition-all ${
                         isTarget
                           ? 'border-cyan-400 bg-cyan-950/40 text-cyan-300'
                           : 'border-slate-800 bg-slate-900/40 text-slate-600 hover:border-slate-700'
@@ -341,7 +341,7 @@ export const LoadoutModal: React.FC = () => {
                       setSelectedSlot(slotIdx);
                       setSelectedForgeWeaponId(weapon.id);
                     }}
-                    className={`relative h-28 rounded-xl p-1.5 flex flex-col items-center justify-between border-2 transition-all shadow-md ${
+                    className={`relative min-w-[104px] sm:min-w-0 shrink-0 h-28 rounded-xl p-1.5 flex flex-col items-center justify-between border-2 transition-all shadow-md ${
                       isTarget
                         ? 'border-cyan-400 ring-2 ring-cyan-400 bg-slate-800'
                         : 'bg-slate-900/90 hover:brightness-110'
@@ -477,15 +477,15 @@ export const LoadoutModal: React.FC = () => {
             </div>
 
             {/* Search & Rarity Filter Bar */}
-            <div className="flex items-center gap-1.5 mb-2.5">
-              <div className="relative flex-1">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 mb-2.5">
+              <div className="relative flex-1 min-w-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={weaponSearch}
                   onChange={e => setWeaponSearch(e.target.value)}
                   placeholder="Search weapon, skill, element..."
-                  className="w-full bg-slate-900/90 border border-slate-800 rounded-lg pl-8 pr-2.5 py-1 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                  className="w-full bg-slate-900/90 border border-slate-800 rounded-lg pl-8 pr-2.5 py-1.5 sm:py-1 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
                 />
               </div>
               <div className="flex items-center gap-1 flex-wrap">
@@ -496,7 +496,7 @@ export const LoadoutModal: React.FC = () => {
                       soundManager.playClick();
                       setRarityFilter(r);
                     }}
-                    className={`px-1.5 py-1 rounded-lg text-[10px] font-black border transition-all ${
+                    className={`min-h-[28px] sm:min-h-0 px-2 sm:px-1.5 py-1 rounded-lg text-[10px] font-black border transition-all touch-manipulation ${
                       rarityFilter === r
                         ? r === 'MYTHIC'
                           ? 'bg-rose-500/25 text-rose-200 border-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.45)]'
@@ -544,15 +544,15 @@ export const LoadoutModal: React.FC = () => {
                       setSelectedForgeWeaponId(w.id);
                       if (confirmDissolveId && confirmDissolveId !== w.id) setConfirmDissolveId(null);
                     }}
-                    className={`p-2.5 rounded-xl border bg-slate-900/80 flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                    className={`p-2.5 rounded-xl border bg-slate-900/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition-all ${
                       isSelectedForForge
                         ? 'ring-2 ring-cyan-400/75 border-cyan-400'
                         : getRarityBorderClass(w.rarity, w.isMythic)
                     }`}
                   >
-                    <div className="flex items-center space-x-2.5">
+                    <div className="flex items-center space-x-2.5 min-w-0 flex-1">
                       <div
-                        className="w-10 h-10 rounded-lg flex items-center justify-center border relative"
+                        className="w-10 h-10 rounded-lg flex items-center justify-center border relative shrink-0"
                         style={{ backgroundColor: `${elemColor}20`, borderColor: elemColor }}
                       >
                         {w.icon || w.animatedIcon ? (
@@ -576,13 +576,13 @@ export const LoadoutModal: React.FC = () => {
                         )}
                       </div>
 
-                      <div>
-                        <div className="flex items-center space-x-1.5">
-                          <span className="font-bold text-xs text-slate-100">{w.name}</span>
-                          <span className={`text-[10px] font-bold ${w.isMythic ? 'text-rose-300' : 'text-amber-400'}`}>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center flex-wrap gap-1.5">
+                          <span className="font-bold text-xs text-slate-100 truncate max-w-[190px] sm:max-w-none">{w.name}</span>
+                          <span className={`text-[10px] font-bold whitespace-nowrap shrink-0 ${w.isMythic ? 'text-rose-300' : 'text-amber-400'}`}>
                             {w.isMythic ? '✦ MYTHIC' : `${w.rarity}-Star`}
                           </span>
-                          <span className={`text-[8px] font-bold px-1 rounded ${getElementBgClass(w.element)}`}>
+                          <span className={`text-[8px] font-bold px-1 rounded shrink-0 ${getElementBgClass(w.element)}`}>
                             {w.element}
                           </span>
                         </div>
@@ -626,10 +626,10 @@ export const LoadoutModal: React.FC = () => {
                     </div>
 
                     {/* Equip, Forge & Dissolve Actions */}
-                    <div className="flex flex-col items-end space-y-1 shrink-0">
-                      <div className="flex items-center space-x-1">
+                    <div className="flex flex-row sm:flex-col items-center sm:items-end justify-end gap-1.5 sm:space-y-1 shrink-0 pt-1 sm:pt-0 border-t border-slate-800/70 sm:border-t-0">
+                      <div className="flex items-center space-x-1.5 sm:space-x-1">
                         {isEquipped ? (
-                          <div className="flex items-center space-x-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2 py-1 rounded-md">
+                          <div className="min-h-[34px] sm:min-h-0 flex items-center space-x-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2.5 sm:px-2 py-1 rounded-md">
                             <Check className="w-3 h-3" />
                             <span>Slot {equippedSlot + 1}</span>
                           </div>
@@ -644,7 +644,7 @@ export const LoadoutModal: React.FC = () => {
                               setSelectedSlot(null);
                               setSelectedForgeWeaponId(w.id);
                             }}
-                            className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow transition-all active:scale-95"
+                            className="min-h-[34px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[10px] font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow transition-all active:scale-95 touch-manipulation"
                           >
                             Equip
                           </button>
@@ -656,7 +656,7 @@ export const LoadoutModal: React.FC = () => {
                             goToForgeWithWeapon(w.id);
                           }}
                           title={`Forge ${w.name}`}
-                          className="px-2 py-1 rounded-lg text-[10px] font-black bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-cyan-300 flex items-center space-x-1 transition-all active:scale-95"
+                          className="min-h-[34px] sm:min-h-0 px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-lg text-[10px] font-black bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-cyan-300 flex items-center space-x-1 transition-all active:scale-95 touch-manipulation"
                         >
                           <Hammer className="w-3 h-3" />
                           <span>Forge</span>
@@ -673,7 +673,7 @@ export const LoadoutModal: React.FC = () => {
                           title={`Dissolve for ${dissolveYield.materials
                             .map(m => `+${m.count} ${CRAFTING_MATERIALS[m.matId]?.name || m.matId}`)
                             .join(', ')}, +${dissolveYield.gold}G`}
-                          className={`px-2 py-0.5 rounded-md text-[9.5px] font-black border flex items-center space-x-1 transition-all active:scale-95 ${
+                          className={`min-h-[34px] sm:min-h-0 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md text-[9.5px] font-black border flex items-center space-x-1 transition-all active:scale-95 touch-manipulation ${
                             isConfirmingDissolve
                               ? 'bg-rose-600 border-rose-300 text-white shadow-[0_0_10px_rgba(244,63,94,0.6)] animate-pulse'
                               : 'bg-slate-950/85 hover:bg-rose-950/60 border-slate-700/80 hover:border-rose-400/70 text-rose-300'
@@ -710,7 +710,7 @@ export const LoadoutModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleBatchDissolve}
-                    className={`text-[9.5px] font-black px-2 py-0.5 rounded-full border transition-all active:scale-95 flex items-center space-x-1 ${
+                    className={`min-h-[30px] sm:min-h-0 text-[9.5px] font-black px-2.5 py-1 sm:py-0.5 rounded-full border transition-all active:scale-95 flex items-center space-x-1 touch-manipulation ${
                       confirmBatchDissolve
                         ? 'bg-rose-600 text-white border-rose-300 animate-pulse'
                         : 'text-rose-200 hover:text-white bg-rose-950/80 border-rose-500/50'
@@ -732,7 +732,7 @@ export const LoadoutModal: React.FC = () => {
                     gameActions.setActiveTab('MAP');
                     setTimeout(() => window.dispatchEvent(new CustomEvent('open-material-vendor')), 60);
                   }}
-                  className="text-[9.5px] font-black text-cyan-300 hover:text-cyan-100 bg-cyan-950/80 border border-cyan-500/45 px-2 py-0.5 rounded-full transition-colors active:scale-95"
+                  className="min-h-[30px] sm:min-h-0 text-[9.5px] font-black text-cyan-300 hover:text-cyan-100 bg-cyan-950/80 border border-cyan-500/45 px-2.5 py-1 sm:py-0.5 rounded-full transition-colors active:scale-95 touch-manipulation"
                 >
                   + Buy w/ Shards
                 </button>
@@ -744,7 +744,7 @@ export const LoadoutModal: React.FC = () => {
                   key={m.id}
                   className={`bg-slate-950/85 rounded-lg p-1.5 border flex items-center space-x-2 transition-colors ${
                     m.rarity === 5
-                      ? 'border-rose-500/60 hover:border-amber-400 shadow-[0_0_10px_rgba(244,63,94,0.18)]'
+                      ? 'col-span-2 sm:col-span-1 border-rose-500/60 hover:border-amber-400 shadow-[0_0_10px_rgba(244,63,94,0.18)]'
                       : 'border-slate-800 hover:border-cyan-500/40'
                   }`}
                 >
@@ -770,7 +770,7 @@ export const LoadoutModal: React.FC = () => {
           {/* Selected Weapon Refinement Anvil */}
           {selectedForgeWeapon && (
             <div
-              className={`rounded-2xl p-4 border shadow-xl relative overflow-hidden transition-all ${
+              className={`rounded-2xl p-3 border shadow-xl relative overflow-hidden transition-all ${
                 selectedForgeWeapon.isMythic
                   ? 'bg-gradient-to-br from-rose-950/85 via-slate-950 to-amber-950/60 border-rose-400/75 shadow-[0_0_26px_rgba(244,63,94,0.28)]'
                   : 'bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 border-cyan-500/40'
@@ -842,7 +842,7 @@ export const LoadoutModal: React.FC = () => {
               </div>
 
               {/* Stats Comparison */}
-              <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-800 mb-3 grid grid-cols-2 gap-2 text-xs">
+              <div className="bg-slate-950/80 rounded-xl p-2 sm:p-2.5 border border-slate-800 mb-2 grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <span className="text-slate-400 text-[10px]">Physical ATK</span>
                   <div className="font-mono font-bold text-slate-100 flex items-center space-x-1">
@@ -875,11 +875,11 @@ export const LoadoutModal: React.FC = () => {
               </div>
 
               {/* Refinement Milestones Progression */}
-              <div className="mb-3">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 block">
+              <div className="mb-2">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 block">
                   Refinement Milestone Perks
                 </span>
-                <div className="grid grid-cols-2 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                   {REFINEMENT_MILESTONES.map(m => {
                     const isUnlocked = forgeUpgLevel >= m.level;
                     return (

@@ -94,7 +94,7 @@ export const TopHud: React.FC = () => {
 
           {/* Right: Currencies & Action Buttons */}
           <div className="flex items-center space-x-1 shrink-0">
-            <div className="flex items-center space-x-1">
+            <div className="flex items-center space-x-1 mr-0.5">
               <div className="flex items-center space-x-0.5 bg-slate-950/70 border border-amber-500/20 px-1.5 py-0.5 rounded-full">
                 <Coins className="w-2.5 h-2.5 text-amber-400" />
                 <span className="text-[8.5px] font-bold text-amber-300 font-mono">
@@ -120,7 +120,7 @@ export const TopHud: React.FC = () => {
                   ? `Account: @${acct.user.username} (Cross-Device Cloud Synced)`
                   : 'Guest Mode (Click to Register or Login)'
               }
-              className={`p-1 rounded-full border text-[8px] font-black flex items-center justify-center transition-all active:scale-95 ${
+              className={`min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border text-[8px] font-black flex items-center justify-center transition-all active:scale-95 touch-manipulation ${
                 acct.mode === 'account' && acct.user
                   ? acct.syncStatus === 'offline' || acct.syncStatus === 'error'
                     ? 'bg-amber-950/80 border-amber-400/70 text-amber-300'
@@ -129,9 +129,9 @@ export const TopHud: React.FC = () => {
               }`}
             >
               {acct.mode === 'account' && acct.user ? (
-                <Cloud className={`w-3 h-3 ${acct.syncStatus === 'offline' ? 'text-amber-300' : 'text-emerald-400'}`} />
+                <Cloud className={`w-3.5 h-3.5 sm:w-3 sm:h-3 ${acct.syncStatus === 'offline' ? 'text-amber-300' : 'text-emerald-400'}`} />
               ) : (
-                <User className="w-3 h-3 text-cyan-400" />
+                <User className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-cyan-400" />
               )}
             </button>
 
@@ -139,13 +139,13 @@ export const TopHud: React.FC = () => {
             <button
               onClick={handleToggleSound}
               title={muted ? 'Unmute Sound' : 'Mute Sound'}
-              className={`p-1 rounded-full border transition-all ${
+              className={`min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border flex items-center justify-center transition-all touch-manipulation ${
                 muted
                   ? 'bg-slate-900 border-slate-700 text-slate-500 hover:text-slate-300'
                   : 'bg-cyan-950/80 border-cyan-500/50 text-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.4)]'
               }`}
             >
-              {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+              {muted ? <VolumeX className="w-3.5 h-3.5 sm:w-3 sm:h-3" /> : <Volume2 className="w-3.5 h-3.5 sm:w-3 sm:h-3" />}
             </button>
 
             {/* Hunter's Quick Guide Button */}
@@ -155,9 +155,9 @@ export const TopHud: React.FC = () => {
                 setShowQuickGuideModal(true);
               }}
               title="Hunter's Quick Guide (How to Play)"
-              className="p-1 rounded-full border bg-amber-950/60 border-amber-500/50 text-amber-300 hover:text-amber-100 hover:bg-amber-900/60 transition-all active:scale-95 shadow-[0_0_8px_rgba(245,158,11,0.3)]"
+              className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border bg-amber-950/60 border-amber-500/50 text-amber-300 hover:text-amber-100 hover:bg-amber-900/60 flex items-center justify-center transition-all active:scale-95 shadow-[0_0_8px_rgba(245,158,11,0.3)] touch-manipulation"
             >
-              <BookOpen className="w-3 h-3" />
+              <BookOpen className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
             </button>
 
             {/* Desktop Screen Size Cycle Toggle */}
@@ -175,7 +175,7 @@ export const TopHud: React.FC = () => {
                   ? 'Widescreen (980px) - Click for Full Window'
                   : 'Full Window - Click for Compact'
               }`}
-              className="hidden sm:flex p-1 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
+              className="hidden sm:flex p-1.5 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
             >
               {store.player.settings?.screenSize === 'COMPACT' ? (
                 <Smartphone className="w-3 h-3 text-slate-400" />
@@ -195,9 +195,9 @@ export const TopHud: React.FC = () => {
                 setShowColosseumModal(true);
               }}
               title="Colosseum of the Five Vows (Ranked 1v1 PvP)"
-              className="p-1 rounded-full border bg-gradient-to-r from-amber-600 to-yellow-500 border-amber-300 text-slate-950 hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(245,158,11,0.6)] flex items-center justify-center animate-pulse"
+              className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border bg-gradient-to-r from-amber-600 to-yellow-500 border-amber-300 text-slate-950 hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(245,158,11,0.6)] flex items-center justify-center animate-pulse touch-manipulation"
             >
-              <Trophy className="w-3 h-3 text-slate-950" />
+              <Trophy className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-slate-950" />
             </button>
 
             {/* Settings Button */}
@@ -207,9 +207,9 @@ export const TopHud: React.FC = () => {
                 setShowSettingsModal(true);
               }}
               title="System Preferences"
-              className="p-1 rounded-full border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 transition-all active:scale-95"
+              className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-all active:scale-95 touch-manipulation"
             >
-              <Settings className="w-3 h-3" />
+              <Settings className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
             </button>
           </div>
         </div>

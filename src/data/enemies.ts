@@ -645,7 +645,7 @@ export const ENEMY_TEMPLATES: Record<string, EnemyTemplate> = {
     spriteType: 'boss_seiryu'
   },
   'abyssal-stag': {
-    id: 'guardian-seiryu',
+    id: 'abyssal-stag',
     name: 'Abyssal Horned Stag',
     element: 'DARK',
     maxHp: 50000,

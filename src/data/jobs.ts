@@ -463,7 +463,7 @@ export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
     baseCrit: 0.05,
     passiveName: 'Iron Will',
     passiveDescription: '+150% Threat generation and +20% damage reduction.',
-    unlockedLevelPassive: () => ({ stat: 'Max HP', bonus: 10, desc: '+10% Max HP' }),
+    unlockedLevelPassive: (lvl: number) => lvl >= 5 ? { stat: 'Max HP', bonus: 10, desc: '+10% Max HP' } : null,
     legendaryWeaponId: 'w-gorehowl'
   },
   SPELLWEAVER: {
@@ -484,7 +484,7 @@ export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
     baseCrit: 0.10,
     passiveName: 'Arcane Surge',
     passiveDescription: '+25% elemental weakness damage.',
-    unlockedLevelPassive: () => ({ stat: 'MATK', bonus: 10, desc: '+10% MATK' }),
+    unlockedLevelPassive: (lvl: number) => lvl >= 5 ? { stat: 'MATK', bonus: 10, desc: '+10% MATK' } : null,
     legendaryWeaponId: 'w-felomelorn'
   },
   LIGHTBEARER: {
@@ -505,7 +505,7 @@ export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
     baseCrit: 0.08,
     passiveName: 'Grace',
     passiveDescription: 'Healing skills empower all party members.',
-    unlockedLevelPassive: () => ({ stat: 'Heal Power', bonus: 15, desc: '+15% Healing' }),
+    unlockedLevelPassive: (lvl: number) => lvl >= 5 ? { stat: 'Heal Power', bonus: 15, desc: '+15% Healing' } : null,
     legendaryWeaponId: 'w-tuure'
   },
   SHADOWBLADE: {
@@ -526,7 +526,7 @@ export const JOB_DEFINITIONS: Record<JobType, JobDefinition> = {
     baseCrit: 0.35,
     passiveName: 'Assassinate',
     passiveDescription: '+30% Critical Hit Rate bonus.',
-    unlockedLevelPassive: () => ({ stat: 'Crit DMG', bonus: 20, desc: '+20% Crit DMG' }),
+    unlockedLevelPassive: (lvl: number) => lvl >= 5 ? { stat: 'Crit DMG', bonus: 20, desc: '+20% Crit DMG' } : null,
     legendaryWeaponId: 'w-kingslayers'
   }
 };
