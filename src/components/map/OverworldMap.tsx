@@ -1502,6 +1502,8 @@ export const OverworldMap: React.FC = () => {
           }
 
           const hasBattle = enemy.battleInstanceId && store.battles[enemy.battleInstanceId];
+          const enemyLevel = enemy.level ?? currentRealm?.recommendedLevel ?? 1;
+          const cleanEnemyName = enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim();
 
           return (
             <div
@@ -1531,8 +1533,11 @@ export const OverworldMap: React.FC = () => {
                     <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                       {enemy.element}
                     </span>
+                    <span className="text-[9px] font-mono font-bold text-amber-300 shrink-0 leading-none">
+                      Lv.{enemyLevel}
+                    </span>
                     <span className="font-black text-amber-200 tracking-wide uppercase whitespace-nowrap leading-none">
-                      {enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim()}
+                      {cleanEnemyName}
                     </span>
                   </div>
                 ) : (
@@ -1552,6 +1557,15 @@ export const OverworldMap: React.FC = () => {
                     {enemy.element}
                   </span>
                   <span
+                    className={`text-[9px] font-mono font-bold shrink-0 leading-none ${
+                      enemy.isCornerGuardian || enemy.name.startsWith('Elite ')
+                        ? 'text-amber-300'
+                        : 'text-sky-300'
+                    }`}
+                  >
+                    Lv.{enemyLevel}
+                  </span>
+                  <span
                     className={`font-bold whitespace-nowrap leading-none ${
                       enemy.isCornerGuardian
                         ? 'text-amber-300 font-black'
@@ -1560,9 +1574,7 @@ export const OverworldMap: React.FC = () => {
                         : 'text-slate-100'
                     }`}
                   >
-                    {enemy.isCornerGuardian
-                      ? `👑 ${enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim()}`
-                      : enemy.name.replace(/\b(ulse|keroro|giroro|dororo|tamama|kululu)\b/gi, '').trim()}
+                    {enemy.isCornerGuardian ? `👑 ${cleanEnemyName}` : cleanEnemyName}
                   </span>
                 </div>
               )}

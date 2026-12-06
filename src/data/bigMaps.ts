@@ -1151,37 +1151,70 @@ function buildBigMap(
     [32, 26], [88, 26], [48, 25], [72, 25],
   ];
 
+  // Helper: guarantees an enemy pad sits firmly on dry solid terrain (never water or bridges over water)
+  const isDryEnemyPad = (nx: number, ny: number, waterMargin: number): boolean => {
+    if (ny >= 93 || ny <= 21 || nx <= 4 || nx >= cols - 5) return false;
+    const t = get(nx, ny);
+    if (t !== TILE_GROUND && t !== TILE_ROAD && t !== TILE_COURTYARD) return false;
+    for (let dy = -waterMargin; dy <= waterMargin; dy++) {
+      for (let dx = -waterMargin; dx <= waterMargin; dx++) {
+        const nt = get(nx + dx, ny + dy);
+        if (nt === TILE_WATER) return false;
+        if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && nt === TILE_WALL) return false;
+      }
+    }
+    return true;
+  };
+
+  const canPlaceEnemy = (wx: number, wy: number, nx: number, ny: number, minEnemySpacing: number): boolean => {
+    if (Math.hypot(nx - bossX, ny - bossY) <= 7) return false;
+    if (gateWorldPads.some(gp => Math.hypot(gp.x - wx, gp.y - wy) < 200)) return false;
+    if (mobSpawns.some(m => Math.hypot(m.x - wx, m.y - wy) < minEnemySpacing)) return false;
+    if (cornerSpawns.some(c => Math.hypot(c.x - wx, c.y - wy) < 120)) return false;
+    return true;
+  };
+
   const mobSpawns: { x: number; y: number }[] = [];
   for (const [tx, ty] of candidateCoords) {
     let found: { x: number; y: number } | null = null;
-    for (let rad = 0; rad <= 8 && !found; rad++) {
-      for (let dy = -rad; dy <= rad && !found; dy++) {
-        for (let dx = -rad; dx <= rad && !found; dx++) {
-          const nx = tx + dx;
-          const ny = ty + dy;
-          if (ny < 93 && ny > 21 && nx > 6 && nx < cols - 7) {
-            const t = get(nx, ny);
-            if (t === TILE_GROUND || t === TILE_ROAD || t === TILE_COURTYARD || t === TILE_BRIDGE) {
-              const wx = nx * ts + 12;
-              const wy = ny * ts + 12;
-              const tooCloseToOther = mobSpawns.some(m => Math.hypot(m.x - wx, m.y - wy) < 180);
-              const tooCloseToGate = gateWorldPads.some(gp => Math.hypot(gp.x - wx, gp.y - wy) < 220);
-              if (!tooCloseToOther && !tooCloseToGate && Math.hypot(nx - bossX, ny - bossY) > 7) {
-                found = { x: wx, y: wy };
-              }
+    for (const margin of [2, 1]) {
+      for (let rad = 0; rad <= 16 && !found; rad++) {
+        for (let dy = -rad; dy <= rad && !found; dy++) {
+          for (let dx = -rad; dx <= rad && !found; dx++) {
+            const nx = tx + dx;
+            const ny = ty + dy;
+            if (!isDryEnemyPad(nx, ny, margin)) continue;
+            const wx = nx * ts + 12;
+            const wy = ny * ts + 12;
+            if (canPlaceEnemy(wx, wy, nx, ny, 165)) {
+              found = { x: wx, y: wy };
             }
           }
         }
       }
+      if (found) break;
     }
     if (found) mobSpawns.push(found);
   }
-  while (mobSpawns.length < 20) {
-    const idx = mobSpawns.length;
-    mobSpawns.push({
-      x: (cx + (idx % 2 === 0 ? -5 : 5)) * ts,
-      y: (86 - idx * 3) * ts,
-    });
+
+  // Deterministic full-map dry-land fallback if water/cliffs occluded earlier candidate centers
+  for (const [margin, spacing] of [
+    [2, 160],
+    [2, 110],
+    [1, 110],
+    [1, 64],
+  ] as const) {
+    if (mobSpawns.length >= 20) break;
+    for (let ny = 24; ny <= 90 && mobSpawns.length < 20; ny += 3) {
+      for (let nx = 6; nx <= cols - 7 && mobSpawns.length < 20; nx += 4) {
+        if (!isDryEnemyPad(nx, ny, margin)) continue;
+        const wx = nx * ts + 12;
+        const wy = ny * ts + 12;
+        if (canPlaceEnemy(wx, wy, nx, ny, spacing)) {
+          mobSpawns.push({ x: wx, y: wy });
+        }
+      }
+    }
   }
 
   // ------------------------------------------------------------------
