@@ -227,15 +227,15 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
       trees: [
         { kind: 'TREE_WINTER_PINE', w: 132, h: 120 },
         { kind: 'TREE_WINTER_OAK', w: 126, h: 124 },
-        { kind: 'TREE_WINTER_MAPLE', w: 76, h: 146 },
-        { kind: 'TREE_WINTER_MAHOGANY', w: 82, h: 138 },
-        { kind: 'TREE_WINTER_DEAD', w: 80, h: 140 },
-        { kind: 'TREE_WINTER_FERN', w: 54, h: 138 },
+        { kind: 'TREE_WINTER_MAPLE', w: 112, h: 124 },
+        { kind: 'TREE_WINTER_MAHOGANY', w: 122, h: 122 },
+        { kind: 'TREE_WINTER_DEAD', w: 102, h: 128 },
+        { kind: 'TREE_WINTER_FERN', w: 94, h: 134 },
       ],
       companions: [
-        { kind: 'STUMP_WINTER', w: 28, h: 38 },
-        { kind: 'LOG_WINTER', w: 28, h: 28 },
-        { kind: 'SAPLING_WINTER', w: 22, h: 42 },
+        { kind: 'STUMP_WINTER', w: 44, h: 40 },
+        { kind: 'LOG_WINTER', w: 48, h: 24 },
+        { kind: 'SAPLING_WINTER', w: 38, h: 56 },
         { kind: 'SPROUT_WINTER', w: 24, h: 26 },
       ],
       cornerTree: { kind: 'TREE_WINTER_PINE', w: 146, h: 132 },
@@ -252,9 +252,9 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
         { kind: 'TREE_AUTUMN_MAHOGANY', w: 84, h: 138 },
       ],
       companions: [
-        { kind: 'STUMP_AUTUMN', w: 28, h: 36 },
-        { kind: 'LOG_AUTUMN', w: 28, h: 28 },
-        { kind: 'SAPLING_AUTUMN', w: 28, h: 48 },
+        { kind: 'STUMP_AUTUMN', w: 44, h: 38 },
+        { kind: 'LOG_AUTUMN', w: 46, h: 38 },
+        { kind: 'SAPLING_AUTUMN', w: 44, h: 54 },
         { kind: 'SPROUT_AUTUMN', w: 26, h: 26 },
       ],
       cornerTree: { kind: 'TREE_SCORCHED', w: 138, h: 142 },
@@ -267,16 +267,16 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
     return {
       trees: [
         { kind: 'TREE_MYSTIC', w: 120, h: 132 },
-        { kind: 'TREE_MUSHROOM', w: 84, h: 120 },
-        { kind: 'TREE_MOSSY_MUSHROOM', w: 84, h: 120 },
+        { kind: 'TREE_MUSHROOM', w: 88, h: 128 },
+        { kind: 'TREE_MOSSY_MUSHROOM', w: 108, h: 112 },
         { kind: 'TREE_MAPLE', w: 124, h: 120 },
       ],
       companions: [
-        { kind: 'PILLAR_MUSHROOM', w: 24, h: 42 },
-        { kind: 'LOG_MUSHROOM', w: 26, h: 28 },
-        { kind: 'LOG_MYSTIC', w: 28, h: 28 },
-        { kind: 'SAPLING_MUSHROOM', w: 28, h: 44 },
-        { kind: 'SAPLING_MYSTIC', w: 28, h: 52 },
+        { kind: 'PILLAR_MUSHROOM', w: 30, h: 66 },
+        { kind: 'LOG_MUSHROOM', w: 48, h: 24 },
+        { kind: 'LOG_MYSTIC', w: 48, h: 24 },
+        { kind: 'SAPLING_MUSHROOM', w: 30, h: 56 },
+        { kind: 'SAPLING_MYSTIC', w: 36, h: 58 },
         { kind: 'SPROUT_MUSHROOM', w: 20, h: 26 },
         { kind: 'SPROUT_MYSTIC', w: 26, h: 26 },
       ],
@@ -289,13 +289,13 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
     return {
       trees: [
         { kind: 'TREE_MYSTIC', w: 120, h: 132 },
-        { kind: 'TREE_WINTER_MAPLE', w: 76, h: 146 },
+        { kind: 'TREE_WINTER_MAPLE', w: 112, h: 124 },
         { kind: 'TREE_MAPLE', w: 124, h: 120 },
         { kind: 'TREE_WINTER_OAK', w: 126, h: 124 },
       ],
       companions: [
-        { kind: 'LOG_MYSTIC', w: 28, h: 28 },
-        { kind: 'SAPLING_MYSTIC', w: 28, h: 52 },
+        { kind: 'LOG_MYSTIC', w: 48, h: 24 },
+        { kind: 'SAPLING_MYSTIC', w: 36, h: 58 },
         { kind: 'SPROUT_MYSTIC', w: 26, h: 26 },
         { kind: 'SHRINE_PILLAR_FLUTED', w: 26, h: 48 },
       ],
@@ -313,9 +313,9 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
         { kind: 'TREE_SCORCHED', w: 118, h: 122 },
       ],
       companions: [
-        { kind: 'STUMP_PALM', w: 28, h: 36 },
-        { kind: 'LOG_PALM', w: 28, h: 28 },
-        { kind: 'SAPLING_PALM', w: 28, h: 50 },
+        { kind: 'STUMP_PALM', w: 44, h: 38 },
+        { kind: 'LOG_PALM', w: 44, h: 42 },
+        { kind: 'SAPLING_PALM', w: 44, h: 50 },
         { kind: 'SPROUT_PALM', w: 26, h: 26 },
       ],
       cornerTree: { kind: 'TREE_PALM_TALL', w: 92, h: 156 },
@@ -333,9 +333,9 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
         { kind: 'TREE_OAK_ROUND', w: 124, h: 124 },
       ],
       companions: [
-        { kind: 'STUMP_AUTUMN', w: 28, h: 36 },
-        { kind: 'LOG_AUTUMN', w: 28, h: 28 },
-        { kind: 'SAPLING_AUTUMN', w: 28, h: 48 },
+        { kind: 'STUMP_AUTUMN', w: 44, h: 38 },
+        { kind: 'LOG_AUTUMN', w: 46, h: 38 },
+        { kind: 'SAPLING_AUTUMN', w: 44, h: 54 },
         { kind: 'SPROUT_AUTUMN', w: 26, h: 26 },
       ],
       cornerTree: { kind: 'TREE_SAKURA', w: 144, h: 146 },
@@ -353,9 +353,9 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
         { kind: 'TREE_AUTUMN_FERN', w: 54, h: 138 },
       ],
       companions: [
-        { kind: 'STUMP_AUTUMN', w: 28, h: 36 },
-        { kind: 'LOG_AUTUMN', w: 28, h: 28 },
-        { kind: 'SAPLING_AUTUMN', w: 28, h: 48 },
+        { kind: 'STUMP_AUTUMN', w: 44, h: 38 },
+        { kind: 'LOG_AUTUMN', w: 46, h: 38 },
+        { kind: 'SAPLING_AUTUMN', w: 44, h: 54 },
         { kind: 'SPROUT_AUTUMN', w: 26, h: 26 },
       ],
       cornerTree: { kind: 'TREE_AUTUMN_OAK', w: 140, h: 138 },
@@ -366,20 +366,20 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
   if (COASTAL_AQUA_TILESETS.has(ts)) {
     return {
       trees: [
-        { kind: 'TREE_SUMMER_OAK', w: 84, h: 140 },
-        { kind: 'TREE_SUMMER_MAPLE', w: 84, h: 136 },
+        { kind: 'TREE_SUMMER_OAK', w: 122, h: 118 },
+        { kind: 'TREE_SUMMER_MAPLE', w: 126, h: 124 },
         { kind: 'TREE_PALM', w: 94, h: 132 },
         { kind: 'TREE_PALM_TALL', w: 80, h: 140 },
         { kind: 'TREE_FERN', w: 54, h: 138 },
       ],
       companions: [
-        { kind: 'STUMP_PALM', w: 28, h: 36 },
-        { kind: 'LOG_PALM', w: 28, h: 28 },
-        { kind: 'SAPLING_SUMMER', w: 28, h: 52 },
+        { kind: 'STUMP_PALM', w: 44, h: 38 },
+        { kind: 'LOG_PALM', w: 44, h: 42 },
+        { kind: 'SAPLING_SUMMER', w: 46, h: 54 },
         { kind: 'SPROUT_SUMMER', w: 26, h: 28 },
         { kind: 'SPROUT_FERN', w: 24, h: 28 },
       ],
-      cornerTree: { kind: 'TREE_SUMMER_MAPLE', w: 94, h: 152 },
+      cornerTree: { kind: 'TREE_SUMMER_MAPLE', w: 138, h: 136 },
       allowAquatic: true,
     };
   }
@@ -387,20 +387,20 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
   if (SKY_AQUA_TILESETS.has(ts)) {
     return {
       trees: [
-        { kind: 'TREE_SUMMER_MAPLE', w: 84, h: 136 },
-        { kind: 'TREE_SUMMER_OAK', w: 84, h: 140 },
+        { kind: 'TREE_SUMMER_MAPLE', w: 126, h: 124 },
+        { kind: 'TREE_SUMMER_OAK', w: 122, h: 118 },
         { kind: 'TREE_MYSTIC', w: 120, h: 132 },
-        { kind: 'TREE_WINTER_FERN', w: 54, h: 138 },
+        { kind: 'TREE_WINTER_FERN', w: 94, h: 134 },
         { kind: 'TREE_PINE', w: 108, h: 138 },
       ],
       companions: [
-        { kind: 'STUMP_MOSSY', w: 28, h: 36 },
-        { kind: 'LOG_MYSTIC', w: 28, h: 28 },
-        { kind: 'SAPLING_SUMMER', w: 28, h: 52 },
+        { kind: 'STUMP_MOSSY', w: 44, h: 38 },
+        { kind: 'LOG_MYSTIC', w: 48, h: 24 },
+        { kind: 'SAPLING_SUMMER', w: 46, h: 54 },
         { kind: 'SPROUT_SUMMER', w: 26, h: 28 },
         { kind: 'SPROUT_PINE', w: 22, h: 26 },
       ],
-      cornerTree: { kind: 'TREE_SUMMER_OAK', w: 94, h: 154 },
+      cornerTree: { kind: 'TREE_SUMMER_OAK', w: 134, h: 130 },
       allowAquatic: true,
       urbanLightsOnly: bg.propTheme === 'CYBER_CITY',
     };
@@ -411,8 +411,8 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
   return {
     trees: isRainy
       ? [
-          { kind: 'TREE_SUMMER_OAK', w: 84, h: 140 },
-          { kind: 'TREE_SUMMER_MAPLE', w: 84, h: 136 },
+          { kind: 'TREE_SUMMER_OAK', w: 122, h: 118 },
+          { kind: 'TREE_SUMMER_MAPLE', w: 126, h: 124 },
           { kind: 'TREE_FERN', w: 54, h: 138 },
           { kind: 'TREE_PINE', w: 108, h: 138 },
           { kind: 'TREE_MAHOGANY', w: 84, h: 138 },
@@ -425,16 +425,16 @@ function getTilesetBiomePalette(bg: BattlegroundDefinition): TileBiomePropPalett
           { kind: 'TREE_FERN', w: 54, h: 138 },
         ],
     companions: [
-      { kind: isRainy ? 'STUMP_MOSSY' : 'STUMP_OAK', w: 28, h: 36 },
-      { kind: 'LOG_OAK', w: 28, h: 28 },
-      { kind: 'LOG_FERN', w: 28, h: 38 },
-      { kind: isRainy ? 'SAPLING_SUMMER' : 'SAPLING_GREEN', w: 28, h: 52 },
+      { kind: isRainy ? 'STUMP_MOSSY' : 'STUMP_OAK', w: 44, h: 38 },
+      { kind: 'LOG_OAK', w: 46, h: 38 },
+      { kind: 'LOG_FERN', w: 46, h: 40 },
+      { kind: isRainy ? 'SAPLING_SUMMER' : 'SAPLING_GREEN', w: 44, h: 54 },
       { kind: isRainy ? 'SPROUT_SUMMER' : 'SPROUT_SPRING', w: 26, h: 28 },
       { kind: 'SPROUT_PINE', w: 22, h: 26 },
       { kind: 'SPROUT_FERN', w: 24, h: 28 },
     ],
     cornerTree: isRainy
-      ? { kind: 'TREE_SUMMER_OAK', w: 94, h: 154 }
+      ? { kind: 'TREE_SUMMER_OAK', w: 134, h: 130 }
       : { kind: 'TREE_OAK_ROUND', w: 142, h: 142 },
     allowAquatic: true,
     urbanLightsOnly: bg.propTheme === 'CYBER_CITY' || bg.propTheme === 'CASTLE_TORCH',

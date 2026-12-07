@@ -846,9 +846,9 @@
     "semantic_hash": ""
   },
   "src/data/bigMaps.ts": {
-    "mtime": 1796597682.2641058,
-    "seen": 1796597722.2641897,
-    "ast_hash": "cdddd8cea22217b3c172768a183ecd87",
+    "mtime": 1796637966.1771896,
+    "seen": 1796637996.6841857,
+    "ast_hash": "759e6fb32e8abff5d1c93d498f0b3260",
     "semantic_hash": ""
   },
   "src/data/customizationParts.ts": {
@@ -13758,93 +13758,93 @@
     "semantic_hash": ""
   },
   "public/map/stardew_log_autumn.png": {
-    "mtime": 1796597197.2790315,
-    "seen": 1796597214.3534384,
-    "ast_hash": "8afbe1ae50dee1ef1560dcad1c41d856",
+    "mtime": 1796637927.2436574,
+    "seen": 1796637996.6904461,
+    "ast_hash": "3baffd6e2b7ec5d220d68ec2ce6be78c",
     "semantic_hash": ""
   },
   "public/map/stardew_log_fern.png": {
-    "mtime": 1796597197.2800665,
-    "seen": 1796597214.3534384,
-    "ast_hash": "998ce55bdffd442294cd8a15a214eb32",
+    "mtime": 1796637927.264713,
+    "seen": 1796637996.6904461,
+    "ast_hash": "637498ca224207272c9ec0feddbaf100",
     "semantic_hash": ""
   },
   "public/map/stardew_log_mushroom.png": {
-    "mtime": 1796597197.2806194,
-    "seen": 1796597214.3534384,
-    "ast_hash": "d842f03d94eef527e3898d3fdc2ad057",
+    "mtime": 1796637927.300884,
+    "seen": 1796637996.6904461,
+    "ast_hash": "fce2c26470cece156f74f3ad4ef9e28e",
     "semantic_hash": ""
   },
   "public/map/stardew_log_mystic.png": {
-    "mtime": 1796597197.2816656,
-    "seen": 1796597214.3534384,
-    "ast_hash": "2bba92339ca72aa239b1689d76072e75",
+    "mtime": 1796637927.3180938,
+    "seen": 1796637996.6904461,
+    "ast_hash": "b5b600355a5c3bb279dadb9adbabc9b0",
     "semantic_hash": ""
   },
   "public/map/stardew_log_oak.png": {
-    "mtime": 1796597197.2821913,
-    "seen": 1796597214.3534384,
-    "ast_hash": "e70b7956ec6dccf9f9f5f7340e03cb65",
+    "mtime": 1796637927.226627,
+    "seen": 1796637996.6904461,
+    "ast_hash": "cca5f8f57eed75287d479e0f80d04971",
     "semantic_hash": ""
   },
   "public/map/stardew_log_palm.png": {
-    "mtime": 1796597197.2827277,
-    "seen": 1796597214.3534384,
-    "ast_hash": "3dfbec138b82edb5e648aee1ea9509fc",
+    "mtime": 1796637927.2808378,
+    "seen": 1796637996.6904461,
+    "ast_hash": "75598f0d27b47076a10cfc59d2450c6c",
     "semantic_hash": ""
   },
   "public/map/stardew_log_winter.png": {
-    "mtime": 1796597197.2837834,
-    "seen": 1796597214.3534384,
-    "ast_hash": "ca27d28535e886b7b60255396e21037d",
+    "mtime": 1796637927.3296106,
+    "seen": 1796637996.6904461,
+    "ast_hash": "67b543a9a4d32f15bb857fa721dfe477",
     "semantic_hash": ""
   },
   "public/map/stardew_pillar_mushroom.png": {
-    "mtime": 1796597197.2843072,
-    "seen": 1796597214.3534384,
-    "ast_hash": "386f86e13fa49dc45c3533c30d446ac3",
+    "mtime": 1796637927.3484619,
+    "seen": 1796637996.6904461,
+    "ast_hash": "440a1a19514a2789944323e9b0ba3598",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_autumn.png": {
-    "mtime": 1796597197.284857,
-    "seen": 1796597214.3534384,
-    "ast_hash": "05582e809b845eebd0fc420512df9d03",
+    "mtime": 1796637927.4736114,
+    "seen": 1796637996.6904461,
+    "ast_hash": "3cdc50e6dbdf525ae691826d8e0af2c0",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_green.png": {
-    "mtime": 1796597197.2853851,
-    "seen": 1796597214.3534384,
-    "ast_hash": "35e10c1c009c34f4ea34932f3f8537b3",
+    "mtime": 1796637927.4445438,
+    "seen": 1796637996.6904461,
+    "ast_hash": "6ebfb691be67e2c299b1c4ba205be238",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_mushroom.png": {
-    "mtime": 1796597197.2864225,
-    "seen": 1796597214.3534384,
-    "ast_hash": "b9a6ff4a18499b8b484fde8c9be43c33",
+    "mtime": 1796637927.5126076,
+    "seen": 1796637996.6904461,
+    "ast_hash": "06f6eef8a68cb2f6eff86cd6b19a465d",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_mystic.png": {
-    "mtime": 1796597197.2869942,
-    "seen": 1796597214.3534384,
-    "ast_hash": "805eb5e50514c548359797348ed5869c",
+    "mtime": 1796637927.5321152,
+    "seen": 1796637996.6904461,
+    "ast_hash": "f9ab9eb0042819eeb0f2712499ae0094",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_palm.png": {
-    "mtime": 1796597197.2875233,
-    "seen": 1796597214.3534384,
-    "ast_hash": "904eca214eac80ca2609b22b75ff1003",
+    "mtime": 1796637927.4881372,
+    "seen": 1796637996.6904461,
+    "ast_hash": "249e09bcfcce1a760a38ecb8bf123f0f",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_summer.png": {
-    "mtime": 1796597197.2880476,
-    "seen": 1796597214.3534384,
-    "ast_hash": "defb734b20c1c417de14b946a004ce23",
+    "mtime": 1796637927.4595807,
+    "seen": 1796637996.6904461,
+    "ast_hash": "a1e4afb0d84d0971f6c367593e18595e",
     "semantic_hash": ""
   },
   "public/map/stardew_sapling_winter.png": {
-    "mtime": 1796597197.2885737,
-    "seen": 1796597214.3534384,
-    "ast_hash": "5b9c728343cf5cbdbaffd12ff616e236",
+    "mtime": 1796637927.542469,
+    "seen": 1796637996.6904461,
+    "ast_hash": "22ed55211481f54d7891c2a77604c2f5",
     "semantic_hash": ""
   },
   "public/map/stardew_sprout_autumn.png": {
@@ -13902,33 +13902,33 @@
     "semantic_hash": ""
   },
   "public/map/stardew_stump_autumn.png": {
-    "mtime": 1796597197.295786,
-    "seen": 1796597214.3534384,
-    "ast_hash": "a43ee8c1103ca4cb0a8dd5dda6df2725",
+    "mtime": 1796637927.4057784,
+    "seen": 1796637996.6904461,
+    "ast_hash": "ebf9d60576c508ddb61e26562a4a7e9b",
     "semantic_hash": ""
   },
   "public/map/stardew_stump_mossy.png": {
-    "mtime": 1796597197.2968173,
-    "seen": 1796597214.3534384,
-    "ast_hash": "e93e99f88724b670999eded68ba8757f",
+    "mtime": 1796637927.3897226,
+    "seen": 1796637996.6904461,
+    "ast_hash": "7303219d854b42273f453dc1ad05dec3",
     "semantic_hash": ""
   },
   "public/map/stardew_stump_oak.png": {
-    "mtime": 1796597197.2973886,
-    "seen": 1796597214.3534384,
-    "ast_hash": "4d9bf6128d863958b9e55d395e0297a3",
+    "mtime": 1796637927.3706813,
+    "seen": 1796637996.6904461,
+    "ast_hash": "f0851ba5fea8f92268758ea18523b09c",
     "semantic_hash": ""
   },
   "public/map/stardew_stump_palm.png": {
-    "mtime": 1796597197.2979057,
-    "seen": 1796597214.3534384,
-    "ast_hash": "0957c1f1d852d150f49e343e4b55e138",
+    "mtime": 1796637927.4228864,
+    "seen": 1796637996.6904461,
+    "ast_hash": "c7fe533a320eb2449905309e4e7f00be",
     "semantic_hash": ""
   },
   "public/map/stardew_stump_winter.png": {
-    "mtime": 1796597197.29843,
-    "seen": 1796597214.3534384,
-    "ast_hash": "b47f81116e44190035bbb6789688168c",
+    "mtime": 1796637927.5591478,
+    "seen": 1796637996.6904461,
+    "ast_hash": "1a1171d2e649e97e4dd5e0f4dbc7859f",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_autumn_fern.png": {
@@ -13980,15 +13980,15 @@
     "semantic_hash": ""
   },
   "public/map/stardew_tree_mossy_mushroom.png": {
-    "mtime": 1796597197.2994962,
-    "seen": 1796597214.3534384,
-    "ast_hash": "3a7dca06957fe68925204cf8b2285369",
+    "mtime": 1796628139.0174565,
+    "seen": 1796637996.6904461,
+    "ast_hash": "f7d8d13f4310e948d98dd9c88ab6c204",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_mushroom.png": {
-    "mtime": 1796597197.3000188,
-    "seen": 1796597214.3534384,
-    "ast_hash": "c5e63400795d813bd23941ddba122596",
+    "mtime": 1796628052.9505465,
+    "seen": 1796637996.6904461,
+    "ast_hash": "c0471c152fcf873d766499472476baa6",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_mystic.png": {
@@ -14046,27 +14046,27 @@
     "semantic_hash": ""
   },
   "public/map/stardew_tree_winter_dead.png": {
-    "mtime": 1796597197.3005486,
-    "seen": 1796597214.3534384,
-    "ast_hash": "f14337bf6a69712d332b9a84a5b16e18",
+    "mtime": 1796628052.8226712,
+    "seen": 1796637996.6904461,
+    "ast_hash": "48f1344b70f78fa009073704f0d18f5f",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_winter_fern.png": {
-    "mtime": 1795609367.8034892,
-    "seen": 1795737267.7739713,
-    "ast_hash": "44ff55856fc053d7d945844f2fcd2c23",
+    "mtime": 1796628052.9956932,
+    "seen": 1796637996.6904461,
+    "ast_hash": "c81df270cdc822343c4b2cdc4b9f7912",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_winter_mahogany.png": {
-    "mtime": 1796597197.3016727,
-    "seen": 1796597214.3534384,
-    "ast_hash": "302d20821ba29e94b3431ce21adcf3c5",
+    "mtime": 1796628052.7822196,
+    "seen": 1796637996.6904461,
+    "ast_hash": "ead6ea9a51320910a8074a471f9ad9b0",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_winter_maple.png": {
-    "mtime": 1796597197.3022,
-    "seen": 1796597214.3534384,
-    "ast_hash": "1683a8cefa7775d5131063407e926ebb",
+    "mtime": 1796628052.9169772,
+    "seen": 1796637996.6904461,
+    "ast_hash": "b7154af549de1b583eede82648f80d43",
     "semantic_hash": ""
   },
   "public/map/stardew_tree_winter_oak.png": {
@@ -14082,9 +14082,9 @@
     "semantic_hash": ""
   },
   "public/map/tree_pine.png": {
-    "mtime": 1796597197.3027234,
-    "seen": 1796597214.3534384,
-    "ast_hash": "5c71461bc74fbbc3b03a1c12ffc32985",
+    "mtime": 1796628052.8653321,
+    "seen": 1796637996.6904461,
+    "ast_hash": "1bd5d5accb354cdc03acbac8a896ada6",
     "semantic_hash": ""
   },
   "public/pentavow_icon.png": {
