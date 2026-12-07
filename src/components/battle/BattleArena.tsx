@@ -214,7 +214,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         setArenaGroundTileUrl(c.toDataURL('image/png'));
       }
     };
-    img.src = `/pmd_tilesets/${currentRealmTilesetId}/atlas.png`;
+    img.src = `./pmd_tilesets/${currentRealmTilesetId}/atlas.png`;
     return () => {
       cancelled = true;
     };
@@ -651,7 +651,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const strikeId = `strike-${Date.now()}-${Math.random()}`;
     const newStrike: WeaponStrikeData = {
       id: strikeId,
-      weaponIcon: weapon.icon || '/swords/sword_1.png',
+      weaponIcon: weapon.icon || './swords/sword_1.png',
       animatedIcon: weapon.animatedIcon,
       animFrames: weapon.animFrames,
       weaponName: weapon.name,

@@ -15,17 +15,17 @@ interface WeatherManifestEntry {
 }
 
 const WEATHER_SPECS: Record<string, WeatherManifestEntry> = {
-  rain: { file: '/pmd_weather/rain_frames.png', fw: 240, fh: 160, cols: 5, rows: 13, frames: 61, fps: 22 },
-  snow: { file: '/pmd_weather/snow_frames.png', fw: 64, fh: 32, cols: 4, rows: 4, frames: 16, fps: 16 },
-  blizzard: { file: '/pmd_weather/blizzard_frames.png', fw: 32, fh: 32, cols: 4, rows: 4, frames: 16, fps: 22 },
-  snowDungeon: { file: '/pmd_weather/snow_dungeon_frames.png', fw: 32, fh: 32, cols: 4, rows: 4, frames: 16, fps: 14 },
-  hail: { file: '/pmd_weather/hail_frames.png', fw: 240, fh: 160, cols: 5, rows: 13, frames: 65, fps: 22 },
-  embers: { file: '/pmd_weather/embers_frames.png', fw: 480, fh: 320, cols: 4, rows: 4, frames: 13, fps: 12 },
-  cloudShadows: { file: '/pmd_weather/cloud_shadows.png', fw: 720, fh: 408 },
-  sandstormDark: { file: '/pmd_weather/sandstorm_dark.png', fw: 120, fh: 32 },
-  sandstormLight: { file: '/pmd_weather/sandstorm_light.png', fw: 120, fh: 32 },
-  fogDark: { file: '/pmd_weather/fog_dark.png', fw: 336, fh: 120 },
-  fogLight: { file: '/pmd_weather/fog_light.png', fw: 336, fh: 120 },
+  rain: { file: './pmd_weather/rain_frames.png', fw: 240, fh: 160, cols: 5, rows: 13, frames: 61, fps: 22 },
+  snow: { file: './pmd_weather/snow_frames.png', fw: 64, fh: 32, cols: 4, rows: 4, frames: 16, fps: 16 },
+  blizzard: { file: './pmd_weather/blizzard_frames.png', fw: 32, fh: 32, cols: 4, rows: 4, frames: 16, fps: 22 },
+  snowDungeon: { file: './pmd_weather/snow_dungeon_frames.png', fw: 32, fh: 32, cols: 4, rows: 4, frames: 16, fps: 14 },
+  hail: { file: './pmd_weather/hail_frames.png', fw: 240, fh: 160, cols: 5, rows: 13, frames: 65, fps: 22 },
+  embers: { file: './pmd_weather/embers_frames.png', fw: 480, fh: 320, cols: 4, rows: 4, frames: 13, fps: 12 },
+  cloudShadows: { file: './pmd_weather/cloud_shadows.png', fw: 720, fh: 408 },
+  sandstormDark: { file: './pmd_weather/sandstorm_dark.png', fw: 120, fh: 32 },
+  sandstormLight: { file: './pmd_weather/sandstorm_light.png', fw: 120, fh: 32 },
+  fogDark: { file: './pmd_weather/fog_dark.png', fw: 336, fh: 120 },
+  fogLight: { file: './pmd_weather/fog_light.png', fw: 336, fh: 120 },
 };
 
 const imageCache: Record<string, HTMLImageElement> = {};

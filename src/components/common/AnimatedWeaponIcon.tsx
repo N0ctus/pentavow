@@ -28,7 +28,7 @@ export const AnimatedWeaponIcon: React.FC<AnimatedWeaponIconProps> = ({
 }) => {
   const resolvedAnim = animatedIcon ?? weapon?.animatedIcon;
   const resolvedFrames = animFrames ?? weapon?.animFrames ?? 0;
-  const resolvedIcon = icon ?? weapon?.icon ?? '/swords/sword_1.png';
+  const resolvedIcon = icon ?? weapon?.icon ?? './swords/sword_1.png';
   const resolvedAlt = alt ?? weapon?.name ?? 'Weapon';
 
   if (resolvedAnim && resolvedFrames > 1) {

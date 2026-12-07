@@ -58,71 +58,71 @@ const MaterialVendorModal = lazy(() => import('../modals/MaterialVendorModal').t
 import { NoviceGuideTracker } from '../common/NoviceGuideTracker';
 
 const PROP_IMAGE_MAP: Record<MapPropKind, string> = {
-  TREE_OAK: '/map/stardew_tree_oak.png',
-  TREE_OAK_ROUND: '/map/stardew_tree_round.png',
-  TREE_PINE: '/map/stardew_tree_pine.png',
-  TREE_DEAD: '/map/stardew_tree_dead.png',
-  TREE_MAPLE: '/map/stardew_tree_maple.png',
-  TREE_SAKURA: '/map/stardew_tree_sakura.png',
-  TREE_MYSTIC: '/map/stardew_tree_mystic.png',
-  TREE_SUMMER_OAK: '/map/stardew_tree_summer_oak.png',
-  TREE_SUMMER_MAPLE: '/map/stardew_tree_summer_maple.png',
-  TREE_PALM: '/map/stardew_tree_palm.png',
-  TREE_PALM_TALL: '/map/stardew_tree_palm_tall.png',
-  TREE_AUTUMN_OAK: '/map/stardew_tree_autumn_oak.png',
-  TREE_AUTUMN_PINE: '/map/stardew_tree_autumn_pine.png',
-  TREE_AUTUMN_FERN: '/map/stardew_tree_autumn_fern.png',
-  TREE_WINTER_OAK: '/map/stardew_tree_winter_oak.png',
-  TREE_WINTER_PINE: '/map/stardew_tree_winter_pine.png',
-  TREE_WINTER_DEAD: '/map/stardew_tree_winter_dead.png',
-  TREE_WINTER_MAHOGANY: '/map/stardew_tree_winter_mahogany.png',
-  TREE_WINTER_FERN: '/map/stardew_tree_winter_fern.png',
-  TREE_SCORCHED: '/map/stardew_tree_scorched.png',
-  TREE_MUSHROOM: '/map/stardew_tree_mushroom.png',
-  TREE_MOSSY_MUSHROOM: '/map/stardew_tree_mossy_mushroom.png',
-  TREE_MAHOGANY: '/map/stardew_tree_mahogany.png',
-  TREE_AUTUMN_MAHOGANY: '/map/stardew_tree_autumn_mahogany.png',
-  TREE_WINTER_MAPLE: '/map/stardew_tree_winter_maple.png',
-  TREE_FERN: '/map/stardew_tree_fern.png',
-  STUMP_OAK: '/map/stardew_stump_oak.png',
-  STUMP_MOSSY: '/map/stardew_stump_mossy.png',
-  STUMP_WINTER: '/map/stardew_stump_winter.png',
-  STUMP_AUTUMN: '/map/stardew_stump_autumn.png',
-  STUMP_PALM: '/map/stardew_stump_palm.png',
-  PILLAR_MUSHROOM: '/map/stardew_pillar_mushroom.png',
-  LOG_OAK: '/map/stardew_log_oak.png',
-  LOG_AUTUMN: '/map/stardew_log_autumn.png',
-  LOG_WINTER: '/map/stardew_log_winter.png',
-  LOG_MYSTIC: '/map/stardew_log_mystic.png',
-  LOG_FERN: '/map/stardew_log_fern.png',
-  LOG_PALM: '/map/stardew_log_palm.png',
-  LOG_MUSHROOM: '/map/stardew_log_mushroom.png',
-  SAPLING_GREEN: '/map/stardew_sapling_green.png',
-  SAPLING_SUMMER: '/map/stardew_sapling_summer.png',
-  SAPLING_AUTUMN: '/map/stardew_sapling_autumn.png',
-  SAPLING_WINTER: '/map/stardew_sapling_winter.png',
-  SAPLING_MYSTIC: '/map/stardew_sapling_mystic.png',
-  SAPLING_MUSHROOM: '/map/stardew_sapling_mushroom.png',
-  SAPLING_PALM: '/map/stardew_sapling_palm.png',
-  SPROUT_SPRING: '/map/stardew_sprout_spring.png',
-  SPROUT_SUMMER: '/map/stardew_sprout_summer.png',
-  SPROUT_AUTUMN: '/map/stardew_sprout_autumn.png',
-  SPROUT_PINE: '/map/stardew_sprout_pine.png',
-  SPROUT_WINTER: '/map/stardew_sprout_winter.png',
-  SPROUT_FERN: '/map/stardew_sprout_fern.png',
-  SPROUT_MYSTIC: '/map/stardew_sprout_mystic.png',
-  SPROUT_MUSHROOM: '/map/stardew_sprout_mushroom.png',
-  SPROUT_PALM: '/map/stardew_sprout_palm.png',
-  BAMBOO_CLUSTER: '/map/prop_bamboo_cluster.png',
-  LANTERN: '/map/prop_lantern.png',
-  STREET_LAMP: '/map/prop_street_lamp.png',
-  BRAZIER: '/map/prop_brazier_fire.png',
-  SHRINE_PILLAR_CLEAN: '/map/shrine/pillar_clean.png',
-  SHRINE_PILLAR_FLUTED: '/map/shrine/pillar_fluted.png',
-  SHRINE_PILLAR_CRACKED: '/map/shrine/pillar_cracked.png',
-  LOTUS: '/map/prop_lotus_flower.png',
-  LILYPAD: '/map/prop_lilypad_cluster.png',
-  REED: '/map/prop_reed_tuft.png',
+  TREE_OAK: './map/stardew_tree_oak.png',
+  TREE_OAK_ROUND: './map/stardew_tree_round.png',
+  TREE_PINE: './map/stardew_tree_pine.png',
+  TREE_DEAD: './map/stardew_tree_dead.png',
+  TREE_MAPLE: './map/stardew_tree_maple.png',
+  TREE_SAKURA: './map/stardew_tree_sakura.png',
+  TREE_MYSTIC: './map/stardew_tree_mystic.png',
+  TREE_SUMMER_OAK: './map/stardew_tree_summer_oak.png',
+  TREE_SUMMER_MAPLE: './map/stardew_tree_summer_maple.png',
+  TREE_PALM: './map/stardew_tree_palm.png',
+  TREE_PALM_TALL: './map/stardew_tree_palm_tall.png',
+  TREE_AUTUMN_OAK: './map/stardew_tree_autumn_oak.png',
+  TREE_AUTUMN_PINE: './map/stardew_tree_autumn_pine.png',
+  TREE_AUTUMN_FERN: './map/stardew_tree_autumn_fern.png',
+  TREE_WINTER_OAK: './map/stardew_tree_winter_oak.png',
+  TREE_WINTER_PINE: './map/stardew_tree_winter_pine.png',
+  TREE_WINTER_DEAD: './map/stardew_tree_winter_dead.png',
+  TREE_WINTER_MAHOGANY: './map/stardew_tree_winter_mahogany.png',
+  TREE_WINTER_FERN: './map/stardew_tree_winter_fern.png',
+  TREE_SCORCHED: './map/stardew_tree_scorched.png',
+  TREE_MUSHROOM: './map/stardew_tree_mushroom.png',
+  TREE_MOSSY_MUSHROOM: './map/stardew_tree_mossy_mushroom.png',
+  TREE_MAHOGANY: './map/stardew_tree_mahogany.png',
+  TREE_AUTUMN_MAHOGANY: './map/stardew_tree_autumn_mahogany.png',
+  TREE_WINTER_MAPLE: './map/stardew_tree_winter_maple.png',
+  TREE_FERN: './map/stardew_tree_fern.png',
+  STUMP_OAK: './map/stardew_stump_oak.png',
+  STUMP_MOSSY: './map/stardew_stump_mossy.png',
+  STUMP_WINTER: './map/stardew_stump_winter.png',
+  STUMP_AUTUMN: './map/stardew_stump_autumn.png',
+  STUMP_PALM: './map/stardew_stump_palm.png',
+  PILLAR_MUSHROOM: './map/stardew_pillar_mushroom.png',
+  LOG_OAK: './map/stardew_log_oak.png',
+  LOG_AUTUMN: './map/stardew_log_autumn.png',
+  LOG_WINTER: './map/stardew_log_winter.png',
+  LOG_MYSTIC: './map/stardew_log_mystic.png',
+  LOG_FERN: './map/stardew_log_fern.png',
+  LOG_PALM: './map/stardew_log_palm.png',
+  LOG_MUSHROOM: './map/stardew_log_mushroom.png',
+  SAPLING_GREEN: './map/stardew_sapling_green.png',
+  SAPLING_SUMMER: './map/stardew_sapling_summer.png',
+  SAPLING_AUTUMN: './map/stardew_sapling_autumn.png',
+  SAPLING_WINTER: './map/stardew_sapling_winter.png',
+  SAPLING_MYSTIC: './map/stardew_sapling_mystic.png',
+  SAPLING_MUSHROOM: './map/stardew_sapling_mushroom.png',
+  SAPLING_PALM: './map/stardew_sapling_palm.png',
+  SPROUT_SPRING: './map/stardew_sprout_spring.png',
+  SPROUT_SUMMER: './map/stardew_sprout_summer.png',
+  SPROUT_AUTUMN: './map/stardew_sprout_autumn.png',
+  SPROUT_PINE: './map/stardew_sprout_pine.png',
+  SPROUT_WINTER: './map/stardew_sprout_winter.png',
+  SPROUT_FERN: './map/stardew_sprout_fern.png',
+  SPROUT_MYSTIC: './map/stardew_sprout_mystic.png',
+  SPROUT_MUSHROOM: './map/stardew_sprout_mushroom.png',
+  SPROUT_PALM: './map/stardew_sprout_palm.png',
+  BAMBOO_CLUSTER: './map/prop_bamboo_cluster.png',
+  LANTERN: './map/prop_lantern.png',
+  STREET_LAMP: './map/prop_street_lamp.png',
+  BRAZIER: './map/prop_brazier_fire.png',
+  SHRINE_PILLAR_CLEAN: './map/shrine/pillar_clean.png',
+  SHRINE_PILLAR_FLUTED: './map/shrine/pillar_fluted.png',
+  SHRINE_PILLAR_CRACKED: './map/shrine/pillar_cracked.png',
+  LOTUS: './map/prop_lotus_flower.png',
+  LILYPAD: './map/prop_lilypad_cluster.png',
+  REED: './map/prop_reed_tuft.png',
 };
 
 function getTileAtWorld(x: number, y: number, bigMap: GeneratedBigMap): number {
@@ -983,7 +983,7 @@ export const OverworldMap: React.FC = () => {
             style={{ left: '1356px', top: '2136px', width: '192px', height: '180px', zIndex: 15 }}
           >
             <img
-              src="/map/prop_torii.png"
+              src="./map/prop_torii.png"
               alt="Sanctuary Torii"
               className="w-full h-full object-contain"
               style={{ imageRendering: 'pixelated', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.6))' }}
@@ -1024,11 +1024,11 @@ export const OverworldMap: React.FC = () => {
             <div className="relative w-[192px] h-[184px] flex items-center justify-center">
               <div className="absolute bottom-8 left-4 flex flex-col items-center pointer-events-none">
                 <div className="absolute top-2 w-8 h-8 rounded-full bg-amber-500/30 blur-sm pointer-events-none animate-pulse" />
-                <img src="/map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain" style={{ imageRendering: 'pixelated' }} />
+                <img src="./map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain" style={{ imageRendering: 'pixelated' }} />
               </div>
               <div className="absolute bottom-8 right-4 flex flex-col items-center pointer-events-none">
                 <div className="absolute top-2 w-8 h-8 rounded-full bg-amber-500/30 blur-sm pointer-events-none animate-pulse" />
-                <img src="/map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain" style={{ imageRendering: 'pixelated' }} />
+                <img src="./map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain" style={{ imageRendering: 'pixelated' }} />
               </div>
               <div
                 className="absolute left-1/2 -translate-x-1/2 bottom-[8px] w-[96px] h-[112px] rounded-t-[44px] pointer-events-none z-0"
@@ -1041,7 +1041,7 @@ export const OverworldMap: React.FC = () => {
                 <div
                   className="w-full h-full animate-portal-cycle group-hover:animate-portal-cycle-fast"
                   style={{
-                    backgroundImage: `url(/portals/portal_cycle_${isVolcanic ? 'fire' : 'arcane'}.png)`,
+                    backgroundImage: `url(./portals/portal_cycle_${isVolcanic ? 'fire' : 'arcane'}.png)`,
                     backgroundSize: '2600% 100%',
                     imageRendering: 'pixelated',
                     filter: 'drop-shadow(0 0 10px rgba(168,85,247,0.7))',
@@ -1049,7 +1049,7 @@ export const OverworldMap: React.FC = () => {
                 />
               </div>
               <img
-                src="/map/prop_torii.png"
+                src="./map/prop_torii.png"
                 alt="Celestial Torii Gate"
                 className="absolute left-1/2 -translate-x-1/2 bottom-[6px] w-[192px] h-[180px] pointer-events-none group-hover:brightness-110 transition-all z-10"
                 style={{
@@ -1076,10 +1076,10 @@ export const OverworldMap: React.FC = () => {
 
             <div className="relative w-[192px] h-[184px] flex items-center justify-center">
               <div className="absolute bottom-8 left-4 flex flex-col items-center pointer-events-none opacity-60">
-                <img src="/map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain grayscale" style={{ imageRendering: 'pixelated' }} />
+                <img src="./map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain grayscale" style={{ imageRendering: 'pixelated' }} />
               </div>
               <div className="absolute bottom-8 right-4 flex flex-col items-center pointer-events-none opacity-60">
-                <img src="/map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain grayscale" style={{ imageRendering: 'pixelated' }} />
+                <img src="./map/prop_lantern.png" alt="Lantern" className="w-[22px] h-[38px] object-contain grayscale" style={{ imageRendering: 'pixelated' }} />
               </div>
               <div className="absolute left-1/2 -translate-x-1/2 bottom-[14px] w-[80px] h-[108px] overflow-hidden rounded-t-[36px] bg-slate-950 border border-red-950 flex flex-col items-center justify-center shadow-[inset_0_0_20px_rgba(0,0,0,0.9)] z-0">
                 <div className="relative z-10 flex flex-col items-center">
@@ -1090,7 +1090,7 @@ export const OverworldMap: React.FC = () => {
                 </div>
               </div>
               <img
-                src="/map/prop_torii.png"
+                src="./map/prop_torii.png"
                 alt="Celestial Torii Gate Sealed"
                 className="absolute left-1/2 -translate-x-1/2 bottom-[6px] w-[192px] h-[180px] pointer-events-none z-10 opacity-75 grayscale"
                 style={{ imageRendering: 'pixelated', filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.6))' }}
@@ -1143,7 +1143,7 @@ export const OverworldMap: React.FC = () => {
           </div>
           <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <img
-              src="/map/prop_dojo_rack.png"
+              src="./map/prop_dojo_rack.png"
               alt="Dojo Weapon Stand"
               className="w-12 h-12 object-contain pointer-events-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
               style={{ imageRendering: 'pixelated' }}
@@ -1171,7 +1171,7 @@ export const OverworldMap: React.FC = () => {
           </div>
           <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <img
-              src="/map/prop_merchant_stall.png"
+              src="./map/prop_merchant_stall.png"
               alt="Shard Material Stall"
               className="w-16 h-16 object-contain pointer-events-none drop-shadow-[0_6px_12px_rgba(6,182,212,0.45)]"
               style={{ imageRendering: 'pixelated' }}
@@ -1203,7 +1203,7 @@ export const OverworldMap: React.FC = () => {
               <SpriteRenderer job="WARRIOR" skin="warrior_swordsmith" scale={1.02} />
             </div>
             <img
-              src="/map/prop_forge_anvil.png"
+              src="./map/prop_forge_anvil.png"
               alt="Muramasa Anvil"
               className="w-14 h-11 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(249,115,22,0.6)] animate-pulse"
               style={{ imageRendering: 'pixelated' }}
@@ -1231,7 +1231,7 @@ export const OverworldMap: React.FC = () => {
               <SpriteRenderer job="BERSERKER" scale={1.02} />
             </div>
             <img
-              src="/map/prop_dojo_rack.png"
+              src="./map/prop_dojo_rack.png"
               alt="Colosseum Stand"
               className="w-12 h-12 object-contain pointer-events-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
               style={{ imageRendering: 'pixelated' }}
@@ -1278,7 +1278,7 @@ export const OverworldMap: React.FC = () => {
           </div>
           <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
             <img
-              src="/map/prop_bounty_board.png"
+              src="./map/prop_bounty_board.png"
               alt="Bounty Wanted Board"
               className="w-12 h-14 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]"
               style={{ imageRendering: 'pixelated' }}
@@ -1345,7 +1345,7 @@ export const OverworldMap: React.FC = () => {
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
             <img
-              src={openedChests['chest_plains_1'] ? '/map/prop_chest_open.png' : '/map/prop_chest_closed.png'}
+              src={openedChests['chest_plains_1'] ? './map/prop_chest_open.png' : './map/prop_chest_closed.png'}
               alt="Wild Treasure Chest"
               className="w-14 h-14 object-contain pointer-events-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] filter"
               style={{ imageRendering: 'pixelated' }}
@@ -1372,7 +1372,7 @@ export const OverworldMap: React.FC = () => {
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
             <img
-              src="/map/prop_ancient_shrine.png"
+              src="./map/prop_ancient_shrine.png"
               alt="Ancient Shrine of Power"
               className={`w-20 h-20 object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)] transition-all ${
                 shrineActivated ? 'brightness-125 drop-shadow-[0_0_24px_rgba(6,182,212,1)] scale-110' : ''
@@ -1471,7 +1471,7 @@ export const OverworldMap: React.FC = () => {
 
                 {/* Shinto Torii Prop Sprite */}
                 <img
-                  src="/map/prop_torii.png"
+                  src="./map/prop_torii.png"
                   alt={gate.name}
                   className={`w-16 h-16 object-contain pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform ${
                     bossLocked ? 'grayscale opacity-75' : ''

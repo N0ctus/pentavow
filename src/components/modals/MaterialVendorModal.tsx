@@ -67,7 +67,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
           <div className="flex items-center space-x-2.5 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center shrink-0 overflow-hidden">
               <img
-                src="/map/prop_merchant_stall.png"
+                src="./map/prop_merchant_stall.png"
                 alt="Shard Bazaar"
                 className="w-9 h-9 object-contain"
                 style={{ imageRendering: 'pixelated' }}

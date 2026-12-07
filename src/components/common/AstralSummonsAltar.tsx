@@ -170,7 +170,7 @@ export const AstralSummonsAltar: React.FC<AstralSummonsAltarProps> = ({
       {/* 4. Core Authentic Pixel Art Stone Archway Image (Derived directly from user's uploaded art) */}
       <div className="relative w-[86%] h-[86%] flex items-center justify-center">
         <img
-          src="/portals/astral_altar_cutout.png"
+          src="./portals/astral_altar_cutout.png"
           alt="Astral Summoning Altar"
           className={`w-full h-full object-contain relative z-10 transition-all duration-300 ${
             isSummoning ? 'brightness-125 contrast-110' : 'group-hover:brightness-110'

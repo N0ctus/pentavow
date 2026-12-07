@@ -1370,39 +1370,39 @@ export function getBattlegroundForCombat(realmId?: string, isBoss?: boolean, ele
   if (realmId) {
     const directBg = getBattlegroundById(realmId);
     if (directBg) {
-      return `/battlegrounds/${directBg.filename}`;
+      return `./battlegrounds/${directBg.filename}`;
     }
   }
 
   switch (realmId) {
     case 'whispering-glade':
-      return isBoss ? '/battlegrounds/FFBE Earth Shrine.jpg' : '/battlegrounds/FFBE Dalnakya Plains.jpg';
+      return isBoss ? './battlegrounds/FFBE Earth Shrine.jpg' : './battlegrounds/FFBE Dalnakya Plains.jpg';
     case 'infernal-caldera':
-      return isBoss ? '/battlegrounds/FFBE Golzas Peak.jpg' : '/battlegrounds/FFBE Golzas Canyon.jpg';
+      return isBoss ? './battlegrounds/FFBE Golzas Peak.jpg' : './battlegrounds/FFBE Golzas Canyon.jpg';
     case 'sunken-abyss':
-      return isBoss ? '/battlegrounds/FFBE Lake Dorr 2.jpg' : '/battlegrounds/FFBE Lake Dorr.jpg';
+      return isBoss ? './battlegrounds/FFBE Lake Dorr 2.jpg' : './battlegrounds/FFBE Lake Dorr.jpg';
     case 'galebreak-crags':
-      return isBoss ? '/battlegrounds/FFBE Heavensplit Peaks.jpg' : '/battlegrounds/FFBE Galebreak.jpg';
+      return isBoss ? './battlegrounds/FFBE Heavensplit Peaks.jpg' : './battlegrounds/FFBE Galebreak.jpg';
     case 'sunken-sands':
-      return isBoss ? '/battlegrounds/FFBE Brown Sands.jpg' : '/battlegrounds/FFBE Floating Sands.jpg';
+      return isBoss ? './battlegrounds/FFBE Brown Sands.jpg' : './battlegrounds/FFBE Floating Sands.jpg';
     case 'celestial-farplane':
-      return isBoss ? '/battlegrounds/FFBE Crystal Tower Entrance.jpg' : '/battlegrounds/FFBE Farplane.jpg';
+      return isBoss ? './battlegrounds/FFBE Crystal Tower Entrance.jpg' : './battlegrounds/FFBE Farplane.jpg';
     default:
       break;
   }
 
   switch (element) {
     case 'FIRE':
-      return '/battlegrounds/FFBE Golzas Canyon.jpg';
+      return './battlegrounds/FFBE Golzas Canyon.jpg';
     case 'WATER':
-      return '/battlegrounds/FFBE Lake Dorr.jpg';
+      return './battlegrounds/FFBE Lake Dorr.jpg';
     case 'WIND':
-      return '/battlegrounds/FFBE Galebreak.jpg';
+      return './battlegrounds/FFBE Galebreak.jpg';
     case 'LIGHT':
-      return '/battlegrounds/FFBE Floating Sands.jpg';
+      return './battlegrounds/FFBE Floating Sands.jpg';
     case 'DARK':
-      return '/battlegrounds/FFBE Farplane.jpg';
+      return './battlegrounds/FFBE Farplane.jpg';
     default:
-      return '/battlegrounds/FFBE Dalnakya Plains.jpg';
+      return './battlegrounds/FFBE Dalnakya Plains.jpg';
   }
 }

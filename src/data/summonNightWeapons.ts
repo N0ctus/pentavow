@@ -5,7 +5,7 @@ import { Weapon } from '../types/game';
 export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   {
     "id": "w-sn-sn2-sword-01",
-    "icon": "/swords/sword_151.png",
+    "icon": "./swords/sword_151.png",
     "name": "Ember Sabre",
     "rarity": 1,
     "element": "FIRE",
@@ -25,7 +25,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-02",
-    "icon": "/swords/sword_152.png",
+    "icon": "./swords/sword_152.png",
     "name": "Infernal Katana",
     "rarity": 1,
     "element": "FIRE",
@@ -46,7 +46,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-03",
-    "icon": "/swords/sword_153.png",
+    "icon": "./swords/sword_153.png",
     "name": "Falcon Broadsword",
     "rarity": 1,
     "element": "WIND",
@@ -66,7 +66,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-04",
-    "icon": "/swords/sword_154.png",
+    "icon": "./swords/sword_154.png",
     "name": "Phoenix Edge",
     "rarity": 1,
     "element": "FIRE",
@@ -86,7 +86,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-05",
-    "icon": "/swords/sword_155.png",
+    "icon": "./swords/sword_155.png",
     "name": "Ember Brand",
     "rarity": 1,
     "element": "FIRE",
@@ -107,7 +107,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-06",
-    "icon": "/swords/sword_156.png",
+    "icon": "./swords/sword_156.png",
     "name": "Infernal Claymore",
     "rarity": 1,
     "element": "FIRE",
@@ -127,7 +127,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-07",
-    "icon": "/swords/sword_157.png",
+    "icon": "./swords/sword_157.png",
     "name": "Ebon Falchion",
     "rarity": 1,
     "element": "DARK",
@@ -147,7 +147,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-08",
-    "icon": "/swords/sword_158.png",
+    "icon": "./swords/sword_158.png",
     "name": "Storm Dirk",
     "rarity": 1,
     "element": "WIND",
@@ -168,7 +168,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-09",
-    "icon": "/swords/sword_159.png",
+    "icon": "./swords/sword_159.png",
     "name": "Ember Estoc",
     "rarity": 1,
     "element": "FIRE",
@@ -188,7 +188,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-10",
-    "icon": "/swords/sword_160.png",
+    "icon": "./swords/sword_160.png",
     "name": "Abyssal Scimitar",
     "rarity": 1,
     "element": "WATER",
@@ -208,7 +208,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-11",
-    "icon": "/swords/sword_161.png",
+    "icon": "./swords/sword_161.png",
     "name": "Magma Glaive",
     "rarity": 2,
     "element": "FIRE",
@@ -229,7 +229,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-12",
-    "icon": "/swords/sword_162.png",
+    "icon": "./swords/sword_162.png",
     "name": "Phoenix Blade",
     "rarity": 2,
     "element": "FIRE",
@@ -249,7 +249,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-13",
-    "icon": "/swords/sword_163.png",
+    "icon": "./swords/sword_163.png",
     "name": "Ember Longsword",
     "rarity": 2,
     "element": "FIRE",
@@ -269,7 +269,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-14",
-    "icon": "/swords/sword_164.png",
+    "icon": "./swords/sword_164.png",
     "name": "Abyssal Tachi",
     "rarity": 2,
     "element": "WATER",
@@ -290,7 +290,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-15",
-    "icon": "/swords/sword_165.png",
+    "icon": "./swords/sword_165.png",
     "name": "Magma Bastard Sword",
     "rarity": 2,
     "element": "FIRE",
@@ -310,7 +310,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-16",
-    "icon": "/swords/sword_166.png",
+    "icon": "./swords/sword_166.png",
     "name": "Storm Fang",
     "rarity": 2,
     "element": "WIND",
@@ -330,7 +330,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-17",
-    "icon": "/swords/sword_167.png",
+    "icon": "./swords/sword_167.png",
     "name": "Reinforced Ember Sabre",
     "rarity": 2,
     "element": "FIRE",
@@ -351,7 +351,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-18",
-    "icon": "/swords/sword_168.png",
+    "icon": "./swords/sword_168.png",
     "name": "Cursed Katana",
     "rarity": 2,
     "element": "DARK",
@@ -371,7 +371,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-19",
-    "icon": "/swords/sword_169.png",
+    "icon": "./swords/sword_169.png",
     "name": "Siren Broadsword",
     "rarity": 2,
     "element": "WATER",
@@ -391,7 +391,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-20",
-    "icon": "/swords/sword_170.png",
+    "icon": "./swords/sword_170.png",
     "name": "Permafrost Edge",
     "rarity": 2,
     "element": "WATER",
@@ -412,7 +412,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-21",
-    "icon": "/swords/sword_171.png",
+    "icon": "./swords/sword_171.png",
     "name": "Crafted Ember Brand",
     "rarity": 3,
     "element": "FIRE",
@@ -432,7 +432,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-22",
-    "icon": "/swords/sword_172.png",
+    "icon": "./swords/sword_172.png",
     "name": "Mythril Infernal Claymore",
     "rarity": 3,
     "element": "FIRE",
@@ -452,7 +452,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-23",
-    "icon": "/swords/sword_173.png",
+    "icon": "./swords/sword_173.png",
     "name": "Guild Ebon Falchion",
     "rarity": 3,
     "element": "DARK",
@@ -473,7 +473,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-24",
-    "icon": "/swords/sword_174.png",
+    "icon": "./swords/sword_174.png",
     "name": "Phoenix Dirk",
     "rarity": 3,
     "element": "FIRE",
@@ -493,7 +493,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-25",
-    "icon": "/swords/sword_175.png",
+    "icon": "./swords/sword_175.png",
     "name": "Obsidian Estoc",
     "rarity": 3,
     "element": "DARK",
@@ -513,7 +513,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-26",
-    "icon": "/swords/sword_176.png",
+    "icon": "./swords/sword_176.png",
     "name": "Cyclone Scimitar",
     "rarity": 3,
     "element": "WIND",
@@ -534,7 +534,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-27",
-    "icon": "/swords/sword_177.png",
+    "icon": "./swords/sword_177.png",
     "name": "Falcon Glaive",
     "rarity": 3,
     "element": "WIND",
@@ -554,7 +554,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-28",
-    "icon": "/swords/sword_178.png",
+    "icon": "./swords/sword_178.png",
     "name": "Valiant Blade",
     "rarity": 3,
     "element": "LIGHT",
@@ -574,7 +574,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-29",
-    "icon": "/swords/sword_179.png",
+    "icon": "./swords/sword_179.png",
     "name": "Knightly Ember Longsword",
     "rarity": 3,
     "element": "FIRE",
@@ -595,7 +595,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-30",
-    "icon": "/swords/sword_180.png",
+    "icon": "./swords/sword_180.png",
     "name": "Infernal Tachi",
     "rarity": 3,
     "element": "FIRE",
@@ -615,7 +615,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-31",
-    "icon": "/swords/sword_181.png",
+    "icon": "./swords/sword_181.png",
     "name": "Crafted Magma Bastard Sword",
     "rarity": 3,
     "element": "FIRE",
@@ -635,7 +635,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-32",
-    "icon": "/swords/sword_182.png",
+    "icon": "./swords/sword_182.png",
     "name": "Phoenix Fang",
     "rarity": 3,
     "element": "FIRE",
@@ -656,7 +656,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-33",
-    "icon": "/swords/sword_183.png",
+    "icon": "./swords/sword_183.png",
     "name": "Obsidian Sabre",
     "rarity": 4,
     "element": "DARK",
@@ -676,7 +676,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-34",
-    "icon": "/swords/sword_184.png",
+    "icon": "./swords/sword_184.png",
     "name": "Abyssal Katana",
     "rarity": 4,
     "element": "WATER",
@@ -696,7 +696,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-35",
-    "icon": "/swords/sword_185.png",
+    "icon": "./swords/sword_185.png",
     "name": "Ebon Broadsword",
     "rarity": 4,
     "element": "DARK",
@@ -717,7 +717,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-36",
-    "icon": "/swords/sword_186.png",
+    "icon": "./swords/sword_186.png",
     "name": "Masterwork Phoenix Edge",
     "rarity": 4,
     "element": "FIRE",
@@ -737,7 +737,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-37",
-    "icon": "/swords/sword_187.png",
+    "icon": "./swords/sword_187.png",
     "name": "Demon-Bane Ember Brand",
     "rarity": 4,
     "element": "FIRE",
@@ -757,7 +757,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-38",
-    "icon": "/swords/sword_188.png",
+    "icon": "./swords/sword_188.png",
     "name": "Heroic Infernal Claymore",
     "rarity": 4,
     "element": "FIRE",
@@ -778,7 +778,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-39",
-    "icon": "/swords/sword_189.png",
+    "icon": "./swords/sword_189.png",
     "name": "Artisan Ebon Falchion",
     "rarity": 4,
     "element": "DARK",
@@ -798,7 +798,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-sword-40",
-    "icon": "/swords/sword_190.png",
+    "icon": "./swords/sword_190.png",
     "name": "Guardian Phoenix Dirk",
     "rarity": 4,
     "element": "FIRE",
@@ -818,7 +818,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-01",
-    "icon": "/swords/sword_191.png",
+    "icon": "./swords/sword_191.png",
     "name": "Magma Battleaxe",
     "rarity": 1,
     "element": "FIRE",
@@ -838,7 +838,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-02",
-    "icon": "/swords/sword_192.png",
+    "icon": "./swords/sword_192.png",
     "name": "Phoenix Cleaver",
     "rarity": 1,
     "element": "FIRE",
@@ -858,7 +858,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-03",
-    "icon": "/swords/sword_193.png",
+    "icon": "./swords/sword_193.png",
     "name": "Gale Greataxe",
     "rarity": 1,
     "element": "WIND",
@@ -878,7 +878,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-04",
-    "icon": "/swords/sword_194.png",
+    "icon": "./swords/sword_194.png",
     "name": "Infernal Tomahawk",
     "rarity": 1,
     "element": "FIRE",
@@ -898,7 +898,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-05",
-    "icon": "/swords/sword_195.png",
+    "icon": "./swords/sword_195.png",
     "name": "Magma Reaver",
     "rarity": 1,
     "element": "FIRE",
@@ -918,7 +918,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-06",
-    "icon": "/swords/sword_196.png",
+    "icon": "./swords/sword_196.png",
     "name": "Phoenix Warhammer",
     "rarity": 1,
     "element": "FIRE",
@@ -938,7 +938,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-07",
-    "icon": "/swords/sword_197.png",
+    "icon": "./swords/sword_197.png",
     "name": "Obsidian Bardiche",
     "rarity": 1,
     "element": "DARK",
@@ -958,7 +958,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-08",
-    "icon": "/swords/sword_198.png",
+    "icon": "./swords/sword_198.png",
     "name": "Cyclone Crescent Axe",
     "rarity": 1,
     "element": "WIND",
@@ -978,7 +978,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-09",
-    "icon": "/swords/sword_199.png",
+    "icon": "./swords/sword_199.png",
     "name": "Magma Morningstar",
     "rarity": 1,
     "element": "FIRE",
@@ -998,7 +998,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-10",
-    "icon": "/swords/sword_200.png",
+    "icon": "./swords/sword_200.png",
     "name": "Permafrost Maul",
     "rarity": 1,
     "element": "WATER",
@@ -1018,7 +1018,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-11",
-    "icon": "/swords/sword_201.png",
+    "icon": "./swords/sword_201.png",
     "name": "Ember Splitter",
     "rarity": 2,
     "element": "FIRE",
@@ -1038,7 +1038,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-12",
-    "icon": "/swords/sword_202.png",
+    "icon": "./swords/sword_202.png",
     "name": "Infernal Hatchet",
     "rarity": 2,
     "element": "FIRE",
@@ -1058,7 +1058,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-13",
-    "icon": "/swords/sword_203.png",
+    "icon": "./swords/sword_203.png",
     "name": "Magma Labrys",
     "rarity": 2,
     "element": "FIRE",
@@ -1078,7 +1078,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-14",
-    "icon": "/swords/sword_204.png",
+    "icon": "./swords/sword_204.png",
     "name": "Permafrost Gorgon Axe",
     "rarity": 2,
     "element": "WATER",
@@ -1098,7 +1098,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-15",
-    "icon": "/swords/sword_205.png",
+    "icon": "./swords/sword_205.png",
     "name": "Ember Executioner",
     "rarity": 2,
     "element": "FIRE",
@@ -1118,7 +1118,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-16",
-    "icon": "/swords/sword_206.png",
+    "icon": "./swords/sword_206.png",
     "name": "Cyclone Crusher",
     "rarity": 2,
     "element": "WIND",
@@ -1138,7 +1138,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-17",
-    "icon": "/swords/sword_207.png",
+    "icon": "./swords/sword_207.png",
     "name": "Reinforced Magma Battleaxe",
     "rarity": 2,
     "element": "FIRE",
@@ -1158,7 +1158,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-18",
-    "icon": "/swords/sword_208.png",
+    "icon": "./swords/sword_208.png",
     "name": "Dread Cleaver",
     "rarity": 2,
     "element": "DARK",
@@ -1178,7 +1178,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-19",
-    "icon": "/swords/sword_209.png",
+    "icon": "./swords/sword_209.png",
     "name": "Azure Greataxe",
     "rarity": 2,
     "element": "WATER",
@@ -1198,7 +1198,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-20",
-    "icon": "/swords/sword_210.png",
+    "icon": "./swords/sword_210.png",
     "name": "Abyssal Tomahawk",
     "rarity": 2,
     "element": "WATER",
@@ -1218,7 +1218,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-21",
-    "icon": "/swords/sword_211.png",
+    "icon": "./swords/sword_211.png",
     "name": "Crafted Magma Reaver",
     "rarity": 3,
     "element": "FIRE",
@@ -1238,7 +1238,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-22",
-    "icon": "/swords/sword_212.png",
+    "icon": "./swords/sword_212.png",
     "name": "Mythril Phoenix Warhammer",
     "rarity": 3,
     "element": "FIRE",
@@ -1258,7 +1258,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-23",
-    "icon": "/swords/sword_213.png",
+    "icon": "./swords/sword_213.png",
     "name": "Guild Obsidian Bardiche",
     "rarity": 3,
     "element": "DARK",
@@ -1278,7 +1278,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-24",
-    "icon": "/swords/sword_214.png",
+    "icon": "./swords/sword_214.png",
     "name": "Infernal Crescent Axe",
     "rarity": 3,
     "element": "FIRE",
@@ -1298,7 +1298,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-25",
-    "icon": "/swords/sword_215.png",
+    "icon": "./swords/sword_215.png",
     "name": "Sanctified Morningstar",
     "rarity": 3,
     "element": "LIGHT",
@@ -1318,7 +1318,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-26",
-    "icon": "/swords/sword_216.png",
+    "icon": "./swords/sword_216.png",
     "name": "Dread Maul",
     "rarity": 3,
     "element": "DARK",
@@ -1338,7 +1338,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-27",
-    "icon": "/swords/sword_217.png",
+    "icon": "./swords/sword_217.png",
     "name": "Gale Splitter",
     "rarity": 3,
     "element": "WIND",
@@ -1358,7 +1358,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-28",
-    "icon": "/swords/sword_218.png",
+    "icon": "./swords/sword_218.png",
     "name": "Guild Infernal Hatchet",
     "rarity": 3,
     "element": "FIRE",
@@ -1378,7 +1378,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-29",
-    "icon": "/swords/sword_219.png",
+    "icon": "./swords/sword_219.png",
     "name": "Knightly Magma Labrys",
     "rarity": 3,
     "element": "FIRE",
@@ -1398,7 +1398,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-30",
-    "icon": "/swords/sword_220.png",
+    "icon": "./swords/sword_220.png",
     "name": "Phoenix Gorgon Axe",
     "rarity": 3,
     "element": "FIRE",
@@ -1418,7 +1418,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-31",
-    "icon": "/swords/sword_221.png",
+    "icon": "./swords/sword_221.png",
     "name": "Crafted Ember Executioner",
     "rarity": 3,
     "element": "FIRE",
@@ -1438,7 +1438,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-32",
-    "icon": "/swords/sword_222.png",
+    "icon": "./swords/sword_222.png",
     "name": "Infernal Crusher",
     "rarity": 3,
     "element": "FIRE",
@@ -1458,7 +1458,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-33",
-    "icon": "/swords/sword_223.png",
+    "icon": "./swords/sword_223.png",
     "name": "Ebon Battleaxe",
     "rarity": 4,
     "element": "DARK",
@@ -1478,7 +1478,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-34",
-    "icon": "/swords/sword_224.png",
+    "icon": "./swords/sword_224.png",
     "name": "Permafrost Cleaver",
     "rarity": 4,
     "element": "WATER",
@@ -1498,7 +1498,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-35",
-    "icon": "/swords/sword_225.png",
+    "icon": "./swords/sword_225.png",
     "name": "Obsidian Greataxe",
     "rarity": 4,
     "element": "DARK",
@@ -1518,7 +1518,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-36",
-    "icon": "/swords/sword_226.png",
+    "icon": "./swords/sword_226.png",
     "name": "Cursed Tomahawk",
     "rarity": 4,
     "element": "DARK",
@@ -1538,7 +1538,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-37",
-    "icon": "/swords/sword_227.png",
+    "icon": "./swords/sword_227.png",
     "name": "Demon-Bane Magma Reaver",
     "rarity": 4,
     "element": "FIRE",
@@ -1558,7 +1558,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-38",
-    "icon": "/swords/sword_228.png",
+    "icon": "./swords/sword_228.png",
     "name": "Heroic Phoenix Warhammer",
     "rarity": 4,
     "element": "FIRE",
@@ -1578,7 +1578,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-39",
-    "icon": "/swords/sword_229.png",
+    "icon": "./swords/sword_229.png",
     "name": "Artisan Obsidian Bardiche",
     "rarity": 4,
     "element": "DARK",
@@ -1598,7 +1598,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-axe-40",
-    "icon": "/swords/sword_230.png",
+    "icon": "./swords/sword_230.png",
     "name": "Guardian Infernal Crescent Axe",
     "rarity": 4,
     "element": "FIRE",
@@ -1618,7 +1618,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-01",
-    "icon": "/swords/sword_231.png",
+    "icon": "./swords/sword_231.png",
     "name": "Ember Pike",
     "rarity": 1,
     "element": "FIRE",
@@ -1638,7 +1638,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-02",
-    "icon": "/swords/sword_232.png",
+    "icon": "./swords/sword_232.png",
     "name": "Infernal Halberd",
     "rarity": 1,
     "element": "FIRE",
@@ -1658,7 +1658,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-03",
-    "icon": "/swords/sword_233.png",
+    "icon": "./swords/sword_233.png",
     "name": "Falcon Lance",
     "rarity": 1,
     "element": "WIND",
@@ -1678,7 +1678,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-04",
-    "icon": "/swords/sword_234.png",
+    "icon": "./swords/sword_234.png",
     "name": "Phoenix Trident",
     "rarity": 1,
     "element": "FIRE",
@@ -1698,7 +1698,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-05",
-    "icon": "/swords/sword_235.png",
+    "icon": "./swords/sword_235.png",
     "name": "Ember Glaive",
     "rarity": 1,
     "element": "FIRE",
@@ -1718,7 +1718,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-06",
-    "icon": "/swords/sword_236.png",
+    "icon": "./swords/sword_236.png",
     "name": "Infernal Partisan",
     "rarity": 1,
     "element": "FIRE",
@@ -1738,7 +1738,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-07",
-    "icon": "/swords/sword_237.png",
+    "icon": "./swords/sword_237.png",
     "name": "Ebon Naginata",
     "rarity": 1,
     "element": "DARK",
@@ -1758,7 +1758,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-08",
-    "icon": "/swords/sword_238.png",
+    "icon": "./swords/sword_238.png",
     "name": "Storm Javelin",
     "rarity": 1,
     "element": "WIND",
@@ -1778,7 +1778,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-09",
-    "icon": "/swords/sword_239.png",
+    "icon": "./swords/sword_239.png",
     "name": "Ember Harpoon",
     "rarity": 1,
     "element": "FIRE",
@@ -1798,7 +1798,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-10",
-    "icon": "/swords/sword_240.png",
+    "icon": "./swords/sword_240.png",
     "name": "Abyssal Spire",
     "rarity": 1,
     "element": "WATER",
@@ -1818,7 +1818,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-11",
-    "icon": "/swords/sword_241.png",
+    "icon": "./swords/sword_241.png",
     "name": "Magma Ranseur",
     "rarity": 2,
     "element": "FIRE",
@@ -1838,7 +1838,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-12",
-    "icon": "/swords/sword_242.png",
+    "icon": "./swords/sword_242.png",
     "name": "Phoenix Scepter-Lance",
     "rarity": 2,
     "element": "FIRE",
@@ -1858,7 +1858,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-13",
-    "icon": "/swords/sword_243.png",
+    "icon": "./swords/sword_243.png",
     "name": "Ember Longspear",
     "rarity": 2,
     "element": "FIRE",
@@ -1878,7 +1878,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-14",
-    "icon": "/swords/sword_244.png",
+    "icon": "./swords/sword_244.png",
     "name": "Abyssal Guisarme",
     "rarity": 2,
     "element": "WATER",
@@ -1898,7 +1898,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-15",
-    "icon": "/swords/sword_245.png",
+    "icon": "./swords/sword_245.png",
     "name": "Magma Valkyrie Lance",
     "rarity": 2,
     "element": "FIRE",
@@ -1918,7 +1918,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-16",
-    "icon": "/swords/sword_246.png",
+    "icon": "./swords/sword_246.png",
     "name": "Storm Awl",
     "rarity": 2,
     "element": "WIND",
@@ -1938,7 +1938,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-17",
-    "icon": "/swords/sword_247.png",
+    "icon": "./swords/sword_247.png",
     "name": "Reinforced Ember Pike",
     "rarity": 2,
     "element": "FIRE",
@@ -1958,7 +1958,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-18",
-    "icon": "/swords/sword_248.png",
+    "icon": "./swords/sword_248.png",
     "name": "Cursed Halberd",
     "rarity": 2,
     "element": "DARK",
@@ -1978,7 +1978,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-19",
-    "icon": "/swords/sword_249.png",
+    "icon": "./swords/sword_249.png",
     "name": "Siren Lance",
     "rarity": 2,
     "element": "WATER",
@@ -1998,7 +1998,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-20",
-    "icon": "/swords/sword_250.png",
+    "icon": "./swords/sword_250.png",
     "name": "Permafrost Trident",
     "rarity": 2,
     "element": "WATER",
@@ -2018,7 +2018,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-21",
-    "icon": "/swords/sword_251.png",
+    "icon": "./swords/sword_251.png",
     "name": "Crafted Ember Glaive",
     "rarity": 3,
     "element": "FIRE",
@@ -2038,7 +2038,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-22",
-    "icon": "/swords/sword_252.png",
+    "icon": "./swords/sword_252.png",
     "name": "Mythril Infernal Partisan",
     "rarity": 3,
     "element": "FIRE",
@@ -2058,7 +2058,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-23",
-    "icon": "/swords/sword_253.png",
+    "icon": "./swords/sword_253.png",
     "name": "Guild Ebon Naginata",
     "rarity": 3,
     "element": "DARK",
@@ -2078,7 +2078,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-24",
-    "icon": "/swords/sword_254.png",
+    "icon": "./swords/sword_254.png",
     "name": "Phoenix Javelin",
     "rarity": 3,
     "element": "FIRE",
@@ -2098,7 +2098,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-25",
-    "icon": "/swords/sword_255.png",
+    "icon": "./swords/sword_255.png",
     "name": "Obsidian Harpoon",
     "rarity": 3,
     "element": "DARK",
@@ -2118,7 +2118,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-26",
-    "icon": "/swords/sword_256.png",
+    "icon": "./swords/sword_256.png",
     "name": "Cyclone Spire",
     "rarity": 3,
     "element": "WIND",
@@ -2138,7 +2138,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-27",
-    "icon": "/swords/sword_257.png",
+    "icon": "./swords/sword_257.png",
     "name": "Falcon Ranseur",
     "rarity": 3,
     "element": "WIND",
@@ -2158,7 +2158,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-28",
-    "icon": "/swords/sword_258.png",
+    "icon": "./swords/sword_258.png",
     "name": "Guild Phoenix Scepter-Lance",
     "rarity": 3,
     "element": "FIRE",
@@ -2178,7 +2178,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-29",
-    "icon": "/swords/sword_259.png",
+    "icon": "./swords/sword_259.png",
     "name": "Knightly Ember Longspear",
     "rarity": 3,
     "element": "FIRE",
@@ -2198,7 +2198,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-30",
-    "icon": "/swords/sword_260.png",
+    "icon": "./swords/sword_260.png",
     "name": "Infernal Guisarme",
     "rarity": 3,
     "element": "FIRE",
@@ -2218,7 +2218,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-31",
-    "icon": "/swords/sword_261.png",
+    "icon": "./swords/sword_261.png",
     "name": "Crafted Magma Valkyrie Lance",
     "rarity": 3,
     "element": "FIRE",
@@ -2238,7 +2238,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-32",
-    "icon": "/swords/sword_262.png",
+    "icon": "./swords/sword_262.png",
     "name": "Phoenix Awl",
     "rarity": 3,
     "element": "FIRE",
@@ -2258,7 +2258,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-33",
-    "icon": "/swords/sword_263.png",
+    "icon": "./swords/sword_263.png",
     "name": "Obsidian Pike",
     "rarity": 4,
     "element": "DARK",
@@ -2278,7 +2278,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-34",
-    "icon": "/swords/sword_264.png",
+    "icon": "./swords/sword_264.png",
     "name": "Abyssal Halberd",
     "rarity": 4,
     "element": "WATER",
@@ -2298,7 +2298,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-35",
-    "icon": "/swords/sword_265.png",
+    "icon": "./swords/sword_265.png",
     "name": "Guardian Falcon Lance",
     "rarity": 4,
     "element": "WIND",
@@ -2318,7 +2318,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-36",
-    "icon": "/swords/sword_266.png",
+    "icon": "./swords/sword_266.png",
     "name": "Masterwork Phoenix Trident",
     "rarity": 4,
     "element": "FIRE",
@@ -2338,7 +2338,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-37",
-    "icon": "/swords/sword_267.png",
+    "icon": "./swords/sword_267.png",
     "name": "Demon-Bane Ember Glaive",
     "rarity": 4,
     "element": "FIRE",
@@ -2358,7 +2358,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-38",
-    "icon": "/swords/sword_268.png",
+    "icon": "./swords/sword_268.png",
     "name": "Heroic Infernal Partisan",
     "rarity": 4,
     "element": "FIRE",
@@ -2378,7 +2378,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-39",
-    "icon": "/swords/sword_269.png",
+    "icon": "./swords/sword_269.png",
     "name": "Artisan Ebon Naginata",
     "rarity": 4,
     "element": "DARK",
@@ -2398,7 +2398,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn2-spear-40",
-    "icon": "/swords/sword_270.png",
+    "icon": "./swords/sword_270.png",
     "name": "Guardian Phoenix Javelin",
     "rarity": 4,
     "element": "FIRE",
@@ -2418,7 +2418,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-01",
-    "icon": "/swords/sword_271.png",
+    "icon": "./swords/sword_271.png",
     "name": "Magma Claymore",
     "rarity": 1,
     "element": "FIRE",
@@ -2438,7 +2438,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-02",
-    "icon": "/swords/sword_272.png",
+    "icon": "./swords/sword_272.png",
     "name": "Phoenix Falchion",
     "rarity": 1,
     "element": "FIRE",
@@ -2459,7 +2459,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-03",
-    "icon": "/swords/sword_273.png",
+    "icon": "./swords/sword_273.png",
     "name": "Azure Dirk",
     "rarity": 1,
     "element": "WATER",
@@ -2479,7 +2479,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-04",
-    "icon": "/swords/sword_274.png",
+    "icon": "./swords/sword_274.png",
     "name": "Infernal Estoc",
     "rarity": 1,
     "element": "FIRE",
@@ -2499,7 +2499,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-05",
-    "icon": "/swords/sword_275.png",
+    "icon": "./swords/sword_275.png",
     "name": "Siren Scimitar",
     "rarity": 1,
     "element": "WATER",
@@ -2520,7 +2520,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-06",
-    "icon": "/swords/sword_276.png",
+    "icon": "./swords/sword_276.png",
     "name": "Phoenix Glaive",
     "rarity": 1,
     "element": "FIRE",
@@ -2540,7 +2540,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-07",
-    "icon": "/swords/sword_277.png",
+    "icon": "./swords/sword_277.png",
     "name": "Ember Blade",
     "rarity": 1,
     "element": "FIRE",
@@ -2560,7 +2560,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-08",
-    "icon": "/swords/sword_278.png",
+    "icon": "./swords/sword_278.png",
     "name": "Infernal Longsword",
     "rarity": 1,
     "element": "FIRE",
@@ -2581,7 +2581,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-09",
-    "icon": "/swords/sword_279.png",
+    "icon": "./swords/sword_279.png",
     "name": "Magma Tachi",
     "rarity": 1,
     "element": "FIRE",
@@ -2601,7 +2601,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-10",
-    "icon": "/swords/sword_280.png",
+    "icon": "./swords/sword_280.png",
     "name": "Phoenix Bastard Sword",
     "rarity": 1,
     "element": "FIRE",
@@ -2621,7 +2621,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-11",
-    "icon": "/swords/sword_281.png",
+    "icon": "./swords/sword_281.png",
     "name": "Gale Fang",
     "rarity": 2,
     "element": "WIND",
@@ -2642,7 +2642,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-12",
-    "icon": "/swords/sword_282.png",
+    "icon": "./swords/sword_282.png",
     "name": "Infernal Sabre",
     "rarity": 2,
     "element": "FIRE",
@@ -2662,7 +2662,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-13",
-    "icon": "/swords/sword_283.png",
+    "icon": "./swords/sword_283.png",
     "name": "Magma Katana",
     "rarity": 2,
     "element": "FIRE",
@@ -2682,7 +2682,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-14",
-    "icon": "/swords/sword_284.png",
+    "icon": "./swords/sword_284.png",
     "name": "Dread Broadsword",
     "rarity": 2,
     "element": "DARK",
@@ -2703,7 +2703,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-15",
-    "icon": "/swords/sword_285.png",
+    "icon": "./swords/sword_285.png",
     "name": "Ember Edge",
     "rarity": 2,
     "element": "FIRE",
@@ -2723,7 +2723,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-16",
-    "icon": "/swords/sword_286.png",
+    "icon": "./swords/sword_286.png",
     "name": "Astral Brand",
     "rarity": 2,
     "element": "LIGHT",
@@ -2743,7 +2743,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-17",
-    "icon": "/swords/sword_287.png",
+    "icon": "./swords/sword_287.png",
     "name": "Ebon Claymore",
     "rarity": 2,
     "element": "DARK",
@@ -2764,7 +2764,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-18",
-    "icon": "/swords/sword_288.png",
+    "icon": "./swords/sword_288.png",
     "name": "Vanguard Phoenix Falchion",
     "rarity": 2,
     "element": "FIRE",
@@ -2784,7 +2784,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-19",
-    "icon": "/swords/sword_289.png",
+    "icon": "./swords/sword_289.png",
     "name": "Ember Dirk",
     "rarity": 2,
     "element": "FIRE",
@@ -2804,7 +2804,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-20",
-    "icon": "/swords/sword_290.png",
+    "icon": "./swords/sword_290.png",
     "name": "Steel Infernal Estoc",
     "rarity": 2,
     "element": "FIRE",
@@ -2825,7 +2825,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-21",
-    "icon": "/swords/sword_291.png",
+    "icon": "./swords/sword_291.png",
     "name": "Falcon Scimitar",
     "rarity": 3,
     "element": "WIND",
@@ -2845,7 +2845,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-22",
-    "icon": "/swords/sword_292.png",
+    "icon": "./swords/sword_292.png",
     "name": "Mythril Phoenix Glaive",
     "rarity": 3,
     "element": "FIRE",
@@ -2865,7 +2865,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-23",
-    "icon": "/swords/sword_293.png",
+    "icon": "./swords/sword_293.png",
     "name": "Obsidian Blade",
     "rarity": 3,
     "element": "DARK",
@@ -2886,7 +2886,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-24",
-    "icon": "/swords/sword_294.png",
+    "icon": "./swords/sword_294.png",
     "name": "Cyclone Longsword",
     "rarity": 3,
     "element": "WIND",
@@ -2906,7 +2906,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-25",
-    "icon": "/swords/sword_295.png",
+    "icon": "./swords/sword_295.png",
     "name": "Runed Magma Tachi",
     "rarity": 3,
     "element": "FIRE",
@@ -2926,7 +2926,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-26",
-    "icon": "/swords/sword_296.png",
+    "icon": "./swords/sword_296.png",
     "name": "Crafted Phoenix Bastard Sword",
     "rarity": 3,
     "element": "FIRE",
@@ -2947,7 +2947,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-27",
-    "icon": "/swords/sword_297.png",
+    "icon": "./swords/sword_297.png",
     "name": "Obsidian Fang",
     "rarity": 3,
     "element": "DARK",
@@ -2967,7 +2967,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-28",
-    "icon": "/swords/sword_298.png",
+    "icon": "./swords/sword_298.png",
     "name": "Cursed Sabre",
     "rarity": 3,
     "element": "DARK",
@@ -2987,7 +2987,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-29",
-    "icon": "/swords/sword_299.png",
+    "icon": "./swords/sword_299.png",
     "name": "Knightly Magma Katana",
     "rarity": 3,
     "element": "FIRE",
@@ -3008,7 +3008,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-30",
-    "icon": "/swords/sword_300.png",
+    "icon": "./swords/sword_300.png",
     "name": "Runed Dread Broadsword",
     "rarity": 3,
     "element": "DARK",
@@ -3028,7 +3028,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-31",
-    "icon": "/swords/sword_301.png",
+    "icon": "./swords/sword_301.png",
     "name": "Gale Edge",
     "rarity": 3,
     "element": "WIND",
@@ -3048,7 +3048,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-32",
-    "icon": "/swords/sword_302.png",
+    "icon": "./swords/sword_302.png",
     "name": "Mythril Astral Brand",
     "rarity": 3,
     "element": "LIGHT",
@@ -3069,7 +3069,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-33",
-    "icon": "/swords/sword_303.png",
+    "icon": "./swords/sword_303.png",
     "name": "Heroic Magma Claymore",
     "rarity": 4,
     "element": "FIRE",
@@ -3089,7 +3089,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-34",
-    "icon": "/swords/sword_304.png",
+    "icon": "./swords/sword_304.png",
     "name": "Dread Falchion",
     "rarity": 4,
     "element": "DARK",
@@ -3109,7 +3109,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-35",
-    "icon": "/swords/sword_305.png",
+    "icon": "./swords/sword_305.png",
     "name": "Gale Dirk",
     "rarity": 4,
     "element": "WIND",
@@ -3130,7 +3130,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-36",
-    "icon": "/swords/sword_306.png",
+    "icon": "./swords/sword_306.png",
     "name": "Masterwork Infernal Estoc",
     "rarity": 4,
     "element": "FIRE",
@@ -3150,7 +3150,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-37",
-    "icon": "/swords/sword_307.png",
+    "icon": "./swords/sword_307.png",
     "name": "Ebon Scimitar",
     "rarity": 4,
     "element": "DARK",
@@ -3170,7 +3170,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-38",
-    "icon": "/swords/sword_308.png",
+    "icon": "./swords/sword_308.png",
     "name": "Heroic Phoenix Glaive",
     "rarity": 4,
     "element": "FIRE",
@@ -3191,7 +3191,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-39",
-    "icon": "/swords/sword_309.png",
+    "icon": "./swords/sword_309.png",
     "name": "Gale Blade",
     "rarity": 4,
     "element": "WIND",
@@ -3211,7 +3211,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-sword-40",
-    "icon": "/swords/sword_310.png",
+    "icon": "./swords/sword_310.png",
     "name": "Cursed Longsword",
     "rarity": 4,
     "element": "DARK",
@@ -3231,7 +3231,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-01",
-    "icon": "/swords/sword_311.png",
+    "icon": "./swords/sword_311.png",
     "name": "Aureole Warhammer",
     "rarity": 1,
     "element": "LIGHT",
@@ -3251,7 +3251,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-02",
-    "icon": "/swords/sword_312.png",
+    "icon": "./swords/sword_312.png",
     "name": "Infernal Bardiche",
     "rarity": 1,
     "element": "FIRE",
@@ -3271,7 +3271,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-03",
-    "icon": "/swords/sword_313.png",
+    "icon": "./swords/sword_313.png",
     "name": "Siren Crescent Axe",
     "rarity": 1,
     "element": "WATER",
@@ -3291,7 +3291,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-04",
-    "icon": "/swords/sword_314.png",
+    "icon": "./swords/sword_314.png",
     "name": "Phoenix Morningstar",
     "rarity": 1,
     "element": "FIRE",
@@ -3311,7 +3311,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-05",
-    "icon": "/swords/sword_315.png",
+    "icon": "./swords/sword_315.png",
     "name": "Azure Maul",
     "rarity": 1,
     "element": "WATER",
@@ -3331,7 +3331,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-06",
-    "icon": "/swords/sword_316.png",
+    "icon": "./swords/sword_316.png",
     "name": "Infernal Splitter",
     "rarity": 1,
     "element": "FIRE",
@@ -3351,7 +3351,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-07",
-    "icon": "/swords/sword_317.png",
+    "icon": "./swords/sword_317.png",
     "name": "Magma Hatchet",
     "rarity": 1,
     "element": "FIRE",
@@ -3371,7 +3371,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-08",
-    "icon": "/swords/sword_318.png",
+    "icon": "./swords/sword_318.png",
     "name": "Dread Labrys",
     "rarity": 1,
     "element": "DARK",
@@ -3391,7 +3391,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-09",
-    "icon": "/swords/sword_319.png",
+    "icon": "./swords/sword_319.png",
     "name": "Ember Gorgon Axe",
     "rarity": 1,
     "element": "FIRE",
@@ -3411,7 +3411,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-10",
-    "icon": "/swords/sword_320.png",
+    "icon": "./swords/sword_320.png",
     "name": "Infernal Executioner",
     "rarity": 1,
     "element": "FIRE",
@@ -3431,7 +3431,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-11",
-    "icon": "/swords/sword_321.png",
+    "icon": "./swords/sword_321.png",
     "name": "Ebon Crusher",
     "rarity": 2,
     "element": "DARK",
@@ -3451,7 +3451,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-12",
-    "icon": "/swords/sword_322.png",
+    "icon": "./swords/sword_322.png",
     "name": "Phoenix Battleaxe",
     "rarity": 2,
     "element": "FIRE",
@@ -3471,7 +3471,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-13",
-    "icon": "/swords/sword_323.png",
+    "icon": "./swords/sword_323.png",
     "name": "Ember Cleaver",
     "rarity": 2,
     "element": "FIRE",
@@ -3491,7 +3491,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-14",
-    "icon": "/swords/sword_324.png",
+    "icon": "./swords/sword_324.png",
     "name": "Cyclone Greataxe",
     "rarity": 2,
     "element": "WIND",
@@ -3511,7 +3511,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-15",
-    "icon": "/swords/sword_325.png",
+    "icon": "./swords/sword_325.png",
     "name": "Ebon Tomahawk",
     "rarity": 2,
     "element": "DARK",
@@ -3531,7 +3531,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-16",
-    "icon": "/swords/sword_326.png",
+    "icon": "./swords/sword_326.png",
     "name": "Phoenix Reaver",
     "rarity": 2,
     "element": "FIRE",
@@ -3551,7 +3551,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-17",
-    "icon": "/swords/sword_327.png",
+    "icon": "./swords/sword_327.png",
     "name": "Azure Warhammer",
     "rarity": 2,
     "element": "WATER",
@@ -3571,7 +3571,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-18",
-    "icon": "/swords/sword_328.png",
+    "icon": "./swords/sword_328.png",
     "name": "Vanguard Infernal Bardiche",
     "rarity": 2,
     "element": "FIRE",
@@ -3591,7 +3591,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-19",
-    "icon": "/swords/sword_329.png",
+    "icon": "./swords/sword_329.png",
     "name": "Magma Crescent Axe",
     "rarity": 2,
     "element": "FIRE",
@@ -3611,7 +3611,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-20",
-    "icon": "/swords/sword_330.png",
+    "icon": "./swords/sword_330.png",
     "name": "Steel Phoenix Morningstar",
     "rarity": 2,
     "element": "FIRE",
@@ -3631,7 +3631,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-21",
-    "icon": "/swords/sword_331.png",
+    "icon": "./swords/sword_331.png",
     "name": "Gale Maul",
     "rarity": 3,
     "element": "WIND",
@@ -3651,7 +3651,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-22",
-    "icon": "/swords/sword_332.png",
+    "icon": "./swords/sword_332.png",
     "name": "Mythril Infernal Splitter",
     "rarity": 3,
     "element": "FIRE",
@@ -3671,7 +3671,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-23",
-    "icon": "/swords/sword_333.png",
+    "icon": "./swords/sword_333.png",
     "name": "Ebon Hatchet",
     "rarity": 3,
     "element": "DARK",
@@ -3691,7 +3691,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-24",
-    "icon": "/swords/sword_334.png",
+    "icon": "./swords/sword_334.png",
     "name": "Storm Labrys",
     "rarity": 3,
     "element": "WIND",
@@ -3711,7 +3711,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-25",
-    "icon": "/swords/sword_335.png",
+    "icon": "./swords/sword_335.png",
     "name": "Runed Ember Gorgon Axe",
     "rarity": 3,
     "element": "FIRE",
@@ -3731,7 +3731,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-26",
-    "icon": "/swords/sword_336.png",
+    "icon": "./swords/sword_336.png",
     "name": "Crafted Infernal Executioner",
     "rarity": 3,
     "element": "FIRE",
@@ -3751,7 +3751,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-27",
-    "icon": "/swords/sword_337.png",
+    "icon": "./swords/sword_337.png",
     "name": "Mythril Ebon Crusher",
     "rarity": 3,
     "element": "DARK",
@@ -3771,7 +3771,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-28",
-    "icon": "/swords/sword_338.png",
+    "icon": "./swords/sword_338.png",
     "name": "Guild Phoenix Battleaxe",
     "rarity": 3,
     "element": "FIRE",
@@ -3791,7 +3791,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-29",
-    "icon": "/swords/sword_339.png",
+    "icon": "./swords/sword_339.png",
     "name": "Knightly Ember Cleaver",
     "rarity": 3,
     "element": "FIRE",
@@ -3811,7 +3811,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-30",
-    "icon": "/swords/sword_340.png",
+    "icon": "./swords/sword_340.png",
     "name": "Cursed Greataxe",
     "rarity": 3,
     "element": "DARK",
@@ -3831,7 +3831,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-31",
-    "icon": "/swords/sword_341.png",
+    "icon": "./swords/sword_341.png",
     "name": "Falcon Tomahawk",
     "rarity": 3,
     "element": "WIND",
@@ -3851,7 +3851,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-32",
-    "icon": "/swords/sword_342.png",
+    "icon": "./swords/sword_342.png",
     "name": "Valiant Reaver",
     "rarity": 3,
     "element": "LIGHT",
@@ -3871,7 +3871,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-33",
-    "icon": "/swords/sword_343.png",
+    "icon": "./swords/sword_343.png",
     "name": "Ember Warhammer",
     "rarity": 4,
     "element": "FIRE",
@@ -3891,7 +3891,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-34",
-    "icon": "/swords/sword_344.png",
+    "icon": "./swords/sword_344.png",
     "name": "Cursed Bardiche",
     "rarity": 4,
     "element": "DARK",
@@ -3911,7 +3911,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-35",
-    "icon": "/swords/sword_345.png",
+    "icon": "./swords/sword_345.png",
     "name": "Guardian Siren Crescent Axe",
     "rarity": 4,
     "element": "WATER",
@@ -3931,7 +3931,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-36",
-    "icon": "/swords/sword_346.png",
+    "icon": "./swords/sword_346.png",
     "name": "Dread Morningstar",
     "rarity": 4,
     "element": "DARK",
@@ -3951,7 +3951,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-37",
-    "icon": "/swords/sword_347.png",
+    "icon": "./swords/sword_347.png",
     "name": "Ember Maul",
     "rarity": 4,
     "element": "FIRE",
@@ -3971,7 +3971,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-38",
-    "icon": "/swords/sword_348.png",
+    "icon": "./swords/sword_348.png",
     "name": "Heroic Infernal Splitter",
     "rarity": 4,
     "element": "FIRE",
@@ -3991,7 +3991,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-39",
-    "icon": "/swords/sword_349.png",
+    "icon": "./swords/sword_349.png",
     "name": "Falcon Hatchet",
     "rarity": 4,
     "element": "WIND",
@@ -4011,7 +4011,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-axe-40",
-    "icon": "/swords/sword_350.png",
+    "icon": "./swords/sword_350.png",
     "name": "Guardian Dread Labrys",
     "rarity": 4,
     "element": "DARK",
@@ -4031,7 +4031,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-01",
-    "icon": "/swords/sword_351.png",
+    "icon": "./swords/sword_351.png",
     "name": "Magma Partisan",
     "rarity": 1,
     "element": "FIRE",
@@ -4051,7 +4051,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-02",
-    "icon": "/swords/sword_352.png",
+    "icon": "./swords/sword_352.png",
     "name": "Phoenix Naginata",
     "rarity": 1,
     "element": "FIRE",
@@ -4071,7 +4071,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-03",
-    "icon": "/swords/sword_353.png",
+    "icon": "./swords/sword_353.png",
     "name": "Azure Javelin",
     "rarity": 1,
     "element": "WATER",
@@ -4091,7 +4091,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-04",
-    "icon": "/swords/sword_354.png",
+    "icon": "./swords/sword_354.png",
     "name": "Infernal Harpoon",
     "rarity": 1,
     "element": "FIRE",
@@ -4111,7 +4111,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-05",
-    "icon": "/swords/sword_355.png",
+    "icon": "./swords/sword_355.png",
     "name": "Siren Spire",
     "rarity": 1,
     "element": "WATER",
@@ -4131,7 +4131,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-06",
-    "icon": "/swords/sword_356.png",
+    "icon": "./swords/sword_356.png",
     "name": "Phoenix Ranseur",
     "rarity": 1,
     "element": "FIRE",
@@ -4151,7 +4151,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-07",
-    "icon": "/swords/sword_357.png",
+    "icon": "./swords/sword_357.png",
     "name": "Ember Scepter-Lance",
     "rarity": 1,
     "element": "FIRE",
@@ -4171,7 +4171,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-08",
-    "icon": "/swords/sword_358.png",
+    "icon": "./swords/sword_358.png",
     "name": "Cursed Longspear",
     "rarity": 1,
     "element": "DARK",
@@ -4191,7 +4191,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-09",
-    "icon": "/swords/sword_359.png",
+    "icon": "./swords/sword_359.png",
     "name": "Magma Guisarme",
     "rarity": 1,
     "element": "FIRE",
@@ -4211,7 +4211,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-10",
-    "icon": "/swords/sword_360.png",
+    "icon": "./swords/sword_360.png",
     "name": "Phoenix Valkyrie Lance",
     "rarity": 1,
     "element": "FIRE",
@@ -4231,7 +4231,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-11",
-    "icon": "/swords/sword_361.png",
+    "icon": "./swords/sword_361.png",
     "name": "Obsidian Awl",
     "rarity": 2,
     "element": "DARK",
@@ -4251,7 +4251,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-12",
-    "icon": "/swords/sword_362.png",
+    "icon": "./swords/sword_362.png",
     "name": "Infernal Pike",
     "rarity": 2,
     "element": "FIRE",
@@ -4271,7 +4271,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-13",
-    "icon": "/swords/sword_363.png",
+    "icon": "./swords/sword_363.png",
     "name": "Magma Halberd",
     "rarity": 2,
     "element": "FIRE",
@@ -4291,7 +4291,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-14",
-    "icon": "/swords/sword_364.png",
+    "icon": "./swords/sword_364.png",
     "name": "Storm Lance",
     "rarity": 2,
     "element": "WIND",
@@ -4311,7 +4311,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-15",
-    "icon": "/swords/sword_365.png",
+    "icon": "./swords/sword_365.png",
     "name": "Obsidian Trident",
     "rarity": 2,
     "element": "DARK",
@@ -4331,7 +4331,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-16",
-    "icon": "/swords/sword_366.png",
+    "icon": "./swords/sword_366.png",
     "name": "Infernal Glaive",
     "rarity": 2,
     "element": "FIRE",
@@ -4351,7 +4351,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-17",
-    "icon": "/swords/sword_367.png",
+    "icon": "./swords/sword_367.png",
     "name": "Siren Partisan",
     "rarity": 2,
     "element": "WATER",
@@ -4371,7 +4371,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-18",
-    "icon": "/swords/sword_368.png",
+    "icon": "./swords/sword_368.png",
     "name": "Vanguard Phoenix Naginata",
     "rarity": 2,
     "element": "FIRE",
@@ -4391,7 +4391,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-19",
-    "icon": "/swords/sword_369.png",
+    "icon": "./swords/sword_369.png",
     "name": "Ember Javelin",
     "rarity": 2,
     "element": "FIRE",
@@ -4411,7 +4411,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-20",
-    "icon": "/swords/sword_370.png",
+    "icon": "./swords/sword_370.png",
     "name": "Steel Infernal Harpoon",
     "rarity": 2,
     "element": "FIRE",
@@ -4431,7 +4431,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-21",
-    "icon": "/swords/sword_371.png",
+    "icon": "./swords/sword_371.png",
     "name": "Sanctified Spire",
     "rarity": 3,
     "element": "LIGHT",
@@ -4451,7 +4451,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-22",
-    "icon": "/swords/sword_372.png",
+    "icon": "./swords/sword_372.png",
     "name": "Mythril Phoenix Ranseur",
     "rarity": 3,
     "element": "FIRE",
@@ -4471,7 +4471,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-23",
-    "icon": "/swords/sword_373.png",
+    "icon": "./swords/sword_373.png",
     "name": "Obsidian Scepter-Lance",
     "rarity": 3,
     "element": "DARK",
@@ -4491,7 +4491,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-24",
-    "icon": "/swords/sword_374.png",
+    "icon": "./swords/sword_374.png",
     "name": "Cyclone Longspear",
     "rarity": 3,
     "element": "WIND",
@@ -4511,7 +4511,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-25",
-    "icon": "/swords/sword_375.png",
+    "icon": "./swords/sword_375.png",
     "name": "Runed Magma Guisarme",
     "rarity": 3,
     "element": "FIRE",
@@ -4531,7 +4531,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-26",
-    "icon": "/swords/sword_376.png",
+    "icon": "./swords/sword_376.png",
     "name": "Crafted Phoenix Valkyrie Lance",
     "rarity": 3,
     "element": "FIRE",
@@ -4551,7 +4551,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-27",
-    "icon": "/swords/sword_377.png",
+    "icon": "./swords/sword_377.png",
     "name": "Mythril Obsidian Awl",
     "rarity": 3,
     "element": "DARK",
@@ -4571,7 +4571,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-28",
-    "icon": "/swords/sword_378.png",
+    "icon": "./swords/sword_378.png",
     "name": "Guild Infernal Pike",
     "rarity": 3,
     "element": "FIRE",
@@ -4591,7 +4591,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-29",
-    "icon": "/swords/sword_379.png",
+    "icon": "./swords/sword_379.png",
     "name": "Knightly Magma Halberd",
     "rarity": 3,
     "element": "FIRE",
@@ -4611,7 +4611,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-30",
-    "icon": "/swords/sword_380.png",
+    "icon": "./swords/sword_380.png",
     "name": "Dread Lance",
     "rarity": 3,
     "element": "DARK",
@@ -4631,7 +4631,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-31",
-    "icon": "/swords/sword_381.png",
+    "icon": "./swords/sword_381.png",
     "name": "Gale Trident",
     "rarity": 3,
     "element": "WIND",
@@ -4651,7 +4651,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-32",
-    "icon": "/swords/sword_382.png",
+    "icon": "./swords/sword_382.png",
     "name": "Mythril Infernal Glaive",
     "rarity": 3,
     "element": "FIRE",
@@ -4671,7 +4671,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-33",
-    "icon": "/swords/sword_383.png",
+    "icon": "./swords/sword_383.png",
     "name": "Heroic Magma Partisan",
     "rarity": 4,
     "element": "FIRE",
@@ -4691,7 +4691,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-34",
-    "icon": "/swords/sword_384.png",
+    "icon": "./swords/sword_384.png",
     "name": "Dread Naginata",
     "rarity": 4,
     "element": "DARK",
@@ -4711,7 +4711,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-35",
-    "icon": "/swords/sword_385.png",
+    "icon": "./swords/sword_385.png",
     "name": "Guardian Azure Javelin",
     "rarity": 4,
     "element": "WATER",
@@ -4731,7 +4731,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-36",
-    "icon": "/swords/sword_386.png",
+    "icon": "./swords/sword_386.png",
     "name": "Masterwork Infernal Harpoon",
     "rarity": 4,
     "element": "FIRE",
@@ -4751,7 +4751,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-37",
-    "icon": "/swords/sword_387.png",
+    "icon": "./swords/sword_387.png",
     "name": "Magma Spire",
     "rarity": 4,
     "element": "FIRE",
@@ -4771,7 +4771,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-38",
-    "icon": "/swords/sword_388.png",
+    "icon": "./swords/sword_388.png",
     "name": "Heroic Phoenix Ranseur",
     "rarity": 4,
     "element": "FIRE",
@@ -4791,7 +4791,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-39",
-    "icon": "/swords/sword_389.png",
+    "icon": "./swords/sword_389.png",
     "name": "Gale Scepter-Lance",
     "rarity": 4,
     "element": "WIND",
@@ -4811,7 +4811,7 @@ export const SUMMON_NIGHT_WEAPONS: Weapon[] = [
   },
   {
     "id": "w-sn-sn3-spear-40",
-    "icon": "/swords/sword_390.png",
+    "icon": "./swords/sword_390.png",
     "name": "Guardian Cursed Longspear",
     "rarity": 4,
     "element": "DARK",

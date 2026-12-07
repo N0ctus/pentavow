@@ -7,7 +7,7 @@ const CORE_WEAPONS: Weapon[] = [
   // --- 17 CLASS ULTIMATE LEGENDARY SIGNATURE WEAPONS ---
   {
     id: 'w-gorehowl',
-    icon: '/swords/sword_1.png',
+    icon: './swords/sword_1.png',
     name: 'Oni-Howl Cleaver of Kamigawa',
     rarity: 5,
     element: 'FIRE',
@@ -27,7 +27,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-bulwark-azzinoth',
-    icon: '/swords/sword_2.png',
+    icon: './swords/sword_2.png',
     name: 'Bulwark of the Abyssal Gate',
     rarity: 5,
     element: 'DARK',
@@ -47,7 +47,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-ashkandi',
-    icon: '/swords/sword_3.png',
+    icon: './swords/sword_3.png',
     name: 'Ashkandi, Greatsword of Vows',
     rarity: 5,
     element: 'FIRE',
@@ -67,7 +67,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-fangs-devourer',
-    icon: '/swords/sword_4.png',
+    icon: './swords/sword_4.png',
     name: 'Fangs of the Devourer',
     rarity: 5,
     element: 'DARK',
@@ -88,7 +88,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-kingslayers',
-    icon: '/swords/sword_5.png',
+    icon: './swords/sword_5.png',
     name: 'The Kingslayers',
     rarity: 5,
     element: 'DARK',
@@ -109,7 +109,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-thoridal',
-    icon: '/swords/sword_6.png',
+    icon: './swords/sword_6.png',
     name: 'Starbow of Celestial Dawn',
     rarity: 5,
     element: 'LIGHT',
@@ -130,7 +130,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-felomelorn',
-    icon: '/swords/sword_7.png',
+    icon: './swords/sword_7.png',
     name: "Felo'melorn, Blade of the Sun King",
     rarity: 5,
     element: 'FIRE',
@@ -150,7 +150,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-aluneth',
-    icon: '/swords/sword_8.png',
+    icon: './swords/sword_8.png',
     name: 'Aluneth, Greatstaff of the Magna',
     rarity: 5,
     element: 'LIGHT',
@@ -170,7 +170,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-ulthalesh',
-    icon: '/swords/sword_9.png',
+    icon: './swords/sword_9.png',
     name: 'Ulthalesh, Deadwind Harvester',
     rarity: 5,
     element: 'DARK',
@@ -190,7 +190,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-shadowmourne',
-    icon: '/swords/sword_10.png',
+    icon: './swords/sword_10.png',
     name: 'Duskcleaver, Frostbound Edge',
     rarity: 5,
     element: 'DARK',
@@ -210,7 +210,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-warglaives-azzinoth',
-    icon: '/swords/sword_11.png',
+    icon: './swords/sword_11.png',
     name: 'Twin Crescent Glaives of Ruin',
     rarity: 5,
     element: 'FIRE',
@@ -231,7 +231,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-tuure',
-    icon: '/swords/sword_12.png',
+    icon: './swords/sword_12.png',
     name: 'Lumina, Beacon of the Astrals',
     rarity: 5,
     element: 'LIGHT',
@@ -251,7 +251,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-ashbringer',
-    icon: '/swords/sword_13.png',
+    icon: './swords/sword_13.png',
     name: 'Solariel, Blade of the Dawn',
     rarity: 5,
     element: 'LIGHT',
@@ -271,7 +271,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-scythe-elune',
-    icon: '/swords/sword_14.png',
+    icon: './swords/sword_14.png',
     name: 'Scythe of Elune',
     rarity: 5,
     element: 'WIND',
@@ -291,7 +291,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-doomhammer',
-    icon: '/swords/sword_15.png',
+    icon: './swords/sword_15.png',
     name: 'Tempest Maul of the Five Realms',
     rarity: 5,
     element: 'WIND',
@@ -311,7 +311,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-sheilun',
-    icon: '/swords/sword_16.png',
+    icon: './swords/sword_16.png',
     name: 'Sheilun, Staff of the Mists',
     rarity: 5,
     element: 'WATER',
@@ -331,7 +331,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-naszuro',
-    icon: '/swords/sword_17.png',
+    icon: './swords/sword_17.png',
     name: "Nasz'uro, the Unbound Legacy",
     rarity: 5,
     element: 'FIRE',
@@ -353,7 +353,7 @@ const CORE_WEAPONS: Weapon[] = [
   // --- BASE 5-STAR LEGENDARY WEAPONS ---
   {
     id: 'w-sunfire-claymore',
-    icon: '/swords/sword_18.png',
+    icon: './swords/sword_18.png',
     name: 'Sunfire Claymore',
     rarity: 5,
     element: 'FIRE',
@@ -373,7 +373,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-astral-conduit',
-    icon: '/swords/sword_19.png',
+    icon: './swords/sword_19.png',
     name: 'Astral Conduit',
     rarity: 5,
     element: 'LIGHT',
@@ -393,7 +393,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-seraphic-censer',
-    icon: '/swords/sword_20.png',
+    icon: './swords/sword_20.png',
     name: 'Seraphic Censer',
     rarity: 5,
     element: 'LIGHT',
@@ -413,7 +413,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-voidfang-daggers',
-    icon: '/swords/sword_21.png',
+    icon: './swords/sword_21.png',
     name: 'Voidfang Daggers',
     rarity: 5,
     element: 'DARK',
@@ -434,7 +434,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-leviathan-spine',
-    icon: '/swords/sword_22.png',
+    icon: './swords/sword_22.png',
     name: "Leviathan's Spine",
     rarity: 5,
     element: 'WATER',
@@ -454,7 +454,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-tempest-longbow',
-    icon: '/swords/sword_23.png',
+    icon: './swords/sword_23.png',
     name: 'Tempest Longbow',
     rarity: 5,
     element: 'WIND',
@@ -476,7 +476,7 @@ const CORE_WEAPONS: Weapon[] = [
   // --- 4-STAR EPIC WEAPONS ---
   {
     id: 'w-aegis-of-dawn',
-    icon: '/swords/sword_24.png',
+    icon: './swords/sword_24.png',
     name: 'Aegis of Dawn',
     rarity: 5,
     element: 'LIGHT',
@@ -496,7 +496,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-volcanic-bulwark',
-    icon: '/swords/sword_25.png',
+    icon: './swords/sword_25.png',
     name: 'Volcanic Bulwark',
     rarity: 5,
     element: 'FIRE',
@@ -516,7 +516,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-crimson-grimoire',
-    icon: '/swords/sword_26.png',
+    icon: './swords/sword_26.png',
     name: 'Crimson Grimoire',
     rarity: 5,
     element: 'FIRE',
@@ -536,7 +536,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-tidesurge-rod',
-    icon: '/swords/sword_27.png',
+    icon: './swords/sword_27.png',
     name: 'Tidesurge Rod',
     rarity: 5,
     element: 'WATER',
@@ -556,7 +556,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-judicators-flail',
-    icon: '/swords/sword_28.png',
+    icon: './swords/sword_28.png',
     name: "Judicator's Flail",
     rarity: 5,
     element: 'LIGHT',
@@ -576,7 +576,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-verdant-bell',
-    icon: '/swords/sword_29.png',
+    icon: './swords/sword_29.png',
     name: 'Verdant Bell',
     rarity: 5,
     element: 'WIND',
@@ -596,7 +596,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-zephyr-recurve',
-    icon: '/swords/sword_30.png',
+    icon: './swords/sword_30.png',
     name: 'Zephyr Recurve',
     rarity: 5,
     element: 'WIND',
@@ -616,7 +616,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-abyssal-stilettos',
-    icon: '/swords/sword_31.png',
+    icon: './swords/sword_31.png',
     name: 'Abyssal Stilettos',
     rarity: 5,
     element: 'DARK',
@@ -639,7 +639,7 @@ const CORE_WEAPONS: Weapon[] = [
   // --- 3-STAR RARE STARTER WEAPONS ---
   {
     id: 'w-iron-greatsword',
-    icon: '/swords/sword_32.png',
+    icon: './swords/sword_32.png',
     name: 'Iron Greatsword',
     rarity: 5,
     element: 'WIND',
@@ -659,7 +659,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-wooden-kite-shield',
-    icon: '/swords/sword_33.png',
+    icon: './swords/sword_33.png',
     name: 'Oak Kite Shield',
     rarity: 5,
     element: 'WATER',
@@ -679,7 +679,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-apprentice-wand',
-    icon: '/swords/sword_34.png',
+    icon: './swords/sword_34.png',
     name: 'Apprentice Wand',
     rarity: 5,
     element: 'FIRE',
@@ -699,7 +699,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-frost-scripture',
-    icon: '/swords/sword_35.png',
+    icon: './swords/sword_35.png',
     name: 'Frost Scripture',
     rarity: 5,
     element: 'WATER',
@@ -719,7 +719,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-novice-cudgel',
-    icon: '/swords/sword_36.png',
+    icon: './swords/sword_36.png',
     name: 'Novice Cudgel',
     rarity: 5,
     element: 'LIGHT',
@@ -739,7 +739,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-prayer-beads',
-    icon: '/swords/sword_37.png',
+    icon: './swords/sword_37.png',
     name: 'Prayer Beads',
     rarity: 5,
     element: 'LIGHT',
@@ -759,7 +759,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-scout-shortbow',
-    icon: '/swords/sword_38.png',
+    icon: './swords/sword_38.png',
     name: 'Scout Shortbow',
     rarity: 5,
     element: 'WIND',
@@ -779,7 +779,7 @@ const CORE_WEAPONS: Weapon[] = [
   },
   {
     id: 'w-rusty-dirk',
-    icon: '/swords/sword_39.png',
+    icon: './swords/sword_39.png',
     name: 'Rusty Dirk',
     rarity: 5,
     element: 'DARK',

@@ -48,7 +48,7 @@ const imageCache = new Map<string, HTMLImageElement>();
 export async function loadPmdManifest(): Promise<PmdManifest> {
   if (manifestCache) return manifestCache;
   if (!manifestPromise) {
-    manifestPromise = fetch('/pmd_tilesets/manifest.json')
+    manifestPromise = fetch('./pmd_tilesets/manifest.json')
       .then(res => {
         if (!res.ok) throw new Error('Failed to load PMD tileset manifest');
         return res.json();

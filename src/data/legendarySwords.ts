@@ -4,7 +4,7 @@ import { Weapon } from '../types/game';
 export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   {
     "id": "w-leg-040",
-    "icon": "/swords/sword_40.png",
+    "icon": "./swords/sword_40.png",
     "name": "Soulrender Calibur",
     "rarity": 5,
     "element": "DARK",
@@ -25,7 +25,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-041",
-    "icon": "/swords/sword_41.png",
+    "icon": "./swords/sword_41.png",
     "name": "Scarlet Oath Skybow",
     "rarity": 5,
     "element": "FIRE",
@@ -47,7 +47,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-042",
-    "icon": "/swords/sword_42.png",
+    "icon": "./swords/sword_42.png",
     "name": "Leviathan Fang Codex",
     "rarity": 5,
     "element": "WATER",
@@ -68,7 +68,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-043",
-    "icon": "/swords/sword_43.png",
+    "icon": "./swords/sword_43.png",
     "name": "Cinderfang Halberd",
     "rarity": 5,
     "element": "FIRE",
@@ -89,7 +89,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-044",
-    "icon": "/swords/sword_44.png",
+    "icon": "./swords/sword_44.png",
     "name": "Scarlet Oath Nodachi",
     "rarity": 5,
     "element": "FIRE",
@@ -110,7 +110,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-045",
-    "icon": "/swords/sword_45.png",
+    "icon": "./swords/sword_45.png",
     "name": "Ignis Sovereign Skybow",
     "rarity": 5,
     "element": "FIRE",
@@ -132,7 +132,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-046",
-    "icon": "/swords/sword_46.png",
+    "icon": "./swords/sword_46.png",
     "name": "Maelstrom edge Codex",
     "rarity": 5,
     "element": "WATER",
@@ -153,7 +153,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-047",
-    "icon": "/swords/sword_47.png",
+    "icon": "./swords/sword_47.png",
     "name": "Scarlet Oath Halberd",
     "rarity": 5,
     "element": "FIRE",
@@ -174,7 +174,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-048",
-    "icon": "/swords/sword_48.png",
+    "icon": "./swords/sword_48.png",
     "name": "Ebon Requiem Greatsword",
     "rarity": 5,
     "element": "DARK",
@@ -195,7 +195,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-049",
-    "icon": "/swords/sword_49.png",
+    "icon": "./swords/sword_49.png",
     "name": "Soulrender Skybow",
     "rarity": 5,
     "element": "DARK",
@@ -217,7 +217,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-050",
-    "icon": "/swords/sword_50.png",
+    "icon": "./swords/sword_50.png",
     "name": "Aero Excalibur Codex",
     "rarity": 5,
     "element": "WIND",
@@ -238,7 +238,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-051",
-    "icon": "/swords/sword_51.png",
+    "icon": "./swords/sword_51.png",
     "name": "Leviathan Fang Halberd",
     "rarity": 5,
     "element": "WATER",
@@ -259,7 +259,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-052",
-    "icon": "/swords/sword_52.png",
+    "icon": "./swords/sword_52.png",
     "name": "Cinderfang Calibur",
     "rarity": 5,
     "element": "FIRE",
@@ -280,7 +280,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-053",
-    "icon": "/swords/sword_53.png",
+    "icon": "./swords/sword_53.png",
     "name": "Apex Scarlet Oath Skybow",
     "rarity": 5,
     "element": "FIRE",
@@ -302,7 +302,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-054",
-    "icon": "/swords/sword_54.png",
+    "icon": "./swords/sword_54.png",
     "name": "Ebon Requiem Codex",
     "rarity": 5,
     "element": "DARK",
@@ -323,7 +323,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-055",
-    "icon": "/swords/sword_55.png",
+    "icon": "./swords/sword_55.png",
     "name": "Maelstrom edge Halberd",
     "rarity": 5,
     "element": "WATER",
@@ -344,7 +344,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-056",
-    "icon": "/swords/sword_56.png",
+    "icon": "./swords/sword_56.png",
     "name": "Phantom Guillotine Nodachi",
     "rarity": 5,
     "element": "DARK",
@@ -365,7 +365,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-057",
-    "icon": "/swords/sword_57.png",
+    "icon": "./swords/sword_57.png",
     "name": "Leviathan Fang Skybow",
     "rarity": 5,
     "element": "WATER",
@@ -387,7 +387,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-058",
-    "icon": "/swords/sword_58.png",
+    "icon": "./swords/sword_58.png",
     "name": "Cinderfang Codex",
     "rarity": 5,
     "element": "FIRE",
@@ -408,7 +408,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-059",
-    "icon": "/swords/sword_59.png",
+    "icon": "./swords/sword_59.png",
     "name": "Apex Scarlet Oath Halberd",
     "rarity": 5,
     "element": "FIRE",
@@ -429,7 +429,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-060",
-    "icon": "/swords/sword_60.png",
+    "icon": "./swords/sword_60.png",
     "name": "Apex Ebon Requiem Greatsword",
     "rarity": 5,
     "element": "DARK",
@@ -450,7 +450,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-061",
-    "icon": "/swords/sword_61.png",
+    "icon": "./swords/sword_61.png",
     "name": "Cinderfang Skybow",
     "rarity": 5,
     "element": "FIRE",
@@ -472,7 +472,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-062",
-    "icon": "/swords/sword_62.png",
+    "icon": "./swords/sword_62.png",
     "name": "Scarlet Oath Codex",
     "rarity": 5,
     "element": "FIRE",
@@ -493,7 +493,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-063",
-    "icon": "/swords/sword_63.png",
+    "icon": "./swords/sword_63.png",
     "name": "Ebon Requiem Halberd",
     "rarity": 5,
     "element": "DARK",
@@ -514,7 +514,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-064",
-    "icon": "/swords/sword_64.png",
+    "icon": "./swords/sword_64.png",
     "name": "Apex Cinderfang Calibur",
     "rarity": 5,
     "element": "FIRE",
@@ -535,7 +535,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-065",
-    "icon": "/swords/sword_65.png",
+    "icon": "./swords/sword_65.png",
     "name": "Aero Excalibur Skybow",
     "rarity": 5,
     "element": "WIND",
@@ -557,7 +557,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-066",
-    "icon": "/swords/sword_66.png",
+    "icon": "./swords/sword_66.png",
     "name": "Apex Ebon Requiem Codex",
     "rarity": 5,
     "element": "DARK",
@@ -578,7 +578,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-067",
-    "icon": "/swords/sword_67.png",
+    "icon": "./swords/sword_67.png",
     "name": "Apex Maelstrom edge Halberd",
     "rarity": 5,
     "element": "WATER",
@@ -599,7 +599,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-068",
-    "icon": "/swords/sword_68.png",
+    "icon": "./swords/sword_68.png",
     "name": "Apex Scarlet Oath Nodachi",
     "rarity": 5,
     "element": "FIRE",
@@ -620,7 +620,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-069",
-    "icon": "/swords/sword_69.png",
+    "icon": "./swords/sword_69.png",
     "name": "Apex Leviathan Fang Skybow",
     "rarity": 5,
     "element": "WATER",
@@ -642,7 +642,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-070",
-    "icon": "/swords/sword_70.png",
+    "icon": "./swords/sword_70.png",
     "name": "Apex Cinderfang Codex",
     "rarity": 5,
     "element": "FIRE",
@@ -663,7 +663,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-071",
-    "icon": "/swords/sword_71.png",
+    "icon": "./swords/sword_71.png",
     "name": "Nereid's Cry Halberd",
     "rarity": 5,
     "element": "WATER",
@@ -684,7 +684,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-072",
-    "icon": "/swords/sword_72.png",
+    "icon": "./swords/sword_72.png",
     "name": "Mythic Apex Ebon Requiem Greatsword #72",
     "rarity": 5,
     "element": "DARK",
@@ -705,7 +705,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-073",
-    "icon": "/swords/sword_73.png",
+    "icon": "./swords/sword_73.png",
     "name": "Maelstrom edge Skybow",
     "rarity": 5,
     "element": "WATER",
@@ -727,7 +727,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-074",
-    "icon": "/swords/sword_74.png",
+    "icon": "./swords/sword_74.png",
     "name": "Apex Scarlet Oath Codex",
     "rarity": 5,
     "element": "FIRE",
@@ -748,7 +748,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-075",
-    "icon": "/swords/sword_75.png",
+    "icon": "./swords/sword_75.png",
     "name": "Apex Leviathan Fang Halberd",
     "rarity": 5,
     "element": "WATER",
@@ -769,7 +769,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-076",
-    "icon": "/swords/sword_76.png",
+    "icon": "./swords/sword_76.png",
     "name": "Mythic Apex Cinderfang Calibur #76",
     "rarity": 5,
     "element": "FIRE",
@@ -790,7 +790,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-077",
-    "icon": "/swords/sword_77.png",
+    "icon": "./swords/sword_77.png",
     "name": "Mythic Apex Scarlet Oath Skybow #77",
     "rarity": 5,
     "element": "FIRE",
@@ -812,7 +812,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-078",
-    "icon": "/swords/sword_78.png",
+    "icon": "./swords/sword_78.png",
     "name": "Ignis Sovereign Codex",
     "rarity": 5,
     "element": "FIRE",
@@ -833,7 +833,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-079",
-    "icon": "/swords/sword_79.png",
+    "icon": "./swords/sword_79.png",
     "name": "Soulrender Halberd",
     "rarity": 5,
     "element": "DARK",
@@ -854,7 +854,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-080",
-    "icon": "/swords/sword_80.png",
+    "icon": "./swords/sword_80.png",
     "name": "Aero Excalibur Nodachi",
     "rarity": 5,
     "element": "WIND",
@@ -875,7 +875,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-081",
-    "icon": "/swords/sword_81.png",
+    "icon": "./swords/sword_81.png",
     "name": "Apex Ignis Sovereign Skybow",
     "rarity": 5,
     "element": "FIRE",
@@ -897,7 +897,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-082",
-    "icon": "/swords/sword_82.png",
+    "icon": "./swords/sword_82.png",
     "name": "Apex Maelstrom edge Codex",
     "rarity": 5,
     "element": "WATER",
@@ -918,7 +918,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-083",
-    "icon": "/swords/sword_83.png",
+    "icon": "./swords/sword_83.png",
     "name": "Phantom Guillotine Halberd",
     "rarity": 5,
     "element": "DARK",
@@ -939,7 +939,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-084",
-    "icon": "/swords/sword_84.png",
+    "icon": "./swords/sword_84.png",
     "name": "Ignis Sovereign Greatsword",
     "rarity": 5,
     "element": "FIRE",
@@ -960,7 +960,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-085",
-    "icon": "/swords/sword_85.png",
+    "icon": "./swords/sword_85.png",
     "name": "Apex Cinderfang Skybow",
     "rarity": 5,
     "element": "FIRE",
@@ -982,7 +982,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-086",
-    "icon": "/swords/sword_86.png",
+    "icon": "./swords/sword_86.png",
     "name": "Phantom Guillotine Codex",
     "rarity": 5,
     "element": "DARK",
@@ -1003,7 +1003,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-087",
-    "icon": "/swords/sword_87.png",
+    "icon": "./swords/sword_87.png",
     "name": "Mythic Apex Leviathan Fang Halberd #87",
     "rarity": 5,
     "element": "WATER",
@@ -1024,7 +1024,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-088",
-    "icon": "/swords/sword_88.png",
+    "icon": "./swords/sword_88.png",
     "name": "Tempest Wing Calibur",
     "rarity": 5,
     "element": "WIND",
@@ -1045,7 +1045,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-089",
-    "icon": "/swords/sword_89.png",
+    "icon": "./swords/sword_89.png",
     "name": "Mythic Apex Scarlet Oath Skybow #89",
     "rarity": 5,
     "element": "FIRE",
@@ -1067,7 +1067,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-090",
-    "icon": "/swords/sword_90.png",
+    "icon": "./swords/sword_90.png",
     "name": "Apex Leviathan Fang Codex",
     "rarity": 5,
     "element": "WATER",
@@ -1088,7 +1088,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-091",
-    "icon": "/swords/sword_91.png",
+    "icon": "./swords/sword_91.png",
     "name": "Apex Cinderfang Halberd",
     "rarity": 5,
     "element": "FIRE",
@@ -1109,7 +1109,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-092",
-    "icon": "/swords/sword_92.png",
+    "icon": "./swords/sword_92.png",
     "name": "Mythic Apex Scarlet Oath Nodachi #92",
     "rarity": 5,
     "element": "FIRE",
@@ -1130,7 +1130,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-093",
-    "icon": "/swords/sword_93.png",
+    "icon": "./swords/sword_93.png",
     "name": "Galebreak Skybow",
     "rarity": 5,
     "element": "WIND",
@@ -1152,7 +1152,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-094",
-    "icon": "/swords/sword_94.png",
+    "icon": "./swords/sword_94.png",
     "name": "Mythic Apex Maelstrom edge Codex #94",
     "rarity": 5,
     "element": "WATER",
@@ -1173,7 +1173,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-095",
-    "icon": "/swords/sword_95.png",
+    "icon": "./swords/sword_95.png",
     "name": "Mythic Apex Scarlet Oath Halberd #95",
     "rarity": 5,
     "element": "FIRE",
@@ -1194,7 +1194,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-096",
-    "icon": "/swords/sword_96.png",
+    "icon": "./swords/sword_96.png",
     "name": "Apex Ignis Sovereign Greatsword",
     "rarity": 5,
     "element": "FIRE",
@@ -1215,7 +1215,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-097",
-    "icon": "/swords/sword_97.png",
+    "icon": "./swords/sword_97.png",
     "name": "Tempest Wing Skybow",
     "rarity": 5,
     "element": "WIND",
@@ -1237,7 +1237,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-098",
-    "icon": "/swords/sword_98.png",
+    "icon": "./swords/sword_98.png",
     "name": "Nereid's Cry Codex",
     "rarity": 5,
     "element": "WATER",
@@ -1258,7 +1258,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-099",
-    "icon": "/swords/sword_99.png",
+    "icon": "./swords/sword_99.png",
     "name": "Ignis Sovereign Halberd",
     "rarity": 5,
     "element": "FIRE",
@@ -1279,7 +1279,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-100",
-    "icon": "/swords/sword_100.png",
+    "icon": "./swords/sword_100.png",
     "name": "Maelstrom edge Calibur",
     "rarity": 5,
     "element": "WATER",
@@ -1300,7 +1300,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-101",
-    "icon": "/swords/sword_101.png",
+    "icon": "./swords/sword_101.png",
     "name": "Mythic Apex Scarlet Oath Skybow #101",
     "rarity": 5,
     "element": "FIRE",
@@ -1322,7 +1322,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-102",
-    "icon": "/swords/sword_102.png",
+    "icon": "./swords/sword_102.png",
     "name": "Mythic Apex Leviathan Fang Codex #102",
     "rarity": 5,
     "element": "WATER",
@@ -1343,7 +1343,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-103",
-    "icon": "/swords/sword_103.png",
+    "icon": "./swords/sword_103.png",
     "name": "Tempest Wing Halberd",
     "rarity": 5,
     "element": "WIND",
@@ -1364,7 +1364,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-104",
-    "icon": "/swords/sword_104.png",
+    "icon": "./swords/sword_104.png",
     "name": "Nereid's Cry Nodachi",
     "rarity": 5,
     "element": "WATER",
@@ -1385,7 +1385,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-105",
-    "icon": "/swords/sword_105.png",
+    "icon": "./swords/sword_105.png",
     "name": "Mythic Apex Ignis Sovereign Skybow #105",
     "rarity": 5,
     "element": "FIRE",
@@ -1407,7 +1407,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-106",
-    "icon": "/swords/sword_106.png",
+    "icon": "./swords/sword_106.png",
     "name": "Soulrender Codex",
     "rarity": 5,
     "element": "DARK",
@@ -1428,7 +1428,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-107",
-    "icon": "/swords/sword_107.png",
+    "icon": "./swords/sword_107.png",
     "name": "Mythic Apex Scarlet Oath Halberd #107",
     "rarity": 5,
     "element": "FIRE",
@@ -1449,7 +1449,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-108",
-    "icon": "/swords/sword_108.png",
+    "icon": "./swords/sword_108.png",
     "name": "Mythic Apex Ignis Sovereign Greatsword #108",
     "rarity": 5,
     "element": "FIRE",
@@ -1470,7 +1470,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-109",
-    "icon": "/swords/sword_109.png",
+    "icon": "./swords/sword_109.png",
     "name": "Apex Soulrender Skybow",
     "rarity": 5,
     "element": "DARK",
@@ -1492,7 +1492,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-110",
-    "icon": "/swords/sword_110.png",
+    "icon": "./swords/sword_110.png",
     "name": "Mythic Apex Scarlet Oath Codex #110",
     "rarity": 5,
     "element": "FIRE",
@@ -1513,7 +1513,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-111",
-    "icon": "/swords/sword_111.png",
+    "icon": "./swords/sword_111.png",
     "name": "Mythic Apex Leviathan Fang Halberd #111",
     "rarity": 5,
     "element": "WATER",
@@ -1534,7 +1534,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-112",
-    "icon": "/swords/sword_112.png",
+    "icon": "./swords/sword_112.png",
     "name": "Mythic Apex Cinderfang Calibur #112",
     "rarity": 5,
     "element": "FIRE",
@@ -1555,7 +1555,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-113",
-    "icon": "/swords/sword_113.png",
+    "icon": "./swords/sword_113.png",
     "name": "Phantom Guillotine Skybow",
     "rarity": 5,
     "element": "DARK",
@@ -1577,7 +1577,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-114",
-    "icon": "/swords/sword_114.png",
+    "icon": "./swords/sword_114.png",
     "name": "Apex Ignis Sovereign Codex",
     "rarity": 5,
     "element": "FIRE",
@@ -1598,7 +1598,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-115",
-    "icon": "/swords/sword_115.png",
+    "icon": "./swords/sword_115.png",
     "name": "Mythic Apex Cinderfang Halberd #115",
     "rarity": 5,
     "element": "FIRE",
@@ -1619,7 +1619,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-116",
-    "icon": "/swords/sword_116.png",
+    "icon": "./swords/sword_116.png",
     "name": "Mythic Apex Scarlet Oath Nodachi #116",
     "rarity": 5,
     "element": "FIRE",
@@ -1640,7 +1640,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-117",
-    "icon": "/swords/sword_117.png",
+    "icon": "./swords/sword_117.png",
     "name": "Ebon Requiem Skybow",
     "rarity": 5,
     "element": "DARK",
@@ -1662,7 +1662,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-118",
-    "icon": "/swords/sword_118.png",
+    "icon": "./swords/sword_118.png",
     "name": "Mythic Apex Cinderfang Codex #118",
     "rarity": 5,
     "element": "FIRE",
@@ -1683,7 +1683,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-119",
-    "icon": "/swords/sword_119.png",
+    "icon": "./swords/sword_119.png",
     "name": "Apex Nereid's Cry Halberd",
     "rarity": 5,
     "element": "WATER",
@@ -1704,7 +1704,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-120",
-    "icon": "/swords/sword_120.png",
+    "icon": "./swords/sword_120.png",
     "name": "Mythic Apex Ignis Sovereign Greatsword #120",
     "rarity": 5,
     "element": "FIRE",
@@ -1725,7 +1725,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-121",
-    "icon": "/swords/sword_121.png",
+    "icon": "./swords/sword_121.png",
     "name": "Mythic Apex Cinderfang Skybow #121",
     "rarity": 5,
     "element": "FIRE",
@@ -1747,7 +1747,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-122",
-    "icon": "/swords/sword_122.png",
+    "icon": "./swords/sword_122.png",
     "name": "Mythic Apex Scarlet Oath Codex #122",
     "rarity": 5,
     "element": "FIRE",
@@ -1768,7 +1768,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-123",
-    "icon": "/swords/sword_123.png",
+    "icon": "./swords/sword_123.png",
     "name": "Apex Ebon Requiem Halberd",
     "rarity": 5,
     "element": "DARK",
@@ -1789,7 +1789,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-124",
-    "icon": "/swords/sword_124.png",
+    "icon": "./swords/sword_124.png",
     "name": "Apex Maelstrom edge Calibur",
     "rarity": 5,
     "element": "WATER",
@@ -1810,7 +1810,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-125",
-    "icon": "/swords/sword_125.png",
+    "icon": "./swords/sword_125.png",
     "name": "Nereid's Cry Skybow",
     "rarity": 5,
     "element": "WATER",
@@ -1832,7 +1832,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-126",
-    "icon": "/swords/sword_126.png",
+    "icon": "./swords/sword_126.png",
     "name": "Mythic Apex Ignis Sovereign Codex #126",
     "rarity": 5,
     "element": "FIRE",
@@ -1853,7 +1853,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-127",
-    "icon": "/swords/sword_127.png",
+    "icon": "./swords/sword_127.png",
     "name": "Mythic Apex Maelstrom edge Halberd #127",
     "rarity": 5,
     "element": "WATER",
@@ -1874,7 +1874,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-128",
-    "icon": "/swords/sword_128.png",
+    "icon": "./swords/sword_128.png",
     "name": "Apex Phantom Guillotine Nodachi",
     "rarity": 5,
     "element": "DARK",
@@ -1895,7 +1895,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-129",
-    "icon": "/swords/sword_129.png",
+    "icon": "./swords/sword_129.png",
     "name": "Mythic Apex Ignis Sovereign Skybow #129",
     "rarity": 5,
     "element": "FIRE",
@@ -1917,7 +1917,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-130",
-    "icon": "/swords/sword_130.png",
+    "icon": "./swords/sword_130.png",
     "name": "Apex Soulrender Codex",
     "rarity": 5,
     "element": "DARK",
@@ -1938,7 +1938,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-131",
-    "icon": "/swords/sword_131.png",
+    "icon": "./swords/sword_131.png",
     "name": "Mythic Apex Scarlet Oath Halberd #131",
     "rarity": 5,
     "element": "FIRE",
@@ -1959,7 +1959,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-132",
-    "icon": "/swords/sword_132.png",
+    "icon": "./swords/sword_132.png",
     "name": "Leviathan Fang Greatsword",
     "rarity": 5,
     "element": "WATER",
@@ -1980,7 +1980,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-133",
-    "icon": "/swords/sword_133.png",
+    "icon": "./swords/sword_133.png",
     "name": "Mythic Apex Cinderfang Skybow #133",
     "rarity": 5,
     "element": "FIRE",
@@ -2002,7 +2002,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-134",
-    "icon": "/swords/sword_134.png",
+    "icon": "./swords/sword_134.png",
     "name": "Mythic Apex Scarlet Oath Codex #134",
     "rarity": 5,
     "element": "FIRE",
@@ -2023,7 +2023,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-135",
-    "icon": "/swords/sword_135.png",
+    "icon": "./swords/sword_135.png",
     "name": "Apex Ignis Sovereign Halberd",
     "rarity": 5,
     "element": "FIRE",
@@ -2044,7 +2044,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-136",
-    "icon": "/swords/sword_136.png",
+    "icon": "./swords/sword_136.png",
     "name": "Apex Soulrender Calibur",
     "rarity": 5,
     "element": "DARK",
@@ -2065,7 +2065,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-137",
-    "icon": "/swords/sword_137.png",
+    "icon": "./swords/sword_137.png",
     "name": "Apex Phantom Guillotine Skybow",
     "rarity": 5,
     "element": "DARK",
@@ -2087,7 +2087,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-138",
-    "icon": "/swords/sword_138.png",
+    "icon": "./swords/sword_138.png",
     "name": "Mythic Apex Ignis Sovereign Codex #138",
     "rarity": 5,
     "element": "FIRE",
@@ -2108,7 +2108,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-139",
-    "icon": "/swords/sword_139.png",
+    "icon": "./swords/sword_139.png",
     "name": "Apex Soulrender Halberd",
     "rarity": 5,
     "element": "DARK",
@@ -2129,7 +2129,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-140",
-    "icon": "/swords/sword_140.png",
+    "icon": "./swords/sword_140.png",
     "name": "Mythic Apex Scarlet Oath Nodachi #140",
     "rarity": 5,
     "element": "FIRE",
@@ -2150,7 +2150,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-141",
-    "icon": "/swords/sword_141.png",
+    "icon": "./swords/sword_141.png",
     "name": "Mythic Apex Ignis Sovereign Skybow #141",
     "rarity": 5,
     "element": "FIRE",
@@ -2172,7 +2172,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-142",
-    "icon": "/swords/sword_142.png",
+    "icon": "./swords/sword_142.png",
     "name": "Tempest Wing Codex",
     "rarity": 5,
     "element": "WIND",
@@ -2193,7 +2193,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-143",
-    "icon": "/swords/sword_143.png",
+    "icon": "./swords/sword_143.png",
     "name": "Mythic Apex Scarlet Oath Halberd #143",
     "rarity": 5,
     "element": "FIRE",
@@ -2214,7 +2214,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-144",
-    "icon": "/swords/sword_144.png",
+    "icon": "./swords/sword_144.png",
     "name": "Mythic Apex Ebon Requiem Greatsword #144",
     "rarity": 5,
     "element": "DARK",
@@ -2235,7 +2235,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-145",
-    "icon": "/swords/sword_145.png",
+    "icon": "./swords/sword_145.png",
     "name": "Mythic Apex Cinderfang Skybow #145",
     "rarity": 5,
     "element": "FIRE",
@@ -2257,7 +2257,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-146",
-    "icon": "/swords/sword_146.png",
+    "icon": "./swords/sword_146.png",
     "name": "Apex Phantom Guillotine Codex",
     "rarity": 5,
     "element": "DARK",
@@ -2278,7 +2278,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-147",
-    "icon": "/swords/sword_147.png",
+    "icon": "./swords/sword_147.png",
     "name": "Mythic Apex Ignis Sovereign Halberd #147",
     "rarity": 5,
     "element": "FIRE",
@@ -2299,7 +2299,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-148",
-    "icon": "/swords/sword_148.png",
+    "icon": "./swords/sword_148.png",
     "name": "Mythic Apex Cinderfang Calibur #148",
     "rarity": 5,
     "element": "FIRE",
@@ -2320,7 +2320,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-149",
-    "icon": "/swords/sword_149.png",
+    "icon": "./swords/sword_149.png",
     "name": "Apex Aero Excalibur Skybow",
     "rarity": 5,
     "element": "WIND",
@@ -2342,7 +2342,7 @@ export const EXTRA_FIVE_STAR_SWORDS: Weapon[] = [
   },
   {
     "id": "w-leg-150",
-    "icon": "/swords/sword_150.png",
+    "icon": "./swords/sword_150.png",
     "name": "Mythic Apex Ebon Requiem Codex #150",
     "rarity": 5,
     "element": "DARK",

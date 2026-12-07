@@ -1465,7 +1465,7 @@ function buildBigMap(
     subtitle: overrideSubtitle || bg.description,
     description: bg.description,
     mapBlueprint: bg.mapBlueprint,
-    battlegroundImage: `/battlegrounds/${bg.filename}`,
+    battlegroundImage: `./battlegrounds/${bg.filename}`,
     tilesetId: bg.tilesetId,
     archetype: bg.archetype,
     propTheme: bg.propTheme,

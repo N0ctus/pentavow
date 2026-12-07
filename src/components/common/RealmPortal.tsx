@@ -109,7 +109,7 @@ export const RealmPortal: React.FC<RealmPortalProps> = ({
         <div
           className="w-full h-full animate-doorway-portal"
           style={{
-            backgroundImage: 'url(/portals/doorway_portal_arcane.png)',
+            backgroundImage: 'url(./portals/doorway_portal_arcane.png)',
             backgroundSize: '4100% 100%',
             imageRendering: 'pixelated',
           }}
@@ -121,7 +121,7 @@ export const RealmPortal: React.FC<RealmPortalProps> = ({
 
       {/* 3. Authentic 16-Bit Pixel Art Stone Portal Gate Overlay */}
       <img
-        src="/portals/realm_portal.png"
+        src="./portals/realm_portal.png"
         alt="Realm Portal"
         className="w-full h-full object-fill relative z-10 transition-all duration-300 group-hover:brightness-110"
         style={{

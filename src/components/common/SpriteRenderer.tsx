@@ -190,7 +190,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_hideyoshi: {
     name: 'Supreme Warlord Hideyoshi',
     prefix: 'hideyoshi',
-    folderPath: '/enemies/hideyoshi',
+    folderPath: './enemies/hideyoshi',
     idleCount: 4,
     attackCount: 5,
     width: 128,
@@ -203,7 +203,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_dairokuten: {
     name: 'Sixth Demon King Dairokuten',
     prefix: 'dairokuten',
-    folderPath: '/enemies/dairokuten',
+    folderPath: './enemies/dairokuten',
     idleCount: 4,
     attackCount: 5,
     width: 116,
@@ -216,7 +216,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_nobunaga: {
     name: 'Demon King Nobunaga Oda',
     prefix: 'boss_nobunaga',
-    folderPath: '/enemies/boss_nobunaga',
+    folderPath: './enemies/boss_nobunaga',
     idleCount: 4,
     attackCount: 5,
     width: 116,
@@ -229,7 +229,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_tenzen: {
     name: 'Undying Warlord Tenzen',
     prefix: 'boss_tenzen',
-    folderPath: '/enemies/boss_tenzen',
+    folderPath: './enemies/boss_tenzen',
     idleCount: 4,
     attackCount: 5,
     width: 116,
@@ -242,7 +242,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_kenshin: {
     name: 'God of War Kenshin Uesugi',
     prefix: 'boss_kenshin',
-    folderPath: '/enemies/boss_kenshin',
+    folderPath: './enemies/boss_kenshin',
     idleCount: 4,
     attackCount: 5,
     width: 116,
@@ -255,7 +255,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_taishogun: {
     name: 'Celestial Shogun Ashikaga',
     prefix: 'boss_taishogun',
-    folderPath: '/enemies/boss_taishogun',
+    folderPath: './enemies/boss_taishogun',
     idleCount: 4,
     attackCount: 5,
     width: 116,
@@ -268,7 +268,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_dairokuten_maou: {
     name: 'Eclipse Sovereign Dairokuten',
     prefix: 'boss_dairokuten_maou',
-    folderPath: '/enemies/boss_dairokuten_maou',
+    folderPath: './enemies/boss_dairokuten_maou',
     idleCount: 4,
     attackCount: 5,
     width: 118,
@@ -281,7 +281,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_ieyasu: {
     name: 'Sun-Fist Regent Ieyasu',
     prefix: 'boss_ieyasu',
-    folderPath: '/enemies/boss_ieyasu',
+    folderPath: './enemies/boss_ieyasu',
     idleCount: 4,
     attackCount: 5,
     width: 116,
@@ -294,7 +294,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_estoque: {
     name: 'Verdant Colossus Estoque',
     prefix: 'boss_estoque',
-    folderPath: '/enemies/boss_estoque',
+    folderPath: './enemies/boss_estoque',
     idleCount: 4,
     attackCount: 5,
     width: 120,
@@ -307,7 +307,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_redulse_a: {
     name: 'Silver-Fang Warlord Fenrir',
     prefix: 'boss_redulse_a',
-    folderPath: '/enemies/boss_redulse_a',
+    folderPath: './enemies/boss_redulse_a',
     idleCount: 4,
     attackCount: 8,
     width: 96,
@@ -320,7 +320,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
   boss_redulse_b: {
     name: 'Blood-Moon Destroyer Fenrir',
     prefix: 'boss_redulse_b',
-    folderPath: '/enemies/boss_redulse_b',
+    folderPath: './enemies/boss_redulse_b',
     idleCount: 4,
     attackCount: 8,
     width: 96,
@@ -348,7 +348,7 @@ const AnimatedBossSprite: React.FC<{
   const buildSrc = (f: number) =>
     config.folderPath
       ? `${config.folderPath}/${action}_${f}.png`
-      : `/bosses/${config.prefix}_${action}_${f}.png`;
+      : `./bosses/${config.prefix}_${action}_${f}.png`;
 
   const bossImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead, `${action}:${bossType}`);
 
@@ -420,7 +420,7 @@ const AnimatedBossSprite: React.FC<{
           const el = e.currentTarget;
           if (el.dataset.fallbackApplied) return;
           el.dataset.fallbackApplied = '1';
-          el.src = '/bosses/seiryu_idle_0.png';
+          el.src = './bosses/seiryu_idle_0.png';
         }}
       />
     </div>
@@ -1024,18 +1024,18 @@ const AnimatedEnemySprite: React.FC<{
     preloadedEnemyFolders.add(config.folder);
     for (let i = 0; i < config.idleCount; i++) {
       const img = new Image();
-      img.src = `/enemies/${config.folder}/idle_${i}.png`;
+      img.src = `./enemies/${config.folder}/idle_${i}.png`;
     }
     for (let i = 0; i < config.attackCount; i++) {
       const img = new Image();
-      img.src = `/enemies/${config.folder}/attack_${i}.png`;
+      img.src = `./enemies/${config.folder}/attack_${i}.png`;
     }
   }, [config.folder, config.idleCount, config.attackCount]);
 
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const frameCount = isAttacking ? config.attackCount : isWalking ? config.runCount : config.idleCount;
   const intervalMs = isAttacking ? 120 : isWalking ? 140 : 200;
-  const buildSrc = (f: number) => `/enemies/${config.folder}/${action}_${f}.png`;
+  const buildSrc = (f: number) => `./enemies/${config.folder}/${action}_${f}.png`;
 
   const enemyImg = useSpriteDriver(frameCount, intervalMs, buildSrc, !isDead, `${action}:${enemyType}`);
 
@@ -1092,10 +1092,10 @@ const AnimatedEnemySprite: React.FC<{
           const el = e.currentTarget;
           if (!el.dataset.fallbackApplied) {
             el.dataset.fallbackApplied = '1';
-            el.src = `/enemies/${config.folder}/idle_0.png`;
+            el.src = `./enemies/${config.folder}/idle_0.png`;
           } else if (el.dataset.fallbackApplied === '1') {
             el.dataset.fallbackApplied = '2';
-            el.src = '/enemies/keroro/idle_0.png';
+            el.src = './enemies/keroro/idle_0.png';
           }
         }}
       />
@@ -1148,7 +1148,7 @@ const AnimatedCharacterSprite: React.FC<{
   const isIdle = action === 'idle';
   const frameCount = isAttacking ? 5 : isWalking ? 4 : 1;
   const intervalMs = isAttacking ? 80 : isWalking ? 110 : 200;
-  const buildSrc = (f: number) => `/characters/${skinFolder}/${action}_${f}.png`;
+  const buildSrc = (f: number) => `./characters/${skinFolder}/${action}_${f}.png`;
 
   // Preload walk & attack frames once per skin folder without triggering mid-navigation aborts (skip in Phone Eco mode to save RAM/network)
   useEffect(() => {
@@ -1157,11 +1157,11 @@ const AnimatedCharacterSprite: React.FC<{
     preloadedSkinFolders.add(skinFolder);
     for (let i = 0; i < 4; i++) {
       const preload = new Image();
-      preload.src = `/characters/${skinFolder}/run_${i}.png`;
+      preload.src = `./characters/${skinFolder}/run_${i}.png`;
     }
     for (let i = 0; i < 5; i++) {
       const preloadAtk = new Image();
-      preloadAtk.src = `/characters/${skinFolder}/attack_${i}.png`;
+      preloadAtk.src = `./characters/${skinFolder}/attack_${i}.png`;
     }
   }, [skinFolder]);
 
@@ -1224,7 +1224,7 @@ const AnimatedCharacterSprite: React.FC<{
             const el = e.currentTarget;
             if (el.dataset.fallbackApplied) return;
             el.dataset.fallbackApplied = '1';
-            el.src = `/characters/${normalizeJobKey(job)}/idle_0.png`;
+            el.src = `./characters/${normalizeJobKey(job)}/idle_0.png`;
           }}
         />
       </div>

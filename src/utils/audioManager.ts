@@ -259,9 +259,9 @@ class SoundManager {
 
     const promise = (async () => {
       try {
-        let response = await fetch(`/sounds/feh/${resolvedName}`);
+        let response = await fetch(`./sounds/feh/${resolvedName}`);
         if (!response.ok && resolvedName !== filename) {
-          response = await fetch(`/sounds/feh/${filename}`);
+          response = await fetch(`./sounds/feh/${filename}`);
         }
         if (!response.ok) return null;
         const arrayBuffer = await response.arrayBuffer();

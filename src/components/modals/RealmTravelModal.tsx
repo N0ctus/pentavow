@@ -301,7 +301,7 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                 >
                   <div className="relative h-24 w-full overflow-hidden">
                     <img
-                      src={`/battlegrounds/${bg.filename}`}
+                      src={`./battlegrounds/${bg.filename}`}
                       alt={bg.name}
                       loading="lazy"
                       className="w-full h-full object-cover"
