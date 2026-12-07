@@ -61,7 +61,8 @@ export async function loadPmdManifest(): Promise<PmdManifest> {
   return manifestPromise;
 }
 
-export function loadImageCached(url: string): Promise<HTMLImageElement> {
+export function loadImageCached(rawUrl: string): Promise<HTMLImageElement> {
+  const url = rawUrl.startsWith('/') ? `.${rawUrl}` : rawUrl;
   const existing = imageCache.get(url);
   if (existing && existing.complete && existing.naturalWidth > 0) {
     return Promise.resolve(existing);
