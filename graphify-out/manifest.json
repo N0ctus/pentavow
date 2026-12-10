@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796894613.6575806,
-    "seen": 1796894635.8578064,
-    "ast_hash": "9282ea95a0e87fa0b65f674211209be3",
+    "mtime": 1796898151.0987048,
+    "seen": 1796898184.4445114,
+    "ast_hash": "072bcfcc4730906bb0eaefa3818b233a",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {

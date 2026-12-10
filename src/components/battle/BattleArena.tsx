@@ -86,6 +86,28 @@ function getUnarmedFallbackWeapon(job: string): Weapon {
   };
 }
 
+const AFFLICTION_BADGE_MAP: Record<
+  'CHILLED' | 'OILED' | 'CYCLONE' | 'SACRED_MARK',
+  { label: string; classes: string }
+> = {
+  CHILLED: {
+    label: '❄️ CHILLED (Weak Wind/GB)',
+    classes: 'bg-slate-950/95 text-cyan-300 border-cyan-400/80',
+  },
+  OILED: {
+    label: '💧 OILED (Weak Fire)',
+    classes: 'bg-slate-950/95 text-purple-300 border-purple-400/80',
+  },
+  CYCLONE: {
+    label: '🌪️ CYCLONE (Weak Water/Fire)',
+    classes: 'bg-slate-950/95 text-emerald-300 border-emerald-400/80',
+  },
+  SACRED_MARK: {
+    label: '☀️ SACRED (Weak Dark)',
+    classes: 'bg-slate-950/95 text-amber-300 border-amber-400/80',
+  },
+};
+
 export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const store = useGameStore();
   const perf = usePerformanceProfile();
@@ -1369,57 +1391,28 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* Header: Battle Name + Afflictions + Combo Counter + Drop-In Party Counter */}
-      <div className="relative z-20 px-3 pt-2 flex items-center justify-between">
-        <div className="flex items-center space-x-1.5 bg-slate-900/90 border border-slate-800 px-2 py-0.5 rounded-full shadow">
-          <span className={`text-[10px] font-bold px-1.5 rounded ${getElementBgClass(battle.enemy.element)}`}>
+      {/* Header: Single-Row Battle Title + Party Counter & Guide (Clean Solid Dark Pill) */}
+      <div className="relative z-20 px-3 pt-2 flex items-center justify-between gap-2">
+        <div className="min-w-0 flex items-center space-x-1.5 bg-slate-950/95 border border-slate-700/80 px-2.5 py-0.5 rounded-full shadow-md max-w-[calc(100%-82px)]">
+          <span className={`shrink-0 text-[10px] font-bold px-1.5 rounded ${getElementBgClass(battle.enemy.element)}`}>
             {battle.enemy.element}
           </span>
-          <span className="text-xs font-bold text-slate-100">{battle.enemy.name}</span>
+          <span className="text-xs font-bold text-slate-100 truncate">{battle.enemy.name}</span>
           {battle.isDungeon ? (
-            <span className="text-[9px] font-black uppercase text-purple-300 bg-purple-950/80 border border-purple-500/50 px-1.5 rounded">
+            <span className="shrink-0 whitespace-nowrap text-[9px] font-black uppercase text-purple-300 bg-slate-950/95 border border-purple-500/60 px-1.5 rounded">
               WAVE {battle.currentWave}/{battle.totalWaves}
             </span>
           ) : battle.isBoss ? (
-            <span className="text-[9px] font-black uppercase text-amber-400 bg-amber-950/60 border border-amber-500/40 px-1 rounded flex items-center space-x-0.5">
+            <span className="shrink-0 whitespace-nowrap text-[9px] font-black uppercase text-amber-300 bg-slate-950/95 border border-amber-500/60 px-1.5 rounded flex items-center space-x-0.5">
               <Flame className="w-2.5 h-2.5 text-amber-400" />
-              <span>WORLD BOSS</span>
+              <span>BOSS</span>
             </span>
           ) : null}
-
-          {/* Elemental Affliction Status Pill */}
-          {elementalAffliction && (
-            <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded border animate-pulse ${
-              elementalAffliction.type === 'CHILLED'
-                ? 'bg-cyan-950/90 text-cyan-300 border-cyan-400'
-                : elementalAffliction.type === 'OILED'
-                ? 'bg-purple-950/90 text-purple-300 border-purple-400'
-                : elementalAffliction.type === 'CYCLONE'
-                ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400'
-                : 'bg-amber-950/90 text-amber-300 border-amber-400'
-            }`}>
-              {elementalAffliction.type === 'CHILLED'
-                ? '❄️ CHILLED (Weak to Greatblade/Wind)'
-                : elementalAffliction.type === 'OILED'
-                ? '💧 OILED (Weak to Fire)'
-                : elementalAffliction.type === 'CYCLONE'
-                ? '🌪️ CYCLONE (Weak to Water/Fire)'
-                : '☀️ SACRED (Weak to Dark)'}
-            </span>
-          )}
-
-          {/* Holy Cross Party Aura Buff */}
-          {holyAuraTimer > 0 && (
-            <span className="text-[8px] font-black uppercase text-amber-300 bg-amber-950/80 border border-amber-400/80 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(245,158,11,0.6)] animate-pulse flex items-center space-x-1">
-              <Sparkles className="w-2.5 h-2.5 text-amber-400" />
-              <span>HOLY CROSS: +25% CRIT</span>
-            </span>
-          )}
         </div>
 
         {/* Right: Hunter Party Counter & Quick Tactics Button */}
-        <div className="flex items-center space-x-1.5">
-          <div className="flex items-center space-x-1 bg-blue-950/80 border border-blue-500/40 px-2 py-0.5 rounded-full shadow">
+        <div className="shrink-0 flex items-center space-x-1.5">
+          <div className="flex items-center space-x-1 bg-slate-950/95 border border-blue-500/40 px-2 py-0.5 rounded-full shadow">
             <UserPlus className="w-3 h-3 text-cyan-400" />
             <span className="text-[10px] font-bold text-cyan-300">
               {displayParticipants.length}/5
@@ -1514,13 +1507,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* Dynamic Combat Floating Combo Counter (Shifts cleanly below Quick Tip banner when open) */}
+      {/* Dynamic Combat Floating Combo Counter (Right-docked on phones so top bar & boss HUD never collide) */}
       {comboCount > 1 && (
         <div
-          className={`absolute ${showCombatTip ? 'top-[78px]' : 'top-12'} left-1/2 transform -translate-x-1/2 z-30 pointer-events-none flex items-center space-x-1.5 bg-gradient-to-r from-amber-950/90 via-yellow-950/95 to-amber-950/90 border-2 border-amber-400/90 px-3 py-0.5 rounded-full shadow-[0_0_16px_rgba(245,158,11,0.8)] animate-bounce`}
+          className={`absolute ${showCombatTip ? 'top-[76px]' : 'top-[42px]'} right-3 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto z-30 pointer-events-none flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400/90 px-2.5 py-0.5 rounded-full shadow-[0_0_12px_rgba(245,158,11,0.55)]`}
         >
-          <Zap className="w-3.5 h-3.5 text-amber-400" />
-          <span className="text-[11px] font-black text-amber-300 font-mono tracking-wider">
+          <Zap className="w-3 h-3 text-amber-400" />
+          <span className="text-[10.5px] font-black text-amber-300 font-mono tracking-wider whitespace-nowrap">
             {comboCount} HITS! (+{Math.min(30, Math.floor(comboCount * 1.5))}%)
           </span>
         </div>
@@ -1627,9 +1620,28 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             </div>
           </div>
 
-          {/* Non-Shifting Overlay Slot for Temporary Break Phase & Cast Warning Bars */}
-          {(breakPhaseActive || battle.enemy.currentCast) && (
-            <div className="absolute top-full left-0 w-full mt-1.5 flex flex-col gap-1.5 pointer-events-none">
+          {/* Non-Shifting Overlay Slot for Affliction Status, Holy Aura, Break Phase & Cast Warning Bars */}
+          {(elementalAffliction || holyAuraTimer > 0 || breakPhaseActive || battle.enemy.currentCast) && (
+            <div className="absolute top-full left-0 w-full mt-1.5 flex flex-col gap-1 pointer-events-none">
+              {elementalAffliction && (
+                <div
+                  className={`w-full text-[7.5px] font-black uppercase px-2 py-0.5 rounded-lg border shadow-md flex items-center justify-between pointer-events-auto ${AFFLICTION_BADGE_MAP[elementalAffliction.type].classes}`}
+                >
+                  <span className="truncate">{AFFLICTION_BADGE_MAP[elementalAffliction.type].label}</span>
+                  <span className="font-mono text-[7px] opacity-80 ml-1 shrink-0">{Math.ceil(elementalAffliction.durationSec)}s</span>
+                </div>
+              )}
+
+              {holyAuraTimer > 0 && (
+                <div className="w-full text-[7.5px] font-black uppercase text-amber-300 bg-slate-950/95 border border-amber-400/80 px-2 py-0.5 rounded-lg shadow-md flex items-center justify-between pointer-events-auto">
+                  <span className="flex items-center space-x-1 truncate">
+                    <Sparkles className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+                    <span className="truncate">HOLY CROSS +25% CRIT</span>
+                  </span>
+                  <span className="font-mono text-[7px] opacity-80 ml-1 shrink-0">{Math.ceil(holyAuraTimer)}s</span>
+                </div>
+              )}
+
               {breakPhaseActive && (
                 <div className="w-full bg-gradient-to-r from-red-950/95 via-rose-900/90 to-amber-950/95 border border-rose-500 rounded-lg p-1.5 shadow-[0_0_15px_rgba(244,63,94,0.7)] animate-pulse pointer-events-auto">
                   <div className="flex items-center justify-between text-[8px] font-black text-rose-300">
