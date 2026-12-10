@@ -1219,12 +1219,15 @@ export const OverworldMap: React.FC = () => {
             <span>⚔️ TRAIN BUSHIDO</span>
             <span className="text-[8px] bg-amber-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/40">Dojo</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-amber-500/35 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <img
               src="./map/prop_dojo_rack.png"
               alt="Dojo Weapon Stand"
-              className="w-12 h-12 object-contain pointer-events-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
-              style={{ imageRendering: 'pixelated' }}
+              className="w-12 h-12 object-contain pointer-events-none"
+              style={{
+                imageRendering: 'pixelated',
+                filter: 'drop-shadow(0 0 12px rgba(245, 158, 11, 0.85)) drop-shadow(0 4px 8px rgba(0,0,0,0.8))',
+              }}
             />
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
               <SpriteRenderer job="WARRIOR" skin="warrior_saito" scale={1.02} />
@@ -1247,12 +1250,15 @@ export const OverworldMap: React.FC = () => {
             <span>SHARD VENDOR</span>
             <span className="text-[8px] bg-cyan-500/30 text-cyan-200 px-1.5 py-0.2 rounded-full border border-cyan-400/50">Materials</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-cyan-500/40 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <img
               src="./map/prop_merchant_stall.png"
               alt="Shard Material Stall"
-              className="w-16 h-16 object-contain pointer-events-none drop-shadow-[0_6px_12px_rgba(6,182,212,0.45)]"
-              style={{ imageRendering: 'pixelated' }}
+              className="w-16 h-16 object-contain pointer-events-none"
+              style={{
+                imageRendering: 'pixelated',
+                filter: 'drop-shadow(0 0 14px rgba(34, 211, 238, 0.85)) drop-shadow(0 4px 10px rgba(0,0,0,0.8))',
+              }}
             />
             <div style={{ filter: 'drop-shadow(0 0 12px rgba(34, 211, 238, 0.85))' }}>
               <SpriteRenderer job="ROGUE" skin="rogue_goemon" scale={0.98} />
@@ -1276,15 +1282,18 @@ export const OverworldMap: React.FC = () => {
             <span>🔨 REFINE KATANAS</span>
             <span className="text-[8px] bg-orange-500/30 text-orange-300 px-1.5 py-0.2 rounded-full border border-orange-400/40">Forge</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-orange-500/40 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(249, 115, 22, 0.9))' }}>
               <SpriteRenderer job="WARRIOR" skin="warrior_swordsmith" scale={1.02} />
             </div>
             <img
               src="./map/prop_forge_anvil.png"
               alt="Muramasa Anvil"
-              className="w-14 h-11 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(249,115,22,0.6)] animate-pulse"
-              style={{ imageRendering: 'pixelated' }}
+              className="w-14 h-11 object-contain pointer-events-none animate-pulse"
+              style={{
+                imageRendering: 'pixelated',
+                filter: 'drop-shadow(0 0 14px rgba(249, 115, 22, 0.9)) drop-shadow(0 4px 8px rgba(0,0,0,0.85))',
+              }}
             />
           </div>
         </div>
@@ -1304,15 +1313,18 @@ export const OverworldMap: React.FC = () => {
             <span>COLOSSEUM (PvP)</span>
             <span className="text-[7.5px] bg-slate-950/80 text-amber-300 px-1 py-0.2 rounded border border-amber-400/40">Ranked</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-amber-400/45 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
               <SpriteRenderer job="BERSERKER" scale={1.02} />
             </div>
             <img
               src="./map/prop_dojo_rack.png"
               alt="Colosseum Stand"
-              className="w-12 h-12 object-contain pointer-events-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
-              style={{ imageRendering: 'pixelated' }}
+              className="w-12 h-12 object-contain pointer-events-none"
+              style={{
+                imageRendering: 'pixelated',
+                filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9)) drop-shadow(0 4px 8px rgba(0,0,0,0.85))',
+              }}
             />
           </div>
         </div>
@@ -1354,12 +1366,15 @@ export const OverworldMap: React.FC = () => {
             <Scroll className="w-3 h-3 text-slate-950 pointer-events-none" />
             <span>BOUNTIES (!)</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-amber-400/40 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
             <img
               src="./map/prop_bounty_board.png"
               alt="Bounty Wanted Board"
-              className="w-12 h-14 object-contain pointer-events-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]"
-              style={{ imageRendering: 'pixelated' }}
+              className="w-12 h-14 object-contain pointer-events-none"
+              style={{
+                imageRendering: 'pixelated',
+                filter: 'drop-shadow(0 0 14px rgba(251, 191, 36, 0.85)) drop-shadow(0 4px 8px rgba(0,0,0,0.85))',
+              }}
             />
             <div className="pointer-events-none" style={{ filter: 'drop-shadow(0 0 12px rgba(245, 158, 11, 0.85))' }}>
               <SpriteRenderer job="PRIEST" skin="priest_missionary" scale={0.92} />
@@ -1425,12 +1440,17 @@ export const OverworldMap: React.FC = () => {
                 : `WILD CHEST (+${realmChestPreview.gold}G, +${realmChestPreview.shards}S & 3★–5★)`}
             </span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform bg-slate-950/60 p-2 rounded-full border border-amber-400/40 shadow-[0_6px_16px_rgba(0,0,0,0.7)]">
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
             <img
               src={isRealmChestOpened ? './map/prop_chest_open.png' : './map/prop_chest_closed.png'}
               alt="Wild Treasure Chest"
-              className="w-14 h-14 object-contain pointer-events-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] filter"
-              style={{ imageRendering: 'pixelated' }}
+              className="w-14 h-14 object-contain pointer-events-none"
+              style={{
+                imageRendering: 'pixelated',
+                filter: isRealmChestOpened
+                  ? 'drop-shadow(0 4px 8px rgba(0,0,0,0.85))'
+                  : 'drop-shadow(0 0 14px rgba(251, 191, 36, 0.9)) drop-shadow(0 4px 10px rgba(0,0,0,0.85))',
+              }}
             />
             {!isRealmChestOpened && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping pointer-events-none" />
@@ -1452,14 +1472,19 @@ export const OverworldMap: React.FC = () => {
             <span>ANCIENT SHRINE</span>
             <span className="text-[7.5px] bg-cyan-500/20 text-cyan-200 px-1 py-0.2 rounded border border-cyan-400/50">Full Heal & Empower</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform bg-slate-950/60 p-2.5 rounded-full border border-cyan-400/40 shadow-[0_6px_18px_rgba(6,182,212,0.35)]">
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
             <img
               src="./map/prop_ancient_shrine.png"
               alt="Ancient Shrine of Power"
-              className={`w-20 h-20 object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)] transition-all ${
-                shrineActivated ? 'brightness-125 drop-shadow-[0_0_24px_rgba(6,182,212,1)] scale-110' : ''
+              className={`w-20 h-20 object-contain pointer-events-none transition-all ${
+                shrineActivated ? 'brightness-125 scale-110' : ''
               }`}
-              style={{ imageRendering: 'pixelated' }}
+              style={{
+                imageRendering: 'pixelated',
+                filter: shrineActivated
+                  ? 'drop-shadow(0 0 24px rgba(6, 182, 212, 1)) drop-shadow(0 6px 14px rgba(0,0,0,0.9))'
+                  : 'drop-shadow(0 0 14px rgba(34, 211, 238, 0.85)) drop-shadow(0 6px 14px rgba(0,0,0,0.85))',
+              }}
             />
             {shrineActivated && (
               <span className="absolute inset-0 bg-cyan-400/20 rounded-full blur-xl animate-pulse pointer-events-none" />
