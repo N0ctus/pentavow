@@ -37,6 +37,19 @@ export const TopHud: React.FC = () => {
   const [showColosseumModal, setShowColosseumModal] = useState(false);
   const [acct, setAcct] = useState(getAccountState);
 
+  const anyTopHudModalOpen =
+    showSettingsModal ||
+    showProfileModal ||
+    showAccountModal ||
+    showCodexModal ||
+    showQuickGuideModal ||
+    showColosseumModal;
+
+  useEffect(() => {
+    gameActions.setUiModalActive('top-hud', anyTopHudModalOpen);
+    return () => gameActions.setUiModalActive('top-hud', false);
+  }, [anyTopHudModalOpen]);
+
   useEffect(() => {
     return subscribeAccountState(() => setAcct(getAccountState()));
   }, []);

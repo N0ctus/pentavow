@@ -410,6 +410,7 @@ export interface GameState {
   autoBattle: boolean;
   isInSafeHaven: boolean;
   dropInNotifications: string[];
+  uiModalKeys?: string[];
   lastVictoryLoot?: VictoryLootSummary | null;
 }
 
@@ -1386,6 +1387,20 @@ export const gameActions = {
       state.dropInNotifications = [];
     }
     notify();
+  },
+
+  setUiModalActive(key: string, active: boolean) {
+    const cur = new Set(state.uiModalKeys || []);
+    const has = cur.has(key);
+    if (active && !has) {
+      cur.add(key);
+      state.uiModalKeys = Array.from(cur);
+      listeners.forEach(l => l());
+    } else if (!active && has) {
+      cur.delete(key);
+      state.uiModalKeys = Array.from(cur);
+      listeners.forEach(l => l());
+    }
   },
 
 

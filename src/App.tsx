@@ -145,6 +145,15 @@ export const App: React.FC = () => {
 
   const showBlockingOnboarding = !accountChosen || store.player.hasCompletedOnboarding === false;
 
+  useEffect(() => {
+    const blocked =
+      showBlockingOnboarding ||
+      store.activeTab !== 'MAP' ||
+      store.view !== 'OVERWORLD';
+    gameActions.setUiModalActive('app-blocking', blocked);
+    return () => gameActions.setUiModalActive('app-blocking', false);
+  }, [showBlockingOnboarding, store.activeTab, store.view]);
+
   return (
     <div className="w-screen h-screen bg-slate-950 flex items-center justify-center overflow-hidden">
       {/* Dynamic Desktop/Mobile Responsive Viewport Frame */}

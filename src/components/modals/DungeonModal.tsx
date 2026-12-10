@@ -8,6 +8,7 @@ import {
   getElementBgClass,
 } from '../../utils/combatUtils';
 import { Castle, Coins, Gem, Lock, Shield, Sparkles, Swords, Users, X, ChevronRight } from 'lucide-react';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 interface DungeonModalProps {
   onClose: () => void;
@@ -27,7 +28,9 @@ export const DungeonModal: React.FC<DungeonModalProps> = ({ onClose }) => {
 
   return (
     <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[410px] max-h-[90%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-purple-500/50 rounded-2xl p-4 shadow-[0_0_30px_rgba(139,92,246,0.35)] flex flex-col overflow-hidden">
+      <div className="w-full max-w-[410px] max-h-[90%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-purple-500/50 rounded-2xl p-4 shadow-[0_0_30px_rgba(139,92,246,0.35)] flex flex-col overflow-hidden relative">
+        <ModalSceneBackdrop image="./battlegrounds/FFBE Crystal Tower Entrance.jpg" opacityClass="opacity-35" />
+        <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2">
@@ -185,6 +188,7 @@ export const DungeonModal: React.FC<DungeonModalProps> = ({ onClose }) => {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </div>

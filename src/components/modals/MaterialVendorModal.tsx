@@ -3,6 +3,7 @@ import { useGameStore, gameActions } from '../../state/useGameStore';
 import { CRAFTING_MATERIALS, MaterialItem } from '../../data/materials';
 import { soundManager } from '../../utils/audioManager';
 import { Gem, Hammer, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 interface MaterialVendorModalProps {
   onClose: () => void;
@@ -60,10 +61,11 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[94%] bg-slate-900 border-2 border-cyan-400/70 rounded-2xl shadow-[0_0_40px_rgba(6,182,212,0.28)] flex flex-col overflow-clip"
+        className="w-full max-w-2xl max-h-[94%] bg-slate-900 border-2 border-cyan-400/70 rounded-2xl shadow-[0_0_40px_rgba(6,182,212,0.28)] flex flex-col overflow-clip relative"
       >
+        <ModalSceneBackdrop image="./battlegrounds/FFBE Downtown Mysidia.jpg" opacityClass="opacity-30" />
         {/* Header */}
-        <div className="bg-gradient-to-r from-slate-950 via-cyan-950/75 to-slate-950 border-b border-cyan-500/40 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div className="relative z-10 bg-gradient-to-r from-slate-950/90 via-cyan-950/80 to-slate-950/90 border-b border-cyan-500/40 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center space-x-2.5 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center shrink-0 overflow-hidden">
               <img
@@ -123,7 +125,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
         )}
 
         {/* Material Stock Cards */}
-        <div className="flex-1 min-h-0 overflow-y-auto dark-scrollbar p-3 space-y-2.5">
+        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto dark-scrollbar p-3 space-y-2.5">
           {Object.values(CRAFTING_MATERIALS).map(mat => {
             const owned = player.materials[mat.id] || 0;
             const style = RARITY_STYLES[mat.rarity];
@@ -133,7 +135,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
                 className={`p-3 rounded-xl border bg-slate-950/85 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${style.border}`}
               >
                 <div className="flex items-start space-x-3 min-w-0">
-                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-800/95 via-slate-900 to-slate-950 border border-cyan-400/35 shadow-[inset_0_0_12px_rgba(34,211,238,0.16)] flex items-center justify-center shrink-0">
                     <img
                       src={mat.icon}
                       alt={mat.name}
@@ -192,7 +194,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
         </div>
 
         {/* Footer Shortcut to Blacksmith Forge */}
-        <div className="bg-slate-950/90 border-t border-slate-800 px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <div className="relative z-10 bg-slate-950/90 border-t border-slate-800 px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
           <span className="text-[10px] text-slate-400">
             Ready to temper your Mythic Relic or weapon?
           </span>

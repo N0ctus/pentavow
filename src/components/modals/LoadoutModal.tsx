@@ -18,6 +18,7 @@ import {
 import { soundManager } from '../../utils/audioManager';
 import { Shield, Swords, Plus, Sparkles, Check, Hammer, Coins, Gem, Flame, ArrowDownUp, ArrowDown, ArrowUp, Search } from 'lucide-react';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 export type InventorySortField = 'NONE' | 'ATK' | 'MATK' | 'CD';
 
@@ -210,7 +211,9 @@ export const LoadoutModal: React.FC = () => {
   };
 
   return (
-    <div ref={scrollContainerRef} className="flex-1 w-full h-full flex flex-col bg-slate-950 p-3 overflow-y-auto dark-scrollbar select-none">
+    <div className="flex-1 w-full h-full flex flex-col bg-slate-950 relative overflow-hidden select-none">
+      <ModalSceneBackdrop image="./battlegrounds/FFBE Fabul Castle Guard.jpg" opacityClass="opacity-30" />
+      <div ref={scrollContainerRef} className="relative z-10 flex-1 w-full h-full flex flex-col p-3 overflow-y-auto dark-scrollbar">
       {/* Header & Sub-Tab Switcher */}
       <div className="flex items-center justify-between mb-3 border-b border-slate-800 pb-2 gap-2">
         <div className="min-w-0">
@@ -1177,6 +1180,7 @@ export const LoadoutModal: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };

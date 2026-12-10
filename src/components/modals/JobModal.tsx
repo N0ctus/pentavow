@@ -10,6 +10,7 @@ import { ClassIcon } from '../common/ClassIcon';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
 import { SKINS_BY_CLASS } from '../../data/skins';
 import { soundManager } from '../../utils/audioManager';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 export const JobModal: React.FC = () => {
   const store = useGameStore();
@@ -31,7 +32,9 @@ export const JobModal: React.FC = () => {
   });
 
   return (
-    <div className="flex-1 w-full h-full flex flex-col bg-slate-950 p-3 overflow-y-auto select-none">
+    <div className="flex-1 w-full h-full flex flex-col bg-slate-950 relative overflow-hidden select-none">
+      <ModalSceneBackdrop image="./battlegrounds/FFBE Festival of the Autumn Moon.jpg" opacityClass="opacity-30" />
+      <div className="relative z-10 flex-1 w-full h-full flex flex-col p-3 overflow-y-auto">
       {/* Header */}
       <div className="flex items-center justify-between mb-2 border-b border-slate-800 pb-2">
         <div>
@@ -350,6 +353,7 @@ export const JobModal: React.FC = () => {
             </div>
           );
         })}
+      </div>
       </div>
     </div>
   );

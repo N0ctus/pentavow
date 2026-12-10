@@ -11,6 +11,7 @@ import { SpriteRenderer } from '../common/SpriteRenderer';
 import { AstralSummonsAltar } from '../common/AstralSummonsAltar';
 import { ClassIcon } from '../common/ClassIcon';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 export const GachaModal: React.FC = () => {
   const store = useGameStore();
@@ -161,7 +162,9 @@ export const GachaModal: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 w-full h-full flex flex-col bg-slate-950 p-3 overflow-y-auto select-none">
+    <div className="flex-1 w-full h-full flex flex-col bg-slate-950 relative overflow-hidden select-none">
+      <ModalSceneBackdrop image="./battlegrounds/FFBE Farplane.jpg" opacityClass="opacity-35" />
+      <div className="relative z-10 flex-1 w-full h-full flex flex-col p-3 overflow-y-auto">
       {/* Top Currency Status Bar */}
       <div className="flex items-center justify-between mb-2 px-1">
         <div className="flex items-center space-x-2">
@@ -813,6 +816,7 @@ export const GachaModal: React.FC = () => {
           </button>
         </div>
       )}
+      </div>
     </div>
   );
 };

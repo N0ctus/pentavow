@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1796895991.122974,
-    "seen": 1796896021.0843325,
-    "ast_hash": "12fc7b8c779eb7df38237cf68c8058c4",
+    "mtime": 1796921079.5348525,
+    "seen": 1796921242.333482,
+    "ast_hash": "d21c148f13d949429a6c6328726121c9",
     "semantic_hash": ""
   },
   "src/components/battle/AnimeElementalSlash.tsx": {
@@ -744,15 +744,15 @@
     "semantic_hash": ""
   },
   "src/components/layout/TopHud.tsx": {
-    "mtime": 1796919474.0816236,
-    "seen": 1796919639.8410654,
-    "ast_hash": "6b32d195c60dd300a730b66ae6f5d4a6",
+    "mtime": 1796921079.2317605,
+    "seen": 1796921242.333482,
+    "ast_hash": "b4c0d6f8dc58f8de894c9c281db7f7f2",
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1796910409.4977496,
-    "seen": 1796910448.1167343,
-    "ast_hash": "362b2310e43450ffc24b61f2cbc6fbaf",
+    "mtime": 1796921108.1860995,
+    "seen": 1796921242.333482,
+    "ast_hash": "c434c884b3d7b2c1ab07e711019b4125",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {
@@ -774,21 +774,21 @@
     "semantic_hash": ""
   },
   "src/components/modals/CoopModal.tsx": {
-    "mtime": 1796297170.2769654,
-    "seen": 1796297405.6146758,
-    "ast_hash": "89d85876b4165ec7f548e651875b5d80",
+    "mtime": 1796921175.9314961,
+    "seen": 1796921242.333482,
+    "ast_hash": "4bf2925f8119f494158205701d886f1b",
     "semantic_hash": ""
   },
   "src/components/modals/DungeonModal.tsx": {
-    "mtime": 1796305421.1124313,
-    "seen": 1796305734.374774,
-    "ast_hash": "34e7c847850caffdb1d6a72cd5d3ec6e",
+    "mtime": 1796921174.3469863,
+    "seen": 1796921242.333482,
+    "ast_hash": "1243963d8b0a852f05e8d380fe1e52e7",
     "semantic_hash": ""
   },
   "src/components/modals/GachaModal.tsx": {
-    "mtime": 1796591926.5434763,
-    "seen": 1796591997.2377896,
-    "ast_hash": "deb300ca604772c66fffa1d58d77ea9e",
+    "mtime": 1796921148.132759,
+    "seen": 1796921242.333482,
+    "ast_hash": "8a6b00198464ea9477301d1dd258e291",
     "semantic_hash": ""
   },
   "src/components/modals/HeroOnboardingModal.tsx": {
@@ -798,33 +798,33 @@
     "semantic_hash": ""
   },
   "src/components/modals/HuntersCodexModal.tsx": {
-    "mtime": 1795733013.3120458,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5593c6029b207da67010d704ffba6f22",
+    "mtime": 1796921175.298265,
+    "seen": 1796921242.333482,
+    "ast_hash": "74465576376e1f4f74d14ce769b87c03",
     "semantic_hash": ""
   },
   "src/components/modals/JobModal.tsx": {
-    "mtime": 1796426500.4566064,
-    "seen": 1796426612.6301742,
-    "ast_hash": "d524d9394881e6d2433726bbd8126522",
+    "mtime": 1796921147.8371139,
+    "seen": 1796921242.333482,
+    "ast_hash": "52229241dae1d3a9a6ca1a7d2f7f292e",
     "semantic_hash": ""
   },
   "src/components/modals/LoadoutModal.tsx": {
-    "mtime": 1796591952.6287014,
-    "seen": 1796591997.2377896,
-    "ast_hash": "3183241cc5698ce0b665d4aa074d6ae2",
+    "mtime": 1796921147.5576007,
+    "seen": 1796921242.333482,
+    "ast_hash": "ea1cb43218a511d1f43cb93f6f4676bb",
     "semantic_hash": ""
   },
   "src/components/modals/ProfileModal.tsx": {
-    "mtime": 1796919473.7811947,
-    "seen": 1796919639.8410654,
-    "ast_hash": "0cc21f3e760f97d6941c473be685e3c4",
+    "mtime": 1796921174.9598668,
+    "seen": 1796921242.333482,
+    "ast_hash": "b94bc000c46f238f087ad1ba37932a35",
     "semantic_hash": ""
   },
   "src/components/modals/QuestModal.tsx": {
-    "mtime": 1796425563.161487,
-    "seen": 1796425691.090675,
-    "ast_hash": "ffb0d7d8778385fc45e772af8a86d7cd",
+    "mtime": 1796921174.6440537,
+    "seen": 1796921242.333482,
+    "ast_hash": "ec1a6a3648ea57870c6fafe2f90bd180",
     "semantic_hash": ""
   },
   "src/components/modals/RealmTravelModal.tsx": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796919430.2623942,
-    "seen": 1796919639.8410654,
-    "ast_hash": "8607f9a3b9108430e5b1d626982e9b63",
+    "mtime": 1796921078.912534,
+    "seen": 1796921242.3338387,
+    "ast_hash": "96143a080be87b98e87a573dc69d6379",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -19554,9 +19554,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/QuickGuideModal.tsx": {
-    "mtime": 1795990174.0116765,
-    "seen": 1795990242.3268242,
-    "ast_hash": "45f5032591d938787a5f92152c963120",
+    "mtime": 1796921183.9139576,
+    "seen": 1796921242.333482,
+    "ast_hash": "73f853c458be58649c7a60063ee9046c",
     "semantic_hash": ""
   },
   "public/map/prop_ancient_shrine.png": {
@@ -19596,9 +19596,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/ColosseumModal.tsx": {
-    "mtime": 1796920264.1362212,
-    "seen": 1796920295.4197044,
-    "ast_hash": "e8cf922c83aa99bf8810cb85f772e82f",
+    "mtime": 1796920301.350199,
+    "seen": 1796921242.333482,
+    "ast_hash": "8b26f28f33279d2112ff992e19c65137",
     "semantic_hash": ""
   },
   "src/components/modals/WorldAtlasBigMapModal.tsx": {
@@ -19638,9 +19638,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/MaterialVendorModal.tsx": {
-    "mtime": 1796680807.8363495,
-    "seen": 1796680850.7905066,
-    "ast_hash": "265b41264ad26979e78b47379bf10c51",
+    "mtime": 1796921148.4661782,
+    "seen": 1796921242.333482,
+    "ast_hash": "7cf73ae539e7edca927e1a8b079d3d83",
     "semantic_hash": ""
   },
   "public/map/prop_merchant_stall.png": {
@@ -19707,6 +19707,12 @@
     "mtime": 1796919332.2856965,
     "seen": 1796919639.8410654,
     "ast_hash": "eb5211e40aa46ed58bba676843c08077",
+    "semantic_hash": ""
+  },
+  "src/components/common/ModalSceneBackdrop.tsx": {
+    "mtime": 1796921078.6228058,
+    "seen": 1796921242.333482,
+    "ast_hash": "3f69e9b2657b3369d811f441ae74fa43",
     "semantic_hash": ""
   },
   "package-lock.json": {

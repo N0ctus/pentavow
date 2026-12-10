@@ -13,6 +13,7 @@ import { getRealmById } from '../../data/realms';
 import { ClassIcon } from '../common/ClassIcon';
 import { soundManager } from '../../utils/audioManager';
 import { Users, Copy, Check, Wifi, Swords, Navigation, Cloud, User, X } from 'lucide-react';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 interface CoopModalProps {
   onClose: () => void;
@@ -139,7 +140,9 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
 
   return (
     <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[400px] max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden">
+      <div className="w-full max-w-[400px] max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
+        <ModalSceneBackdrop image="./battlegrounds/FFBE Dollet 2.jpg" opacityClass="opacity-30" />
+        <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2">
@@ -306,6 +309,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
           >
             {acct.mode === 'account' ? 'Account' : 'Login / Register'}
           </button>
+        </div>
         </div>
       </div>
     </div>

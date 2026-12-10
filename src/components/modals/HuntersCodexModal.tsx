@@ -18,6 +18,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { ANIME_ELEMENTS } from '../../utils/combatUtils';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 
 interface HuntersCodexModalProps {
   onClose: () => void;
@@ -36,7 +37,9 @@ export const HuntersCodexModal: React.FC<HuntersCodexModalProps> = ({ onClose, i
 
   return (
     <div className="absolute inset-0 z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 select-none animate-fadeIn">
-      <div className="w-full max-w-[410px] h-[92%] max-h-[760px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.25)] flex flex-col overflow-hidden">
+      <div className="w-full max-w-[410px] h-[92%] max-h-[760px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.25)] flex flex-col overflow-hidden relative">
+        <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives 2.jpg" opacityClass="opacity-30" />
+        <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="p-3.5 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-2.5">
@@ -432,6 +435,7 @@ export const HuntersCodexModal: React.FC<HuntersCodexModalProps> = ({ onClose, i
           >
             Got It!
           </button>
+        </div>
         </div>
       </div>
     </div>

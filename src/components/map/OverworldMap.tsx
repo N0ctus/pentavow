@@ -271,6 +271,41 @@ export const OverworldMap: React.FC = () => {
   const [showQuickGuideModal, setShowQuickGuideModal] = useState(false);
   const [showColosseumModal, setShowColosseumModal] = useState(false);
   const [showVendorModal, setShowVendorModal] = useState(false);
+
+  const hasLocalModalOpen =
+    showQuestModal ||
+    showDungeonModal ||
+    showGachaModal ||
+    showRealmModal ||
+    showCodexModal ||
+    showQuickGuideModal ||
+    showColosseumModal ||
+    showVendorModal ||
+    showCoopModal ||
+    showAccountModal;
+
+  useEffect(() => {
+    gameActions.setUiModalActive('overworld-modal', hasLocalModalOpen);
+    return () => gameActions.setUiModalActive('overworld-modal', false);
+  }, [hasLocalModalOpen]);
+
+  const isUiPaused =
+    hasLocalModalOpen ||
+    (store.uiModalKeys?.length || 0) > 0 ||
+    store.activeTab !== 'MAP' ||
+    store.view !== 'OVERWORLD';
+  const isUiPausedRef = useRef<boolean>(isUiPaused);
+  isUiPausedRef.current = isUiPaused;
+
+  useEffect(() => {
+    if (isUiPaused) {
+      pressedKeysRef.current.clear();
+      pathRef.current = [];
+      setPathWaypoints([]);
+      setIsKeyboardMoving(false);
+      markLocalMotion(false, playerFacingLeft);
+    }
+  }, [isUiPaused, playerFacingLeft]);
   const [sanctuaryNotice, setSanctuaryNotice] = useState<string | null>(null);
   const [revealedBossId, setRevealedBossId] = useState<string | null>(null);
   const [bossEncounterBanner, setBossEncounterBanner] = useState<{
@@ -527,7 +562,7 @@ export const OverworldMap: React.FC = () => {
 
   // Tap-to-move / click on map with A* obstacle-avoiding pathfinding
   const handleMapClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+    if (isUiPausedRef.current || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const clickScreenX = e.clientX - rect.left;
     const clickScreenY = e.clientY - rect.top;
@@ -566,6 +601,7 @@ export const OverworldMap: React.FC = () => {
       ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].some(k => pressedKeysRef.current.has(k));
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (isUiPausedRef.current) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (moveKeys.has(e.key)) {
@@ -626,6 +662,25 @@ export const OverworldMap: React.FC = () => {
 
     const tick = (now: number) => {
       rafId = 0;
+      if (isUiPausedRef.current) {
+        if (pathRef.current.length > 0) {
+          pathRef.current = [];
+          setPathWaypoints([]);
+        }
+        if (pressedKeysRef.current.size > 0) {
+          pressedKeysRef.current.clear();
+          setIsKeyboardMoving(false);
+        }
+        if (wasMovingLastTick) {
+          wasMovingLastTick = false;
+          markLocalMotion(false, playerFacingLeft);
+        }
+        idleSleepId = setTimeout(() => {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }, 120);
+        return;
+      }
       if (typeof document !== 'undefined' && document.hidden) {
         idleSleepId = setTimeout(() => {
           rafId = requestAnimationFrame(tick);
@@ -1164,7 +1219,7 @@ export const OverworldMap: React.FC = () => {
             <span>⚔️ TRAIN BUSHIDO</span>
             <span className="text-[8px] bg-amber-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/40">Dojo</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-amber-500/35 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
             <img
               src="./map/prop_dojo_rack.png"
               alt="Dojo Weapon Stand"
@@ -1192,7 +1247,7 @@ export const OverworldMap: React.FC = () => {
             <span>SHARD VENDOR</span>
             <span className="text-[8px] bg-cyan-500/30 text-cyan-200 px-1.5 py-0.2 rounded-full border border-cyan-400/50">Materials</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-cyan-500/40 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
             <img
               src="./map/prop_merchant_stall.png"
               alt="Shard Material Stall"
@@ -1221,7 +1276,7 @@ export const OverworldMap: React.FC = () => {
             <span>🔨 REFINE KATANAS</span>
             <span className="text-[8px] bg-orange-500/30 text-orange-300 px-1.5 py-0.2 rounded-full border border-orange-400/40">Forge</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
+          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-orange-500/40 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(249, 115, 22, 0.9))' }}>
               <SpriteRenderer job="WARRIOR" skin="warrior_swordsmith" scale={1.02} />
             </div>
@@ -1249,7 +1304,7 @@ export const OverworldMap: React.FC = () => {
             <span>COLOSSEUM (PvP)</span>
             <span className="text-[7.5px] bg-slate-950/80 text-amber-300 px-1 py-0.2 rounded border border-amber-400/40">Ranked</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
+          <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-amber-400/45 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
               <SpriteRenderer job="BERSERKER" scale={1.02} />
             </div>
@@ -1299,7 +1354,7 @@ export const OverworldMap: React.FC = () => {
             <Scroll className="w-3 h-3 text-slate-950 pointer-events-none" />
             <span>BOUNTIES (!)</span>
           </div>
-          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
+          <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform bg-slate-950/65 px-2.5 py-1.5 rounded-2xl border border-amber-400/40 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
             <img
               src="./map/prop_bounty_board.png"
               alt="Bounty Wanted Board"
@@ -1370,7 +1425,7 @@ export const OverworldMap: React.FC = () => {
                 : `WILD CHEST (+${realmChestPreview.gold}G, +${realmChestPreview.shards}S & 3★–5★)`}
             </span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform bg-slate-950/60 p-2 rounded-full border border-amber-400/40 shadow-[0_6px_16px_rgba(0,0,0,0.7)]">
             <img
               src={isRealmChestOpened ? './map/prop_chest_open.png' : './map/prop_chest_closed.png'}
               alt="Wild Treasure Chest"
@@ -1397,7 +1452,7 @@ export const OverworldMap: React.FC = () => {
             <span>ANCIENT SHRINE</span>
             <span className="text-[7.5px] bg-cyan-500/20 text-cyan-200 px-1 py-0.2 rounded border border-cyan-400/50">Full Heal & Empower</span>
           </div>
-          <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform bg-slate-950/60 p-2.5 rounded-full border border-cyan-400/40 shadow-[0_6px_18px_rgba(6,182,212,0.35)]">
             <img
               src="./map/prop_ancient_shrine.png"
               alt="Ancient Shrine of Power"

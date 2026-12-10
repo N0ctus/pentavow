@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { soundManager } from '../../utils/audioManager';
+import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
 import {
   Compass,
   Swords,
@@ -43,7 +44,9 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
 
   return (
     <div className="absolute inset-0 z-[75] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[420px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.35)] flex flex-col overflow-hidden max-h-[92%]">
+      <div className="w-full max-w-[420px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.35)] flex flex-col overflow-hidden max-h-[92%] relative">
+        <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives 2.jpg" opacityClass="opacity-30" />
+        <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         
         {/* Header */}
         <div className="p-3.5 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between shrink-0">
@@ -275,7 +278,7 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
-
+        </div>
       </div>
     </div>
   );
