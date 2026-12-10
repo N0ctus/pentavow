@@ -73,7 +73,7 @@ class SoundManager {
   private bgmVol: number = 0.65;
 
   // BGM Player State
-  private currentTrackKey: BgmTrackKey | null = null;
+  private currentTrackKey: string | null = null;
   private isBgmPlaying: boolean = false;
   private bgmTimer: number | null = null;
   private bgmStep: number = 0;
@@ -1097,13 +1097,104 @@ class SoundManager {
     this.playTrack(track);
   }
 
-  // Play combat BGM (standard wild encounter vs boss battle)
-  public playCombatBgm(isBoss: boolean = false) {
-    this.playTrack(isBoss ? 'boss' : 'battle');
+  public getCurrentTrackKey(): string | null {
+    return this.currentTrackKey;
+  }
+
+  // Generate a distinct, in-key combat arrangement per map/biome and boss state
+  public buildCombatTrackForRealm(realmId: string, isBoss: boolean = false): ChiptuneTrackDef {
+    const biomeKey = this.getTrackForRealm(realmId, false);
+    const baseTrack = this.tracks[biomeKey] || this.tracks.battle;
+
+    const COMBAT_BIOME_STYLES: Record<
+      BgmTrackKey,
+      { bpmBase: number; semitones: number; leadWave: OscillatorType; harmonyWave: OscillatorType; bassWave: OscillatorType; filterHz: number }
+    > = {
+      haven:    { bpmBase: 130, semitones: 0,  leadWave: 'triangle', harmonyWave: 'sine',     bassWave: 'triangle', filterHz: 2050 },
+      meadow:   { bpmBase: 134, semitones: 2,  leadWave: 'square',   harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2250 },
+      forest:   { bpmBase: 130, semitones: -1, leadWave: 'triangle', harmonyWave: 'sine',     bassWave: 'triangle', filterHz: 2050 },
+      volcano:  { bpmBase: 144, semitones: -2, leadWave: 'sawtooth', harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2150 },
+      water:    { bpmBase: 132, semitones: 3,  leadWave: 'triangle', harmonyWave: 'sine',     bassWave: 'triangle', filterHz: 2100 },
+      frost:    { bpmBase: 136, semitones: 4,  leadWave: 'square',   harmonyWave: 'sine',     bassWave: 'triangle', filterHz: 2550 },
+      peaks:    { bpmBase: 140, semitones: 5,  leadWave: 'square',   harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2350 },
+      desert:   { bpmBase: 138, semitones: 1,  leadWave: 'square',   harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2200 },
+      sacred:   { bpmBase: 128, semitones: 2,  leadWave: 'sine',     harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2100 },
+      fortress: { bpmBase: 146, semitones: -2, leadWave: 'square',   harmonyWave: 'sawtooth', bassWave: 'sawtooth', filterHz: 2300 },
+      farplane: { bpmBase: 142, semitones: -3, leadWave: 'sawtooth', harmonyWave: 'sine',     bassWave: 'triangle', filterHz: 2450 },
+      battle:   { bpmBase: 136, semitones: 0,  leadWave: 'square',   harmonyWave: 'triangle', bassWave: 'triangle', filterHz: 2150 },
+      boss:     { bpmBase: 142, semitones: 0,  leadWave: 'square',   harmonyWave: 'triangle', bassWave: 'sawtooth', filterHz: 2250 },
+    };
+
+    const style = COMBAT_BIOME_STYLES[biomeKey] || COMBAT_BIOME_STYLES.meadow;
+    let hash = 0;
+    for (let i = 0; i < realmId.length; i++) {
+      hash = (hash * 31 + realmId.charCodeAt(i)) | 0;
+    }
+    const mapSemitoneShift = [-2, 0, 2, -1, 3][Math.abs(hash) % 5];
+    const mapBpmOffset = [-3, 0, 3][Math.abs(hash >> 2) % 3];
+    const pitchRatio = Math.pow(2, (style.semitones + mapSemitoneShift + (isBoss ? -1 : 0)) / 12);
+
+    const shiftPattern = (arr?: (number | null)[]) =>
+      arr ? arr.map(v => (v ? v * pitchRatio : null)) : undefined;
+
+    const energizeBass = (arr: (number | null)[]) => {
+      const shifted = arr.map(v => (v ? v * pitchRatio : null));
+      for (let i = 0; i < shifted.length; i += 4) {
+        const root = shifted[i];
+        if (root) {
+          if (i + 2 < shifted.length && shifted[i + 2] === null) {
+            shifted[i + 2] = isBoss ? root * 1.498 : root;
+          }
+          if (isBoss && i + 3 < shifted.length && shifted[i + 3] === null && (i % 8 === 4)) {
+            shifted[i + 3] = root * 2;
+          }
+        }
+      }
+      return shifted;
+    };
+
+    const energizeLead = (arr: (number | null)[]) => {
+      const shifted = arr.map(v => (v ? v * pitchRatio : null));
+      for (let i = 0; i + 2 < shifted.length; i += 8) {
+        if (shifted[i] && shifted[i + 1] === null && shifted[i + 2] === null) {
+          shifted[i + 2] = shifted[i]! * (isBoss ? 1.498 : 1.0);
+        }
+      }
+      return shifted;
+    };
+
+    return {
+      bpm: Math.min(156, Math.max(126, style.bpmBase + mapBpmOffset + (isBoss ? 8 : 0))),
+      drums: true,
+      timbre: {
+        leadWave: isBoss && style.leadWave === 'sine' ? 'triangle' : style.leadWave,
+        harmonyWave: style.harmonyWave,
+        bassWave: isBoss ? 'sawtooth' : style.bassWave,
+        filterHz: Math.min(2750, style.filterHz + (isBoss ? 200 : 0)),
+        leadVol: isBoss ? 0.062 : 0.058,
+        isCombat: true,
+        ambientKind: baseTrack.timbre.ambientKind,
+      },
+      lead: energizeLead(baseTrack.lead),
+      leadB: energizeLead(baseTrack.leadB),
+      harmony: shiftPattern(baseTrack.harmony),
+      harmonyB: shiftPattern(baseTrack.harmonyB),
+      bass: energizeBass(baseTrack.bass),
+      bassB: energizeBass(baseTrack.bassB),
+    };
+  }
+
+  // Play combat BGM tailored to current map/realm and wild vs boss encounter
+  public playCombatBgm(isBoss: boolean = false, realmId: string = 'whispering-glade') {
+    const cleanRealm = realmId || 'whispering-glade';
+    const trackKey = `combat:${cleanRealm}:${isBoss ? 'boss' : 'wild'}`;
+    if (this.currentTrackKey === trackKey && this.isBgmPlaying) return;
+    const combatTrack = this.buildCombatTrackForRealm(cleanRealm, isBoss);
+    this.playTrack(trackKey, combatTrack);
   }
 
   // Main BGM Track Player with dynamic Web Audio 16th-note step sequencer
-  public playTrack(trackKey: BgmTrackKey) {
+  public playTrack(trackKey: string, customTrack?: ChiptuneTrackDef) {
     if (this.currentTrackKey === trackKey && this.isBgmPlaying) {
       return;
     }
@@ -1115,7 +1206,7 @@ class SoundManager {
     this.isBgmPlaying = true;
     this.bgmStep = 0;
 
-    const track = this.tracks[trackKey] || this.tracks.haven;
+    const track = customTrack || this.tracks[trackKey as BgmTrackKey] || this.tracks.haven;
     const timbre = track.timbre;
     const stepDurationMs = (60 / track.bpm / 4) * 1000; // 16th note in ms
 

@@ -72,7 +72,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (isBattle) {
       const activeBattle = store.activeBattleId ? store.battles[store.activeBattleId] : null;
-      soundManager.playCombatBgm(activeBattle?.isBoss ?? false);
+      soundManager.playCombatBgm(activeBattle?.isBoss ?? false, store.currentRealmId);
     } else {
       soundManager.playRealmBgm(store.currentRealmId, inHaven);
     }
