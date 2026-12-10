@@ -4,7 +4,13 @@ import { soundManager } from '../../utils/audioManager';
 import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../../data/jobs';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { ClassIcon } from '../common/ClassIcon';
-import { User, Edit2, Check, X, Shield, Swords, Sparkles, Heart, Award } from 'lucide-react';
+import { User, Edit2, Check, X, Shield, Swords, Sparkles, Heart, Award, Crown, Gift } from 'lucide-react';
+import {
+  formatTitleStats,
+  getAllTitleProgress,
+  getTitleStatModifiers,
+} from '../../utils/achievementUtils';
+import { CRAFTING_MATERIALS } from '../../data/materials';
 
 interface ProfileModalProps {
   onClose: () => void;
@@ -24,6 +30,11 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
   const [isEditingName, setIsEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(player.name);
   const [toastMessage, setToastMessage] = useState('');
+  const [activeTab, setActiveTab] = useState<'DOSSIER' | 'TITLES'>('DOSSIER');
+
+  const titleEntries = getAllTitleProgress(player);
+  const titleMods = getTitleStatModifiers(player);
+  const unclaimedCount = titleEntries.filter(e => e.unlocked && !e.claimed).length;
 
   const handleSaveName = () => {
     const trimmed = nameInput.trim();
@@ -46,7 +57,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
 
   return (
     <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[380px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
+      <div className="w-full max-w-[400px] max-h-[88vh] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2">
@@ -83,8 +94,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
 
           <div className="flex-1 min-w-0">
             {/* Title */}
-            <span className="text-[9px] font-bold text-amber-400 uppercase tracking-wider block">
-              [{player.customization?.title || 'Novice Hunter'}]
+            <span className={`text-[9.5px] font-black uppercase tracking-wider inline-block px-1.5 py-0.5 rounded border ${titleMods.equippedTitle.badgeClass}`}>
+              [{titleMods.equippedTitle.label}]
             </span>
 
             {/* Editable Name Field */}
@@ -149,93 +160,270 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
           </div>
         </div>
 
+        {/* Tab Bar: Combat Dossier vs Titles & Achievements */}
+        <div className="mt-3 grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+          <button
+            onClick={() => {
+              soundManager.playClick();
+              setActiveTab('DOSSIER');
+            }}
+            className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all ${
+              activeTab === 'DOSSIER'
+                ? 'bg-amber-500 text-slate-950 shadow'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Combat Dossier
+          </button>
+          <button
+            onClick={() => {
+              soundManager.playClick();
+              setActiveTab('TITLES');
+            }}
+            className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1 relative ${
+              activeTab === 'TITLES'
+                ? 'bg-amber-500 text-slate-950 shadow'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Crown className="w-3 h-3" />
+            <span>Titles ({titleMods.unlockedCount}/{titleMods.totalCount})</span>
+            {unclaimedCount > 0 && (
+              <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+            )}
+          </button>
+        </div>
+
         {/* Toast Notification */}
         {toastMessage && (
-          <div className="mt-2 text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-2 py-1 rounded-lg flex items-center space-x-1.5">
+          <div className="mt-2 text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-2 py-1 rounded-lg flex items-center space-x-1.5 shrink-0">
             <Check className="w-3 h-3" />
             <span>{toastMessage}</span>
           </div>
         )}
 
-        {/* Change Name Quick Action (if not inline editing) */}
-        {!isEditingName && (
-          <div className="mt-3">
-            <button
-              onClick={() => {
-                soundManager.playClick();
-                setIsEditingName(true);
-              }}
-              className="w-full py-2 rounded-xl bg-slate-900/90 hover:bg-slate-850 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center justify-center space-x-1.5 transition-all shadow active:scale-98"
-            >
-              <Edit2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Change Character Name</span>
-            </button>
+        {activeTab === 'DOSSIER' ? (
+          <div className="mt-3 flex-1 overflow-y-auto pr-0.5 space-y-2.5">
+            {!isEditingName && (
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setIsEditingName(true);
+                }}
+                className="w-full py-2 rounded-xl bg-slate-900/90 hover:bg-slate-850 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center justify-center space-x-1.5 transition-all shadow active:scale-98"
+              >
+                <Edit2 className="w-3.5 h-3.5 text-amber-400" />
+                <span>Change Character Name</span>
+              </button>
+            )}
+
+            {/* Active & Static Title Mastery Card */}
+            <div className="bg-amber-950/20 border border-amber-500/35 rounded-xl p-2.5 space-y-1">
+              <div className="flex items-center justify-between text-[9.5px]">
+                <span className="font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
+                  <Crown className="w-3 h-3" />
+                  <span>Title Power ({titleMods.unlockedCount}/{titleMods.totalCount})</span>
+                </span>
+                <span className="text-[9px] font-bold text-emerald-300">
+                  +{titleMods.staticHpPct}% Static HP/ATK/MATK
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {formatTitleStats(titleMods.equippedTitle.stats).map(tok => (
+                  <span key={tok} className="text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-slate-900 border border-amber-500/30 text-amber-200">
+                    Active: {tok}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Hunter Stats Dossier */}
+            <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-2">
+              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
+                <Award className="w-3 h-3 text-amber-400" />
+                <span>Combat Dossier</span>
+              </span>
+
+              <div className="grid grid-cols-2 gap-2 text-[10px]">
+                <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
+                  <Heart className="w-3 h-3 text-rose-400" />
+                  <div className="flex flex-col">
+                    <span className="text-slate-400 text-[8px]">Max Health</span>
+                    <span className="font-bold text-slate-200">{computedStats.maxHp.toLocaleString()} HP</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
+                  <Swords className="w-3 h-3 text-amber-400" />
+                  <div className="flex flex-col">
+                    <span className="text-slate-400 text-[8px]">Total Attack</span>
+                    <span className="font-bold text-slate-200">
+                      {computedStats.atk.toLocaleString()} ATK
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
+                  <Sparkles className="w-3 h-3 text-cyan-400" />
+                  <div className="flex flex-col">
+                    <span className="text-slate-400 text-[8px]">Magic Attack</span>
+                    <span className="font-bold text-slate-200">
+                      {computedStats.matk.toLocaleString()} MATK
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
+                  <Shield className="w-3 h-3 text-blue-400" />
+                  <div className="flex flex-col">
+                    <span className="text-slate-400 text-[8px]">Physical / Magic Def</span>
+                    <span className="font-bold text-slate-200">
+                      {computedStats.def} / {computedStats.mdef}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* EXP Progress */}
+              <div className="mt-1">
+                <div className="flex justify-between text-[8px] text-slate-400 mb-0.5">
+                  <span>Class Mastery Experience (Crit: {Math.round(computedStats.critRate * 100)}%)</span>
+                  <span className="font-mono text-amber-400">
+                    {isMaxLevel ? `MAX LEVEL (${MAX_JOB_LEVEL})` : `${jobProgress.exp} / ${maxExpForLevel} EXP (${expPercent}%)`}
+                  </span>
+                </div>
+                <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                  <div
+                    className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300"
+                    style={{ width: `${expPercent}%` }}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        )}
-
-        {/* Hunter Stats Dossier */}
-        <div className="mt-3 bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-2">
-          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
-            <Award className="w-3 h-3 text-amber-400" />
-            <span>Combat Dossier</span>
-          </span>
-
-          <div className="grid grid-cols-2 gap-2 text-[10px]">
-            <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
-              <Heart className="w-3 h-3 text-rose-400" />
-              <div className="flex flex-col">
-                <span className="text-slate-400 text-[8px]">Max Health</span>
-                <span className="font-bold text-slate-200">{computedStats.maxHp.toLocaleString()} HP</span>
+        ) : (
+          <div className="mt-3 flex-1 overflow-y-auto pr-1 space-y-2">
+            {/* Collection Static Mastery Banner */}
+            <div className="bg-slate-950/90 border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between text-[10px]">
+              <div>
+                <span className="font-black text-amber-300 block uppercase">Collection Mastery</span>
+                <span className="text-slate-400 text-[9px]">Each unlocked title permanently adds +0.5% HP/ATK/MATK</span>
               </div>
-            </div>
-
-            <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
-              <Swords className="w-3 h-3 text-amber-400" />
-              <div className="flex flex-col">
-                <span className="text-slate-400 text-[8px]">Total Attack</span>
-                <span className="font-bold text-slate-200">
-                  {computedStats.atk.toLocaleString()} ATK
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
-              <Sparkles className="w-3 h-3 text-cyan-400" />
-              <div className="flex flex-col">
-                <span className="text-slate-400 text-[8px]">Magic Attack</span>
-                <span className="font-bold text-slate-200">
-                  {computedStats.matk.toLocaleString()} MATK
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-1.5 bg-slate-900/70 p-1.5 rounded-lg border border-slate-800">
-              <Shield className="w-3 h-3 text-blue-400" />
-              <div className="flex flex-col">
-                <span className="text-slate-400 text-[8px]">Physical / Magic Def</span>
-                <span className="font-bold text-slate-200">
-                  {computedStats.def} / {computedStats.mdef}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* EXP Progress */}
-          <div className="mt-1">
-            <div className="flex justify-between text-[8px] text-slate-400 mb-0.5">
-              <span>Class Mastery Experience (Crit: {Math.round(computedStats.critRate * 100)}%)</span>
-              <span className="font-mono text-amber-400">
-                {isMaxLevel ? `MAX LEVEL (${MAX_JOB_LEVEL})` : `${jobProgress.exp} / ${maxExpForLevel} EXP (${expPercent}%)`}
+              <span className="font-mono font-black text-emerald-300 bg-emerald-950/70 border border-emerald-500/40 px-2 py-0.5 rounded-lg shrink-0">
+                +{titleMods.staticHpPct}%
               </span>
             </div>
-            <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-              <div
-                className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300"
-                style={{ width: `${expPercent}%` }}
-              />
-            </div>
+
+            {titleEntries.map(entry => {
+              const t = entry.title;
+              const pct = Math.min(100, Math.round((entry.current / entry.target) * 100));
+              const statTags = formatTitleStats(t.stats);
+              const bountyParts: string[] = [];
+              if (t.reward.shards) bountyParts.push(`+${t.reward.shards}S`);
+              if (t.reward.gold) bountyParts.push(`+${t.reward.gold}G`);
+              if (t.reward.heroFeathers) bountyParts.push(`+${t.reward.heroFeathers} Feathers`);
+              if (t.reward.honorCoins) bountyParts.push(`+${t.reward.honorCoins} Honor`);
+              if (t.reward.materials) {
+                t.reward.materials.forEach(m =>
+                  bountyParts.push(`+${m.count} ${CRAFTING_MATERIALS[m.id]?.name || m.id}`)
+                );
+              }
+              return (
+                <div
+                  key={t.id}
+                  className={`rounded-xl p-2.5 border transition-all ${
+                    entry.equipped
+                      ? 'bg-amber-950/35 border-amber-400/80 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
+                      : entry.unlocked
+                      ? 'bg-slate-900/90 border-slate-700'
+                      : 'bg-slate-950/75 border-slate-800/80 opacity-80'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className={`text-[10px] font-black px-1.5 py-0.5 rounded border ${t.badgeClass}`}>
+                          [{t.label}]
+                        </span>
+                        <span className="text-[8px] font-bold uppercase text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
+                          {t.rarity}
+                        </span>
+                      </div>
+                      <p className="text-[9px] text-slate-400 mt-1">{t.requirementLabel}</p>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {entry.unlocked && !entry.claimed && (
+                        <button
+                          onClick={() => {
+                            soundManager.playLevelUp();
+                            if (gameActions.claimAchievementReward(t.id)) {
+                              setToastMessage(`Claimed [${t.label}] Bounty!`);
+                              setTimeout(() => setToastMessage(''), 2500);
+                            }
+                          }}
+                          className="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[9px] font-black flex items-center gap-0.5 animate-pulse"
+                        >
+                          <Gift className="w-2.5 h-2.5" />
+                          <span>Claim</span>
+                        </button>
+                      )}
+                      {entry.unlocked && (
+                        <button
+                          disabled={entry.equipped}
+                          onClick={() => {
+                            soundManager.playClick();
+                            if (gameActions.equipTitle(t.id)) {
+                              setToastMessage(`Equipped [${t.label}]!`);
+                              setTimeout(() => setToastMessage(''), 2500);
+                            }
+                          }}
+                          className={`px-2 py-1 rounded-lg text-[9px] font-black border ${
+                            entry.equipped
+                              ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                              : 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200'
+                          }`}
+                        >
+                          {entry.equipped ? 'Equipped' : 'Equip'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Active Stats & Bounty Preview */}
+                  <div className="flex flex-wrap gap-1 mt-1.5">
+                    {statTags.map(st => (
+                      <span key={st} className="text-[8px] font-bold text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 px-1.5 py-0.5 rounded">
+                        {st}
+                      </span>
+                    ))}
+                    {bountyParts.length > 0 && (
+                      <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded border ${
+                        entry.claimed
+                          ? 'text-slate-500 bg-slate-950 border-slate-800'
+                          : 'text-emerald-300 bg-emerald-950/40 border-emerald-500/30'
+                      }`}>
+                        {entry.claimed ? '✓ Claimed' : `Bounty: ${bountyParts.join(', ')}`}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Progress Bar */}
+                  {!entry.unlocked && (
+                    <div className="mt-1.5">
+                      <div className="flex justify-between text-[8px] font-mono text-slate-400 mb-0.5">
+                        <span>Progress</span>
+                        <span>{entry.current.toLocaleString()} / {entry.target.toLocaleString()}</span>
+                      </div>
+                      <div className="w-full h-1 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div className="h-full bg-amber-500" style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
-        </div>
+        )}
 
         {/* Close Button */}
         <div className="mt-3 pt-2 border-t border-slate-800">

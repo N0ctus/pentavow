@@ -51,6 +51,37 @@ export type CoopEmoteEvent = {
   ts: number;
 };
 
+export type CoopDuelEventKind =
+  | 'CHALLENGE'
+  | 'ACCEPT'
+  | 'DECLINE'
+  | 'STRIKE'
+  | 'GUARD'
+  | 'STAGGER'
+  | 'ROUND_WIN'
+  | 'FORFEIT';
+
+export type CoopDuelEvent = {
+  duelId: string;
+  kind: CoopDuelEventKind;
+  fromPeerId: string;
+  toPeerId: string;
+  fromName: string;
+  fromTag?: string;
+  fromTitle?: string;
+  fromJob: JobType;
+  fromSkin?: string;
+  fromLevel: number;
+  fromElo: number;
+  fromMaxHp: number;
+  damage?: number;
+  isCrit?: boolean;
+  isUlt?: boolean;
+  skillName?: string;
+  guarding?: boolean;
+  ts: number;
+};
+
 export interface CoopState {
   roomCode: string;
   localPeerId: string;
@@ -96,6 +127,7 @@ type LocalPayload =
   | { type: 'hit'; data: CoopBattleHitEvent }
   | { type: 'heal'; data: CoopBattleHealEvent }
   | { type: 'emote'; data: CoopEmoteEvent }
+  | { type: 'duel'; data: CoopDuelEvent }
   | { type: 'leave'; peerId: string };
 
 let state: CoopState = {
@@ -111,6 +143,7 @@ let sendP2PPresence: ((data: RemotePeerState) => void) | null = null;
 let sendP2PHit: ((data: CoopBattleHitEvent) => void) | null = null;
 let sendP2PHeal: ((data: CoopBattleHealEvent) => void) | null = null;
 let sendP2PEmote: ((data: CoopEmoteEvent) => void) | null = null;
+let sendP2PDuel: ((data: CoopDuelEvent) => void) | null = null;
 let lastPresencePayload: RemotePeerState | null = null;
 let localMotionMeta: { isWalking: boolean; facingLeft: boolean; updatedAt: number } = {
   isWalking: false,
@@ -145,6 +178,7 @@ const stateListeners = new Set<() => void>();
 const hitListeners = new Set<(ev: CoopBattleHitEvent) => void>();
 const healListeners = new Set<(ev: CoopBattleHealEvent) => void>();
 const emoteListeners = new Set<(ev: CoopEmoteEvent) => void>();
+const duelListeners = new Set<(ev: CoopDuelEvent) => void>();
 
 function notifyCoop() {
   stateListeners.forEach(fn => fn());
@@ -243,6 +277,7 @@ function teardownTransports() {
   sendP2PHit = null;
   sendP2PHeal = null;
   sendP2PEmote = null;
+  sendP2PDuel = null;
 }
 
 export function initCoopRoom(roomCodeInput?: string) {
@@ -283,6 +318,8 @@ export function initCoopRoom(roomCodeInput?: string) {
       } else if (msg.type === 'emote' && msg.data.peerId !== state.localPeerId) {
         recordPeerEmote(msg.data);
         emoteListeners.forEach(fn => fn(msg.data));
+      } else if (msg.type === 'duel' && msg.data.fromPeerId !== state.localPeerId) {
+        duelListeners.forEach(fn => fn(msg.data));
       }
     };
   }
@@ -313,6 +350,7 @@ export function initCoopRoom(roomCodeInput?: string) {
       const hitAction = nostrRoom.makeAction<CoopBattleHitEvent>('hit');
       const healAction = nostrRoom.makeAction<CoopBattleHealEvent>('heal');
       const emoteAction = nostrRoom.makeAction<CoopEmoteEvent>('emote');
+      const duelAction = nostrRoom.makeAction<CoopDuelEvent>('duel');
 
       sendP2PPresence = data => {
         void presAction.send(data).catch(() => {});
@@ -326,6 +364,9 @@ export function initCoopRoom(roomCodeInput?: string) {
       sendP2PEmote = data => {
         void emoteAction.send(data).catch(() => {});
       };
+      sendP2PDuel = data => {
+        void duelAction.send(data).catch(() => {});
+      };
 
       presAction.onMessage(data => handleIncomingPresence(data));
       hitAction.onMessage(data => {
@@ -338,6 +379,11 @@ export function initCoopRoom(roomCodeInput?: string) {
         if (data.peerId !== state.localPeerId) {
           recordPeerEmote(data);
           emoteListeners.forEach(fn => fn(data));
+        }
+      });
+      duelAction.onMessage(data => {
+        if (data.fromPeerId !== state.localPeerId) {
+          duelListeners.forEach(fn => fn(data));
         }
       });
 
@@ -459,6 +505,25 @@ export function subscribeCoopHeals(listener: (ev: CoopBattleHealEvent) => void):
 export function subscribeCoopEmotes(listener: (ev: CoopEmoteEvent) => void): () => void {
   emoteListeners.add(listener);
   return () => emoteListeners.delete(listener);
+}
+
+export function broadcastCoopDuel(ev: Omit<CoopDuelEvent, 'fromPeerId' | 'ts'>) {
+  const full: CoopDuelEvent = {
+    ...ev,
+    fromPeerId: state.localPeerId,
+    ts: Date.now(),
+  };
+  bc?.postMessage({ type: 'duel', data: full } satisfies LocalPayload);
+  try {
+    sendP2PDuel?.(full);
+  } catch {
+    // Ignore
+  }
+}
+
+export function subscribeCoopDuels(listener: (ev: CoopDuelEvent) => void): () => void {
+  duelListeners.add(listener);
+  return () => duelListeners.delete(listener);
 }
 
 if (typeof window !== 'undefined') {

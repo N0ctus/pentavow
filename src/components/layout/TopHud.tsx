@@ -5,6 +5,7 @@ import { Shield, Sparkles, Heart, Coins, Gem, Crosshair, Feather, Volume2, Volum
 import { soundManager } from '../../utils/audioManager';
 import { getRealmById } from '../../data/realms';
 import { getAccountState, subscribeAccountState } from '../../services/accountSyncService';
+import { getAllTitleProgress, resolveEquippedTitle } from '../../utils/achievementUtils';
 
 // Lazy-load header overlays
 const SettingsModal = lazy(() => import('../modals/SettingsModal').then(m => ({ default: m.SettingsModal })));
@@ -25,6 +26,8 @@ export const TopHud: React.FC = () => {
   const maxExpForLevel = isMaxLevel ? 1 : (EXP_TABLE[jobProgress.level] || 100);
   const expPercent = isMaxLevel ? 100 : Math.min(100, Math.floor((jobProgress.exp / maxExpForLevel) * 100));
   const hpPercent = Math.max(0, Math.min(100, Math.floor((store.currentHp / store.maxHp) * 100)));
+  const equippedTitleDef = resolveEquippedTitle(player);
+  const hasUnclaimedTitles = getAllTitleProgress(player).some(e => e.unlocked && !e.claimed);
   const [muted, setMuted] = useState(soundManager.getMuted());
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -72,12 +75,15 @@ export const TopHud: React.FC = () => {
                   {player.name.slice(0, 2).toUpperCase()}
                 </div>
               </div>
+              {hasUnclaimedTitles && (
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border border-slate-950 animate-ping" />
+              )}
             </div>
 
             <div className="flex flex-col min-w-0">
               {/* Title */}
-              <span className="text-[7.5px] font-bold text-amber-400 truncate max-w-[70px] sm:max-w-[95px] leading-tight">
-                [{player.customization.title || 'Novice Hunter'}]
+              <span className={`text-[7.5px] font-black truncate max-w-[78px] sm:max-w-[105px] leading-tight ${equippedTitleDef.textColorClass}`}>
+                [{equippedTitleDef.label}]
               </span>
               <div className="flex items-center space-x-1 min-w-0">
                 <span className="text-[11px] font-bold text-slate-100 truncate max-w-[96px] sm:max-w-[120px]">{player.name}</span>

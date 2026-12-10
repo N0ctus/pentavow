@@ -18,6 +18,7 @@ import {
   getWeaponRefinementPerks,
 } from '../../utils/combatUtils';
 import { getTierDropOdds } from '../../utils/lootUtils';
+import { TITLE_MAP } from '../../data/titles';
 import { WeaponStrikeVisual, WeaponStrikeData } from './WeaponStrikeVisual';
 import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair, HelpCircle, X } from 'lucide-react';
 import { WEAPON_MAP } from '../../data/weapons';
@@ -2049,6 +2050,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   </div>
                 );
               })()}
+
+              {store.lastVictoryLoot?.battleId === battle.id &&
+                store.lastVictoryLoot.newlyUnlockedTitles &&
+                store.lastVictoryLoot.newlyUnlockedTitles.length > 0 && (
+                  <div className="w-full mb-3 px-3 py-1.5 rounded-xl bg-emerald-950/75 border border-emerald-400/70 text-[10px] font-black text-emerald-200 tracking-wide">
+                    🏅 Unlocked Title: {store.lastVictoryLoot.newlyUnlockedTitles.map(id => `[${TITLE_MAP[id]?.label || id}]`).join(', ')} — Claim in Hunter Passport!
+                  </div>
+                )}
 
               <button
                 onClick={() => gameActions.endBattle(battle.id, true)}

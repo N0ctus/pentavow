@@ -50,6 +50,13 @@ import {
   getRealmChestRewards,
   getTierDropOdds,
 } from '../utils/lootUtils';
+import { TITLE_DEFINITIONS, TITLE_MAP } from '../data/titles';
+import { HONOR_SHOP_ITEMS } from '../data/pvpShop';
+import {
+  getTitleProgressValue,
+  getTitleStatModifiers,
+  resolveEquippedTitle,
+} from '../utils/achievementUtils';
 import { getCoopState } from '../services/coopMultiplayer';
 import {
   findNearestWalkableTile,
@@ -360,6 +367,10 @@ function getInitialProfile(): PlayerProfile {
     equippedWeaponIds: initialEquipped,
     defeatedRealmBosses: {},
     lootPity: { bossClears: 0, cornerClears: 0 },
+    equippedTitleId: 'title-novice-hunter',
+    unlockedTitleIds: ['title-novice-hunter'],
+    claimedAchievementIds: ['title-novice-hunter'],
+    achievementStats: {},
     hasCompletedOnboarding: false,
     noviceGuide: {
       currentStep: 1,
@@ -374,6 +385,9 @@ function getInitialProfile(): PlayerProfile {
       losses: 0,
       honorCoins: 0,
       rankTier: 'INITIATE',
+      winStreak: 0,
+      bestWinStreak: 0,
+      claimedRankTiers: ['INITIATE'],
       matchHistory: [],
     },
     x: 1452,
@@ -548,6 +562,16 @@ export function calculatePlayerStats(profile: PlayerProfile): ComputedPlayerStat
   def = Math.floor(def * (1 + defBonusPct / 100));
   mdef = Math.floor(mdef * (1 + mdefBonusPct / 100));
 
+  // Apply Static Collection + Equipped Title bonuses additively on top of base+weapon stats
+  const titleMods = getTitleStatModifiers(profile);
+  maxHp = Math.floor(maxHp * (1 + (titleMods.hpPct || 0) / 100));
+  atk = Math.floor(atk * (1 + (titleMods.atkPct || 0) / 100));
+  matk = Math.floor(matk * (1 + (titleMods.matkPct || 0) / 100));
+  def = Math.floor(def * (1 + (titleMods.defPct || 0) / 100));
+  mdef = Math.floor(mdef * (1 + (titleMods.mdefPct || 0) / 100));
+  critRate += (titleMods.critPct || 0) / 100;
+  critDamageBonus += (titleMods.critDmgPct || 0) / 100;
+
   return {
     level,
     maxHp: Math.max(100, maxHp),
@@ -697,9 +721,45 @@ function loadInitialState(): GameState {
             losses: 0,
             honorCoins: 0,
             rankTier: 'INITIATE',
+            winStreak: 0,
+            bestWinStreak: 0,
+            claimedRankTiers: ['INITIATE'],
             matchHistory: [],
           };
+        } else {
+          parsed.player.pvpStats.winStreak = parsed.player.pvpStats.winStreak || 0;
+          parsed.player.pvpStats.bestWinStreak = parsed.player.pvpStats.bestWinStreak || 0;
+          parsed.player.pvpStats.claimedRankTiers = parsed.player.pvpStats.claimedRankTiers || ['INITIATE'];
         }
+        if (!parsed.player.achievementStats) parsed.player.achievementStats = {};
+        if (!parsed.player.unlockedTitleIds) parsed.player.unlockedTitleIds = ['title-novice-hunter'];
+        if (!parsed.player.claimedAchievementIds) parsed.player.claimedAchievementIds = ['title-novice-hunter'];
+        const resolvedTitle = resolveEquippedTitle(parsed.player);
+        parsed.player.equippedTitleId = resolvedTitle.id;
+        if (!parsed.player.customization) {
+          parsed.player.customization = {
+            outfit: 'outfit_knight',
+            hairstyle: 'anime_spiky',
+            eyeStyle: 'anime_heroic',
+            hairColor: 'amber',
+            cape: 'none',
+            accessory: 'none',
+            aura: 'none',
+            title: resolvedTitle.label,
+          };
+        } else {
+          parsed.player.customization.title = resolvedTitle.label;
+        }
+        if (parsed.player.customization?.title === 'Sanctuary Pioneer' && !parsed.player.unlockedTitleIds.includes('title-sanctuary-pioneer')) {
+          parsed.player.unlockedTitleIds.push('title-sanctuary-pioneer');
+        }
+        TITLE_DEFINITIONS.forEach(td => {
+          if (td.shopHonorCost === undefined && getTitleProgressValue(parsed.player, td.id) >= td.targetCount) {
+            if (!parsed.player.unlockedTitleIds.includes(td.id)) {
+              parsed.player.unlockedTitleIds.push(td.id);
+            }
+          }
+        });
         if (typeof parsed.player.x !== 'number' || !Number.isFinite(parsed.player.x)) {
           parsed.player.x = 1452;
         }
@@ -1059,7 +1119,77 @@ export const gameActions = {
     }
   },
 
-  recordPvpMatch(result: 'VICTORY' | 'DEFEAT', opponent: { name: string; job: JobType; elo: number }) {
+  syncAchievements(notifyOnUnlock = true): string[] {
+    if (!state.player.unlockedTitleIds) state.player.unlockedTitleIds = ['title-novice-hunter'];
+    if (!state.player.claimedAchievementIds) state.player.claimedAchievementIds = ['title-novice-hunter'];
+    const newlyUnlocked: string[] = [];
+
+    TITLE_DEFINITIONS.forEach(def => {
+      if (state.player.unlockedTitleIds!.includes(def.id)) return;
+      if (def.shopHonorCost !== undefined) return;
+      if (getTitleProgressValue(state.player, def.id) >= def.targetCount) {
+        state.player.unlockedTitleIds!.push(def.id);
+        newlyUnlocked.push(def.id);
+        if (notifyOnUnlock) {
+          gameActions.addNotification(`🏅 TITLE UNLOCKED: [${def.label}]! Check Hunter Passport to claim & equip!`, 3400);
+        }
+      }
+    });
+
+    if (newlyUnlocked.length > 0) {
+      const prevMax = state.maxHp;
+      state.maxHp = calculateMaxHp(state.player);
+      if (state.maxHp > prevMax) state.currentHp += state.maxHp - prevMax;
+    }
+    return newlyUnlocked;
+  },
+
+  equipTitle(titleId: string): boolean {
+    const def = TITLE_MAP[titleId];
+    if (!def) return false;
+    this.syncAchievements(false);
+    if (!state.player.unlockedTitleIds?.includes(titleId)) return false;
+    state.player.equippedTitleId = def.id;
+    state.player.customization.title = def.label;
+    const prevMax = state.maxHp;
+    state.maxHp = calculateMaxHp(state.player);
+    state.currentHp = Math.min(state.maxHp, Math.max(1, state.currentHp + Math.max(0, state.maxHp - prevMax)));
+    this.addNotification(`👑 Equipped Title: [${def.label}]!`, 2200);
+    notify(true);
+    return true;
+  },
+
+  claimAchievementReward(titleId: string): boolean {
+    const def = TITLE_MAP[titleId];
+    if (!def) return false;
+    this.syncAchievements(false);
+    if (!state.player.unlockedTitleIds?.includes(titleId)) return false;
+    if (!state.player.claimedAchievementIds) state.player.claimedAchievementIds = [];
+    if (state.player.claimedAchievementIds.includes(titleId)) return false;
+
+    state.player.claimedAchievementIds.push(titleId);
+    if (def.reward.gold) state.player.gold += def.reward.gold;
+    if (def.reward.shards) state.player.tesseraShards += def.reward.shards;
+    if (def.reward.heroFeathers) state.player.heroFeathers = (state.player.heroFeathers || 0) + def.reward.heroFeathers;
+    if (def.reward.honorCoins && state.player.pvpStats) {
+      state.player.pvpStats.honorCoins += def.reward.honorCoins;
+    }
+    if (def.reward.materials) {
+      if (!state.player.materials) state.player.materials = {};
+      def.reward.materials.forEach(m => {
+        state.player.materials[m.id] = (state.player.materials[m.id] || 0) + m.count;
+      });
+    }
+    this.addNotification(`🎁 Claimed [${def.label}] Achievement Bounty!`, 2600);
+    notify(true);
+    return true;
+  },
+
+  recordPvpMatch(
+    result: 'VICTORY' | 'DEFEAT',
+    opponent: { name: string; job: JobType; elo: number; isLivePeer?: boolean },
+    options?: { parries?: number }
+  ) {
     if (!state.player.pvpStats) {
       state.player.pvpStats = {
         elo: 1000,
@@ -1067,28 +1197,64 @@ export const gameActions = {
         losses: 0,
         honorCoins: 0,
         rankTier: 'INITIATE',
+        winStreak: 0,
+        bestWinStreak: 0,
+        claimedRankTiers: ['INITIATE'],
         matchHistory: [],
       };
     }
     const stats = state.player.pvpStats;
-    const eloDelta = result === 'VICTORY' ? 25 : -16;
-    stats.elo = Math.max(1000, stats.elo + eloDelta);
+    const titleMods = getTitleStatModifiers(state.player);
+    const honorMult = 1 + (titleMods.honorBonusPct || 0) / 100;
+
+    let winStreak = stats.winStreak || 0;
+    let streakBonusCoins = 0;
+    let streakEloBonus = 0;
+    let firstWinBonusCoins = 0;
+    const todayKey = new Date().toISOString().slice(0, 10);
+
+    let eloDelta = 0;
+    let earnedCoins = 0;
     if (result === 'VICTORY') {
       stats.wins += 1;
-      stats.honorCoins += 50;
-      gameActions.addNotification(`🏆 Colosseum Victory! +${eloDelta} ELO & +50 Honor Coins!`, 2200);
+      winStreak += 1;
+      stats.winStreak = winStreak;
+      stats.bestWinStreak = Math.max(stats.bestWinStreak || 0, winStreak);
+      streakEloBonus = winStreak >= 3 ? Math.min(15, winStreak * 3) : 0;
+      streakBonusCoins = winStreak >= 2 ? Math.min(60, (winStreak - 1) * 15) : 0;
+      if (stats.lastFirstWinDate !== todayKey) {
+        stats.lastFirstWinDate = todayKey;
+        firstWinBonusCoins = 75;
+      }
+      const liveBonus = opponent.isLivePeer ? 10 : 0;
+      eloDelta = 25 + streakEloBonus + liveBonus;
+      earnedCoins = Math.round((50 + streakBonusCoins + firstWinBonusCoins + (opponent.isLivePeer ? 35 : 0)) * honorMult);
     } else {
       stats.losses += 1;
-      stats.honorCoins += 15;
-      gameActions.addNotification(`⚔️ Colosseum Defeat. ${eloDelta} ELO (+15 Honor Coins)`, 2000);
+      stats.winStreak = 0;
+      eloDelta = stats.elo <= 1200 ? -8 : -16;
+      earnedCoins = Math.round((opponent.isLivePeer ? 25 : 15) * honorMult);
     }
 
-    if (stats.elo >= 2000) stats.rankTier = 'GRANDMASTER';
-    else if (stats.elo >= 1800) stats.rankTier = 'SHOGUN';
-    else if (stats.elo >= 1600) stats.rankTier = 'DAIMYO';
-    else if (stats.elo >= 1400) stats.rankTier = 'RONIN';
-    else if (stats.elo >= 1200) stats.rankTier = 'BUSHI';
-    else stats.rankTier = 'INITIATE';
+    stats.elo = Math.max(1000, stats.elo + eloDelta);
+    stats.honorCoins += earnedCoins;
+
+    let newTier: NonNullable<PlayerProfile['pvpStats']>['rankTier'] = 'INITIATE';
+    if (stats.elo >= 2000) newTier = 'GRANDMASTER';
+    else if (stats.elo >= 1800) newTier = 'SHOGUN';
+    else if (stats.elo >= 1600) newTier = 'DAIMYO';
+    else if (stats.elo >= 1400) newTier = 'RONIN';
+    else if (stats.elo >= 1200) newTier = 'BUSHI';
+    stats.rankTier = newTier;
+
+    if (!stats.claimedRankTiers) stats.claimedRankTiers = ['INITIATE'];
+    let rankUpCoins = 0;
+    if (!stats.claimedRankTiers.includes(newTier)) {
+      stats.claimedRankTiers.push(newTier);
+      rankUpCoins = newTier === 'GRANDMASTER' ? 300 : newTier === 'SHOGUN' ? 200 : newTier === 'DAIMYO' ? 150 : 100;
+      stats.honorCoins += rankUpCoins;
+      gameActions.addNotification(`🎖️ PROMOTED TO ${newTier}! +${rankUpCoins} Honor Coins!`, 3200);
+    }
 
     if (!stats.matchHistory) stats.matchHistory = [];
     stats.matchHistory.unshift({
@@ -1100,8 +1266,107 @@ export const gameActions = {
     });
     if (stats.matchHistory.length > 20) stats.matchHistory.pop();
 
+    if (!state.player.achievementStats) state.player.achievementStats = {};
+    if (options?.parries) {
+      state.player.achievementStats.pvpParries = (state.player.achievementStats.pvpParries || 0) + options.parries;
+    }
+    this.syncAchievements(true);
+
+    if (result === 'VICTORY') {
+      const streakTag = winStreak >= 2 ? ` • ${winStreak}x Streak!` : '';
+      const firstWinTag = firstWinBonusCoins > 0 ? ' • +First Win!' : '';
+      gameActions.addNotification(`🏆 Colosseum Victory! +${eloDelta} ELO & +${earnedCoins} Honor Coins${streakTag}${firstWinTag}`, 2600);
+    } else {
+      gameActions.addNotification(`⚔️ Colosseum Defeat. ${eloDelta} ELO (+${earnedCoins} Honor Coins)`, 2200);
+    }
+
     saveState(true);
     notify(true);
+    return {
+      eloDelta,
+      earnedCoins,
+      streakBonusCoins,
+      firstWinBonusCoins,
+      rankUpCoins,
+      newTier,
+      winStreak: stats.winStreak || 0,
+    };
+  },
+
+  purchaseHonorItem(itemId: string): { success: boolean; message: string } {
+    const item = HONOR_SHOP_ITEMS.find(i => i.id === itemId);
+    if (!item) return { success: false, message: 'Unknown quartermaster item.' };
+    if (!state.player.pvpStats) return { success: false, message: 'No arena profile found.' };
+    if (state.player.pvpStats.honorCoins < item.cost) {
+      return { success: false, message: `Need ${item.cost} Honor Coins!` };
+    }
+
+    if (item.kind === 'TITLE' && item.titleId) {
+      if (state.player.unlockedTitleIds?.includes(item.titleId)) {
+        return { success: false, message: 'Title already unlocked!' };
+      }
+      state.player.pvpStats.honorCoins -= item.cost;
+      if (!state.player.unlockedTitleIds) state.player.unlockedTitleIds = ['title-novice-hunter'];
+      state.player.unlockedTitleIds.push(item.titleId);
+      const tDef = TITLE_MAP[item.titleId];
+      if (tDef) {
+        state.player.equippedTitleId = tDef.id;
+        state.player.customization.title = tDef.label;
+      }
+      state.maxHp = calculateMaxHp(state.player);
+      this.addNotification(`👑 Purchased & Equipped Title: [${tDef?.label || 'Colosseum Champion'}]!`, 3000);
+      notify(true);
+      return { success: true, message: `Unlocked & equipped [${tDef?.label}]!` };
+    }
+
+    state.player.pvpStats.honorCoins -= item.cost;
+    let msg = `Purchased ${item.name}!`;
+    if (item.kind === 'SHARDS') {
+      state.player.tesseraShards += item.amount || 250;
+      msg = `+${item.amount || 250} Astral Shards added!`;
+    } else if (item.kind === 'FEATHERS') {
+      state.player.heroFeathers = (state.player.heroFeathers || 0) + (item.amount || 8);
+      msg = `+${item.amount || 8} Hero Feathers added!`;
+    } else if (item.kind === 'MATERIAL' && item.matId) {
+      if (!state.player.materials) state.player.materials = {};
+      state.player.materials[item.matId] = (state.player.materials[item.matId] || 0) + (item.amount || 1);
+      msg = `+${item.amount || 1} ${CRAFTING_MATERIALS[item.matId]?.name || item.matId}!`;
+    } else if (item.kind === 'CRATE_4' || item.kind === 'CRATE_5') {
+      const targetRarity = item.kind === 'CRATE_5' ? 5 : 4;
+      const ownedIds = new Set(state.player.inventory.map(w => w.id));
+      const allowedCats = JOB_DEFINITIONS[state.player.currentJob]?.allowedWeapons || [];
+      const eligible = ALL_WEAPONS.filter(
+        w => !w.isMythic && !QUEST_LOCKED_WEAPON_ID_SET.has(w.id) && w.rarity === targetRarity
+      );
+      const unownedClass = eligible.filter(w => !ownedIds.has(w.id) && allowedCats.includes(w.category));
+      const unownedAny = eligible.filter(w => !ownedIds.has(w.id));
+      const pool = unownedClass.length > 0 ? unownedClass : unownedAny.length > 0 ? unownedAny : eligible;
+      if (pool.length > 0) {
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        if (!ownedIds.has(picked.id)) {
+          state.player.inventory.push(picked);
+          if (
+            state.player.equippedWeaponIds.length < 5 &&
+            allowedCats.includes(picked.category) &&
+            !state.player.equippedWeaponIds.includes(picked.id)
+          ) {
+            state.player.equippedWeaponIds.push(picked.id);
+          }
+          msg = `Forged ${picked.name} [${picked.rarity}★]!`;
+        } else {
+          const dupShards = targetRarity === 5 ? 350 : 200;
+          const dupGold = targetRarity === 5 ? 900 : 500;
+          state.player.tesseraShards += dupShards;
+          state.player.gold += dupGold;
+          msg = `Duplicate Vault: +${dupShards} Shards & +${dupGold} Gold!`;
+        }
+      }
+      this.syncAchievements(true);
+    }
+
+    this.addNotification(`🏅 Quartermaster: ${msg}`, 2600);
+    notify(true);
+    return { success: true, message: msg };
   },
 
 
@@ -1508,6 +1773,12 @@ export const gameActions = {
     } else if (stepDef.rewardType === 'TITLE') {
       state.player.tesseraShards += stepDef.rewardAmount;
       state.player.customization.title = 'Sanctuary Pioneer';
+      state.player.equippedTitleId = 'title-sanctuary-pioneer';
+      if (!state.player.unlockedTitleIds) state.player.unlockedTitleIds = ['title-novice-hunter'];
+      if (!state.player.unlockedTitleIds.includes('title-sanctuary-pioneer')) {
+        state.player.unlockedTitleIds.push('title-sanctuary-pioneer');
+      }
+      state.maxHp = calculateMaxHp(state.player);
     }
 
     if (guide.currentStep === stepNum) {
@@ -1521,6 +1792,7 @@ export const gameActions = {
       }
     }
 
+    this.syncAchievements(false);
     gameActions.addNotification(`Claimed: ${stepDef.rewardLabel}!`, 2200);
     notify(true);
   },
@@ -1744,6 +2016,12 @@ export const gameActions = {
 
     const nextLevel = curLevel + 1;
     state.player.weaponUpgrades[weaponId] = nextLevel;
+    if (!state.player.achievementStats) state.player.achievementStats = {};
+    state.player.achievementStats.maxForgeLevel = Math.max(
+      state.player.achievementStats.maxForgeLevel || 0,
+      nextLevel
+    );
+    this.syncAchievements(true);
 
     if (weapon?.isMythic && [3, 5, 7, 10, 12, 15].includes(nextLevel)) {
       const tierMsg =
@@ -2223,7 +2501,7 @@ export const gameActions = {
       : Object.values(getCoopState().peers).filter(
           p => p.realmId === state.currentRealmId && p.activeEnemyId === battle.enemyId
         ).length;
-    const rewards = calculateBattleRewards({
+    const rawRewards = calculateBattleRewards({
       enemyLevel: encLevel,
       baseTemplateExp: tmpl.expReward,
       baseTemplateGold: tmpl.goldReward,
@@ -2238,6 +2516,14 @@ export const gameActions = {
       isTrueSolo: Boolean(battle.isTrueSolo),
       coopAllyCount,
     });
+    const titleMods = getTitleStatModifiers(state.player);
+    const titleGoldExpMult = 1 + (titleMods.goldExpPct || 0) / 100;
+    const rewards = {
+      ...rawRewards,
+      exp: Math.round(rawRewards.exp * titleGoldExpMult),
+      gold: Math.round(rawRewards.gold * titleGoldExpMult),
+      shards: Math.round(rawRewards.shards * titleGoldExpMult),
+    };
     this.addRewards(rewards.gold, rewards.exp, rewards.shards);
 
     if (!state.player.materials) state.player.materials = {};
@@ -2276,12 +2562,20 @@ export const gameActions = {
       : isDungeon || isBossEncounter
       ? state.player.lootPity.bossClears
       : 0;
-    const odds = getTierDropOdds({
+    const baseOdds = getTierDropOdds({
       kind: encounterKind,
       level: encLevel,
       isTrueSolo: Boolean(battle.isTrueSolo),
       pityClears: priorPityClears,
     });
+    const luckBoost = (titleMods.dropLuckPct || 0) / 100;
+    const odds = luckBoost > 0
+      ? {
+          ...baseOdds,
+          weaponChance: Math.min(1, baseOdds.weaponChance + luckBoost),
+          fiveStar: baseOdds.fiveStar > 0 ? Math.min(0.6, baseOdds.fiveStar + luckBoost) : 0,
+        }
+      : baseOdds;
 
     const isBossOrGuardianLoot = isDungeon || isCorner || isBossEncounter;
     const mobFamily = getEnemyMaterialFamily(tmpl.id);
@@ -2576,6 +2870,27 @@ export const gameActions = {
       }
     });
 
+    if (!state.player.achievementStats) state.player.achievementStats = {};
+    state.player.achievementStats.totalKills = (state.player.achievementStats.totalKills || 0) + 1;
+    if (isDungeon) {
+      state.player.achievementStats.dungeonClears = (state.player.achievementStats.dungeonClears || 0) + 1;
+      if (battle.isTrueSolo) {
+        state.player.achievementStats.trueSoloClears = (state.player.achievementStats.trueSoloClears || 0) + 1;
+      }
+      if (dungeonDef?.id === 'dungeon-abyssal-farplane-throne') {
+        state.player.achievementStats.farplaneClears = (state.player.achievementStats.farplaneClears || 0) + 1;
+      }
+    } else if (isCorner) {
+      state.player.achievementStats.cornerKills = (state.player.achievementStats.cornerKills || 0) + 1;
+    } else if (isBossEncounter) {
+      state.player.achievementStats.bossKills = (state.player.achievementStats.bossKills || 0) + 1;
+    } else {
+      if (mobFamily === 'SLIME') state.player.achievementStats.slimeKills = (state.player.achievementStats.slimeKills || 0) + 1;
+      else if (mobFamily === 'WOLF') state.player.achievementStats.wolfKills = (state.player.achievementStats.wolfKills || 0) + 1;
+      else if (mobFamily === 'HAWK') state.player.achievementStats.hawkKills = (state.player.achievementStats.hawkKills || 0) + 1;
+    }
+    const newlyUnlockedTitles = this.syncAchievements(true);
+
     battle.rewardsGranted = true;
     state.lastVictoryLoot = {
       battleId,
@@ -2589,6 +2904,7 @@ export const gameActions = {
       pityTrack: pityTrackResult,
       pityProgress: pityProgressResult,
       waveBonusShards: waveBonusShards > 0 ? waveBonusShards : undefined,
+      newlyUnlockedTitles: newlyUnlockedTitles.length > 0 ? newlyUnlockedTitles : undefined,
       weapon: droppedWeapon,
     };
     notify();
@@ -2657,6 +2973,10 @@ export const gameActions = {
         chestWeapon = { name: picked.name, rarity: picked.rarity, isNew: false, dupShards, dupGold };
       }
     }
+
+    if (!state.player.achievementStats) state.player.achievementStats = {};
+    state.player.achievementStats.chestsOpened = (state.player.achievementStats.chestsOpened || 0) + 1;
+    this.syncAchievements(true);
 
     notify();
     return {

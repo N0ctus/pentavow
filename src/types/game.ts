@@ -280,6 +280,7 @@ export interface VictoryLootSummary {
   pityTrack?: 'BOSS' | 'CORNER';
   pityProgress?: { current: number; max: number };
   waveBonusShards?: number;
+  newlyUnlockedTitles?: string[];
   weapon?: {
     id: string;
     name: string;
@@ -416,6 +417,67 @@ export interface GameSettings {
   lowDataCoop?: boolean; // Pauses background P2P WebRTC/WebSocket radios on ultra-low-end phones unless opened
 }
 
+export type TitleRarity = 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'MYTHIC';
+
+export type TitleCategory =
+  | 'STARTER'
+  | 'HUNT'
+  | 'EXPLORATION'
+  | 'BOSS'
+  | 'FORGE'
+  | 'DUNGEON'
+  | 'COLLECTION'
+  | 'PVP';
+
+export interface TitleBonusStats {
+  hpPct?: number;
+  atkPct?: number;
+  matkPct?: number;
+  defPct?: number;
+  mdefPct?: number;
+  critPct?: number;
+  critDmgPct?: number;
+  dropLuckPct?: number;
+  goldExpPct?: number;
+  honorBonusPct?: number;
+}
+
+export interface TitleDefinition {
+  id: string;
+  label: string;
+  rarity: TitleRarity;
+  category: TitleCategory;
+  badgeClass: string;
+  textColorClass: string;
+  description: string;
+  requirementLabel: string;
+  targetCount: number;
+  stats: TitleBonusStats;
+  shopHonorCost?: number;
+  reward: {
+    gold?: number;
+    shards?: number;
+    heroFeathers?: number;
+    honorCoins?: number;
+    materials?: Array<{ id: string; count: number }>;
+  };
+}
+
+export interface PlayerAchievementCounters {
+  totalKills?: number;
+  slimeKills?: number;
+  wolfKills?: number;
+  hawkKills?: number;
+  bossKills?: number;
+  cornerKills?: number;
+  dungeonClears?: number;
+  trueSoloClears?: number;
+  farplaneClears?: number;
+  chestsOpened?: number;
+  pvpParries?: number;
+  maxForgeLevel?: number;
+}
+
 export interface PlayerProfile {
   name: string;
   hunterTag?: string; // 4-digit unique discriminator (e.g. "4821")
@@ -447,6 +509,10 @@ export interface PlayerProfile {
     bossClears: number;
     cornerClears: number;
   };
+  equippedTitleId?: string;
+  unlockedTitleIds?: string[];
+  claimedAchievementIds?: string[];
+  achievementStats?: PlayerAchievementCounters;
   hasCompletedOnboarding?: boolean;
   noviceGuide?: NoviceGuideState;
   pvpStats?: PvpProfileStats;
@@ -462,6 +528,10 @@ export interface PvpProfileStats {
   losses: number;
   honorCoins: number;
   rankTier: PvpRankTier;
+  winStreak?: number;
+  bestWinStreak?: number;
+  lastFirstWinDate?: string;
+  claimedRankTiers?: PvpRankTier[];
   matchHistory?: Array<{
     opponentName: string;
     opponentJob: JobType;
