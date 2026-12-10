@@ -1507,13 +1507,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* Dynamic Combat Floating Combo Counter (Right-docked on phones so top bar & boss HUD never collide) */}
+      {/* Dynamic Combat Floating Combo Counter (Always docked right across mobile and desktop) */}
       {comboCount > 1 && (
         <div
-          className={`absolute ${showCombatTip ? 'top-[76px]' : 'top-[42px]'} right-3 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto z-30 pointer-events-none flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400/90 px-2.5 py-0.5 rounded-full shadow-[0_0_12px_rgba(245,158,11,0.55)]`}
+          className={`absolute ${showCombatTip ? 'top-[76px]' : 'top-[40px]'} right-3 z-30 pointer-events-none flex items-center space-x-1 bg-slate-950/95 border border-amber-400/90 px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.45)]`}
         >
           <Zap className="w-3 h-3 text-amber-400" />
-          <span className="text-[10.5px] font-black text-amber-300 font-mono tracking-wider whitespace-nowrap">
+          <span className="text-[10px] font-black text-amber-300 font-mono tracking-wider whitespace-nowrap">
             {comboCount} HITS! (+{Math.min(30, Math.floor(comboCount * 1.5))}%)
           </span>
         </div>
@@ -1544,7 +1544,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       <div className="relative flex-1 w-full flex items-center justify-between px-3 z-10">
         
         {/* Boss / Monster Floating Status (Pinned cleanly at top-left; dynamic bars float below without shifting layout) */}
-        <div className="absolute top-1.5 left-3 z-20 w-full max-w-[170px] flex flex-col items-center pointer-events-none">
+        <div className="absolute top-1.5 left-3 z-20 w-full max-w-[148px] sm:max-w-[168px] flex flex-col items-center pointer-events-none">
           {/* Boss Name + Percentage */}
           <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-300 px-0.5 mb-0.5 pointer-events-auto">
             <span className="font-bold truncate text-[11px] text-white drop-shadow">{battle.enemy.name}</span>
@@ -1571,7 +1571,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           </div>
 
           {/* Boss HP Bar */}
-          <div className="w-full h-3.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner relative pointer-events-auto">
+          <div className="w-full h-3 sm:h-3.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner relative pointer-events-auto">
             <div
               className="h-full bg-gradient-to-r from-rose-600 via-red-500 to-rose-600 transition-all duration-300"
               style={{ width: `${enemyHpPercent}%` }}
@@ -1752,8 +1752,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   transform: `translateX(-${(idx % 2) * 8}px)`
                 }}
               >
-                {/* Hunter Status Bar (Compact on phone so character sprite never gets squished) */}
-                <div className="flex flex-col items-end w-[104px] sm:w-44 min-w-0 shrink">
+                {/* Hunter Status Bar (Compact width & slim HP bar so arena stays clean) */}
+                <div className="flex flex-col items-end w-[78px] sm:w-36 min-w-0 shrink">
                   <div className="h-3 flex items-center justify-end w-full mb-0.5">
                     {isTargeted ? (
                       <span className="text-[7px] font-black text-cyan-300 bg-cyan-950/95 border border-cyan-400 px-1 rounded flex items-center space-x-0.5 animate-pulse">
@@ -1761,7 +1761,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         <span>PRIORITY TARGET</span>
                       </span>
                     ) : hunter.title ? (
-                      <span className={`text-[7px] font-bold leading-none truncate max-w-[100px] sm:max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
+                      <span className={`text-[7px] font-bold leading-none truncate max-w-[76px] sm:max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
                         [{hunter.title}]
                       </span>
                     ) : null}
@@ -1773,7 +1773,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         AGGRO
                       </span>
                     )}
-                    <span className={`text-[10px] font-bold truncate max-w-[60px] sm:max-w-[96px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
+                    <span className={`text-[9.5px] sm:text-[10px] font-bold truncate max-w-[44px] sm:max-w-[88px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
                       {hunter.name}
                     </span>
                     {hunter.isPlayer && (
@@ -1788,8 +1788,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                     )}
                   </div>
 
-                  {/* HP Bar */}
-                  <div className="w-full h-1.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner mt-0.5">
+                  {/* Slimmer HP Bar */}
+                  <div className="w-full h-1 sm:h-1.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner mt-0.5">
                     <div
                       className={`h-full transition-all duration-300 ${
                         hpPct > 50
