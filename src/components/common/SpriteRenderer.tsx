@@ -358,9 +358,10 @@ const AnimatedBossSprite: React.FC<{
 
   return (
     <div
-      className={`relative flex flex-col items-center justify-center select-none ${className} ${
+      className={`relative shrink-0 flex flex-col items-center justify-center select-none ${className} ${
         isDead ? 'opacity-30 grayscale filter' : ''
       }`}
+      style={{ width: `${renderWidth}px`, height: `${renderHeight}px` }}
     >
       {/* SpriteCast 3D Ground Contact Shadow (Grounded, stable) */}
       <div
@@ -1043,9 +1044,10 @@ const AnimatedEnemySprite: React.FC<{
 
   return (
     <div
-      className={`relative flex flex-col items-center justify-center select-none ${className} ${
+      className={`relative shrink-0 flex flex-col items-center justify-center select-none ${className} ${
         isDead ? 'opacity-30 grayscale filter' : ''
       }`}
+      style={{ width: `${renderWidth}px`, height: `${renderHeight}px` }}
     >
       {/* SpriteCast 3D Ground Contact Shadow */}
       <div
@@ -1170,9 +1172,10 @@ const AnimatedCharacterSprite: React.FC<{
 
   return (
     <div
-      className={`relative flex flex-col items-center justify-center select-none ${className} ${
+      className={`relative shrink-0 flex flex-col items-center justify-center select-none ${className} ${
         isDead ? 'opacity-30 grayscale filter' : ''
       }`}
+      style={{ width: `${renderW}px`, height: `${renderH}px` }}
     >
       {/* SpriteCast 3D Ground Contact Shadow (omit blur filter in Phone Eco Mode) */}
       <div

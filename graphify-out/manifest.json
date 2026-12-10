@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796898151.0987048,
-    "seen": 1796898184.4445114,
-    "ast_hash": "072bcfcc4730906bb0eaefa3818b233a",
+    "mtime": 1796898567.8521762,
+    "seen": 1796898628.6111689,
+    "ast_hash": "c7f61268076d70f6a5d300d2ad510e55",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "src/components/common/SpriteRenderer.tsx": {
-    "mtime": 1796893710.7125728,
-    "seen": 1796893778.9548697,
-    "ast_hash": "7dfaf8d092f9828e5fbdd85cc576e747",
+    "mtime": 1796898593.8680856,
+    "seen": 1796898628.6111689,
+    "ast_hash": "ab4ac4bed273d2a38825a62c1291a436",
     "semantic_hash": ""
   },
   "src/components/layout/BottomDock.tsx": {

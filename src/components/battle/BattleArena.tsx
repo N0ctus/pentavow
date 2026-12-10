@@ -1689,8 +1689,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           )}
         </div>
 
-        {/* Left Side: Boss / Monster Combatant (40% width, vertically centered on platform facing player) */}
-        <div className="w-[40%] flex flex-col items-center justify-center relative pt-16">
+        {/* Left Side: Boss / Monster Combatant */}
+        <div className="w-[38%] sm:w-[40%] flex flex-col items-center justify-center relative pt-16">
           {/* Interactive Monster Sprite with Direct Tap-to-Strike (Grounded, No Vertical Jump) */}
           <div
             onClick={handleManualBossTap}
@@ -1722,8 +1722,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           </div>
         </div>
 
-        {/* Right Side: Player + AI + Live Co-op Allies Formation (60% width) */}
-        <div className="w-[60%] flex flex-col items-end space-y-2.5 pr-1">
+        {/* Right Side: Player + AI + Live Co-op Allies Formation */}
+        <div className="w-[62%] sm:w-[60%] flex flex-col items-end space-y-2 pr-0.5 sm:pr-1">
           {displayParticipants.map((hunter, idx) => {
             if (!hunter) return null;
             const isHighestThreat =
@@ -1743,17 +1743,17 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   soundManager.playClick();
                   setSelectedAllyId(prev => prev === hunter.id ? null : hunter.id);
                 }}
-                className={`flex items-center space-x-2 transition-all cursor-pointer rounded-lg p-1 ${
+                className={`flex items-center space-x-1.5 sm:space-x-2 transition-all cursor-pointer rounded-lg p-0.5 sm:p-1 ${
                   isTargeted
                     ? 'bg-cyan-950/70 border border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.6)]'
                     : 'hover:bg-slate-900/50 border border-transparent'
-                } ${hunter.isPlayer ? 'scale-105' : 'scale-95'}`}
+                }`}
                 style={{
-                  transform: `translateX(-${(idx % 2) * 12}px)`
+                  transform: `translateX(-${(idx % 2) * 8}px)`
                 }}
               >
-                {/* Hunter Status Bar (Fixed width to prevent horizontal layout reflow) */}
-                <div className="flex flex-col items-end w-36 sm:w-44 shrink-0">
+                {/* Hunter Status Bar (Compact on phone so character sprite never gets squished) */}
+                <div className="flex flex-col items-end w-[104px] sm:w-44 min-w-0 shrink">
                   <div className="h-3 flex items-center justify-end w-full mb-0.5">
                     {isTargeted ? (
                       <span className="text-[7px] font-black text-cyan-300 bg-cyan-950/95 border border-cyan-400 px-1 rounded flex items-center space-x-0.5 animate-pulse">
@@ -1761,7 +1761,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         <span>PRIORITY TARGET</span>
                       </span>
                     ) : hunter.title ? (
-                      <span className={`text-[7px] font-bold leading-none truncate max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
+                      <span className={`text-[7px] font-bold leading-none truncate max-w-[100px] sm:max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
                         [{hunter.title}]
                       </span>
                     ) : null}
@@ -1773,7 +1773,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                         AGGRO
                       </span>
                     )}
-                    <span className={`text-[10px] font-bold truncate max-w-[82px] sm:max-w-[96px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
+                    <span className={`text-[10px] font-bold truncate max-w-[60px] sm:max-w-[96px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
                       {hunter.name}
                     </span>
                     {hunter.isPlayer && (
@@ -1803,8 +1803,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   </div>
                 </div>
 
-                {/* Hunter Chibi Sprite */}
-                <div className="relative">
+                {/* Hunter Chibi Sprite (shrink-0 preserves full crisp size on mobile) */}
+                <div className="relative shrink-0">
                   {hunter.emote && (
                     <div className="absolute -top-7 -right-2 bg-white text-slate-900 font-bold text-[9px] px-2 py-0.5 rounded-full shadow-lg border border-slate-300 animate-bounce whitespace-nowrap z-30">
                       {hunter.emote}
@@ -1813,7 +1813,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   <SpriteRenderer
                     job={hunter.job}
                     skin={hunter.skin}
-                    scale={hunter.isPlayer ? 0.9 : 0.78}
+                    scale={hunter.isPlayer ? 1.05 : 0.92}
                     mirrored={true}
                     isPlayer={hunter.isPlayer}
                     isDead={hunter.isDead}
