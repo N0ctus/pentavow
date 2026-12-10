@@ -7,6 +7,7 @@ import { HONOR_SHOP_ITEMS } from '../../data/pvpShop';
 import { soundManager } from '../../utils/audioManager';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
+import { WeaponStrikeVisual, WeaponStrikeData } from '../battle/WeaponStrikeVisual';
 import { getElementColor, getElementalMultiplier } from '../../utils/combatUtils';
 import { resolveEquippedTitle } from '../../utils/achievementUtils';
 import {
@@ -142,6 +143,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
   const [playerEther, setPlayerEther] = useState<Record<string, number>>({});
   const [combatLogs, setCombatLogs] = useState<string[]>([]);
   const [hitPopups, setHitPopups] = useState<Array<{ id: number; text: string; isCrit?: boolean; x: number; y: number; color?: string }>>([]);
+  const [activeStrikes, setActiveStrikes] = useState<WeaponStrikeData[]>([]);
+  const [playerHitFlash, setPlayerHitFlash] = useState<boolean>(false);
+  const [oppHitFlash, setOppHitFlash] = useState<boolean>(false);
+  const [oppEnraged, setOppEnraged] = useState<boolean>(false);
+  const [attackHeat, setAttackHeat] = useState<number>(0);
+  const [coupBlancLock, setCoupBlancLock] = useState<boolean>(false);
   const [matchResult, setMatchResult] = useState<'VICTORY' | 'DEFEAT' | null>(null);
   const [matchSummary, setMatchSummary] = useState<MatchPayoutSummary | null>(null);
   const [parriesCount, setParriesCount] = useState<number>(0);
@@ -155,6 +162,10 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
   const oppGuardRef = useRef<boolean>(false);
   const oppStaggeredRef = useRef<boolean>(false);
   const oppCastingUltRef = useRef<boolean>(false);
+  const oppEnragedRef = useRef<boolean>(false);
+  const attackHeatRef = useRef<number>(0);
+  const lastStrikeAtRef = useRef<number>(0);
+  const coupBlancLockRef = useRef<boolean>(false);
   const roundEndedRef = useRef<boolean>(false);
   const playerRoundsRef = useRef<number>(0);
   const oppRoundsRef = useRef<number>(0);
@@ -179,6 +190,36 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     setTimeout(() => setHitPopups(prev => prev.filter(p => p.id !== id)), 850);
   }, []);
 
+  const spawnStrikeEffect = useCallback(
+    (weapon: { icon?: string; animatedIcon?: string; animFrames?: number; name: string; element: ElementType }, target: 'PLAYER' | 'OPP', isUltimate = false, isCrit = false) => {
+      const id = `pvp-strike-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const strike: WeaponStrikeData = {
+        id,
+        weaponIcon: weapon.icon || '',
+        animatedIcon: weapon.animatedIcon,
+        animFrames: weapon.animFrames,
+        weaponName: weapon.name,
+        element: weapon.element,
+        x: target === 'OPP' ? 22 : 78,
+        y: 56,
+        isUltimate,
+        isCrit,
+      };
+      setActiveStrikes(prev => [...prev.slice(-3), strike]);
+      if (target === 'OPP') {
+        setOppHitFlash(true);
+        setTimeout(() => setOppHitFlash(false), 220);
+      } else {
+        setPlayerHitFlash(true);
+        setTimeout(() => setPlayerHitFlash(false), 220);
+      }
+      setTimeout(() => {
+        setActiveStrikes(prev => prev.filter(s => s.id !== id));
+      }, 420);
+    },
+    []
+  );
+
   // Build calibrated AI bot matching player level and ELO bracket
   const generateOpponent = useCallback((): ArenaOpponent => {
     const name = OPPONENT_NAMES[Math.floor(Math.random() * OPPONENT_NAMES.length)];
@@ -197,9 +238,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     const chosenWeapons = (weaponPool.length >= 3 ? weaponPool : allWeaponIds).slice(0, 4);
 
     const pHpNorm = Math.round(store.maxHp * 4.2);
-    const maxHp = Math.max(1800, Math.round(pHpNorm * (0.92 + Math.random() * 0.16) * eloScale));
-    const offenseBase = Math.round(((playerStatsSnapshot.atk + playerStatsSnapshot.matk) * 0.5) * (0.9 + Math.random() * 0.18) * eloScale);
-    const defBase = Math.round((jobDef.baseDef * (1 + oppDelta * 0.04) + oppDelta * 5) * 1.15);
+    const challengeMult = 1 + Math.max(0, oppElo - 1000) / 2200;
+    const maxHp = Math.max(2100, Math.round(pHpNorm * (0.98 + Math.random() * 0.16) * challengeMult));
+    const offenseBase = Math.round(
+      ((playerStatsSnapshot.atk + playerStatsSnapshot.matk) * 0.54) * (0.98 + Math.random() * 0.18) * challengeMult
+    );
+    const defBase = Math.round((jobDef.baseDef * (1 + oppDelta * 0.04) + oppDelta * 5) * 1.25);
 
     return {
       id: `opp-${Date.now()}`,
@@ -213,11 +257,11 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
       hp: maxHp,
       maxHp,
       stamina: 100,
-      atk: Math.max(120, offenseBase),
-      matk: Math.max(120, offenseBase),
+      atk: Math.max(135, offenseBase),
+      matk: Math.max(135, offenseBase),
       def: defBase,
       mdef: defBase,
-      critRate: Math.min(0.45, 0.12 + oppDelta * 0.003),
+      critRate: Math.min(0.45, 0.16 + oppDelta * 0.003),
       equippedWeaponIds: chosenWeapons,
       cooldowns: {},
       ether: {},
@@ -251,6 +295,14 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     setOppIsStaggered(false);
     oppCastingUltRef.current = false;
     setOppCastingUlt(false);
+    oppEnragedRef.current = false;
+    setOppEnraged(false);
+    attackHeatRef.current = 0;
+    setAttackHeat(0);
+    lastStrikeAtRef.current = 0;
+    coupBlancLockRef.current = false;
+    setCoupBlancLock(false);
+    setActiveStrikes([]);
 
     const cds: Record<string, number> = {};
     const eth: Record<string, number> = {};
@@ -503,20 +555,71 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     });
   }, [waitingChallengeId, addPopup, startRound, handleRoundEnd, finishMatch]);
 
-  // Player strikes opponent
+  // Player strikes opponent (with Attack Slash VFX + Anti-Spam "Coup Blanc" check)
   const handlePlayerSkill = (weaponId: string) => {
     const curOpp = opponentRef.current;
-    if (view !== 'DUEL' || roundEndedRef.current || !curOpp || playerHpRef.current <= 0 || oppHpRef.current <= 0) return;
+    if (view !== 'DUEL' || roundEndedRef.current || coupBlancLockRef.current || !curOpp || playerHpRef.current <= 0 || oppHpRef.current <= 0) return;
     if ((playerCds[weaponId] || 0) > 0) return;
     const weapon = WEAPON_MAP[weaponId];
     if (!weapon) return;
 
-    const eth = playerEther[weaponId] || 0;
-    const isUlt = eth >= 100;
+    const now = Date.now();
+    const gapMs = lastStrikeAtRef.current > 0 ? now - lastStrikeAtRef.current : 2000;
+    lastStrikeAtRef.current = now;
+
+    // Rapid button-mashing builds Attack Heat quickly; paced timing builds little Heat
+    const heatGain = gapMs < 850 ? 40 : gapMs < 1200 ? 28 : 14;
+    const nextHeat = Math.min(100, attackHeatRef.current + heatGain);
+    const triggersCoupBlanc = nextHeat >= 100 || (gapMs < 750 && attackHeatRef.current >= 76);
 
     setPlayerAttacking(true);
     if (attackAnimTimerRef.current) clearTimeout(attackAnimTimerRef.current);
     attackAnimTimerRef.current = setTimeout(() => setPlayerAttacking(false), 360);
+
+    if (triggersCoupBlanc) {
+      soundManager.playDebuff();
+      spawnStrikeEffect(weapon, 'OPP', false, false);
+      addPopup('💨 COUP BLANC! (WHIFF)', true, 26, 34, '#cbd5e1');
+      attackHeatRef.current = 58;
+      setAttackHeat(58);
+      coupBlancLockRef.current = true;
+      setCoupBlancLock(true);
+      setTimeout(() => {
+        coupBlancLockRef.current = false;
+        setCoupBlancLock(false);
+      }, 720);
+      setPlayerCds(prev => ({ ...prev, [weaponId]: Math.max(0.8, Number((weapon.cooldownSec * 0.55).toFixed(1))) }));
+      setCombatLogs(prev => [
+        `💨 COUP BLANC! Rapid spamming misfired ${weapon.activeSkillName} (0 DMG — enemy counter-attacks)!`,
+        ...prev.slice(0, 5),
+      ]);
+
+      // Punish: if AI isn't staggered or mid-Ult, trigger instant Riposte Counter!
+      if (!curOpp.livePeerId && !oppStaggeredRef.current && !oppCastingUltRef.current) {
+        const pStats = calculatePlayerStats(store.player);
+        const mitigation = 100 / (100 + pStats.def * 0.35);
+        const frenzyMult = oppEnragedRef.current ? 1.25 : 1;
+        const riposteDmg = Math.max(40, Math.floor(curOpp.atk * 1.15 * frenzyMult * mitigation * 0.42));
+        const oppWepId = curOpp.equippedWeaponIds[0] || weaponId;
+        const oppWep = WEAPON_MAP[oppWepId] || weapon;
+        setOppAttacking(true);
+        setTimeout(() => setOppAttacking(false), 300);
+        spawnStrikeEffect(oppWep, 'PLAYER', false, true);
+        soundManager.playSlash(curOpp.element);
+        addPopup(`RIPOSTE -${riposteDmg}`, true, 72, 42, '#f97316');
+        const nextPHp = Math.max(0, playerHpRef.current - riposteDmg);
+        playerHpRef.current = nextPHp;
+        setPlayerHp(nextPHp);
+        if (nextPHp <= 0) handleRoundEnd('OPPONENT_WIN');
+      }
+      return;
+    }
+
+    attackHeatRef.current = nextHeat;
+    setAttackHeat(nextHeat);
+
+    const eth = playerEther[weaponId] || 0;
+    const isUlt = eth >= 100;
 
     if (isUlt) soundManager.playUltimate();
     else soundManager.playSlash(weapon.element);
@@ -531,6 +634,8 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     const mitigation = 100 / (100 + oppMit * 0.4);
     const baseRaw = (rawStat * 0.72 + weapon.baseAtk * 1.25 + weapon.baseMatk * 0.65) * mult;
     let finalDmg = Math.max(45, Math.floor(baseRaw * critMult * elemMult * mitigation * 0.42));
+
+    spawnStrikeEffect(weapon, 'OPP', isUlt, isCrit || elemMult > 1);
 
     if (oppGuardRef.current) {
       finalDmg = Math.floor(finalDmg * 0.35);
@@ -562,6 +667,20 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     const nextOppHp = Math.max(0, oppHpRef.current - finalDmg);
     oppHpRef.current = nextOppHp;
     setOppHp(nextOppHp);
+
+    // Challenger Enrage (Second Wind <35% HP once per round)
+    if (
+      !curOpp.livePeerId &&
+      nextOppHp > 0 &&
+      nextOppHp / Math.max(1, oppMaxHpRef.current) <= 0.35 &&
+      !oppEnragedRef.current
+    ) {
+      oppEnragedRef.current = true;
+      setOppEnraged(true);
+      soundManager.playUltimate();
+      addPopup('🔥 ARENA FRENZY!', true, 24, 24, '#f97316');
+      setCombatLogs(prev => [`🔥 ${curOpp.name} entered ARENA FRENZY (+25% ATK & Speed)!`, ...prev.slice(0, 5)]);
+    }
 
     setPlayerCds(prev => ({ ...prev, [weaponId]: weapon.cooldownSec }));
     setPlayerEther(prev => ({
@@ -601,6 +720,10 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     soundManager.playShield();
     playerGuardRef.current = true;
     setPlayerIsGuarding(true);
+    // Weaving Guard cools down spam Heat by 28
+    const cooled = Math.max(0, attackHeatRef.current - 28);
+    attackHeatRef.current = cooled;
+    setAttackHeat(cooled);
 
     if (opponentRef.current?.livePeerId && liveDuelIdRef.current) {
       broadcastCoopDuel({
@@ -687,10 +810,23 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
       setPlayerGuardCooldown(cd => (cd > 0 ? Math.max(0, cd - 0.1) : 0));
 
+      // Cool down Attack Heat naturally at 22/sec
+      if (attackHeatRef.current > 0) {
+        const cooled = Math.max(0, attackHeatRef.current - 2.2);
+        attackHeatRef.current = cooled;
+        setAttackHeat(Math.round(cooled));
+      }
+
       const curOpp = opponentRef.current;
       if (!curOpp || curOpp.livePeerId) return; // Live duel actions come over P2P socket
 
-      // Resolve telegraphed Ultimate charge (1.4s window -> reward Perfect Parry!)
+      const frenzyMult = oppEnragedRef.current ? 1.25 : 1;
+      const eloTempoSec = curOpp.elo >= 1800 ? 1.3 : curOpp.elo >= 1400 ? 1.5 : 1.75;
+      const aiCadence = oppEnragedRef.current ? Math.max(1.15, eloTempoSec - 0.2) : eloTempoSec;
+      const oppWeaponId = curOpp.equippedWeaponIds[botTurnCount % Math.max(1, curOpp.equippedWeaponIds.length)];
+      const oppWeapon = WEAPON_MAP[oppWeaponId] || WEAPON_MAP[store.player.equippedWeaponIds[0]];
+
+      // Resolve telegraphed Ultimate charge (1.2s window -> reward Perfect Parry!)
       if (oppCastingUltRef.current) {
         if (oppStaggeredRef.current) {
           oppCastingUltRef.current = false;
@@ -704,10 +840,11 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
           setOppCastingUlt(false);
           setOppAttacking(true);
           setTimeout(() => setOppAttacking(false), 400);
+          if (oppWeapon) spawnStrikeEffect(oppWeapon, 'PLAYER', true, true);
 
           const pStats = calculatePlayerStats(store.player);
           const mitigation = 100 / (100 + pStats.def * 0.35);
-          let ultDmg = Math.max(95, Math.floor(curOpp.atk * 2.9 * mitigation * 0.42));
+          let ultDmg = Math.max(105, Math.floor(curOpp.atk * 3.1 * frenzyMult * mitigation * 0.42));
 
           if (playerGuardRef.current) {
             ultDmg = Math.max(15, Math.floor(ultDmg * 0.1));
@@ -722,7 +859,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             });
             oppStaggeredRef.current = true;
             setOppIsStaggered(true);
-            const counterDmg = Math.max(50, Math.round(pStats.atk * 0.45));
+            const counterDmg = Math.max(55, Math.round(pStats.atk * 0.48));
             const newOppHp = Math.max(0, oppHpRef.current - counterDmg);
             oppHpRef.current = newOppHp;
             setOppHp(newOppHp);
@@ -749,14 +886,14 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
       if (oppStaggeredRef.current) return;
       aiActionSec += 0.1;
-      if (aiActionSec >= 2.0) {
+      if (aiActionSec >= aiCadence) {
         aiActionSec = 0;
         botTurnCount += 1;
 
         if (botTurnCount % 3 === 0) {
           oppCastingUltRef.current = true;
           setOppCastingUlt(true);
-          ultWindupSec = 1.4;
+          ultWindupSec = curOpp.elo >= 1600 ? 1.15 : 1.3;
           soundManager.playDebuff();
           setCombatLogs(prev => [`⚠️ ${curOpp.name} is charging an ULTIMATE! Press GUARD [SPACE]!`, ...prev.slice(0, 5)]);
           return;
@@ -764,28 +901,39 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
         const pStats = calculatePlayerStats(store.player);
         const mitigation = 100 / (100 + pStats.def * 0.35);
-        let dmg = Math.max(40, Math.floor(curOpp.atk * 1.55 * mitigation * 0.42));
-        setOppAttacking(true);
-        setTimeout(() => setOppAttacking(false), 320);
+        const isAiCrit = Math.random() < curOpp.critRate;
+        const critMult = isAiCrit ? 1.38 : 1.0;
+        const isFlurry = Math.random() < (curOpp.elo >= 1400 ? 0.38 : 0.25);
 
-        if (playerGuardRef.current) {
-          dmg = Math.floor(dmg * 0.32);
-          soundManager.playShield();
-          addPopup(`BLOCKED -${dmg}`, false, 72, 42, '#38bdf8');
-        } else {
-          soundManager.playSlash(curOpp.element);
-          addPopup(`-${dmg}`, false, 72, 42, getElementColor(curOpp.element));
+        const performBotHit = (hitScale: number, tag: string) => {
+          if (roundEndedRef.current) return;
+          let dmg = Math.max(40, Math.floor(curOpp.atk * 1.62 * frenzyMult * critMult * hitScale * mitigation * 0.42));
+          setOppAttacking(true);
+          setTimeout(() => setOppAttacking(false), 300);
+          if (oppWeapon) spawnStrikeEffect(oppWeapon, 'PLAYER', false, isAiCrit);
+
+          if (playerGuardRef.current) {
+            dmg = Math.floor(dmg * 0.3);
+            soundManager.playShield();
+            addPopup(`BLOCKED -${dmg}`, false, 72, 42, '#38bdf8');
+          } else {
+            soundManager.playSlash(curOpp.element);
+            addPopup(`${isAiCrit ? 'CRIT! ' : ''}-${dmg}${tag}`, isAiCrit, 72, 42, getElementColor(curOpp.element));
+          }
+
+          const nextPHp = Math.max(0, playerHpRef.current - dmg);
+          playerHpRef.current = nextPHp;
+          setPlayerHp(nextPHp);
+          if (nextPHp <= 0) handleRoundEnd('OPPONENT_WIN');
+        };
+
+        performBotHit(isFlurry ? 0.68 : 1.0, isFlurry ? ' x2' : '');
+        if (isFlurry && playerHpRef.current > 0) {
+          setTimeout(() => performBotHit(0.68, ''), 240);
         }
 
-        const nextPHp = Math.max(0, playerHpRef.current - dmg);
-        playerHpRef.current = nextPHp;
-        setPlayerHp(nextPHp);
-        if (nextPHp <= 0) {
-          handleRoundEnd('OPPONENT_WIN');
-          return;
-        }
-
-        if (Math.random() < 0.35) {
+        const guardOdds = attackHeatRef.current >= 65 ? 0.56 : 0.36;
+        if (Math.random() < guardOdds) {
           oppGuardRef.current = true;
           setOppIsGuarding(true);
           setTimeout(() => {
@@ -797,7 +945,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     }, 100);
 
     return () => clearInterval(timer);
-  }, [view, handleRoundEnd, addPopup, store.player]);
+  }, [view, handleRoundEnd, addPopup, spawnStrikeEffect, store.player]);
 
   const badge = getRankBadge(pvpStats.rankTier);
   const coopPeersList = Object.values(coopState.peers);
@@ -1147,42 +1295,64 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               </div>
             )}
 
-            {/* Duel Combat Arena */}
-            <div className="flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1">
+            {/* Duel Combat Arena Stage with Colosseum Background & Strike Effects */}
+            <div
+              className="flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1.5 rounded-xl overflow-hidden border border-amber-500/30 shadow-inner bg-cover bg-center"
+              style={{
+                backgroundImage: `url('./battlegrounds/${currentRound === 3 ? 'FFBE Castle Hein.jpg' : 'FFBE Main Colosseum.jpg'}')`,
+              }}
+            >
+              {/* Atmospheric Arena Vignette */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(2,6,23,0.72) 0%, rgba(15,23,42,0.28) 45%, rgba(2,6,23,0.82) 100%)',
+                }}
+              />
+
               {/* Opponent (Left) */}
-              <div className="flex flex-col items-center space-y-1">
-                <span className="text-[8px] font-bold text-amber-300">[{opponent.title}]</span>
-                <div className="w-36 flex flex-col items-center">
-                  <div className="flex items-center justify-between w-full text-[9px] font-bold text-slate-300 px-0.5">
+              <div className="flex flex-col items-center space-y-1 relative z-10">
+                <div className="flex items-center gap-1">
+                  <span className="text-[8px] font-bold text-amber-300 bg-slate-950/75 px-1 rounded">[{opponent.title}]</span>
+                  {oppEnraged && (
+                    <span className="text-[8px] font-black text-rose-200 bg-rose-700/90 border border-rose-400 px-1 rounded animate-pulse">
+                      🔥 FRENZY
+                    </span>
+                  )}
+                </div>
+                <div className="w-36 flex flex-col items-center bg-slate-950/70 backdrop-blur-[2px] p-1 rounded-lg border border-slate-800/80">
+                  <div className="flex items-center justify-between w-full text-[9px] font-bold text-slate-200 px-0.5">
                     <span className="truncate max-w-[85px]">{opponent.name}</span>
                     <span className="text-amber-400 font-mono">Lv.{opponent.level}</span>
                   </div>
-                  <div className="w-full h-2.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden">
+                  <div className="w-full h-2 bg-slate-950 rounded-full border border-slate-700 overflow-hidden mt-0.5">
                     <div
                       className="h-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-150"
                       style={{ width: `${(oppHp / oppMaxHp) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-slate-400 mt-0.5">
+                  <span className="text-[8px] font-mono text-slate-300 mt-0.5">
                     {Math.round(oppHp)} / {Math.round(oppMaxHp)} • {opponent.element}
                   </span>
                 </div>
 
-                <div className="relative">
+                <div className={`relative transition-transform duration-150 ${oppHitFlash ? '-translate-x-1 brightness-150' : ''}`}>
                   {oppIsGuarding && (
-                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400 text-[8px] font-black uppercase">
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400 text-[8px] font-black uppercase">
                       🛡️ GUARD ({oppStamina}%)
                     </span>
                   )}
                   {oppIsStaggered && (
-                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-400 text-[8px] font-black uppercase animate-pulse">
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-amber-500/25 text-amber-200 border border-amber-400 text-[8px] font-black uppercase animate-pulse">
                       ⚡ STAGGERED (+50%)
                     </span>
                   )}
+                  <div className="w-16 h-4 bg-black/55 rounded-full blur-[2px] absolute -bottom-1 left-1/2 -translate-x-1/2 pointer-events-none" />
                   <SpriteRenderer
                     job={opponent.job}
                     skin={opponent.skin}
-                    scale={1.08}
+                    scale={1.15}
                     mirrored={false}
                     isAttacking={oppAttacking || oppCastingUlt}
                     isDead={oppHp <= 0}
@@ -1190,53 +1360,63 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center">
-                <span className="text-xl font-black text-amber-400 italic drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]">VS</span>
+              <div className="flex flex-col items-center justify-center relative z-10">
+                <span className="text-xl font-black text-amber-400 italic drop-shadow-[0_0_10px_rgba(0,0,0,0.95)]">VS</span>
                 {playerIsGuarding && (
-                  <span className="text-[8px] font-black uppercase text-cyan-300 bg-cyan-950 border border-cyan-400 px-1.5 py-0.5 rounded mt-1 animate-pulse">
+                  <span className="text-[8px] font-black uppercase text-cyan-200 bg-cyan-950/90 border border-cyan-400 px-1.5 py-0.5 rounded mt-1 animate-pulse">
                     PARRY READY
                   </span>
                 )}
               </div>
 
               {/* Player (Right) */}
-              <div className="flex flex-col items-center space-y-1">
-                <span className={`text-[8px] font-black ${equippedTitle.textColorClass}`}>[{equippedTitle.label}]</span>
-                <div className="w-36 flex flex-col items-center">
-                  <div className="flex items-center justify-between w-full text-[9px] font-bold text-slate-300 px-0.5">
+              <div className="flex flex-col items-center space-y-1 relative z-10">
+                <span className={`text-[8px] font-black bg-slate-950/75 px-1 rounded ${equippedTitle.textColorClass}`}>
+                  [{equippedTitle.label}]
+                </span>
+                <div className="w-36 flex flex-col items-center bg-slate-950/70 backdrop-blur-[2px] p-1 rounded-lg border border-slate-800/80">
+                  <div className="flex items-center justify-between w-full text-[9px] font-bold text-slate-200 px-0.5">
                     <span className="truncate max-w-[85px]">{store.player.name}</span>
                     <span className="text-amber-400 font-mono">{pvpStats.elo}</span>
                   </div>
-                  <div className="w-full h-2.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden">
+                  <div className="w-full h-2 bg-slate-950 rounded-full border border-slate-700 overflow-hidden mt-0.5">
                     <div
                       className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-150"
                       style={{ width: `${(playerHp / playerMaxHp) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-slate-400 mt-0.5">
+                  <span className="text-[8px] font-mono text-slate-300 mt-0.5">
                     {Math.round(playerHp)} / {Math.round(playerMaxHp)}
                   </span>
                 </div>
 
-                <SpriteRenderer
-                  job={store.player.currentJob}
-                  skin={store.player.equippedSkins?.[store.player.currentJob]}
-                  scale={1.08}
-                  mirrored={true}
-                  isAttacking={playerAttacking}
-                  isDead={playerHp <= 0}
-                />
+                <div className={`relative transition-transform duration-150 ${playerHitFlash ? 'translate-x-1 brightness-150' : ''}`}>
+                  <div className="w-16 h-4 bg-black/55 rounded-full blur-[2px] absolute -bottom-1 left-1/2 -translate-x-1/2 pointer-events-none" />
+                  <SpriteRenderer
+                    job={store.player.currentJob}
+                    skin={store.player.equippedSkins?.[store.player.currentJob]}
+                    scale={1.15}
+                    mirrored={true}
+                    isAttacking={playerAttacking}
+                    isDead={playerHp <= 0}
+                  />
+                </div>
               </div>
+
+              {/* Weapon Attack Slash Visuals */}
+              {activeStrikes.map(strike => (
+                <WeaponStrikeVisual key={strike.id} strike={strike} centered={false} />
+              ))}
 
               {hitPopups.map(p => (
                 <div
                   key={p.id}
-                  className="absolute pointer-events-none text-xs font-black animate-bounce font-mono"
+                  className="absolute z-30 pointer-events-none text-xs font-black animate-bounce font-mono whitespace-nowrap"
                   style={{
                     left: `${p.x}%`,
                     top: `${p.y}%`,
                     color: p.color || (p.isCrit ? '#fbbf24' : '#ffffff'),
-                    textShadow: '0 2px 4px rgba(0,0,0,0.9)',
+                    textShadow: '0 2px 4px rgba(0,0,0,0.95)',
                   }}
                 >
                   {p.text}
@@ -1250,14 +1430,32 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               </div>
             )}
 
-            {/* Bottom Weapon Skills Bar */}
+            {/* Bottom Weapon Skills Bar + Anti-Spam Coup Blanc Heat Meter */}
             <div className="bg-slate-950/90 rounded-xl p-2 border border-slate-800 shrink-0">
-              <div className="flex items-center justify-between mb-1.5 px-1">
-                <span className="text-[9px] font-bold text-slate-400">Skills [1]-[5] • Guard [SPACE]</span>
+              <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[9px] font-bold text-slate-400 hidden sm:inline">Skills [1]-[5] • Guard [SPACE]</span>
+                  <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full">
+                    <span className="text-[8px] font-black uppercase tracking-wider text-slate-400">Rhythm</span>
+                    <div className="w-16 h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                      <div
+                        className={`h-full transition-all duration-150 ${
+                          attackHeat >= 80 ? 'bg-rose-500 animate-pulse' : attackHeat >= 55 ? 'bg-amber-400' : 'bg-emerald-400'
+                        }`}
+                        style={{ width: `${attackHeat}%` }}
+                      />
+                    </div>
+                    <span className={`text-[8px] font-black ${
+                      coupBlancLock || attackHeat >= 80 ? 'text-rose-400' : attackHeat >= 55 ? 'text-amber-300' : 'text-emerald-300'
+                    }`}>
+                      {coupBlancLock ? 'COUP BLANC!' : attackHeat >= 80 ? 'SPAM RISK' : 'STEADY'}
+                    </span>
+                  </div>
+                </div>
                 <button
                   onClick={handlePlayerGuard}
                   disabled={playerGuardCooldown > 0}
-                  className={`px-3 py-1 rounded text-[10px] font-black border transition-all flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded text-[10px] font-black border transition-all flex items-center gap-1 shrink-0 ${
                     playerGuardCooldown > 0
                       ? 'bg-slate-800 text-slate-500 border-slate-700'
                       : 'bg-cyan-950/80 text-cyan-300 border-cyan-400 hover:bg-cyan-900 shadow-[0_0_8px_rgba(6,182,212,0.4)]'

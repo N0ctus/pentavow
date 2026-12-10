@@ -1,17 +1,17 @@
 # Graph Report - Tessera_legacy  (2026-12-10)
 
 ## Corpus Check
-- 183 files · ~262,437 words
+- 183 files · ~263,382 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
 ## Summary
-- 2026 nodes · 3765 edges · 140 communities (128 shown, 12 thin omitted)
+- 2026 nodes · 3769 edges · 140 communities (128 shown, 12 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1782ff5f`
+- Built from commit: `9c638dae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,7 +58,7 @@
 - coopMultiplayer.ts
 - howling-forest-1
 - howling-forest-2
-- ColosseumModal.tsx
+- useGameStore
 - joyous-tower
 - lapis-cave
 - lightning-field
@@ -163,14 +163,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `3.1 State Management (`src/state/useGameStore.ts`)` --references--> `BattleInstance`  [INFERRED]
   PROJECT_ADVANCEMENT.md → src/types/game.ts
+- `ClassIconProps` --references--> `JobType`  [EXTRACTED]
+  src/components/common/ClassIcon.tsx → src/types/game.ts
 - `MaterialVendorModal()` --calls--> `useGameStore()`  [EXTRACTED]
   src/components/modals/MaterialVendorModal.tsx → src/state/useGameStore.ts
 - `AnimeElementalSlash()` --calls--> `getElementColor()`  [EXTRACTED]
   src/components/battle/AnimeElementalSlash.tsx → src/utils/combatUtils.ts
-- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
-- `BattleArena()` --calls--> `SpriteRenderer()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/SpriteRenderer.tsx
+- `ArenaOpponent` --references--> `ElementType`  [EXTRACTED]
+  src/components/modals/ColosseumModal.tsx → src/types/game.ts
 
 ## Import Cycles
 - None detected.
@@ -182,8 +182,8 @@ Cohesion: 0.09
 Nodes (24): lucide-react, Props, State, CodexTab, HuntersCodexModalProps, MaterialVendorModal(), MaterialVendorModalProps, RARITY_STYLES (+16 more)
 
 ### Community 1 - "BattleArena.tsx"
-Cohesion: 0.13
-Nodes (31): react, AFFLICTION_BADGE_MAP, BattleArena(), BattleArenaProps, CASTER_WEAPON_CATS, computeBasicAttackPower(), computeDefMitigation(), getUnarmedFallbackWeapon() (+23 more)
+Cohesion: 0.08
+Nodes (46): react, AFFLICTION_BADGE_MAP, BattleArena(), BattleArenaProps, CASTER_WEAPON_CATS, computeBasicAttackPower(), computeDefMitigation(), getUnarmedFallbackWeapon() (+38 more)
 
 ### Community 3 - "pmdTileEngine.ts"
 Cohesion: 0.15
@@ -206,8 +206,8 @@ Cohesion: 0.06
 Nodes (25): atlasBuf, atlasPath, baseSparkleRgb, baseWaterRgb, bitmaskToTileIndex, extractedRegistry, fs, getPixel() (+17 more)
 
 ### Community 8 - "App.tsx"
-Cohesion: 0.11
-Nodes (27): AccountChoiceModal, App(), BattleArena, GachaModal, HeroOnboardingModal, JobModal, LoadoutModal, ViewLoadingFallback() (+19 more)
+Cohesion: 0.15
+Nodes (21): AccountChoiceModal, App(), BattleArena, GachaModal, HeroOnboardingModal, JobModal, LoadoutModal, ViewLoadingFallback() (+13 more)
 
 ### Community 9 - "deploy.yml"
 Cohesion: 0.07
@@ -231,7 +231,7 @@ Nodes (15): pngRefs, searchPngs(), code, lines, content, fs, notFound, content (
 
 ### Community 14 - "useGameStore.ts"
 Cohesion: 0.04
-Nodes (69): 3.1 State Management (`src/state/useGameStore.ts`), AnimatedWeaponIconProps, ClassIconProps, NoviceGuideTrackerProps, ALL_CUSTOMIZATION_PARTS, CustomizationPart, DEFAULT_UNLOCKED_PARTS, PART_MAP (+61 more)
+Nodes (69): 3.1 State Management (`src/state/useGameStore.ts`), AnimatedWeaponIconProps, NoviceGuideTrackerProps, ALL_CUSTOMIZATION_PARTS, CustomizationPart, DEFAULT_UNLOCKED_PARTS, PART_MAP, PartCategory (+61 more)
 
 ### Community 15 - "generate_authentic_pixel_tiles.js"
 Cohesion: 0.09
@@ -337,9 +337,9 @@ Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, 
 Cohesion: 0.13
 Nodes (15): atlasUrl, category, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames, sparkleIndices (+7 more)
 
-### Community 42 - "ColosseumModal.tsx"
-Cohesion: 0.13
-Nodes (17): ArenaOpponent, ColosseumModal(), ColosseumModalProps, ColosseumView, getRankBadge(), LobbyTab, MatchPayoutSummary, OPPONENT_NAMES (+9 more)
+### Community 42 - "useGameStore"
+Cohesion: 0.27
+Nodes (11): CLASS_CONFIGS, ClassConfig, ClassIcon(), ClassIconProps, SpriteRenderer(), GachaModal(), BaseJobChoice, HeroOnboardingModal() (+3 more)
 
 ### Community 43 - "joyous-tower"
 Cohesion: 0.13
@@ -515,7 +515,7 @@ Nodes (5): cropBuf, cropH, cropW, img, writePNG()
 
 ### Community 86 - "OverworldMap.tsx"
 Cohesion: 0.10
-Nodes (45): AstralSummonsAltar(), AstralSummonsAltarProps, NoviceGuideTracker(), RealmPortal(), RealmPortalProps, SpriteRenderer(), AccountChoiceModal, ColosseumModal (+37 more)
+Nodes (42): AstralSummonsAltar(), AstralSummonsAltarProps, NoviceGuideTracker(), RealmPortal(), RealmPortalProps, AccountChoiceModal, ColosseumModal, CoopModal (+34 more)
 
 ### Community 87 - "extract_arcane_transparent.js"
 Cohesion: 0.25
@@ -695,16 +695,16 @@ Nodes (3): fs, img, zlib
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `BattleArena.tsx` to `audioManager.ts`, `pmdTileEngine.ts`, `performanceMode.ts`, `TopHud.tsx`, `package.json`, `App.tsx`, `WorldAtlasBigMapModal.tsx`, `ColosseumModal.tsx`, `combatUtils.ts`, `useGameStore.ts`, `OverworldMap.tsx`, `SpriteRenderer.tsx`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
+- **Why does `react` connect `BattleArena.tsx` to `audioManager.ts`, `pmdTileEngine.ts`, `performanceMode.ts`, `TopHud.tsx`, `package.json`, `App.tsx`, `WorldAtlasBigMapModal.tsx`, `useGameStore`, `combatUtils.ts`, `useGameStore.ts`, `OverworldMap.tsx`, `SpriteRenderer.tsx`, `PmdWeatherOverlay.tsx`?**
+  _High betweenness centrality (0.146) - this node is a cross-community bridge._
 - **Should `audioManager.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08912655971479501 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+  _High betweenness centrality (0.126) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1253968253968254 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.083710407239819 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.09941829719725014 - nodes in this community are weakly interconnected._
 - **Should `buried-relic-3` be split into smaller, more focused modules?**
