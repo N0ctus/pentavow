@@ -96,14 +96,38 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const [playerEmote, setPlayerEmote] = useState<string | null>(null);
   const [waveClearNotice, setWaveClearNotice] = useState<string | null>(null);
   const [showTacticsSheet, setShowTacticsSheet] = useState(false);
-  const [showCombatTip, setShowCombatTip] = useState(() => {
-    try {
-      return localStorage.getItem('pentavow_combat_tip_dismissed') !== 'true';
-    } catch {
-      return true;
-    }
-  });
+  const [showCombatTip, setShowCombatTip] = useState(false);
+  const countedTipBattleRef = useRef<string | null>(null);
   const [ultimateCutIn, setUltimateCutIn] = useState<{ weaponName: string; skillName: string; element: ElementType } | null>(null);
+
+  // Show Quick Tip only for the first 3 combats, auto-hiding after 5s each time
+  useEffect(() => {
+    if (!battleId) return;
+    let dismissed = false;
+    let views = 0;
+    try {
+      dismissed = localStorage.getItem('pentavow_combat_tip_dismissed') === 'true';
+      views = Number(localStorage.getItem('pentavow_combat_tip_views') || '0') || 0;
+    } catch {}
+
+    if (dismissed || (views >= 3 && countedTipBattleRef.current !== battleId)) {
+      setShowCombatTip(false);
+      return;
+    }
+
+    if (countedTipBattleRef.current !== battleId) {
+      countedTipBattleRef.current = battleId;
+      try {
+        localStorage.setItem('pentavow_combat_tip_views', String(views + 1));
+      } catch {}
+    }
+
+    setShowCombatTip(true);
+    const hideTimer = setTimeout(() => {
+      if (isMountedRef.current) setShowCombatTip(false);
+    }, 5000);
+    return () => clearTimeout(hideTimer);
+  }, [battleId]);
   
   // Samkin-inspired Combat State: Combo Streaks & Boss Stance Break
   const [comboCount, setComboCount] = useState<number>(0);
@@ -1465,9 +1489,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* First-Time Battle Tip Banner */}
+      {/* First-Time Battle Tip Banner (Floats over top margin so disappearing never shifts arena) */}
       {showCombatTip && (
-        <div className="relative z-30 mx-3 mt-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-950/90 via-slate-900/95 to-amber-950/90 border border-amber-500/50 shadow-lg flex items-center justify-between animate-fadeIn text-[10px]">
+        <div className="absolute top-11 inset-x-3 z-30 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-950/95 via-slate-900/95 to-amber-950/95 border border-amber-500/50 shadow-lg flex items-center justify-between animate-fadeIn text-[10px]">
           <div className="flex items-center space-x-1.5 min-w-0 pr-1">
             <span className="text-amber-400 font-bold shrink-0">💡 Quick Tip:</span>
             <span className="text-slate-200 truncate">
@@ -1526,31 +1550,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       {/* Side-View JRPG Battle Field */}
       <div className="relative flex-1 w-full flex items-center justify-between px-3 z-10">
         
-        {/* Boss / Monster Floating Status (Pinned cleanly at top-left) */}
+        {/* Boss / Monster Floating Status (Pinned cleanly at top-left; dynamic bars float below without shifting layout) */}
         <div className="absolute top-1.5 left-3 z-20 w-full max-w-[170px] flex flex-col items-center pointer-events-none">
-          {/* Boss 50% HP Stagger Break Phase Bar */}
-          {breakPhaseActive && (
-            <div className="w-full bg-gradient-to-r from-red-950/90 via-rose-900/80 to-amber-950/90 border border-rose-500 rounded-lg p-1.5 shadow-[0_0_15px_rgba(244,63,94,0.7)] animate-pulse mb-1.5 pointer-events-auto">
-              <div className="flex items-center justify-between text-[8px] font-black text-rose-300">
-                <span className="flex items-center space-x-1">
-                  <Flame className="w-2.5 h-2.5 text-rose-400 animate-bounce" />
-                  <span>STAGGER BREAK</span>
-                </span>
-                <span className="font-mono text-amber-300">{breakTimeRemaining.toFixed(1)}s</span>
-              </div>
-              <div className="w-full h-2 bg-slate-950 rounded-full border border-rose-500/60 overflow-hidden mt-0.5">
-                <div
-                  className="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-150"
-                  style={{ width: `${Math.min(100, (breakDamageAccumulated / Math.max(1, breakDamageRequired)) * 100)}%` }}
-                />
-              </div>
-              <div className="flex justify-between text-[7px] text-slate-300 font-mono mt-0.5">
-                <span>BREAK GAUGE</span>
-                <span>{breakDamageAccumulated.toLocaleString()} / {breakDamageRequired.toLocaleString()}</span>
-              </div>
-            </div>
-          )}
-
           {/* Boss Name + Percentage */}
           <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-300 px-0.5 mb-0.5 pointer-events-auto">
             <span className="font-bold truncate text-[11px] text-white drop-shadow">{battle.enemy.name}</span>
@@ -1606,11 +1607,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             );
           })()}
 
-          {/* Boss Stance Break Gauge (GvcBossDown from Samkin) */}
+          {/* Fixed-Height Stagger Gauge (Inline BREAK 2.0x badge — zero height jump when triggered) */}
           <div className="w-full mt-1 flex flex-col pointer-events-auto">
             <div className="flex items-center justify-between text-[7px] text-slate-400 font-mono px-1">
-              <span>{isBossStaggered ? 'STAGGER VULNERABILITY' : 'STAGGER GAUGE'}</span>
-              <span className={isBossStaggered ? 'text-cyan-300 font-black' : 'text-amber-400 font-bold'}>
+              <span className={isBossStaggered ? 'text-cyan-300 font-black' : ''}>
+                {isBossStaggered ? '⚡ BREAK! 2.0x DMG' : 'STAGGER GAUGE'}
+              </span>
+              <span className={isBossStaggered ? 'text-cyan-300 font-black animate-pulse' : 'text-amber-400 font-bold'}>
                 {isBossStaggered ? 'STAGGERED!' : `${bossStagger}%`}
               </span>
             </div>
@@ -1622,33 +1625,54 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 style={{ width: `${isBossStaggered ? 100 : bossStagger}%` }}
               />
             </div>
-            {isBossStaggered && (
-              <span className="text-[7.5px] font-black uppercase text-cyan-300 tracking-wider text-center animate-bounce mt-0.5 bg-cyan-950/80 border border-cyan-400/60 rounded px-1 py-0.2">
-                ⚡ BREAK! 2.0x DMG (STAGGERED)
-              </span>
-            )}
           </div>
 
-          {/* Warning Cast Bar (Telegraphing) */}
-          {battle.enemy.currentCast && (
-            <div className="w-full mt-1.5 flex flex-col items-center animate-pulse pointer-events-auto">
-              <div className="w-full flex items-center justify-between text-[9px] text-amber-400 font-bold px-0.5">
-                <div className="flex items-center space-x-1">
-                  <AlertTriangle className="w-2.5 h-2.5 text-amber-400 animate-bounce" />
-                  <span className="truncate">{battle.enemy.currentCast.skillName}</span>
+          {/* Non-Shifting Overlay Slot for Temporary Break Phase & Cast Warning Bars */}
+          {(breakPhaseActive || battle.enemy.currentCast) && (
+            <div className="absolute top-full left-0 w-full mt-1.5 flex flex-col gap-1.5 pointer-events-none">
+              {breakPhaseActive && (
+                <div className="w-full bg-gradient-to-r from-red-950/95 via-rose-900/90 to-amber-950/95 border border-rose-500 rounded-lg p-1.5 shadow-[0_0_15px_rgba(244,63,94,0.7)] animate-pulse pointer-events-auto">
+                  <div className="flex items-center justify-between text-[8px] font-black text-rose-300">
+                    <span className="flex items-center space-x-1">
+                      <Flame className="w-2.5 h-2.5 text-rose-400" />
+                      <span>STAGGER BREAK</span>
+                    </span>
+                    <span className="font-mono text-amber-300">{breakTimeRemaining.toFixed(1)}s</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-slate-950 rounded-full border border-rose-500/60 overflow-hidden mt-0.5">
+                    <div
+                      className="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-150"
+                      style={{ width: `${Math.min(100, (breakDamageAccumulated / Math.max(1, breakDamageRequired)) * 100)}%` }}
+                    />
+                  </div>
+                  <div className="flex justify-between text-[7px] text-slate-300 font-mono mt-0.5">
+                    <span>BREAK GAUGE</span>
+                    <span>{breakDamageAccumulated.toLocaleString()} / {breakDamageRequired.toLocaleString()}</span>
+                  </div>
                 </div>
-                <span className="font-mono">
-                  {(battle.enemy.currentCast.totalSec - battle.enemy.currentCast.elapsedSec).toFixed(1)}s
-                </span>
-              </div>
-              <div className="w-full h-2 bg-slate-950 rounded-full border border-amber-500/80 overflow-hidden shadow-[0_0_8px_rgba(245,158,11,0.8)] mt-0.5">
-                <div
-                  className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all"
-                  style={{
-                    width: `${(battle.enemy.currentCast.elapsedSec / battle.enemy.currentCast.totalSec) * 100}%`
-                  }}
-                />
-              </div>
+              )}
+
+              {battle.enemy.currentCast && (
+                <div className="w-full flex flex-col items-center animate-pulse bg-slate-950/85 border border-amber-500/50 rounded-lg px-1.5 py-1 pointer-events-auto">
+                  <div className="w-full flex items-center justify-between text-[8.5px] text-amber-400 font-bold">
+                    <div className="flex items-center space-x-1 min-w-0">
+                      <AlertTriangle className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+                      <span className="truncate">{battle.enemy.currentCast.skillName}</span>
+                    </div>
+                    <span className="font-mono shrink-0 ml-1">
+                      {(battle.enemy.currentCast.totalSec - battle.enemy.currentCast.elapsedSec).toFixed(1)}s
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 bg-slate-950 rounded-full border border-amber-500/80 overflow-hidden mt-0.5">
+                    <div
+                      className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all"
+                      style={{
+                        width: `${(battle.enemy.currentCast.elapsedSec / battle.enemy.currentCast.totalSec) * 100}%`
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

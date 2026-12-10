@@ -1,7 +1,7 @@
 # Graph Report - Tessera_legacy  (2026-12-10)
 
 ## Corpus Check
-- 179 files · ~253,956 words
+- 179 files · ~254,070 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `90019408`
+- Built from commit: `481898bc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -696,15 +696,15 @@ Nodes (3): fs, img, zlib
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `weapons.ts` to `OverworldMap.tsx`, `BattleArena.tsx`, `bigMaps.ts`, `useGameStore`, `package.json`, `coopMultiplayer.ts`, `audioManager.ts`, `react`, `useGameStore.ts`, `dependencies`, `WorldAtlasBigMapModal.tsx`, `SpriteRenderer.tsx`, `useGameStore`, `ElementType`, `PmdWeatherOverlay.tsx`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+  _High betweenness centrality (0.127) - this node is a cross-community bridge._
 - **Should `OverworldMap.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11932773109243698 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.13257575757575757 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_pure_tiles.js`, `extract_tileset_candidates.js`, `inspect_tileset_full.js`, `split_reg2.js`, `test_seamless.js`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.103954802259887 - nodes in this community are weakly interconnected._
 - **Should `buried-relic-3` be split into smaller, more focused modules?**
