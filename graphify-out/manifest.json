@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796680807.82241,
-    "seen": 1796680850.7905066,
-    "ast_hash": "adc3dca00cff83ba5c3e12cd75868ec7",
+    "mtime": 1796893749.7746854,
+    "seen": 1796893778.9548697,
+    "ast_hash": "2e485d037a4949baf99d467e9228ebc7",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/WeaponStrikeVisual.tsx": {
-    "mtime": 1795593139.0158865,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5b35268ff309c01ef007fac05f5580f7",
+    "mtime": 1796893537.8558447,
+    "seen": 1796893778.9548697,
+    "ast_hash": "fc08cb49a9c65e2e8af900395f59e972",
     "semantic_hash": ""
   },
   "src/components/common/AnimatedWeaponIcon.tsx": {
@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "src/components/common/SpriteRenderer.tsx": {
-    "mtime": 1796680807.8276236,
-    "seen": 1796680850.7905066,
-    "ast_hash": "f3cc89e741cd5df0c9b6541b95ab1e8b",
+    "mtime": 1796893710.7125728,
+    "seen": 1796893778.9548697,
+    "ast_hash": "7dfaf8d092f9828e5fbdd85cc576e747",
     "semantic_hash": ""
   },
   "src/components/layout/BottomDock.tsx": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "src/utils/audioManager.ts": {
-    "mtime": 1796680807.8581812,
-    "seen": 1796680850.7905066,
-    "ast_hash": "2a6be5573485d2e33667e2e6aa14f1cf",
+    "mtime": 1796893711.0194237,
+    "seen": 1796893778.9548697,
+    "ast_hash": "4fca4b72fb9060c3072a25960395f7f1",
     "semantic_hash": ""
   },
   "src/utils/combatUtils.ts": {

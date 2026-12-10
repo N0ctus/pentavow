@@ -376,7 +376,7 @@ const AnimatedBossSprite: React.FC<{
         {!ecoMode && (
           <div
             className="absolute inset-0 rounded-[50%] bg-slate-950/60"
-            style={{ filter: isAttacking ? 'blur(6px)' : 'blur(3px)' }}
+            style={{ filter: 'blur(3px)' }}
           />
         )}
         {/* Inner intense contact occlusion shadow directly under feet */}
@@ -405,9 +405,7 @@ const AnimatedBossSprite: React.FC<{
         width={renderWidth}
         height={renderHeight}
         decoding="async"
-        className={`object-contain object-bottom ${
-          isAttacking ? 'filter brightness-115' : ''
-        }`}
+        className="object-contain object-bottom"
         style={{
           imageRendering: 'pixelated',
           filter: ecoMode
@@ -1062,7 +1060,7 @@ const AnimatedEnemySprite: React.FC<{
         {!ecoMode && (
           <div
             className="absolute inset-0 rounded-[50%] bg-slate-950/60"
-            style={{ filter: isAttacking ? 'blur(5px)' : 'blur(2px)' }}
+            style={{ filter: 'blur(2px)' }}
           />
         )}
         <div
@@ -1081,7 +1079,7 @@ const AnimatedEnemySprite: React.FC<{
         decoding="async"
         loading="lazy"
         className={`object-contain object-bottom ${
-          isAttacking ? 'scale-110 filter brightness-115 -translate-y-1.5' : !isDead ? 'animate-enemy-bob' : ''
+          !isDead && !isAttacking ? 'animate-enemy-bob' : ''
         }`}
         style={{
           imageRendering: 'pixelated',
@@ -1150,7 +1148,7 @@ const AnimatedCharacterSprite: React.FC<{
   const intervalMs = isAttacking ? 80 : isWalking ? 110 : 200;
   const buildSrc = (f: number) => `./characters/${skinFolder}/${action}_${f}.png`;
 
-  // Preload walk & attack frames once per skin folder without triggering mid-navigation aborts (skip in Phone Eco mode to save RAM/network)
+  // Preload walk frames once per skin folder without triggering mid-navigation aborts or attack RAM bloat
   useEffect(() => {
     if (isEcoModeActive()) return;
     if (preloadedSkinFolders.has(skinFolder)) return;
@@ -1158,10 +1156,6 @@ const AnimatedCharacterSprite: React.FC<{
     for (let i = 0; i < 4; i++) {
       const preload = new Image();
       preload.src = `./characters/${skinFolder}/run_${i}.png`;
-    }
-    for (let i = 0; i < 5; i++) {
-      const preloadAtk = new Image();
-      preloadAtk.src = `./characters/${skinFolder}/attack_${i}.png`;
     }
   }, [skinFolder]);
 
@@ -1193,7 +1187,7 @@ const AnimatedCharacterSprite: React.FC<{
         {!isEcoModeActive() && (
           <div
             className="absolute inset-0 rounded-[50%] bg-slate-950/60"
-            style={{ filter: isAttacking ? 'blur(4px)' : 'blur(2px)' }}
+            style={{ filter: 'blur(2px)' }}
           />
         )}
         <div
@@ -1213,9 +1207,7 @@ const AnimatedCharacterSprite: React.FC<{
           width={renderW}
           height={renderH}
           decoding="async"
-          className={`object-contain object-bottom ${
-            isAttacking ? 'scale-110 filter brightness-115 -translate-y-1.5' : 'translate-y-0'
-          }`}
+          className="object-contain object-bottom"
           style={{
             imageRendering: 'pixelated',
             transform: mirrored ? 'scaleX(-1)' : undefined

@@ -79,10 +79,18 @@ class SoundManager {
   private bgmStep: number = 0;
   private bgmActiveNodes: Array<{ osc?: OscillatorNode; gain?: GainNode; source?: AudioBufferSourceNode }> = [];
 
-  // Studio sample buffer cache
+  // Studio sample buffer cache (capped to keep decoded AudioBuffers low-RAM)
   private bufferCache: Map<string, AudioBuffer> = new Map();
   private pendingFetches: Map<string, Promise<AudioBuffer | null>> = new Map();
   private hasPreloadedCore: boolean = false;
+  private lastCombatSfxAt: number = 0;
+
+  private canPlayCombatSfx(cooldownMs: number = 320): boolean {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (now - this.lastCombatSfxAt < cooldownMs) return false;
+    this.lastCombatSfxAt = now;
+    return true;
+  }
 
   // Track Definitions (Authentic Pokémon Red/Gold/Emerald inspired melodies)
   private tracks: Record<BgmTrackKey, ChiptuneTrackDef>;
@@ -221,32 +229,17 @@ class SoundManager {
     return this.isMuted;
   }
 
-  // Preload most common combat and UI sounds in background
+  // Preload minimal UI & swing sounds only (avoid decoding 18 buffers up front into RAM)
   public preloadCoreSounds() {
     const coreList = [
       'sys_select1.wav',
       'test_swing1.wav',
-      'test_swing2.wav',
       'battle_1.wav',
-      'battle_2.wav',
-      'btl_blow1.wav',
-      'dmg_hundred_1.wav',
-      'effect_fire01.wav',
-      'effect_ice.wav',
-      'effect_elwind.wav',
-      'effect_thunder01.wav',
-      'effect_light01.wav',
-      'effect_cure_fld.wav',
-      'effect_shield01.wav',
-      'sys_warning.wav',
-      'summon_star03.wav',
-      'summon_star04.wav',
-      'summon_star05.wav',
     ];
     coreList.forEach(name => this.loadSample(name));
   }
 
-  // Load and cache a studio sample (MP3 with WAV fallback)
+  // Load and cache a studio sample (MP3 with WAV fallback, capped LRU map)
   public async loadSample(filename: string): Promise<AudioBuffer | null> {
     const resolvedName = filename.endsWith('.wav') ? filename.replace(/\.wav$/i, '.mp3') : filename;
     if (this.bufferCache.has(filename)) return this.bufferCache.get(filename)!;
@@ -266,6 +259,10 @@ class SoundManager {
         if (!response.ok) return null;
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await this.ctx!.decodeAudioData(arrayBuffer);
+        if (this.bufferCache.size >= 24) {
+          const oldestKey = this.bufferCache.keys().next().value;
+          if (oldestKey) this.bufferCache.delete(oldestKey);
+        }
         this.bufferCache.set(filename, audioBuffer);
         this.bufferCache.set(resolvedName, audioBuffer);
         return audioBuffer;
@@ -1502,31 +1499,30 @@ class SoundManager {
     isUlt: boolean = false,
     isSkill: boolean = false
   ) {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(320)) return;
     const elem = String(element).toUpperCase();
     switch (elem) {
       case 'FIRE':
-        this.playFireSpell(isCrit, isUlt, isSkill);
+        this.playFireSpell(false, isUlt, isSkill);
         break;
       case 'WATER':
-        this.playWaterSpell(isCrit, isUlt, isSkill);
+        this.playWaterSpell(false, isUlt, isSkill);
         break;
       case 'WIND':
-        this.playWindSpell(isCrit, isUlt, isSkill);
+        this.playWindSpell(false, isUlt, isSkill);
         break;
       case 'LIGHT':
-        this.playLightSpell(isCrit, isUlt, isSkill);
+        this.playLightSpell(false, isUlt, isSkill);
         break;
       case 'DARK':
-        this.playDarkSpell(isCrit, isUlt, isSkill);
+        this.playDarkSpell(false, isUlt, isSkill);
         break;
       case 'THUNDER':
         this.playSample(isUlt ? 'effect_thoron.wav' : 'effect_thunder01.wav', {
-          volume: isUlt ? 0.28 : 0.22,
-          pitchJitter: 0.05,
-          fallback: () => this.playFireSpell(isCrit, isUlt, isSkill)
+          volume: isUlt ? 0.20 : 0.16,
+          pitchJitter: 0.04,
+          fallback: () => this.playFireSpell(false, isUlt, isSkill)
         });
-        if (isCrit) this.playCritPulse();
         break;
       default:
         this.playPhysicalSpell(isCrit, isUlt, isSkill);
@@ -1534,84 +1530,68 @@ class SoundManager {
   }
 
   public playElementalSpellCast(element: ElementType | string = 'FIRE') {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(320)) return;
     const elem = String(element).toUpperCase();
     switch (elem) {
       case 'FIRE':
-        this.playSample('effect_fire_start_fld.wav', { volume: 0.18, fallback: () => this.playNoise(0.12, 0.07, 1200) });
+        this.playSample('effect_fire_start_fld.wav', { volume: 0.14, fallback: () => this.playNoise(0.10, 0.05, 1200) });
         break;
       case 'WATER':
-        this.playSample('effect_blessing_water.wav', { volume: 0.18, fallback: () => this.playTone(1318.5, 'triangle', 0.15, 0.09, 1760) });
+        this.playSample('effect_blessing_water.wav', { volume: 0.14, fallback: () => this.playTone(1318.5, 'triangle', 0.12, 0.07, 1760) });
         break;
       case 'WIND':
-        this.playSample('effect_wind_start_fld.wav', { volume: 0.18, fallback: () => this.playNoise(0.10, 0.07, 1500) });
+        this.playSample('effect_wind_start_fld.wav', { volume: 0.14, fallback: () => this.playNoise(0.09, 0.05, 1500) });
         break;
       case 'LIGHT':
-        this.playSample('effect_light_start_fld.wav', { volume: 0.18, fallback: () => this.playTone(987.77, 'sine', 0.15, 0.08, 1318.5) });
+        this.playSample('effect_light_start_fld.wav', { volume: 0.14, fallback: () => this.playTone(987.77, 'sine', 0.12, 0.06, 1318.5) });
         break;
       case 'DARK':
-        this.playSample('effect_lopu.wav', { volume: 0.18, fallback: () => this.playTone(110, 'sawtooth', 0.18, 0.10, 55) });
+        this.playSample('effect_lopu.wav', { volume: 0.14, fallback: () => this.playTone(110, 'sawtooth', 0.14, 0.08, 55) });
         break;
       case 'THUNDER':
-        this.playSample('effect_thunder_start_fld.wav', { volume: 0.18, fallback: () => this.playTone(880, 'square', 0.12, 0.09) });
+        this.playSample('effect_thunder_start_fld.wav', { volume: 0.14, fallback: () => this.playTone(880, 'square', 0.10, 0.07) });
         break;
       default:
-        this.playSample('test_swing1.wav', { volume: 0.16, fallback: () => this.playTone(440, 'triangle', 0.12, 0.08, 880) });
+        this.playSample('test_swing1.wav', { volume: 0.14, fallback: () => this.playTone(440, 'triangle', 0.10, 0.06, 880) });
     }
   }
 
-  // Combat Actions
-  public playSlash(element: string = 'PHYSICAL') {
-    if (this.isMuted) return;
-    const swings = ['test_swing1.wav', 'test_swing2.wav', 'test_swing3.wav', 'battle_swing_l_1.wav'];
+  // Combat Actions (throttled single clean swing SFX, no stacked secondary audio)
+  public playSlash(_element: string = 'PHYSICAL') {
+    if (this.isMuted || !this.canPlayCombatSfx(320)) return;
+    const swings = ['test_swing1.wav', 'test_swing2.wav'];
     const chosenSwing = swings[Math.floor(Math.random() * swings.length)];
     this.playSample(chosenSwing, {
-      volume: 0.18,
-      pitchJitter: 0.08,
-      fallback: () => this.playNoise(0.08, 0.07, 1500)
+      volume: 0.14,
+      pitchJitter: 0.06,
+      fallback: () => this.playNoise(0.07, 0.05, 1400)
     });
-    const elem = String(element).toUpperCase();
-    if (elem !== 'PHYSICAL' && elem !== 'NONE') {
-      setTimeout(() => this.playElementalSpellAttack(elem, false, false, false), 40);
-    }
   }
 
-  public playHeavyBlow(element: string = 'PHYSICAL') {
-    if (this.isMuted) return;
-    const heavySamples = ['battle_4.wav', 'battle_5.wav', 'btl_blow1.wav', 'btl_blow2.wav'];
-    const chosen = heavySamples[Math.floor(Math.random() * heavySamples.length)];
-    this.playSample(chosen, {
-      volume: 0.22,
-      pitchJitter: 0.06,
-      fallback: () => {
-        this.playNoise(0.14, 0.09, 1000);
-        this.playTone(110, 'sine', 0.18, 0.12, 45);
-      }
+  public playHeavyBlow(_element: string = 'PHYSICAL') {
+    if (this.isMuted || !this.canPlayCombatSfx(360)) return;
+    this.playSample('btl_blow1.wav', {
+      volume: 0.16,
+      pitchJitter: 0.05,
+      fallback: () => this.playNoise(0.12, 0.06, 900)
     });
-    const elem = String(element).toUpperCase();
-    if (elem !== 'PHYSICAL' && elem !== 'NONE') {
-      this.playElementalSpellAttack(elem, true, false, false);
-    }
   }
 
   public playArrowVolley() {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(320)) return;
     this.playSample('battle_bow_shot1.wav', {
-      volume: 0.20,
-      pitchJitter: 0.06,
-      fallback: () => this.playTone(950, 'triangle', 0.09, 0.09, 2200)
+      volume: 0.15,
+      pitchJitter: 0.05,
+      fallback: () => this.playTone(950, 'triangle', 0.08, 0.07, 1800)
     });
   }
 
   public playWeaknessHit() {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(380)) return;
     this.playSample('effect_icewall_break01.wav', {
-      volume: 0.22,
+      volume: 0.15,
       pitchJitter: 0.04,
-      fallback: () => {
-        this.playTone(1760, 'triangle', 0.12, 0.10, 3200);
-        this.playNoise(0.06, 0.06, 1800);
-      }
+      fallback: () => this.playTone(1320, 'triangle', 0.09, 0.07, 2000)
     });
   }
 
@@ -1619,13 +1599,8 @@ class SoundManager {
     this.triggerHaptic([25, 30, 25]);
     if (this.isMuted) return;
     this.playSample('effect_dragon_change.wav', {
-      volume: 0.25,
-      fallback: () => {
-        this.playSample('effect_roar_fld.wav', {
-          volume: 0.22,
-          fallback: () => this.playTone(75, 'sawtooth', 0.5, 0.16, 45)
-        });
-      }
+      volume: 0.20,
+      fallback: () => this.playTone(75, 'sawtooth', 0.4, 0.12, 45)
     });
   }
 
@@ -1633,46 +1608,31 @@ class SoundManager {
     this.triggerHaptic([35, 45, 55]);
     if (this.isMuted) return;
     this.playSample('effect_wall_break01.wav', {
-      volume: 0.24,
+      volume: 0.18,
       pitchJitter: 0.04,
-      fallback: () => {
-        this.playNoise(0.18, 0.10, 800);
-        this.playTone(180, 'sawtooth', 0.25, 0.14, 30);
-      }
+      fallback: () => this.playNoise(0.15, 0.08, 800)
     });
-    this.playSample('btl_dmf2.wav', { volume: 0.20, delayMs: 120 });
   }
 
-  public playComboTick(comboCount: number = 1) {
-    if (this.isMuted) return;
-    const rate = Math.min(1.3, 1.0 + (comboCount * 0.015));
-    const sample = comboCount % 2 === 0 ? 'common_4.wav' : 'common_5.wav';
-    this.playSample(sample, {
-      volume: 0.14,
-      playbackRate: rate,
-      fallback: () => this.playTone(660 + Math.min(comboCount * 25, 500), 'triangle', 0.05, 0.06)
-    });
+  public playComboTick(_comboCount: number = 1) {
+    // Muted to keep combat audio clean and lightweight
   }
 
   public playDebuff() {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(300)) return;
     this.playSample('effect_orb_debuff.wav', {
-      volume: 0.18,
-      fallback: () => this.playTone(320, 'sawtooth', 0.18, 0.08, 120)
+      volume: 0.14,
+      fallback: () => this.playTone(320, 'sawtooth', 0.14, 0.06, 120)
     });
   }
 
   public playCrit() {
     this.triggerHaptic(18);
-    if (this.isMuted) return;
-    const critSample = Math.random() < 0.5 ? 'dmg_hundred_1.wav' : 'dmg_hundred_2.wav';
-    this.playSample(critSample, {
-      volume: 0.24,
-      pitchJitter: 0.05,
-      fallback: () => {
-        this.playNoise(0.10, 0.10, 1600);
-        this.playTone(140, 'square', 0.15, 0.12, 40);
-      }
+    if (this.isMuted || !this.canPlayCombatSfx(360)) return;
+    this.playSample('dmg_hundred_1.wav', {
+      volume: 0.16,
+      pitchJitter: 0.04,
+      fallback: () => this.playNoise(0.08, 0.06, 1400)
     });
   }
 
@@ -1680,51 +1640,34 @@ class SoundManager {
     this.triggerHaptic([20, 25, 20]);
     if (this.isMuted) return;
     this.playSample('effect_anticounter.wav', {
-      volume: 0.24,
+      volume: 0.20,
       pitchJitter: 0.04,
-      fallback: () => {
-        this.playTone(1760, 'triangle', 0.10, 0.12, 2400);
-        this.playTone(880, 'sine', 0.15, 0.10);
-      }
+      fallback: () => this.playTone(1760, 'triangle', 0.10, 0.10, 2400)
     });
-    this.playSample('effect_shield01.wav', { volume: 0.18, delayMs: 60 });
   }
 
   public playHeal() {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(280)) return;
     this.playSample('effect_cure_fld.wav', {
-      volume: 0.22,
-      fallback: () => {
-        this.playTone(523.25, 'sine', 0.15, 0.10);
-        setTimeout(() => this.playTone(659.25, 'sine', 0.15, 0.10), 70);
-      }
+      volume: 0.17,
+      fallback: () => this.playTone(523.25, 'sine', 0.14, 0.08)
     });
-    this.playSample('btl_cure1.wav', { volume: 0.18, delayMs: 120 });
   }
 
   public playShield() {
-    if (this.isMuted) return;
+    if (this.isMuted || !this.canPlayCombatSfx(280)) return;
     this.playSample('effect_shield01.wav', {
-      volume: 0.22,
-      fallback: () => this.playTone(220, 'triangle', 0.20, 0.10, 880)
+      volume: 0.16,
+      fallback: () => this.playTone(220, 'triangle', 0.16, 0.08, 880)
     });
-    this.playSample('sys_powerup1.wav', { volume: 0.16, delayMs: 90 });
   }
 
-  public playUltimate(element?: ElementType | string) {
+  public playUltimate(_element?: ElementType | string) {
     if (this.isMuted) return;
     this.playSample('summon_impact.wav', {
-      volume: 0.26,
-      fallback: () => this.playTone(95, 'sawtooth', 0.25, 0.14, 600)
+      volume: 0.20,
+      fallback: () => this.playTone(95, 'sawtooth', 0.22, 0.10, 500)
     });
-
-    setTimeout(() => {
-      if (element) {
-        this.playElementalSpellAttack(element, true, true, false);
-      } else {
-        this.playSample('battle_7.wav', { volume: 0.24 });
-      }
-    }, 240);
   }
 
   public playTelegraphWarning() {

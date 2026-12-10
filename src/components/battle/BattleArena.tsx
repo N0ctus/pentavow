@@ -17,10 +17,7 @@ import {
   getWeaknessElement,
   getWeaponRefinementPerks,
 } from '../../utils/combatUtils';
-import { AttackArchetype } from './AnimeElementalSlash';
 import { WeaponStrikeVisual, WeaponStrikeData } from './WeaponStrikeVisual';
-import { BossStrikeVisual, BossStrikeData } from './BossStrikeVisual';
-import { SpriteCastHitEffect, SpriteCastHitProps } from './SpriteCastHitEffect';
 import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair, HelpCircle, X } from 'lucide-react';
 import { WEAPON_MAP } from '../../data/weapons';
 import { CRAFTING_MATERIALS } from '../../data/materials';
@@ -94,17 +91,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const perf = usePerformanceProfile();
   const battle = store.battles[battleId];
   const [popups, setPopups] = useState<DamagePopupItem[]>([]);
-  const [animatingAttackers, setAnimatingAttackers] = useState<Record<string, number>>({});
-  const attackAnimTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const [weaponStrikes, setWeaponStrikes] = useState<WeaponStrikeData[]>([]);
-  const [bossStrikes, setBossStrikes] = useState<BossStrikeData[]>([]);
-  const [spriteCastHits, setSpriteCastHits] = useState<SpriteCastHitProps[]>([]);
-  const [bossHitReaction, setBossHitReaction] = useState(false);
-  const [hunterHitReaction, setHunterHitReaction] = useState<Record<string, boolean>>({});
   const [battleResult, setBattleResult] = useState<'VICTORY' | 'DEFEAT' | null>(null);
-  const [screenShake, setScreenShake] = useState(false);
-  const [screenShakeMode, setScreenShakeMode] = useState<'LIGHT' | 'HEAVY' | 'CRIT' | null>(null);
-  const [hitstopActive, setHitstopActive] = useState(false);
   const [playerEmote, setPlayerEmote] = useState<string | null>(null);
   const [waveClearNotice, setWaveClearNotice] = useState<string | null>(null);
   const [showTacticsSheet, setShowTacticsSheet] = useState(false);
@@ -134,26 +122,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
-      Object.values(attackAnimTimersRef.current).forEach(clearTimeout);
-      attackAnimTimersRef.current = {};
     };
-  }, []);
-
-  const triggerAttackerAnim = useCallback((hunterId: string, durationMs = 400) => {
-    if (!hunterId) return;
-    if (attackAnimTimersRef.current[hunterId]) {
-      clearTimeout(attackAnimTimersRef.current[hunterId]);
-    }
-    setAnimatingAttackers(prev => ({ ...prev, [hunterId]: (prev[hunterId] || 0) + 1 }));
-    attackAnimTimersRef.current[hunterId] = setTimeout(() => {
-      delete attackAnimTimersRef.current[hunterId];
-      if (!isMountedRef.current) return;
-      setAnimatingAttackers(prev => {
-        const next = { ...prev };
-        delete next[hunterId];
-        return next;
-      });
-    }, durationMs);
   }, []);
 
   const [bossStagger, setBossStagger] = useState<number>(0); // 0 to 100
@@ -219,36 +188,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       cancelled = true;
     };
   }, [currentRealmTilesetId]);
-
-  // Helper to map weapon category to visual archetype (SpriteCast enhanced)
-  const getArchetype = (cat?: WeaponCategory): AttackArchetype => {
-    if (cat === 'GREATBLADE') return 'HEAVY_SLAM';
-    if (cat === 'DAGGERS') return 'IAIDO_SLASH';
-    if (cat === 'MACE' || cat === 'SHIELD') return 'BLOW';
-    if (cat === 'BOW') return 'ARROW';
-    if (cat === 'STAFF' || cat === 'TOME') return 'FLUID_WHIP';
-    if (cat === 'RELIC') return 'SPIN_SLASH';
-    return 'SLASH';
-  };
-
-  // Helper to spawn SpriteCast physics-based PVFX hit impacts (capped tightly in Phone Eco Mode)
-  const spawnSpriteCastHit = useCallback((
-    type: SpriteCastHitProps['type'],
-    x: number,
-    y: number,
-    element: ElementType = 'FIRE',
-    scale: number = 1
-  ) => {
-    if (perf.ultraEco && type === 'HIT_SPARK') return;
-    const id = `sc-hit-${Date.now()}-${Math.random()}`;
-    const newHit: SpriteCastHitProps = { id, type, x, y, element, scale };
-    const limit = perf.ecoActive ? -2 : -6;
-    setSpriteCastHits(prev => [...prev.slice(limit), newHit]);
-    const timeoutMs = type === 'CRIT_BURST' || type === 'GROUND_SLAM' ? 550 : 380;
-    setTimeout(() => {
-      setSpriteCastHits(prev => prev.filter(h => h.id !== id));
-    }, timeoutMs);
-  }, [perf.ecoActive, perf.ultraEco]);
 
   // Check victory or advance dungeon wave (guarded against double-trigger on simultaneous bot/co-op hits)
   const checkEnemyDefeated = useCallback(() => {
@@ -352,72 +291,17 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     return { x, y };
   }, [displayParticipants]);
 
-  // Handler for boss attacks landing directly on targeted hunter(s)
+  // Handler for enemy attacks landing on targeted hunter(s) (popup only, zero heavy claw/explosion SVGs)
   const executeBossAttackOnHunter = useCallback((
     target: Combatant,
     incomingDmg: number,
     element: ElementType,
-    isAoE: boolean = false,
-    isHeavy: boolean = false
+    _isAoE: boolean = false,
+    _isHeavy: boolean = false
   ) => {
     const coords = getHunterCoords(target.id);
-    const strikeId = `boss-strike-${Date.now()}-${Math.random()}`;
-    const newStrike: BossStrikeData = {
-      id: strikeId,
-      targetHunterId: target.id,
-      element,
-      x: coords.x,
-      y: coords.y,
-      isAoE,
-      isHeavy
-    };
-
-    setBossStrikes(prev => [...prev.slice(-6), newStrike]);
-    setTimeout(() => {
-      setBossStrikes(prev => prev.filter(s => s.id !== strikeId));
-    }, isHeavy || isAoE ? 500 : 380);
-
-    // SpriteCast Impact VFX: Guard lens on active parry, Ground slam on heavy blow, hit spark otherwise
-    if (target.isPlayer && isPlayerGuarded) {
-      spawnSpriteCastHit('BLOCK_GUARD', coords.x, coords.y, 'LIGHT', 1.25);
-    } else if (isHeavy) {
-      spawnSpriteCastHit('GROUND_SLAM', coords.x, coords.y + 6, element, 1.1);
-    } else {
-      spawnSpriteCastHit('HIT_SPARK', coords.x, coords.y, element, 0.95);
-    }
-
-    // Trigger hunter physical shudder & damage flash recoil
-    setHunterHitReaction(prev => ({ ...prev, [target.id]: true }));
-    setTimeout(() => {
-      setHunterHitReaction(prev => ({ ...prev, [target.id]: false }));
-    }, 280);
-
-    // Spawn damage popup directly above this character's head on the right side
     addPopup(incomingDmg, 'damage', coords.x, coords.y - 6, element);
   }, [getHunterCoords, addPopup]);
-
-  // Pillar 2: Micro-hitstop & Dynamic Screen Shake Triggers (Snappy, non-disorienting)
-  const triggerHitstop = useCallback((durationMs: number = 60) => {
-    setHitstopActive(true);
-    setTimeout(() => setHitstopActive(false), durationMs);
-  }, []);
-
-  const lastShakeTimeRef = useRef<number>(0);
-  const triggerShake = useCallback((mode: 'LIGHT' | 'HEAVY' | 'CRIT' = 'LIGHT') => {
-    if (perf.ecoActive || store.player.settings?.screenShake === false) return;
-    const now = Date.now();
-    const minGap = mode === 'LIGHT' ? 220 : 380;
-    if (now - lastShakeTimeRef.current < minGap) return;
-    lastShakeTimeRef.current = now;
-
-    setScreenShakeMode(mode);
-    setScreenShake(true);
-    const dur = mode === 'HEAVY' ? 180 : mode === 'CRIT' ? 220 : 140;
-    setTimeout(() => {
-      setScreenShakeMode(null);
-      setScreenShake(false);
-    }, dur);
-  }, [perf.ecoActive, store.player.settings?.screenShake]);
 
   // Pillar 1: Active Reaction Counterplay (Parry / Guard)
   const executeReactionCounter = useCallback(() => {
@@ -431,8 +315,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       isPlayerGuardedRef.current = true;
       setIsPlayerGuarded(true);
       gameActions.completeNoviceStep(4);
-      triggerHitstop(80);
-      triggerShake('CRIT');
       setParryFeedback('⚡ PERFECT GUARD! +35% ETHER');
       setTimeout(() => setParryFeedback(null), 900);
       setTimeout(() => {
@@ -447,7 +329,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           player.ether[w.id] = Math.min(100, (player.ether[w.id] || 0) + 35);
         });
         const coords = getHunterCoords(player.id);
-        spawnSpriteCastHit('BLOCK_GUARD', coords.x, coords.y, 'LIGHT', 1.35);
         addPopup('⚡ PERFECT GUARD! +35% ETHER', 'guard', coords.x, coords.y - 10, 'LIGHT');
       }
       battle.combatLogs.push(`[PARRY] ⚡ ${store.player.name} executed a PERFECT GUARD! Damage negated & Ether surged!`);
@@ -460,7 +341,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       setParryFeedback('MISTIMED!');
       setTimeout(() => setParryFeedback(null), 700);
     }
-  }, [battle, battleResult, guardCooldown, store.player.name, getHunterCoords, addPopup, triggerHitstop, triggerShake, spawnSpriteCastHit]);
+  }, [battle, battleResult, guardCooldown, store.player.name, getHunterCoords, addPopup]);
 
   // Centralized Enemy Damage Application (Defense Mitigation, Level-Gap Suppression, Combos, Stagger & Defeat Checks)
   const applyDamageToEnemy = useCallback((rawDmg: number, element: ElementType, isCrit: boolean, weaponCat?: WeaponCategory, isPlayerHit: boolean = false): number => {
@@ -485,27 +366,23 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       if (elementalAffliction.type === 'CHILLED' && (weaponCat === 'GREATBLADE' || element === 'WIND')) {
         finalDmg = Math.floor(finalDmg * 1.5);
         addPopup('SHATTER BURST! +50%', 'crit', 19, 30, 'WATER');
-        soundManager.playWeaknessHit();
         battle.combatLogs.push(`[COMBO] ❄️ Shatter Burst! Greatblade shattered frozen defenses!`);
         setElementalAffliction(null);
       } else if (elementalAffliction.type === 'OILED' && element === 'FIRE') {
         finalDmg = Math.floor(finalDmg * 1.4);
         addPopup('CONFLAGRATION! 🔥', 'crit', 19, 30, 'FIRE');
-        soundManager.playSlash('FIRE');
         setActiveBurnTicks(4);
         battle.combatLogs.push(`[COMBO] 🔥 Conflagration ignited! Target engulfed in flames!`);
         setElementalAffliction(null);
       } else if (elementalAffliction.type === 'CYCLONE' && (element === 'WATER' || element === 'FIRE')) {
         finalDmg = Math.floor(finalDmg * 1.6);
         addPopup('SUPERCONDUCT! 🌪️ +60%', 'crit', 19, 30, 'WIND');
-        soundManager.playWeaknessHit();
         setBossStagger(prev => Math.min(100, prev + 25));
         battle.combatLogs.push(`[COMBO] 🌪️ Cyclone Burst unleashed! Gale force staggered defenses!`);
         setElementalAffliction(null);
       } else if (elementalAffliction.type === 'SACRED_MARK' && element === 'DARK') {
         finalDmg = Math.floor(finalDmg * 1.5);
         addPopup('DIVINE SMITE! ☀️ +50%', 'crit', 19, 30, 'LIGHT');
-        soundManager.playHeal();
         const playerActor = battle.participants.find(p => p.isPlayer);
         const healPowerMult = 1 + (playerActor?.healPowerBonus || 0);
         const healAmt = Math.round(store.maxHp * 0.12 * healPowerMult);
@@ -557,7 +434,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         setIsBossStaggered(true);
         hasEnragedRef.current = true;
         soundManager.playBossBreak();
-        triggerShake('HEAVY');
         addPopup('STAGGER BROKEN!', 'crit', 19, 32);
         battle.combatLogs.push(`[BREAK SUCCESS] ⚡ Boss Stance Ruptured! ${battle.enemy.name} is STAGGERED for 6s (+50% DMG VULNERABILITY)!`);
         setTimeout(() => {
@@ -576,7 +452,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     }
 
     return finalDmg;
-  }, [battle, battleResult, elementalAffliction, addPopup, checkEnemyDefeated, triggerShake, store.currentRealmId, store.player.name, store.player.currentJob, store.player.jobs]);
+  }, [battle, battleResult, elementalAffliction, addPopup, checkEnemyDefeated, store.currentRealmId, store.player.name, store.player.currentJob, store.player.jobs]);
 
   // Clean expired popups and decay combo
   useEffect(() => {
@@ -593,23 +469,23 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     return () => clearInterval(interval);
   }, []);
 
-  // Common Attack Trigger Handler (Wires SFX, VFX, Combo, and Stagger)
+  // Common Attack Trigger Handler (Sword appearance only + single throttled SFX, zero heavy hit VFX)
   const executeAttackFeedback = useCallback((
     weapon: Weapon,
     targetX: number,
     targetY: number,
     elemMult: number,
     isCrit: boolean,
-    isUlt: boolean = false
+    isUlt: boolean = false,
+    playSound: boolean = true
   ) => {
     const isWeakness = elemMult > 1.2;
-    const arch = isUlt ? 'ULTIMATE_BURST' : getArchetype(weapon.category);
 
-    // Audio Dispatching: Enhanced Elemental Spell Attack based on sword element
-    soundManager.playElementalSpellAttack(weapon.element, isCrit, isUlt, false);
+    if (playSound) {
+      soundManager.playSlash(weapon.element);
+    }
 
     if (isWeakness) {
-      soundManager.playWeaknessHit();
       const pLvl = store.player.jobs?.[store.player.currentJob]?.level || 1;
       const eLvl = battle?.enemy.level ?? battle?.enemyLevel ?? 5;
       const gapMods = computeLevelGapModifiers(pLvl, eLvl, Boolean(battle?.isBoss || battle?.enemy.isBoss));
@@ -625,7 +501,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         isBossStaggeredRef.current = true;
         setIsBossStaggered(true);
         soundManager.playBossBreak();
-        triggerShake('HEAVY');
         setTimeout(() => {
           isBossStaggeredRef.current = false;
           setIsBossStaggered(false);
@@ -633,21 +508,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       }
     }
 
-    if (arch === 'BLOW') {
-      soundManager.playHeavyBlow(weapon.element);
-    } else if (arch === 'ARROW') {
-      soundManager.playArrowVolley();
-    }
-
-    if (isCrit) {
-      triggerHitstop(65);
-      triggerShake('CRIT');
-    } else if (isUlt) {
-      triggerHitstop(80);
-      triggerShake('HEAVY');
-    }
-
-    // Trigger Weapon Physical Strike Visual (Weapon appears & hits boss with elemental aura)
+    // Trigger Weapon Physical Strike Visual (Sword appearance only, max 2 overlapping)
     const strikeId = `strike-${Date.now()}-${Math.random()}`;
     const newStrike: WeaponStrikeData = {
       id: strikeId,
@@ -659,36 +520,18 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       x: targetX,
       y: targetY,
       isUltimate: isUlt,
-      isCrit: isCrit,
-      angleOffset: (Math.random() - 0.5) * 30
+      isCrit: isCrit
     };
 
-    setWeaponStrikes(prev => [...prev.slice(-4), newStrike]);
+    setWeaponStrikes(prev => [...prev.slice(-1), newStrike]);
     setTimeout(() => {
       setWeaponStrikes(prev => prev.filter(s => s.id !== strikeId));
-    }, isUlt ? 600 : 450);
+    }, isUlt ? 480 : 380);
 
-    // Boss physical shudder reaction upon taking weapon hit
-    setBossHitReaction(true);
-    setTimeout(() => setBossHitReaction(false), 200);
-
-    // SpriteCast PVFX Hit Impact Dispatcher (Crit Starburst, Ground Slam Shockwave, or Hit Spark Core)
-    if (isCrit) {
-      spawnSpriteCastHit('CRIT_BURST', targetX, targetY, weapon.element, isUlt ? 1.4 : 1.15);
-    } else if (arch === 'HEAVY_SLAM') {
-      spawnSpriteCastHit('GROUND_SLAM', targetX, targetY + 10, weapon.element, 1.1);
-    } else {
-      spawnSpriteCastHit('HIT_SPARK', targetX, targetY, weapon.element, isUlt ? 1.25 : 1.0);
-    }
-
-    // Increment Combo Counter with dynamic ascending tick
-    setComboCount(prev => {
-      const next = prev + 1;
-      soundManager.playComboTick(next);
-      return next;
-    });
+    // Increment Combo Counter silently (no repetitive tick sound)
+    setComboCount(prev => prev + 1);
     comboTimerRef.current = Date.now() + 3500;
-  }, [isBossStaggered, triggerHitstop, triggerShake, spawnSpriteCastHit]);
+  }, [battle?.enemy.level, battle?.enemyLevel, battle?.isBoss, battle?.enemy.isBoss, store.player.jobs, store.player.currentJob]);
 
   // Direct Tap-to-Strike on Boss/Enemy (Interactive Attack UX)
   const lastManualTapRef = useRef<number>(0);
@@ -724,12 +567,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     addPopup(dmg, popupType, 20 + (Math.random() - 0.5) * 4, 50 + (Math.random() - 0.5) * 4, mainWeapon.element);
     executeAttackFeedback(mainWeapon, 20, 50, elemMult, isCrit, false);
 
-    triggerAttackerAnim(playerCombatant.id, 400);
-
     if (battle.enemy.hp <= 0 && !battleResult) {
       checkEnemyDefeated();
     }
-  }, [battle, battleResult, store.player.equippedWeaponIds, store.player.weaponUpgrades, comboCount, isBossStaggered, holyAuraTimer, applyDamageToEnemy, addPopup, executeAttackFeedback, triggerAttackerAnim, checkEnemyDefeated]);
+  }, [battle, battleResult, store.player.equippedWeaponIds, store.player.weaponUpgrades, comboCount, isBossStaggered, holyAuraTimer, applyDamageToEnemy, addPopup, executeAttackFeedback, checkEnemyDefeated]);
 
   // Trigger weapon skill (Active or Ultimate)
   const triggerSkill = useCallback((weaponId: string) => {
@@ -755,13 +596,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
     // Check if Ultimate is ready (100% Ether)
     if (currentEther >= 100) {
-      // Cast Ultimate Skill with weapon element!
+      // Cast Ultimate Skill with weapon element (single Ult sound)
       soundManager.playUltimate(weapon.element);
-      triggerShake('HEAVY');
       setUltimateCutIn({ weaponName: weapon.name, skillName: weapon.ultimateSkillName, element: weapon.element });
       setTimeout(() => setUltimateCutIn(null), 1400);
       playerCombatant.ether[weaponId] = 0;
-      triggerAttackerAnim(playerCombatant.id, 440);
 
       if (weapon.effectType === 'HEAL') {
         soundManager.playHeal();
@@ -824,7 +663,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             const popupType = isWeak ? 'weakness' : isResist ? 'resist' : isCrit ? 'crit' : 'damage';
 
             addPopup(hitDmg, popupType, 20 + (Math.random() - 0.5) * 5, 50 + (Math.random() - 0.5) * 5, weapon.element);
-            executeAttackFeedback(weapon, 20, 50, elemMult, isCrit, true);
+            executeAttackFeedback(weapon, 20, 50, elemMult, isCrit, true, false);
 
             const threatMod = isTankJobRole(playerCombatant.job) ? 2.5 : 1.0;
             playerCombatant.threat += hitDmg * threatMod;
@@ -839,13 +678,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
     // Active Skill
     if (currentCd <= 0) {
-      soundManager.playElementalSpellCast(weapon.element);
       const effCd = Math.max(1.0, weapon.cooldownSec - perks.cooldownReductionSec);
       playerCombatant.cooldowns[weaponId] = effCd;
       const effEtherGain = Math.round(weapon.etherGain * (1 + perks.mythicEtherGainBonus));
       playerCombatant.ether[weaponId] = Math.min(100, currentEther + effEtherGain);
-
-      triggerAttackerAnim(playerCombatant.id, 400);
 
       if (weapon.effectType === 'HEAL') {
         soundManager.playHeal();
@@ -930,18 +766,16 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               const etherGain = perks.echoEtherRefund || 12;
               playerCombatant.ether[weaponId] = Math.min(100, (playerCombatant.ether[weaponId] || 0) + etherGain);
               addPopup(`✦ OVERDRIVE: ${echoDmg}`, 'crit', 20, 46, weapon.element);
-              soundManager.playCrit();
               battle.combatLogs.push(`[MYTHIC OVERDRIVE] 👑 ${weapon.name} unleashed a Full Echo Strike & refunded +${etherGain} Ether!`);
             } else {
               addPopup(`⚡ ECHO: ${echoDmg}`, 'crit', 20, 46, weapon.element);
-              soundManager.playCrit();
               battle.combatLogs.push(`[AWAKENED] ⚡ ${weapon.name} triggered an Awakened Double-Strike!`);
             }
           }, 180);
         }
       }
     }
-  }, [battle, battleResult, comboCount, isBossStaggered, getHunterCoords, addPopup, executeAttackFeedback, checkEnemyDefeated, applyDamageToEnemy, selectedAllyId, holyAuraTimer, store.player.weaponUpgrades, triggerShake]);
+  }, [battle, battleResult, comboCount, isBossStaggered, getHunterCoords, addPopup, executeAttackFeedback, checkEnemyDefeated, applyDamageToEnemy, selectedAllyId, holyAuraTimer, store.player.weaponUpgrades]);
 
   // Desktop Battle Keyboard Controls: 1-5 for Weapon Skills, Space for Guard/Parry
   useEffect(() => {
@@ -997,7 +831,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         const burnDmg = Math.max(25, Math.floor(battle.enemy.maxHp * 0.012));
         applyDamageToEnemy(burnDmg, 'FIRE', false);
         addPopup(burnDmg, 'damage', 19, 36, 'FIRE');
-        soundManager.playSlash('FIRE');
       }
 
       // Check Boss Stagger Break Phase trigger (<50% HP)
@@ -1013,7 +846,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         setBreakDamageRequired(req);
         breakDamageAccumulatedRef.current = 0;
         setBreakDamageAccumulated(0);
-        triggerShake('HEAVY');
         battle.combatLogs.push(`[PHASE 2 BREAK] ⚠️ ${battle.enemy.name} channels [Cataclysmic Rupture]! Deal ${req.toLocaleString()} DMG within 5s to STAGGER!`);
       }
 
@@ -1029,7 +861,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           setBreakPhaseActive(false);
           hasEnragedRef.current = true;
           soundManager.playHeavyBlow(battle.enemy.element || 'FIRE');
-          triggerShake('HEAVY');
           (battle.participants || []).forEach(p => {
             if (p && !p.isDead) {
               const nukeDmg = Math.max(1, Math.floor((p.hp || 1) * 0.45));
@@ -1109,10 +940,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             const popupType = isWeak ? 'weakness' : isResist ? 'resist' : isCrit ? 'crit' : 'damage';
 
             addPopup(dmg, popupType, 20 + (Math.random() - 0.5) * 4, 50 + (Math.random() - 0.5) * 4, mainWeapon.element);
-            executeAttackFeedback(mainWeapon, 20, 50, elemMult, isCrit, false);
+            executeAttackFeedback(mainWeapon, 20, 50, elemMult, isCrit, false, hunter.isPlayer);
           }
-
-          triggerAttackerAnim(hunter.id, 400);
 
           if (battle.enemy.hp <= 0 && !battleResult) {
             checkEnemyDefeated();
@@ -1150,7 +979,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   const dmg = applyDamageToEnemy(rawDmg, w.element, true, w.category);
                   hunter.threat = (hunter.threat || 0) + dmg;
                   addPopup(dmg, 'crit', 20, 50, w.element);
-                  executeAttackFeedback(w, 20, 50, elemMult, true, true);
+                  executeAttackFeedback(w, 20, 50, elemMult, true, true, false);
                   battle.combatLogs.push(`[ULTIMATE] Ally ${hunter.name} cast ULTIMATE ${w.ultimateSkillName} (${dmg} DMG)!`);
                 }
               }
@@ -1166,7 +995,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 const dmg = applyDamageToEnemy(rawDmg, w.element, false, w.category);
                 hunter.threat = (hunter.threat || 0) + (dmg * (isTankJobRole(hunter.job) ? 2.5 : 1.0));
                 addPopup(dmg, elemMult > 1.2 ? 'weakness' : 'damage', 20, 50, w.element);
-                executeAttackFeedback(w, 20, 50, elemMult, false, false);
+                executeAttackFeedback(w, 20, 50, elemMult, false, false, false);
               }
             }
           });
@@ -1230,7 +1059,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               executeBossAttackOnHunter(h, incomingDmg, enemy.element || 'FIRE', true, true);
             });
             soundManager.playHeavyBlow(enemy.element || 'FIRE');
-            triggerShake('LIGHT');
             battle.combatLogs.push(`[AOE] ${enemy.name} unleashed [${skill.skillName || 'Cataclysm'}] AoE on all hunters!`);
           } else {
             const target = [...aliveHunters].sort((a, b) => (b.threat || 0) - (a.threat || 0))[0];
@@ -1263,7 +1091,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               if (target.hp <= 0) target.isDead = true;
 
               soundManager.playHeavyBlow(enemy.element || 'FIRE');
-              triggerShake('LIGHT');
               executeBossAttackOnHunter(target, incomingDmg, enemy.element || 'FIRE', false, true);
               battle.combatLogs.push(`[HEAVY] ${enemy.name} slammed [${target.name}] with ${skill.skillName || 'Heavy Strike'}!`);
             }
@@ -1342,7 +1169,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     }, 100);
 
     return () => clearInterval(interval);
-  }, [battle?.id, battle?.active, battleResult, triggerSkill, addPopup, executeAttackFeedback, executeBossAttackOnHunter, getHunterCoords, triggerAttackerAnim, checkEnemyDefeated]);
+  }, [battle?.id, battle?.active, battleResult, triggerSkill, addPopup, executeAttackFeedback, executeBossAttackOnHunter, getHunterCoords, checkEnemyDefeated]);
 
   // Listen for live P2P / Multi-Tab Co-op teammate hits, heals & emotes
   useEffect(() => {
@@ -1350,7 +1177,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     const unsubHits = subscribeCoopHits(ev => {
       if (ev.realmId !== store.currentRealmId || ev.enemyId !== battle.enemyId || battle.enemy.hp <= 0) return;
       battle.enemy.hp = Math.max(0, battle.enemy.hp - ev.damage);
-      triggerAttackerAnim(`coop-${ev.peerId}`, 400);
       addPopup(`[CO-OP] ${ev.damage}`, ev.isCrit ? 'crit' : 'damage', 20 + (Math.random() - 0.5) * 4, 46, 'LIGHT');
       battle.combatLogs.push(`[CO-OP] 🤝 ${ev.playerName} struck ${battle.enemy.name} for ${ev.damage} DMG!`);
       if (battle.enemy.hp <= 0) {
@@ -1392,8 +1218,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const enemyMaxHp = Math.max(1, battle.enemy.maxHp || 1000);
   const enemyHpPercent = Math.max(0, Math.min(100, ((battle.enemy.hp || 0) / enemyMaxHp) * 100));
   const bossWeakness = getWeaknessElement(battle.enemy.element || 'FIRE');
-  const shouldShake = screenShake && (store.player.settings?.screenShake ?? true);
-  const isCastingSkill = !!ultimateCutIn || Object.keys(animatingAttackers).length > 0;
+  const isCastingSkill = !!ultimateCutIn;
 
   const dungeonDef = battle.isDungeon && battle.dungeonId ? DUNGEONS.find(d => d.id === battle.dungeonId) : undefined;
   const encLevel = battle.enemy.level ?? battle.enemyLevel ?? dungeonDef?.recommendedLevel ?? getRealmById(store.currentRealmId)?.recommendedLevel ?? 5;
@@ -1420,9 +1245,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
     <div className="flex-1 w-full h-full flex flex-col justify-between bg-slate-950 relative overflow-hidden select-none">
       
       {/* ======================================================== */}
-      {/* 4-LAYER 2.5D PARALLAX BATTLEFIELD (Senran Samurai Kingdom) */}
+      {/* 2.5D PARALLAX BATTLEFIELD */}
       {/* ======================================================== */}
-      <div className={`absolute inset-0 pointer-events-none overflow-hidden ${shouldShake ? (screenShakeMode === 'CRIT' ? 'animate-heavy-shake' : 'animate-subtle-shake') : ''}`}>
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
         
         {/* LAYER 0: AUTHENTIC HIGH-RES BATTLEGROUND (Final Fantasy Brave Exvius) */}
         <div className="absolute inset-0 overflow-hidden">
@@ -1441,15 +1266,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             <div className="absolute inset-0 bg-radial-vignette opacity-60 mix-blend-multiply" />
           )}
         </div>
-
-        {/* LAYER 1: ATMOSPHERIC DRIFT & STEAM/HAZE (BG_B_yuge inspired) */}
-        <div
-          className="absolute bottom-[38%] w-[200%] h-16 bg-gradient-to-t from-white/10 via-amber-200/5 to-transparent opacity-50 animate-pulse pointer-events-none"
-          style={{
-            transform: 'translateX(-20%)',
-            filter: 'blur(8px)'
-          }}
-        />
 
         {/* LAYER 2: AUTHENTIC PMD WEATHER OVERLAY */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -1509,11 +1325,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         popups={popups}
         damageTextMode={store.player.settings?.damageTextMode}
       />
-
-      {/* SpriteCast PVFX Hit Sparks, Critical Bursts, Guard Barriers & Ground Slams */}
-      {spriteCastHits.map(hit => (
-        <SpriteCastHitEffect key={hit.id} {...hit} />
-      ))}
 
       {/* Cinematic Anime Ultimate Cut-In Banner */}
       {ultimateCutIn && (
@@ -1713,7 +1524,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       )}
 
       {/* Side-View JRPG Battle Field */}
-      <div className={`relative flex-1 w-full flex items-center justify-between px-3 z-10 ${shouldShake ? (screenShakeMode === 'CRIT' ? 'animate-heavy-shake' : 'animate-subtle-shake') : ''}`}>
+      <div className="relative flex-1 w-full flex items-center justify-between px-3 z-10">
         
         {/* Boss / Monster Floating Status (Pinned cleanly at top-left) */}
         <div className="absolute top-1.5 left-3 z-20 w-full max-w-[170px] flex flex-col items-center pointer-events-none">
@@ -1847,7 +1658,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           {/* Interactive Monster Sprite with Direct Tap-to-Strike (Grounded, No Vertical Jump) */}
           <div
             onClick={handleManualBossTap}
-            className={`cursor-pointer group relative flex flex-col items-center ${isBossStaggered ? 'opacity-90' : ''} ${bossHitReaction ? 'animate-boss-hit' : ''}`}
+            className={`cursor-pointer group relative flex flex-col items-center ${isBossStaggered ? 'opacity-90' : ''}`}
             title="Tap boss to strike with Main Weapon!"
           >
             {/* Invisible click target wrapper (no red border or reticle) */}
@@ -1857,7 +1668,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 element={battle.enemy.element}
                 scale={battle.isBoss ? 1.4 : 1.32}
                 isEnraged={battle.enemy.isBoss && (battle.enemy.hp < battle.enemy.maxHp * 0.5 || hasEnragedRef.current)}
-                isAttacking={!!battle.enemy.currentCast || battle.enemy.attackTimer <= 0.4}
+                isAttacking={false}
                 isDead={battle.enemy.hp <= 0}
               />
 
@@ -1957,7 +1768,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 </div>
 
                 {/* Hunter Chibi Sprite */}
-                <div className={`relative transition-transform duration-150 ${hunterHitReaction[hunter.id] ? 'animate-hunter-hit' : ''}`}>
+                <div className="relative">
                   {hunter.emote && (
                     <div className="absolute -top-7 -right-2 bg-white text-slate-900 font-bold text-[9px] px-2 py-0.5 rounded-full shadow-lg border border-slate-300 animate-bounce whitespace-nowrap z-30">
                       {hunter.emote}
@@ -1970,16 +1781,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                     mirrored={true}
                     isPlayer={hunter.isPlayer}
                     isDead={hunter.isDead}
-                    isAttacking={Boolean(animatingAttackers[hunter.id])}
+                    isAttacking={false}
                     name={hunter.name}
                   />
-
-                  {/* Incoming Boss Attack VFX directly on this character */}
-                  {bossStrikes
-                    .filter(s => s.targetHunterId === hunter.id)
-                    .map(strike => (
-                      <BossStrikeVisual key={strike.id} strike={strike} />
-                    ))}
                 </div>
               </div>
             );
