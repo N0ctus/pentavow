@@ -550,12 +550,14 @@ export function calculateBattleRewards(params: {
   );
 
   const soloBonusPct = params.isDungeon && params.isTrueSolo ? 25 : 0;
+  const soloShardBonusPct = params.isDungeon && params.isTrueSolo ? 20 : 0;
   const coopBonusPct = (params.coopAllyCount || 0) > 0 ? 15 : 0;
   const totalMult = 1 + (soloBonusPct + coopBonusPct) / 100;
+  const totalShardMult = 1 + (soloShardBonusPct + coopBonusPct) / 100;
 
   exp = Math.round(exp * totalMult);
   gold = Math.round(gold * totalMult);
-  shards = Math.round(shards * (1 + coopBonusPct / 100));
+  shards = Math.round(shards * totalShardMult);
 
   return {
     exp,

@@ -27,6 +27,8 @@ import {
 } from '../../utils/pmdTileEngine';
 import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap, Trophy, ShoppingBag } from 'lucide-react';
 import { getElementBgClass } from '../../utils/combatUtils';
+import { getRealmChestRewards } from '../../utils/lootUtils';
+import { CRAFTING_MATERIALS } from '../../data/materials';
 import {
   broadcastCoopEmote,
   broadcastPresence,
@@ -289,11 +291,21 @@ export const OverworldMap: React.FC = () => {
 
   const [openedChests, setOpenedChests] = useState<Record<string, boolean>>(() => {
     try {
-      return JSON.parse(localStorage.getItem('pentavow_opened_chests') || '{}');
+      const parsed = JSON.parse(localStorage.getItem('pentavow_opened_chests') || '{}');
+      if (parsed.chest_plains_1 && !parsed['chest_whispering-glade']) {
+        parsed['chest_whispering-glade'] = true;
+      }
+      return parsed;
     } catch {
       return {};
     }
   });
+  const realmChestId = `chest_${currentRealm.id}`;
+  const isRealmChestOpened = Boolean(openedChests[realmChestId]);
+  const realmChestPreview = useMemo(
+    () => getRealmChestRewards(currentRealm.recommendedLevel, currentRealm.normalMobTemplateIds),
+    [currentRealm.recommendedLevel, currentRealm.normalMobTemplateIds]
+  );
 
   // Guaranteed dry-land positions for Chest and Shrine (ensures they are NEVER in the water on ANY map!)
   const chestPos = useMemo(() => {
@@ -334,7 +346,7 @@ export const OverworldMap: React.FC = () => {
     return { x: px, y: py };
   }, [bigMap]);
 
-  const handleOpenChest = (chestId: string, goldReward = 350, shardReward = 75) => {
+  const handleOpenChest = (chestId: string) => {
     if (openedChests[chestId]) {
       triggerNotice('📦 This celestial chest has already been looted!');
       soundManager.playSample('common_4.wav', { volume: 0.4 });
@@ -347,8 +359,19 @@ export const OverworldMap: React.FC = () => {
     } catch {}
     soundManager.playSample('summon_star05.wav', { volume: 0.6 });
     soundManager.playSample('sys_wing_get.wav', { volume: 0.6 });
-    gameActions.addRewards(goldReward, 200, shardReward);
-    triggerNotice(`🎉 DISCOVERED WILD CHEST! Claimed +${goldReward} Gold & +${shardReward} Astral Shards!`);
+    const res = gameActions.claimOverworldChest(currentRealm.id);
+    const matSummary = res.materials
+      .map(m => `+${m.count} ${CRAFTING_MATERIALS[m.id]?.name || m.id}`)
+      .slice(0, 3)
+      .join(', ');
+    const weaponMsg = res.weapon
+      ? res.weapon.isNew
+        ? ` • 🗡️ ${res.weapon.name} [${res.weapon.rarity}★]!`
+        : ` • ♻️ ${res.weapon.name} (+${res.weapon.dupShards}S/+${res.weapon.dupGold}G)`
+      : '';
+    triggerNotice(
+      `🎉 [${res.realmName}] WILD CHEST! +${res.gold}G, +${res.shards} Shards, ${matSummary}${weaponMsg}`
+    );
   };
 
   const [shrineActivated, setShrineActivated] = useState<boolean>(false);
@@ -1326,31 +1349,35 @@ export const OverworldMap: React.FC = () => {
           </span>
         </div>
 
-        {/* WILD EXPLORATION CHEST 1 (North-West Wild Plains) */}
+        {/* WILD EXPLORATION CHEST (Per-Realm Scaled Treasure Cache) */}
         <div
           onClick={(e) => {
             e.stopPropagation();
-            handleOpenChest('chest_plains_1', 350, 75);
+            handleOpenChest(realmChestId);
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: `${chestPos.x}px`, top: `${chestPos.y}px` }}
         >
           <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all whitespace-nowrap pointer-events-none ${
-            openedChests['chest_plains_1']
+            isRealmChestOpened
               ? 'bg-slate-900/80 text-slate-400 border-slate-700'
               : 'bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 border-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.9)] animate-bounce'
           }`}>
             <Package className="w-3 h-3" />
-            <span>{openedChests['chest_plains_1'] ? 'CLAIMED CHEST' : 'WILD CHEST (+350G, +75 Shards)'}</span>
+            <span>
+              {isRealmChestOpened
+                ? 'CLAIMED CHEST'
+                : `WILD CHEST (+${realmChestPreview.gold}G, +${realmChestPreview.shards}S & 3★–5★)`}
+            </span>
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
             <img
-              src={openedChests['chest_plains_1'] ? './map/prop_chest_open.png' : './map/prop_chest_closed.png'}
+              src={isRealmChestOpened ? './map/prop_chest_open.png' : './map/prop_chest_closed.png'}
               alt="Wild Treasure Chest"
               className="w-14 h-14 object-contain pointer-events-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] filter"
               style={{ imageRendering: 'pixelated' }}
             />
-            {!openedChests['chest_plains_1'] && (
+            {!isRealmChestOpened && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping pointer-events-none" />
             )}
           </div>

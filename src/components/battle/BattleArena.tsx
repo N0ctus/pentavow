@@ -17,6 +17,7 @@ import {
   getWeaknessElement,
   getWeaponRefinementPerks,
 } from '../../utils/combatUtils';
+import { getTierDropOdds } from '../../utils/lootUtils';
 import { WeaponStrikeVisual, WeaponStrikeData } from './WeaponStrikeVisual';
 import { Shield, Sparkles, Swords, Trophy, AlertTriangle, UserPlus, Heart, Zap, Flame, Crosshair, HelpCircle, X } from 'lucide-react';
 import { WEAPON_MAP } from '../../data/weapons';
@@ -2017,20 +2018,37 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               })()}
               {(victoryRewards.coopBonusPct > 0 || victoryRewards.soloBonusPct > 0) && (
                 <div className="mb-3 text-[9.5px] font-black text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-full">
-                  {victoryRewards.soloBonusPct > 0 ? `+${victoryRewards.soloBonusPct}% True Solo Bonus ` : ''}
+                  {victoryRewards.soloBonusPct > 0 ? `+${victoryRewards.soloBonusPct}% EXP/Gold • +20% Shards • +5★/Relic Boost ` : ''}
                   {victoryRewards.coopBonusPct > 0 ? `+${victoryRewards.coopBonusPct}% Co-op Party Bonus` : ''}
                 </div>
               )}
 
-              {(battle.isBoss || battle.isCornerGuardian || battle.isDungeon) && (
-                <div className="w-full mb-4 px-3 py-1.5 rounded-xl bg-amber-950/60 border border-amber-400/70 text-[10px] font-black text-amber-200 tracking-wide">
-                  {battle.isCornerGuardian
-                    ? '👑 Guardian Loot Odds: 5★ 6% • 4★ 15% • 3★ 20% • 2★ 14%'
-                    : battle.isDungeon
-                      ? '🏰 Dungeon Loot Odds: 5★ 12% • 4★ 22% • 3★ 26% • 2★ 15%'
-                      : '🏆 Boss Loot Odds: 5★ 8% • 4★ 18% • 3★ 24% • 2★ 15%'}
-                </div>
-              )}
+              {(battle.isBoss || battle.isCornerGuardian || battle.isDungeon) && (() => {
+                const loot = store.lastVictoryLoot?.battleId === battle.id ? store.lastVictoryLoot : null;
+                const oddsKind = battle.isCornerGuardian ? 'CORNER' : battle.isDungeon ? 'DUNGEON' : 'BOSS';
+                const encLv = battle.enemy.level ?? battle.enemyLevel ?? 5;
+                const liveOdds = getTierDropOdds({
+                  kind: oddsKind,
+                  level: encLv,
+                  isTrueSolo: Boolean(battle.isTrueSolo),
+                });
+                const pct = (n: number) => `${Math.round(n * 100)}%`;
+                const prefix = battle.isCornerGuardian ? '👑 Guardian' : battle.isDungeon ? '🏰 Dungeon' : '🏆 Boss';
+                return (
+                  <div className="w-full mb-4 px-3 py-1.5 rounded-xl bg-amber-950/60 border border-amber-400/70 text-[10px] font-black text-amber-200 tracking-wide space-y-0.5">
+                    <div>
+                      {prefix} Drops (100%): 5★ {pct(liveOdds.fiveStar)} • 4★ {pct(liveOdds.fourStar)} • 3★ {pct(liveOdds.threeStar)} • 2★ {pct(liveOdds.twoStar)}
+                    </div>
+                    {loot?.pityProgress && (
+                      <div className="text-[9px] font-bold text-amber-300/90">
+                        {loot.pityTriggered
+                          ? '✨ 5★ Pity Guarantee Triggered This Clear!'
+                          : `5★ Pity Progress: ${loot.pityProgress.current}/${loot.pityProgress.max}`}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               <button
                 onClick={() => gameActions.endBattle(battle.id, true)}

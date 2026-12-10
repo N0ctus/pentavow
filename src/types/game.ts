@@ -263,6 +263,8 @@ export interface BattleInstance {
   dungeonId?: string;
   currentWave?: number;
   totalWaves?: number;
+  waveBonusShards?: number;
+  waveBonusMaterials?: Record<string, number>;
   rewardsGranted?: boolean;
 }
 
@@ -274,6 +276,10 @@ export interface VictoryLootSummary {
   bonusGold: number;
   bonusShards: number;
   materials: Array<{ id: string; count: number }>;
+  pityTriggered?: boolean;
+  pityTrack?: 'BOSS' | 'CORNER';
+  pityProgress?: { current: number; max: number };
+  waveBonusShards?: number;
   weapon?: {
     id: string;
     name: string;
@@ -437,6 +443,10 @@ export interface PlayerProfile {
   settings: GameSettings;
   equippedWeaponIds: string[]; // max 5 IDs: slot 0 is Main Weapon
   defeatedRealmBosses?: Record<string, boolean>; // realmId -> true
+  lootPity?: {
+    bossClears: number;
+    cornerClears: number;
+  };
   hasCompletedOnboarding?: boolean;
   noviceGuide?: NoviceGuideState;
   pvpStats?: PvpProfileStats;

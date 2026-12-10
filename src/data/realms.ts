@@ -14,7 +14,7 @@ export const REALMS: RealmDefinition[] = [
     battleground: './battlegrounds/FFBE Dalnakya Plains.jpg',
     bossBattleground: './battlegrounds/FFBE Earth Shrine.jpg',
     bossTemplateId: 'boss-estoque',
-    normalMobTemplateIds: ['wind-tiger', 'gray-ulse', 'grizzly-bear', 'wolf'],
+    normalMobTemplateIds: ['moss-slime', 'wolf', 'gale-hawk', 'wind-tiger'],
     ambientColor: '#163824',
     accentColor: '#34d399',
     mapSvgTheme: 'MEADOW',
@@ -50,7 +50,7 @@ export const REALMS: RealmDefinition[] = [
     battleground: './battlegrounds/FFBE Lake Dorr.jpg',
     bossBattleground: './battlegrounds/FFBE Lake Dorr 2.jpg',
     bossTemplateId: 'master-onmyoji',
-    normalMobTemplateIds: ['slime-snail', 'eau-mouton', 'bonbon', 'blade-bull'],
+    normalMobTemplateIds: ['slime-snail', 'eau-mouton', 'blade-bull', 'ninja-dororo'],
     ambientColor: '#071e2e',
     accentColor: '#38bdf8',
     mapSvgTheme: 'ABYSS',
@@ -68,7 +68,7 @@ export const REALMS: RealmDefinition[] = [
     battleground: './battlegrounds/FFBE Galebreak.jpg',
     bossBattleground: './battlegrounds/FFBE Heavensplit Peaks.jpg',
     bossTemplateId: 'boss-redulse-a',
-    normalMobTemplateIds: ['white-tiger', 'roc', 'eagle-man', 'blade-bull'],
+    normalMobTemplateIds: ['white-tiger', 'roc', 'eagle-man', 'eau-mouton'],
     ambientColor: '#131722',
     accentColor: '#a855f7',
     mapSvgTheme: 'PEAKS',
@@ -86,7 +86,7 @@ export const REALMS: RealmDefinition[] = [
     battleground: './battlegrounds/FFBE Floating Sands.jpg',
     bossBattleground: './battlegrounds/FFBE Brown Sands.jpg',
     bossTemplateId: 'boss-hideyoshi',
-    normalMobTemplateIds: ['keraunos', 'roar-wolf', 'furfur', 'electric-snail'],
+    normalMobTemplateIds: ['keraunos', 'roar-wolf', 'electric-snail', 'eagle-man'],
     ambientColor: '#261608',
     accentColor: '#fbbf24',
     mapSvgTheme: 'DESERT',
@@ -104,7 +104,7 @@ export const REALMS: RealmDefinition[] = [
     battleground: './battlegrounds/FFBE Farplane.jpg',
     bossBattleground: './battlegrounds/FFBE Crystal Tower Entrance.jpg',
     bossTemplateId: 'boss-dairokuten',
-    normalMobTemplateIds: ['crystal-shield', 'poison-spider', 'shadow-dog', 'phantom'],
+    normalMobTemplateIds: ['crystal-shield', 'poison-spider', 'shadow-dog', 'crow-tengu'],
     ambientColor: '#0b0717',
     accentColor: '#c084fc',
     mapSvgTheme: 'FARPLANE',
@@ -142,8 +142,8 @@ function getBossAndMobsForBattleground(
   if (FROST_TILESETS.has(ts) || bg.weatherEffect === 'SNOW' || bg.weatherEffect === 'BLIZZARD' || bg.weatherEffect === 'HAIL') {
     const bosses = ['boss-redulse-a', 'boss-kenshin', 'master-onmyoji'];
     const mobs = realmIndex % 2 === 0
-      ? ['white-tiger', 'eau-mouton', 'blade-bull', 'frost-sasquatch']
-      : ['eau-mouton', 'white-tiger', 'bonbon', 'blade-bull'];
+      ? ['white-tiger', 'eau-mouton', 'blade-bull', 'crow-tengu']
+      : ['frost-sasquatch', 'white-tiger', 'blade-bull', 'gale-hawk'];
     return { boss: bosses[realmIndex % bosses.length], mobs, theme: 'ABYSS' };
   }
 
@@ -151,39 +151,39 @@ function getBossAndMobsForBattleground(
     const bosses = ['boss-redulse-b', 'boss-nobunaga', 'scarlet-akazonae'];
     const mobs = realmIndex % 2 === 0
       ? ['lava-snail', 'demon-dog', 'nightmare', 'bird-knight']
-      : ['nightmare', 'lava-snail', 'demon-dog', 'gunner-giroro'];
+      : ['nightmare', 'lava-snail', 'gunner-giroro', 'ninja-hotarubi'];
     return { boss: bosses[realmIndex % bosses.length], mobs, theme: 'VOLCANO' };
   }
 
   if (OCEAN_TILESETS.has(ts)) {
     const bosses = ['boss-kenshin', 'master-onmyoji', 'boss-estoque'];
     const mobs = realmIndex % 2 === 0
-      ? ['slime-snail', 'eau-mouton', 'bonbon', 'phantom']
-      : ['bonbon', 'slime-snail', 'shadow-dog', 'blade-bull'];
+      ? ['slime-snail', 'eau-mouton', 'blade-bull', 'ninja-dororo']
+      : ['bonbon', 'slime-snail', 'shadow-dog', 'eagle-man'];
     return { boss: bosses[realmIndex % bosses.length], mobs, theme: 'ABYSS' };
   }
 
   if (VIOLET_DARK_TILESETS.has(ts) || bg.weatherEffect === 'VOID_STARS') {
     const bosses = ['boss-redulse-b', 'boss-dairokuten', 'boss-tenzen', 'boss-dairokuten-maou'];
     const mobs = realmIndex % 2 === 0
-      ? ['crystal-shield', 'poison-spider', 'shadow-dog', 'black-tiger']
-      : ['phantom', 'crow-tengu', 'poison-spider', 'black-tiger'];
+      ? ['crystal-shield', 'poison-spider', 'shadow-dog', 'crow-tengu']
+      : ['furfur', 'poison-spider', 'black-tiger', 'chaos-kotaro'];
     return { boss: bosses[realmIndex % bosses.length], mobs, theme: 'FARPLANE' };
   }
 
   if (GOLD_ELECTRIC_TILESETS.has(ts) || bg.weatherEffect === 'SANDSTORM' || bg.element === 'LIGHT') {
     const bosses = ['boss-hideyoshi', 'boss-taishogun', 'boss-ieyasu'];
     const mobs = realmIndex % 2 === 0
-      ? ['keraunos', 'roar-wolf', 'electric-snail', 'furfur']
-      : ['eagle-man', 'roc', 'electric-snail', 'wolf'];
+      ? ['keraunos', 'roar-wolf', 'electric-snail', 'eagle-man']
+      : ['furfur', 'roar-wolf', 'roc', 'tech-kululu'];
     return { boss: bosses[realmIndex % bosses.length], mobs, theme: 'DESERT' };
   }
 
   // Emerald Forest / Lush Plains / Mountain Wind
   const bosses = ['boss-estoque', 'guardian-seiryu', 'dark-horseman'];
   const mobs = realmIndex % 2 === 0
-    ? ['wind-tiger', 'gray-ulse', 'grizzly-bear', 'wolf']
-    : ['gray-ulse', 'wind-tiger', 'roc', 'eagle-man'];
+    ? ['moss-slime', 'wind-tiger', 'grizzly-bear', 'gale-hawk']
+    : ['frog-keroro', 'gray-ulse', 'wolf', 'eagle-man'];
   return { boss: bosses[realmIndex % bosses.length], mobs, theme: 'MEADOW' };
 }
 

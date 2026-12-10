@@ -41,6 +41,15 @@ import {
   getWeaponUpgradeRecipe,
   scaleEnemyStatsByLevel,
 } from '../utils/combatUtils';
+import {
+  BOSS_PITY_THRESHOLD,
+  CORNER_PITY_THRESHOLD,
+  EncounterLootKind,
+  getEnemyMaterialFamily,
+  getMaterialIdForFamily,
+  getRealmChestRewards,
+  getTierDropOdds,
+} from '../utils/lootUtils';
 import { getCoopState } from '../services/coopMultiplayer';
 import {
   findNearestWalkableTile,
@@ -350,6 +359,7 @@ function getInitialProfile(): PlayerProfile {
     },
     equippedWeaponIds: initialEquipped,
     defeatedRealmBosses: {},
+    lootPity: { bossClears: 0, cornerClears: 0 },
     hasCompletedOnboarding: false,
     noviceGuide: {
       currentStep: 1,
@@ -652,6 +662,9 @@ function loadInitialState(): GameState {
         }
         if (!parsed.player.defeatedRealmBosses) {
           parsed.player.defeatedRealmBosses = {};
+        }
+        if (!parsed.player.lootPity) {
+          parsed.player.lootPity = { bossClears: 0, cornerClears: 0 };
         }
         if (parsed.player.hasCompletedOnboarding === undefined) {
           parsed.player.hasCompletedOnboarding = true;
@@ -1910,7 +1923,7 @@ export const gameActions = {
         `Entered [${dungeon.name}] (Rec. Lv.${dungeon.recommendedLevel})! Wave 1/${dungeon.waves.length}: ${wave.enemyName}`,
         availableAIs.length > 0
           ? `Allies ${availableAIs.map(a => a.name).join(', ')} entered the raid!`
-          : 'True Solo Hardcore Run (+25% Bonus EXP & Gold)!'
+          : 'True Solo Hardcore Run (+25% EXP/Gold, +20% Shards & +5★/Relic Boost)!'
       ],
       enemy: enemyCombatant,
       background: bg,
@@ -1935,10 +1948,26 @@ export const gameActions = {
     const dungeon = DUNGEONS.find(d => d.id === battle.dungeonId);
     if (!dungeon) return false;
 
-    const nextWaveNum = (battle.currentWave || 1) + 1;
+    const clearedWaveNum = battle.currentWave || 1;
+    const nextWaveNum = clearedWaveNum + 1;
     if (nextWaveNum > dungeon.waves.length) {
       return false; // Rewards are granted cleanly on Victory claim in endBattle()
     }
+
+    // Bank wave-clear bonus shards & cleared enemy family materials into the run cache
+    const clearedTemplateId = battle.enemy?.templateId || dungeon.waves[clearedWaveNum - 1]?.enemyTemplateId || 'moss-slime';
+    const waveFamily = getEnemyMaterialFamily(clearedTemplateId);
+    const waveMatId = getMaterialIdForFamily(waveFamily);
+    const waveMatCount = dungeon.recommendedLevel >= 35 ? 2 : 1;
+    const baseWaveShards = Math.max(8, Math.round(dungeon.recommendedLevel * 0.6));
+    const waveShards = battle.isTrueSolo ? Math.round(baseWaveShards * 1.5) : baseWaveShards;
+    if (!battle.waveBonusMaterials) battle.waveBonusMaterials = {};
+    battle.waveBonusMaterials[waveMatId] = (battle.waveBonusMaterials[waveMatId] || 0) + waveMatCount;
+    battle.waveBonusShards = (battle.waveBonusShards || 0) + waveShards;
+    const waveMatLabel = CRAFTING_MATERIALS[waveMatId]?.name || waveMatId;
+    battle.combatLogs.push(
+      `Wave ${clearedWaveNum} Cache Secured: +${waveShards} Shards & +${waveMatCount} ${waveMatLabel}!`
+    );
 
     const nextWave = dungeon.waves[nextWaveNum - 1];
     const waveLevel = nextWave.isBoss
@@ -2213,76 +2242,109 @@ export const gameActions = {
 
     if (!state.player.materials) state.player.materials = {};
     if (!state.player.defeatedRealmBosses) state.player.defeatedRealmBosses = {};
+    if (!state.player.lootPity) state.player.lootPity = { bossClears: 0, cornerClears: 0 };
 
-    const SLIME_IDS = new Set([
-      'moss-slime', 'frog-keroro', 'frost-sasquatch', 'striker-tamama',
-      'slime-snail', 'lava-snail', 'electric-snail', 'bonbon', 'furfur', 'eau-mouton', 'crystal-shield',
-    ]);
-    const WOLF_IDS = new Set([
-      'thorn-wolf', 'shadowclaw-felicia', 'spearman-keiji', 'gunner-giroro',
-      'wind-tiger', 'white-tiger', 'black-tiger', 'wolf', 'roar-wolf',
-      'demon-dog', 'shadow-dog', 'gray-ulse', 'grizzly-bear', 'blade-bull',
-      'keraunos', 'poison-spider', 'nightmare', 'phantom',
-    ]);
-    const HAWK_IDS = new Set([
-      'gale-hawk', 'ninja-dororo', 'ninja-hotarubi', 'kunoichi-akeginu',
-      'tech-kululu', 'vector-accelerator', 'bird-knight', 'crow-tengu', 'eagle-man', 'roc',
-    ]);
+    // Encounter classification & level-scaled odds (single source of truth via lootUtils)
+    const isDungeon = Boolean(battle.isDungeon);
+    const isCorner = !isDungeon && Boolean(battle.isCornerGuardian || enemy?.isCornerGuardian);
+    const isBossEncounter =
+      !isDungeon &&
+      !isCorner &&
+      Boolean(
+        tmpl.isBoss ||
+        battle.isBoss ||
+        enemy?.isBoss ||
+        tmpl.id === 'abyssal-stag' ||
+        tmpl.id === 'guardian-seiryu' ||
+        tmpl.id === 'scarlet-akazonae' ||
+        tmpl.id === 'master-onmyoji' ||
+        tmpl.id === 'dark-horseman'
+      );
+    const isEliteMob = !isDungeon && !isCorner && !isBossEncounter && Boolean(battle.isElite || enemy?.name.startsWith('Elite '));
+    const encounterKind: EncounterLootKind = isDungeon
+      ? 'DUNGEON'
+      : isCorner
+      ? 'CORNER'
+      : isBossEncounter
+      ? 'BOSS'
+      : isEliteMob
+      ? 'ELITE'
+      : 'REGULAR';
 
-    // Monster material drops matched by family & encounter tier
-    const isBossOrGuardianLoot = Boolean(
-      tmpl.isBoss ||
-      battle.isBoss ||
-      enemy?.isBoss ||
-      battle.isCornerGuardian ||
-      enemy?.isCornerGuardian ||
-      battle.isDungeon ||
-      tmpl.id === 'abyssal-stag' ||
-      tmpl.id === 'guardian-seiryu' ||
-      tmpl.id === 'scarlet-akazonae' ||
-      tmpl.id === 'master-onmyoji' ||
-      tmpl.id === 'dark-horseman'
-    );
-    const isEliteMob = Boolean(battle.isElite || enemy?.name.startsWith('Elite '));
+    const priorPityClears = isCorner
+      ? state.player.lootPity.cornerClears
+      : isDungeon || isBossEncounter
+      ? state.player.lootPity.bossClears
+      : 0;
+    const odds = getTierDropOdds({
+      kind: encounterKind,
+      level: encLevel,
+      isTrueSolo: Boolean(battle.isTrueSolo),
+      pityClears: priorPityClears,
+    });
 
-    let dropMatId = 'mat-slime-essence';
-    let dropCount = isEliteMob ? 2 : 1;
+    const isBossOrGuardianLoot = isDungeon || isCorner || isBossEncounter;
+    const mobFamily = getEnemyMaterialFamily(tmpl.id);
+    let dropMatId = getMaterialIdForFamily(mobFamily);
+    let dropCount = 1;
     let crestDropCount = 0;
+
     if (isBossOrGuardianLoot) {
       dropMatId = 'mat-abyssal-core';
-      dropCount = battle.isDungeon ? 2 : 1;
-
-      // High-tier Bosses & Celestial Dungeons drop Sovereign Starlight Crests for Mythic +11..+15 Over-Forge
-      if (battle.isDungeon) {
-        crestDropCount = encLevel >= 25 ? 2 : 1;
-      } else if (encLevel >= 15) {
-        crestDropCount = 1;
-      } else if (Math.random() < 0.45) {
-        crestDropCount = 1;
+      dropCount = odds.abyssalCores;
+      if (odds.crestCount > 0 && (odds.crestChance >= 1 || Math.random() < odds.crestChance)) {
+        crestDropCount = odds.crestCount;
       }
-    } else if (WOLF_IDS.has(tmpl.id)) {
-      dropMatId = 'mat-thorn-fang';
-      dropCount = isEliteMob || Math.random() < 0.6 ? 2 : 1;
-    } else if (HAWK_IDS.has(tmpl.id)) {
-      dropMatId = 'mat-gale-feather';
-      dropCount = isEliteMob || Math.random() < 0.6 ? 2 : 1;
+    } else if (isEliteMob) {
+      dropCount = encLevel >= 30 ? 3 : 2;
+    } else if (mobFamily === 'WOLF' || mobFamily === 'HAWK') {
+      const highRoll = Math.random() < 0.6;
+      dropCount = encLevel >= 30 ? (highRoll ? 3 : 2) : (highRoll ? 2 : 1);
+    } else {
+      dropCount = encLevel >= 30 ? 2 : 1;
     }
 
-    state.player.materials[dropMatId] = (state.player.materials[dropMatId] || 0) + dropCount;
-    const lootMaterials: Array<{ id: string; count: number }> = [{ id: dropMatId, count: dropCount }];
+    const materialTotals: Record<string, number> = { [dropMatId]: dropCount };
+    const addMaterialDrop = (matId: string, count: number) => {
+      if (count <= 0) return;
+      materialTotals[matId] = (materialTotals[matId] || 0) + count;
+    };
+
     if (crestDropCount > 0) {
-      state.player.materials['mat-sovereign-crest'] =
-        (state.player.materials['mat-sovereign-crest'] || 0) + crestDropCount;
-      lootMaterials.push({ id: 'mat-sovereign-crest', count: crestDropCount });
+      addMaterialDrop('mat-sovereign-crest', crestDropCount);
       gameActions.addNotification(
         `🌟 BOSS RELIC DROP: +${crestDropCount} Sovereign Starlight Crest!`,
         3200
       );
     }
 
-    let bonusShards = 0;
+    // Fold banked Wave 1 / Wave 2 Dungeon clear caches into final victory loot
+    let waveBonusShards = 0;
+    if (isDungeon) {
+      if (battle.waveBonusMaterials) {
+        Object.entries(battle.waveBonusMaterials).forEach(([matId, count]) => {
+          addMaterialDrop(matId, count);
+        });
+      }
+      if (battle.waveBonusShards && battle.waveBonusShards > 0) {
+        waveBonusShards = battle.waveBonusShards;
+        state.player.tesseraShards += waveBonusShards;
+      }
+    }
+
+    Object.entries(materialTotals).forEach(([matId, count]) => {
+      state.player.materials[matId] = (state.player.materials[matId] || 0) + count;
+    });
+    const lootMaterials: Array<{ id: string; count: number }> = Object.entries(materialTotals).map(
+      ([id, count]) => ({ id, count })
+    );
+
+    let bonusShards = waveBonusShards;
     let bonusGold = 0;
     let droppedWeapon: VictoryLootSummary['weapon'] | undefined;
+    let pityTriggeredResult = false;
+    let pityTrackResult: VictoryLootSummary['pityTrack'];
+    let pityProgressResult: VictoryLootSummary['pityProgress'];
 
     const ownedIds = new Set(state.player.inventory.map(w => w.id));
     const allowedCats = JOB_DEFINITIONS[state.player.currentJob]?.allowedWeapons || [];
@@ -2333,8 +2395,42 @@ export const gameActions = {
       }
     };
 
-    // Helper: picks an unowned class-matched (or general) farm weapon for a target star rarity (1★..4★)
-    const pickWeaponByStar = (targetRarity: 1 | 2 | 3 | 4, preferClass = true): Weapon | null => {
+    // Helper: picks an unowned class-matched (or general) weapon for a target star rarity (1★..5★)
+    const pickWeaponByStar = (
+      targetRarity: 1 | 2 | 3 | 4 | 5,
+      preferClass = true,
+      exclusiveSource?: 'BOSS_DROP' | 'CORNER_DROP'
+    ): Weapon | null => {
+      if (exclusiveSource) {
+        const unownedExclusive = ALL_WEAPONS.filter(
+          w => w.rarity === targetRarity && w.rewardSource === exclusiveSource && !ownedIds.has(w.id)
+        );
+        if (unownedExclusive.length > 0) {
+          const classMatch = unownedExclusive.filter(w => allowedCats.includes(w.category));
+          const pool = classMatch.length > 0 && Math.random() < 0.7 ? classMatch : unownedExclusive;
+          return pool[Math.floor(Math.random() * pool.length)];
+        }
+        // Overflow to unowned 5★ world/standard pool before converting to duplicates
+        const unownedWorldFive = ALL_WEAPONS.filter(
+          w =>
+            w.rarity === targetRarity &&
+            !w.isMythic &&
+            !QUEST_LOCKED_WEAPON_ID_SET.has(w.id) &&
+            w.rewardSource !== 'BOSS_DROP' &&
+            w.rewardSource !== 'CORNER_DROP' &&
+            !ownedIds.has(w.id)
+        );
+        if (unownedWorldFive.length > 0) {
+          return unownedWorldFive[Math.floor(Math.random() * unownedWorldFive.length)];
+        }
+        const ownedExclusive = ALL_WEAPONS.filter(
+          w => w.rarity === targetRarity && w.rewardSource === exclusiveSource
+        );
+        if (ownedExclusive.length > 0) {
+          return ownedExclusive[Math.floor(Math.random() * ownedExclusive.length)];
+        }
+      }
+
       const farmPoolAll = ALL_WEAPONS.filter(
         w =>
           !w.isMythic &&
@@ -2346,7 +2442,7 @@ export const gameActions = {
       const unownedClassPool = farmPoolAll.filter(w => !ownedIds.has(w.id) && allowedCats.includes(w.category));
       const unownedAnyPool = farmPoolAll.filter(w => !ownedIds.has(w.id));
       const pool =
-        unownedClassPool.length > 0 && (preferClass || Math.random() < 0.65)
+        unownedClassPool.length > 0 && (preferClass || Math.random() < 0.7)
           ? unownedClassPool
           : unownedAnyPool.length > 0
           ? unownedAnyPool
@@ -2355,105 +2451,115 @@ export const gameActions = {
       return pool[Math.floor(Math.random() * pool.length)];
     };
 
-    // Unlock Celestial Dungeon + Star-Tiered Boss Loot Table (5★ is rare, 4★/3★/2★ scale by star rarity)
-    if (tmpl.isBoss || battle.isBoss || enemy?.isBoss || battle.isDungeon) {
-      if (!battle.isDungeon) {
-        if (!state.player.defeatedRealmBosses) {
-          state.player.defeatedRealmBosses = {};
-        }
+    // Level-scaled Boss, Dungeon, Guardian & Mob loot tables (100% weapon roll on Boss/Corner/Dungeon + 5★ pity)
+    if (isBossEncounter || isDungeon) {
+      if (!isDungeon) {
         state.player.defeatedRealmBosses[state.currentRealmId] = true;
       }
 
       const roll = Math.random();
-      const fiveStarRate = battle.isDungeon ? 0.12 : 0.08;
-      const fourStarRate = battle.isDungeon ? 0.22 : 0.18;
-      const threeStarRate = battle.isDungeon ? 0.26 : 0.24;
-      const twoStarRate = 0.15;
+      const gotFiveStar = odds.pityTriggered || roll < odds.fiveStar;
 
-      if (roll < fiveStarRate) {
-        const bossPoolUnowned = ALL_WEAPONS.filter(
-          w => w.rarity === 5 && w.rewardSource === 'BOSS_DROP' && !ownedIds.has(w.id)
-        );
-        const bossPool = bossPoolUnowned.length > 0
-          ? bossPoolUnowned
-          : ALL_WEAPONS.filter(w => w.rarity === 5 && w.rewardSource === 'BOSS_DROP');
-        if (bossPool.length > 0) {
-          const loot = bossPool[Math.floor(Math.random() * bossPool.length)];
-          awardLootWeapon(loot, '🏆 5★ RARE BOSS LOOT', 150, 500);
+      if (gotFiveStar) {
+        pityTriggeredResult = odds.pityTriggered;
+        state.player.lootPity.bossClears = 0;
+        const loot = pickWeaponByStar(5, false, 'BOSS_DROP');
+        if (loot) {
+          const toast = odds.pityTriggered ? '🏆 5★ PITY BOSS LOOT' : '🏆 5★ RARE BOSS LOOT';
+          awardLootWeapon(loot, toast, 160, 550);
         }
-      } else if (roll < fiveStarRate + fourStarRate) {
-        const loot = pickWeaponByStar(4, false);
-        if (loot) awardLootWeapon(loot, '⚔️ 4★ BOSS LOOT', 100, 380);
-      } else if (roll < fiveStarRate + fourStarRate + threeStarRate) {
-        const loot = pickWeaponByStar(3, false);
-        if (loot) awardLootWeapon(loot, '🗡️ 3★ BOSS LOOT', 65, 260);
-      } else if (roll < fiveStarRate + fourStarRate + threeStarRate + twoStarRate) {
-        const loot = pickWeaponByStar(2, false);
-        if (loot) awardLootWeapon(loot, '🗡️ 2★ BOSS LOOT', 40, 180);
       } else {
-        gameActions.addNotification(
-          battle.isDungeon
-            ? `🏰 Dungeon Cleared! (${tmpl.name} dropped no weapon this run)`
-            : `⚔️ ${tmpl.name} Slayed! (No weapon dropped — hunt again for 5★ loot)`,
-          2200
-        );
+        state.player.lootPity.bossClears = priorPityClears + 1;
+        if (roll < odds.fiveStar + odds.fourStar) {
+          const loot = pickWeaponByStar(4, false);
+          if (loot) awardLootWeapon(loot, '⚔️ 4★ BOSS LOOT', 100, 380);
+        } else if (roll < odds.fiveStar + odds.fourStar + odds.threeStar) {
+          const loot = pickWeaponByStar(3, false);
+          if (loot) awardLootWeapon(loot, '🗡️ 3★ BOSS LOOT', 65, 260);
+        } else {
+          const loot = pickWeaponByStar(2, false);
+          if (loot) awardLootWeapon(loot, '🗡️ 2★ BOSS LOOT', 40, 180);
+        }
       }
-    } else if (battle.isCornerGuardian || enemy?.isCornerGuardian) {
-      // Corner Guardians: rare 6% 5★ Corner Sword, 15% 4★, 20% 3★, 14% 2★
+      pityTrackResult = 'BOSS';
+      pityProgressResult = {
+        current: state.player.lootPity.bossClears,
+        max: BOSS_PITY_THRESHOLD,
+      };
+    } else if (isCorner) {
       const roll = Math.random();
-      if (roll < 0.06) {
-        const cornerPoolUnowned = ALL_WEAPONS.filter(
-          w => w.rarity === 5 && w.rewardSource === 'CORNER_DROP' && !ownedIds.has(w.id)
-        );
-        const cornerPool = cornerPoolUnowned.length > 0
-          ? cornerPoolUnowned
-          : ALL_WEAPONS.filter(w => w.rarity === 5 && w.rewardSource === 'CORNER_DROP');
-        if (cornerPool.length > 0) {
-          const loot = cornerPool[Math.floor(Math.random() * cornerPool.length)];
-          awardLootWeapon(loot, '👑 5★ CORNER LOOT', 120, 400);
+      const gotFiveStar = odds.pityTriggered || roll < odds.fiveStar;
+
+      if (gotFiveStar) {
+        pityTriggeredResult = odds.pityTriggered;
+        state.player.lootPity.cornerClears = 0;
+        const loot = pickWeaponByStar(5, false, 'CORNER_DROP');
+        if (loot) {
+          const toast = odds.pityTriggered ? '👑 5★ PITY CORNER LOOT' : '👑 5★ CORNER LOOT';
+          awardLootWeapon(loot, toast, 130, 440);
         }
-      } else if (roll < 0.21) {
-        const loot = pickWeaponByStar(4, false);
-        if (loot) awardLootWeapon(loot, '👑 4★ GUARDIAN LOOT', 90, 320);
-      } else if (roll < 0.41) {
-        const loot = pickWeaponByStar(3, false);
-        if (loot) awardLootWeapon(loot, '👑 3★ GUARDIAN LOOT', 60, 220);
-      } else if (roll < 0.55) {
-        const loot = pickWeaponByStar(2, false);
-        if (loot) awardLootWeapon(loot, '👑 2★ GUARDIAN LOOT', 35, 140);
       } else {
-        gameActions.addNotification(`👑 Corner Guardian ${tmpl.name} defeated! (No weapon drop)`, 2000);
+        state.player.lootPity.cornerClears = priorPityClears + 1;
+        if (roll < odds.fiveStar + odds.fourStar) {
+          const loot = pickWeaponByStar(4, false);
+          if (loot) awardLootWeapon(loot, '👑 4★ GUARDIAN LOOT', 90, 320);
+        } else if (roll < odds.fiveStar + odds.fourStar + odds.threeStar) {
+          const loot = pickWeaponByStar(3, false);
+          if (loot) awardLootWeapon(loot, '👑 3★ GUARDIAN LOOT', 60, 220);
+        } else {
+          const loot = pickWeaponByStar(2, false);
+          if (loot) awardLootWeapon(loot, '👑 2★ GUARDIAN LOOT', 35, 140);
+        }
       }
+      pityTrackResult = 'CORNER';
+      pityProgressResult = {
+        current: state.player.lootPity.cornerClears,
+        max: CORNER_PITY_THRESHOLD,
+      };
     } else {
-      // Regular & Elite Field Monsters drop 1★-4★ weapons scaled down by star tier
-      const isElite = Boolean(enemy?.name.startsWith('Elite '));
+      // Regular & Elite Field Monsters scale upward with realm/encounter level
       const needsFirstGear = state.player.inventory.length < 2;
-      const dropChance = needsFirstGear ? 1.0 : isElite ? 0.4 : 0.22;
+      const dropChance = needsFirstGear ? 1.0 : odds.weaponChance;
       if (Math.random() < dropChance) {
         const roll = Math.random();
-        const targetRarity: 1 | 2 | 3 | 4 = needsFirstGear
-          ? roll < 0.65 ? 1 : 2
-          : isElite
-          ? roll < 0.45 ? 2 : roll < 0.87 ? 3 : 4
-          : roll < 0.58 ? 1 : roll < 0.90 ? 2 : 3;
+        let targetRarity: 1 | 2 | 3 | 4 | 5;
+        if (needsFirstGear) {
+          targetRarity = roll < 0.65 ? 1 : 2;
+        } else if (roll < odds.fiveStar) {
+          targetRarity = 5;
+        } else if (roll < odds.fiveStar + odds.fourStar) {
+          targetRarity = 4;
+        } else if (roll < odds.fiveStar + odds.fourStar + odds.threeStar) {
+          targetRarity = 3;
+        } else if (roll < odds.fiveStar + odds.fourStar + odds.threeStar + odds.twoStar) {
+          targetRarity = 2;
+        } else {
+          targetRarity = 1;
+        }
 
         const loot = pickWeaponByStar(targetRarity, needsFirstGear);
         if (loot) {
-          awardLootWeapon(loot, isElite ? '⚔️ ELITE DROP' : '🗡️ WEAPON DROP', loot.rarity * 25, loot.rarity * 120);
+          const toastPrefix =
+            targetRarity === 5
+              ? '✨ 5★ MYSTIC WORLD DROP'
+              : isEliteMob
+              ? '⚔️ ELITE DROP'
+              : '🗡️ WEAPON DROP';
+          awardLootWeapon(loot, toastPrefix, loot.rarity * 25, loot.rarity * 120);
         }
       }
     }
 
     // Update all matching commissions, Legendary Artifact quests, Mythic Trials & 100-Enemy Bounties
-    const isBossVictory = !battle.isDungeon && (tmpl.isBoss || battle.isBoss || Boolean(enemy?.isBoss));
+    const isBossVictory = !isDungeon && !isCorner && (tmpl.isBoss || battle.isBoss || Boolean(enemy?.isBoss));
     const matchesObjective = (targetType: QuestTargetType): boolean => {
       if (targetType === 'ANY_ENEMY') return true;
-      if (battle.isDungeon && targetType === 'DUNGEON') return true;
+      if (isDungeon && targetType === 'DUNGEON') return true;
       if (isBossVictory) return targetType === 'BOSS';
-      if (!battle.isDungeon) {
-        if (targetType === 'SLIME') return SLIME_IDS.has(tmpl.id);
-        if (targetType === 'WOLF') return WOLF_IDS.has(tmpl.id);
-        if (targetType === 'HAWK') return HAWK_IDS.has(tmpl.id);
+      if (!isDungeon) {
+        if (targetType === 'SLIME') return mobFamily === 'SLIME';
+        if (targetType === 'WOLF') return mobFamily === 'WOLF';
+        if (targetType === 'HAWK') return mobFamily === 'HAWK';
       }
       return false;
     };
@@ -2479,10 +2585,88 @@ export const gameActions = {
       bonusGold,
       bonusShards,
       materials: lootMaterials,
+      pityTriggered: pityTriggeredResult || undefined,
+      pityTrack: pityTrackResult,
+      pityProgress: pityProgressResult,
+      waveBonusShards: waveBonusShards > 0 ? waveBonusShards : undefined,
       weapon: droppedWeapon,
     };
     notify();
     return state.lastVictoryLoot;
+  },
+
+  claimOverworldChest(realmId?: string) {
+    const realm = getRealmById(realmId || state.currentRealmId);
+    const cache = getRealmChestRewards(realm.recommendedLevel, realm.normalMobTemplateIds);
+    this.addRewards(cache.gold, cache.exp, cache.shards);
+
+    if (!state.player.materials) state.player.materials = {};
+    cache.materials.forEach(mat => {
+      state.player.materials[mat.id] = (state.player.materials[mat.id] || 0) + mat.count;
+    });
+
+    const ownedIds = new Set(state.player.inventory.map(w => w.id));
+    const allowedCats = JOB_DEFINITIONS[state.player.currentJob]?.allowedWeapons || [];
+    const roll = Math.random();
+    const chestRarity: 3 | 4 | 5 =
+      realm.recommendedLevel >= 25
+        ? roll < 0.05
+          ? 5
+          : roll < 0.45
+          ? 4
+          : 3
+        : roll < 0.25
+        ? 4
+        : 3;
+
+    const chestPoolAll = ALL_WEAPONS.filter(
+      w =>
+        !w.isMythic &&
+        !QUEST_LOCKED_WEAPON_ID_SET.has(w.id) &&
+        w.rewardSource !== 'BOSS_DROP' &&
+        w.rewardSource !== 'CORNER_DROP' &&
+        w.rarity === chestRarity
+    );
+    const unownedClass = chestPoolAll.filter(w => !ownedIds.has(w.id) && allowedCats.includes(w.category));
+    const unownedAny = chestPoolAll.filter(w => !ownedIds.has(w.id));
+    const pool =
+      unownedClass.length > 0 && Math.random() < 0.75
+        ? unownedClass
+        : unownedAny.length > 0
+        ? unownedAny
+        : chestPoolAll;
+
+    let chestWeapon: { name: string; rarity: number; isNew: boolean; dupShards: number; dupGold: number } | undefined;
+    if (pool.length > 0) {
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      if (!ownedIds.has(picked.id)) {
+        state.player.inventory.push(picked);
+        if (
+          state.player.equippedWeaponIds.length < 5 &&
+          allowedCats.includes(picked.category) &&
+          !state.player.equippedWeaponIds.includes(picked.id)
+        ) {
+          state.player.equippedWeaponIds.push(picked.id);
+        }
+        chestWeapon = { name: picked.name, rarity: picked.rarity, isNew: true, dupShards: 0, dupGold: 0 };
+      } else {
+        const dupShards = picked.rarity * 35;
+        const dupGold = picked.rarity * 150;
+        state.player.tesseraShards += dupShards;
+        state.player.gold += dupGold;
+        chestWeapon = { name: picked.name, rarity: picked.rarity, isNew: false, dupShards, dupGold };
+      }
+    }
+
+    notify();
+    return {
+      realmName: realm.name,
+      gold: cache.gold,
+      exp: cache.exp,
+      shards: cache.shards,
+      materials: cache.materials,
+      weapon: chestWeapon,
+    };
   },
 
   endBattle(battleId: string, victory: boolean) {
