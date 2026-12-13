@@ -1234,8 +1234,10 @@ function buildBigMap(
 
   const lightSize = roadLightKind === 'BRAZIER' ? { w: 28, h: 36 } : { w: 28, h: 50 };
   for (const ly of [93, 76, 58, 40, 26]) {
-    addProp(roadLightKind, cx - 4, ly, lightSize.w, lightSize.h);
-    addProp(roadLightKind, cx + 4, ly, lightSize.w, lightSize.h);
+    // At ly=93 (Safe Haven Torii threshold: 1356..1548px), place lights outside the Torii pillars
+    const offset = ly === 93 ? 6 : 4;
+    addProp(roadLightKind, cx - offset, ly, lightSize.w, lightSize.h);
+    addProp(roadLightKind, cx + offset, ly, lightSize.w, lightSize.h);
   }
 
   // Boss Sanctum perimeter beacons at North End
@@ -1353,12 +1355,14 @@ function buildBigMap(
     shrineCoords,
     { x: bossX * ts + 12, y: bossY * ts + 12 },
     { x: bossX * ts + 12, y: 6 * ts + 12 },  // Celestial Torii Dungeon
+    { x: 1452, y: 2226 }, // Safe Haven North Torii Gate Entrance
+    { x: 1452, y: 2136 }, // Safe Haven Entrance Approach
     { x: 1452, y: 2545 }, // Sanctuary Miko
     { x: 1030, y: 2475 }, // Bushido Dojo
     { x: 1874, y: 2475 }, // Muramasa Forge
     { x: 1665, y: 2475 }, // Safe Haven Shard Vendor
     { x: 1240, y: 2475 }, // Colosseum
-    { x: 1452, y: 2395 }, // Master Classes
+    { x: 1155, y: 2385 }, // Master Classes
     { x: 1030, y: 2725 }, // Bounties
     { x: 1205, y: 2725 }, // Astral Summon Altar
     { x: 1874, y: 2725 }, // Realm Dimensional Portal
@@ -1366,6 +1370,13 @@ function buildBigMap(
   const isClearOfEntities = (tileX: number, tileY: number, propW = 132, propH = 148) => {
     const px = tileX * ts + 12;
     const py = tileY * ts + 20;
+    const x0 = px - propW / 2;
+    const x1 = px + propW / 2;
+    const y0 = py - propH;
+    const y1 = py;
+    // Keep Safe Haven Torii threshold & courtyard interior clear of random biome props
+    if (x1 > 1310 && x0 < 1594 && y1 > 2100 && y0 < 2380) return false;
+    if (x1 > 910 && x0 < 1990 && y1 > 2320 && y0 < 2820) return false;
     return !entityClearancePoints.some(
       pt =>
         Math.abs(pt.x - px) < propW / 2 + 84 &&

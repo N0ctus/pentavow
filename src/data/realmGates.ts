@@ -440,7 +440,7 @@ const CORE_REALM_GATES: Record<string, RealmGate[]> = {
       y: 2740,
       targetRealmId: 'whispering-glade',
       targetGateName: 'Kamigawa Sanctuary',
-      targetSpawnCoords: { x: 1452, y: 2500 },
+      targetSpawnCoords: { x: 1452, y: 2635 },
       element: 'WIND',
       recommendedLevel: 1,
       accentColor: '#34d399',
@@ -493,7 +493,7 @@ const PROVINCE_SLOTS: Record<ContinentProvinceId, Array<[number, number]>> = {
 
 const PAD_COORDS: Record<Exclude<GateDirection, 'NEXUS'>, { x: number; y: number; spawn: { x: number; y: number } }> = {
   NORTH: { x: 1776, y: 240, spawn: { x: 1776, y: 360 } },
-  SOUTH: { x: 1440, y: 2740, spawn: { x: 1440, y: 2580 } },
+  SOUTH: { x: 1440, y: 2740, spawn: { x: 1452, y: 2635 } },
   EAST: { x: 2660, y: 1440, spawn: { x: 2530, y: 1440 } },
   WEST: { x: 220, y: 1440, spawn: { x: 350, y: 1440 } },
 };

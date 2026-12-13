@@ -976,7 +976,6 @@ export const OverworldMap: React.FC = () => {
                   <img
                     src={src}
                     alt=""
-                    loading="lazy"
                     decoding="async"
                     className={`w-full h-full object-contain relative z-10 ${
                       !perf.ecoActive && isTreeProp ? 'animate-tree-sway' : ''
@@ -1025,18 +1024,32 @@ export const OverworldMap: React.FC = () => {
               boxShadow: 'inset 0 0 36px rgba(0,0,0,0.6)',
             }}
           >
-            {/* Festival Nobori & Bunting Flags Banner */}
-            <div className="w-full flex justify-around items-center px-8 pt-0.5">
-              {['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#ec4899', '#8b5cf6', '#eab308'].map((c, i) => (
-                <div
-                  key={i}
-                  className="w-4 h-5 shadow"
-                  style={{
-                    backgroundColor: c,
-                    clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
-                  }}
-                />
-              ))}
+            {/* Festival Nobori & Bunting Flags Banner (Flanking Left & Right — keeps Torii entrance clear) */}
+            <div className="w-full flex justify-between items-center px-6 pt-0.5">
+              <div className="flex items-center space-x-10">
+                {['#ef4444', '#f59e0b', '#3b82f6'].map((c, i) => (
+                  <div
+                    key={`l-${i}`}
+                    className="w-4 h-5 shadow"
+                    style={{
+                      backgroundColor: c,
+                      clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center space-x-10">
+                {['#10b981', '#ec4899', '#8b5cf6', '#eab308'].map((c, i) => (
+                  <div
+                    key={`r-${i}`}
+                    className="w-4 h-5 shadow"
+                    style={{
+                      backgroundColor: c,
+                      clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
+                    }}
+                  />
+                ))}
+              </div>
             </div>
 
             <div className="flex justify-center -mt-1">
@@ -1329,7 +1342,7 @@ export const OverworldMap: React.FC = () => {
           </div>
         </div>
 
-        {/* STATION 4: MASTER CLASSES (North Haven Plaza) */}
+        {/* STATION 4: MASTER CLASSES (North-West Haven Plaza — clear of central Torii entrance) */}
         <div
           onClick={(e) => {
             e.stopPropagation();
@@ -1338,7 +1351,7 @@ export const OverworldMap: React.FC = () => {
             setTimeout(() => gameActions.setActiveTab('JOBS'), 350);
           }}
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
-          style={{ left: '1452px', top: '2365px' }}
+          style={{ left: '1155px', top: '2385px' }}
         >
           <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 border-2 border-purple-400 text-purple-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Award className="w-3.5 h-3.5 text-purple-300" />

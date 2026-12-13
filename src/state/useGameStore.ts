@@ -1499,7 +1499,7 @@ export const gameActions = {
     state.currentRealmId = realm.id;
     state.player.x = customCoords ? customCoords.x : realm.spawnCoords.x;
     state.player.y = customCoords ? customCoords.y : realm.spawnCoords.y;
-    state.isInSafeHaven = customCoords ? false : true;
+    state.isInSafeHaven = state.player.y >= 2350;
     state.currentHp = state.maxHp;
 
     // Reset overworld enemies to this realm's specific boss and mobs
