@@ -284,6 +284,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   const displayParticipants = React.useMemo(() => {
     const base = (battle?.participants || []).filter(Boolean).map(p => ({
       ...p,
+      hp: p.isPlayer ? store.currentHp : p.hp,
+      maxHp: p.isPlayer ? store.maxHp : p.maxHp,
       isCoop: false as const,
       skin: p.isPlayer ? store.player.equippedSkins?.[p.job] : undefined,
       title: p.isPlayer ? store.player.customization?.title : undefined,
@@ -319,7 +321,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       }));
 
     return [...base, ...remoteCoop];
-  }, [battle, battle?.participants, coopState.peers, store.currentRealmId, store.player.equippedSkins, store.player.customization?.title, store.player.jobs, playerEmote]);
+  }, [battle, battle?.participants, coopState.peers, store.currentRealmId, store.currentHp, store.maxHp, store.player.equippedSkins, store.player.customization?.title, store.player.jobs, playerEmote]);
 
   // Helper to compute hunter coordinates in battle arena percentages
   const getHunterCoords = useCallback((hunterId: string): { x: number; y: number } => {
@@ -434,7 +436,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         const playerActor = battle.participants.find(p => p.isPlayer);
         const healPowerMult = 1 + (playerActor?.healPowerBonus || 0);
         const healAmt = Math.round(store.maxHp * 0.12 * healPowerMult);
-        gameActions.syncPlayerHp(store.currentHp + healAmt);
+        battle.participants.forEach(p => {
+          if (p && !p.isDead) {
+            p.hp = Math.min(p.maxHp, Math.round(p.hp + healAmt));
+          }
+        });
+        if (playerActor) {
+          gameActions.syncPlayerHp(playerActor.hp);
+        }
         addPopup(`+${healAmt}`, 'heal', 76, 45);
         battle.combatLogs.push(`[COMBO] ☀️ Divine Smite activated! Light resonance healed party for +${healAmt} HP!`);
         setElementalAffliction(null);
@@ -1015,7 +1024,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   const healAmt = Math.floor((hunter.maxHp || 1000) * (w.ultimateMultiplier || 0.4));
                   (battle.participants || []).forEach(p => {
                     if (p && !p.isDead) {
-                      p.hp = Math.min(p.maxHp, p.hp + healAmt);
+                      p.hp = Math.min(p.maxHp, Math.round(p.hp + healAmt));
+                      if (p.isPlayer) gameActions.syncPlayerHp(p.hp);
                       const c = getHunterCoords(p.id);
                       addPopup(healAmt, 'heal', c.x - 2, c.y - 8, 'LIGHT');
                     }
@@ -1101,8 +1111,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 addPopup('CRUSHING BLOW! 💀', 'crit', c.x, c.y - 14, 'DARK');
               }
 
-              h.hp = Math.max(0, h.hp - incomingDmg);
+              h.hp = Math.max(0, Math.round(h.hp - incomingDmg));
               if (h.hp <= 0) h.isDead = true;
+              if (h.isPlayer) gameActions.syncPlayerHp(h.hp);
 
               executeBossAttackOnHunter(h, incomingDmg, enemy.element || 'FIRE', true, true);
             });
@@ -1135,8 +1146,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 addPopup('CRUSHING BLOW! 💀', 'crit', c.x, c.y - 14, 'DARK');
               }
 
-              target.hp = Math.max(0, target.hp - incomingDmg);
+              target.hp = Math.max(0, Math.round(target.hp - incomingDmg));
               if (target.hp <= 0) target.isDead = true;
+              if (target.isPlayer) gameActions.syncPlayerHp(target.hp);
 
               soundManager.playHeavyBlow(enemy.element || 'FIRE');
               executeBossAttackOnHunter(target, incomingDmg, enemy.element || 'FIRE', false, true);
@@ -1188,8 +1200,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               if (target.isPlayer && isLethalBoss) {
                 dmg = Math.floor(dmg * bossDmgAmp);
               }
-              target.hp = Math.max(0, target.hp - dmg);
+              target.hp = Math.max(0, Math.round(target.hp - dmg));
               if (target.hp <= 0) target.isDead = true;
+              if (target.isPlayer) gameActions.syncPlayerHp(target.hp);
 
               soundManager.playSlash(enemy.element || 'FIRE');
               executeBossAttackOnHunter(target, dmg, enemy.element || 'FIRE', false, false);

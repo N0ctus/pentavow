@@ -25,7 +25,7 @@ export const TopHud: React.FC = () => {
   const isMaxLevel = jobProgress.level >= MAX_JOB_LEVEL;
   const maxExpForLevel = isMaxLevel ? 1 : (EXP_TABLE[jobProgress.level] || 100);
   const expPercent = isMaxLevel ? 100 : Math.min(100, Math.floor((jobProgress.exp / maxExpForLevel) * 100));
-  const hpPercent = Math.max(0, Math.min(100, Math.floor((store.currentHp / store.maxHp) * 100)));
+  const hpPercent = Math.max(0, Math.min(100, (store.currentHp / Math.max(1, store.maxHp)) * 100));
   const equippedTitleDef = resolveEquippedTitle(player);
   const hasUnclaimedTitles = getAllTitleProgress(player).some(e => e.unlocked && !e.claimed);
   const [muted, setMuted] = useState(soundManager.getMuted());
@@ -235,14 +235,20 @@ export const TopHud: React.FC = () => {
 
         {/* Row 2: High-Visibility Player Vitality & Progression Bars */}
         <div className="w-full flex items-center space-x-2 pt-1.5">
-          {/* Dynamic HP Bar */}
-          <div className="flex-[3] relative h-4 bg-slate-950 rounded-full border border-emerald-500/50 overflow-hidden shadow-[0_0_10px_rgba(16,185,129,0.25)] flex items-center">
+          {/* Dynamic HP Bar (locked thresholds with BattleArena in-combat HP bar) */}
+          <div className={`flex-[3] relative h-4 bg-slate-950 rounded-full border overflow-hidden flex items-center transition-colors ${
+            hpPercent > 50
+              ? 'border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.25)]'
+              : hpPercent > 20
+              ? 'border-amber-500/60 shadow-[0_0_10px_rgba(245,158,11,0.3)]'
+              : 'border-rose-500/80 shadow-[0_0_12px_rgba(244,63,94,0.45)]'
+          }`}>
             {/* Health fill gradient */}
             <div
-              className={`h-full transition-all duration-300 ${
+              className={`h-full transition-all duration-200 ${
                 hpPercent > 50
                   ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400'
-                  : hpPercent > 25
+                  : hpPercent > 20
                   ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-400'
                   : 'bg-gradient-to-r from-red-600 to-rose-500 animate-pulse'
               }`}

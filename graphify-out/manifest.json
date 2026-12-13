@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1796919485.8734596,
-    "seen": 1796919639.8410654,
-    "ast_hash": "024d64bd5341767170a0d44458da27c7",
+    "mtime": 1797200241.6386516,
+    "seen": 1797200463.3703241,
+    "ast_hash": "cae24d0b4a85b1d8c94d48b1ff3d8858",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -744,9 +744,9 @@
     "semantic_hash": ""
   },
   "src/components/layout/TopHud.tsx": {
-    "mtime": 1796921079.2317605,
-    "seen": 1796921242.333482,
-    "ast_hash": "b4c0d6f8dc58f8de894c9c281db7f7f2",
+    "mtime": 1797200241.4471278,
+    "seen": 1797200463.3703241,
+    "ast_hash": "df04b9fd6f5464b2f3462421b6fde5a6",
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "src/state/useGameStore.ts": {
-    "mtime": 1796921078.912534,
-    "seen": 1796921242.3338387,
-    "ast_hash": "96143a080be87b98e87a573dc69d6379",
+    "mtime": 1797200241.1892872,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d19d1c3554c77fa3de05532923e6791a",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -19596,9 +19596,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/ColosseumModal.tsx": {
-    "mtime": 1796920301.350199,
-    "seen": 1796921242.333482,
-    "ast_hash": "8b26f28f33279d2112ff992e19c65137",
+    "mtime": 1797200325.2650912,
+    "seen": 1797200463.3703241,
+    "ast_hash": "bb6113bebc6dc7b5b903218d3a70bccf",
     "semantic_hash": ""
   },
   "src/components/modals/WorldAtlasBigMapModal.tsx": {
@@ -19713,6 +19713,3102 @@
     "mtime": 1796921078.6228058,
     "seen": 1796921242.333482,
     "ast_hash": "3f69e9b2657b3369d811f441ae74fa43",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/01_druid_nature_stag_horn_green_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.5878017,
+    "seen": 1797200463.3713574,
+    "ast_hash": "284ed5fbfb1b0d6730ec2abc133f01fa",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/01_druid_nature_stag_horn_green_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.6028323,
+    "seen": 1797200463.3713574,
+    "ast_hash": "32faeec768a3d54d86a3359a55d302c4",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/attack_0.png": {
+    "mtime": 1796978089.677402,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e9130578c84f6333a9be3e695458f49b",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/attack_1.png": {
+    "mtime": 1796978089.6850474,
+    "seen": 1797200463.3713574,
+    "ast_hash": "568aa51eb67af91f2f9d9164e2ebdc2c",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/attack_2.png": {
+    "mtime": 1796978089.6923363,
+    "seen": 1797200463.3713574,
+    "ast_hash": "308b7804f72a8b8cdbb02b0b1ba5f8b6",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/attack_3.png": {
+    "mtime": 1796978089.695424,
+    "seen": 1797200463.3713574,
+    "ast_hash": "07046e31088f22bef76fb11765197e4d",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/attack_4.png": {
+    "mtime": 1796978089.7040937,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fb0896d602ae1fce7f463e43caa76989",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/idle_0.png": {
+    "mtime": 1796978089.620005,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0af84e4c96120a412095febf13525a8c",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/idle_1.png": {
+    "mtime": 1796978089.6276853,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e9f3c6ef7e8b0f8ac68e127d38f2c752",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/idle_2.png": {
+    "mtime": 1796978089.6389675,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7462d640ab217d596e791757dac5f18a",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/idle_3.png": {
+    "mtime": 1796978089.6452014,
+    "seen": 1797200463.3713574,
+    "ast_hash": "8e85cf9668f6f3a8a5be3bdcb6731ec8",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/run_0.png": {
+    "mtime": 1796978089.6507137,
+    "seen": 1797200463.3713574,
+    "ast_hash": "00cfa22bd72e4aa7d26b38070f5505b2",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/run_1.png": {
+    "mtime": 1796978089.6619873,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b88d5b301d98daab5bf2208e5116bd9f",
+    "semantic_hash": ""
+  },
+  "new caracters/01_druid_nature_stag_horn_green/frames/run_2.png": {
+    "mtime": 1796978089.6691988,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b744c70f5c0bbe45692c46ef2d04a2ae",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/02_druid_nature_stag_horn_autumn_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.7197797,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ad9f326c6e11f42fc4aa48a75fc89f3",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/02_druid_nature_stag_horn_autumn_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.7340698,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1764a566642c6aeec2b993970c1eb377",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/attack_0.png": {
+    "mtime": 1796978089.7923381,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c2e08c67012f3900db594744db328091",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/attack_1.png": {
+    "mtime": 1796978089.8010364,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4ac698389d59bec85c2290e665adda7b",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/attack_2.png": {
+    "mtime": 1796978089.8112304,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c59ec6717acdd2ae245a6dc6f4c52d23",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/attack_3.png": {
+    "mtime": 1796978089.8177307,
+    "seen": 1797200463.3713574,
+    "ast_hash": "64e57b72e5aff131a2b15b6c3ca823a3",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/attack_4.png": {
+    "mtime": 1796978089.82575,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f8619193ba7dfb9958e7d44c837d7fa9",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/idle_0.png": {
+    "mtime": 1796978089.7437663,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fb4ce9d08803d5e5b4bb14117d58c22c",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/idle_1.png": {
+    "mtime": 1796978089.751779,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1fed39f3ff8132460a1c157de99b4b3f",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/idle_2.png": {
+    "mtime": 1796978089.759064,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f21f596b04520dbcebf4f50a0db9efa4",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/idle_3.png": {
+    "mtime": 1796978089.7621374,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fa23a1bb7a4028e0110b40d34bdc4ab7",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/run_0.png": {
+    "mtime": 1796978089.7732644,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f7fdfe25317baa4ea267fe99acb448ba",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/run_1.png": {
+    "mtime": 1796978089.7799985,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e9449fa4ddeb28e04ebf5717d575f11c",
+    "semantic_hash": ""
+  },
+  "new caracters/02_druid_nature_stag_horn_autumn/frames/run_2.png": {
+    "mtime": 1796978089.789049,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c74f1d6077bbdb2644401ed9df6903f9",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/03_druid_blossom_grove_green_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.836735,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f5c03f88e8726f9eec5a2646d625e990",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/03_druid_blossom_grove_green_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.8468847,
+    "seen": 1797200463.3713574,
+    "ast_hash": "35aa8ffd07b9dcf23568b6298ba4c8f8",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/attack_0.png": {
+    "mtime": 1796978089.9121025,
+    "seen": 1797200463.3713574,
+    "ast_hash": "df5bda93c5b891c177f3e6bcd49d454b",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/attack_1.png": {
+    "mtime": 1796978089.9191973,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4f96d8ea4600ce108dcb7183f3574f86",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/attack_2.png": {
+    "mtime": 1796978089.9277997,
+    "seen": 1797200463.3713574,
+    "ast_hash": "99791263e1bd58235cc20b8afe8d9370",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/attack_3.png": {
+    "mtime": 1796978089.9341657,
+    "seen": 1797200463.3713574,
+    "ast_hash": "16430d0be1de7facff67244520938ec6",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/attack_4.png": {
+    "mtime": 1796978089.9407704,
+    "seen": 1797200463.3713574,
+    "ast_hash": "93a4809d4bc82cae1cf6664f1e475f85",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/idle_0.png": {
+    "mtime": 1796978089.859502,
+    "seen": 1797200463.3713574,
+    "ast_hash": "79f917560669cdc5c15c04a58e97d6db",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/idle_1.png": {
+    "mtime": 1796978089.8676853,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0d3c2f44f862eef5942575f3f62e991a",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/idle_2.png": {
+    "mtime": 1796978089.8738382,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c3b92742ba3fe387488f439e7e5a6270",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/idle_3.png": {
+    "mtime": 1796978089.876732,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ebc153b14134fc1b29ef9c6cadb63a28",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/run_0.png": {
+    "mtime": 1796978089.8883574,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e43e989afb08fcd865379322cbc3fe3a",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/run_1.png": {
+    "mtime": 1796978089.897163,
+    "seen": 1797200463.3713574,
+    "ast_hash": "935cb64c21acfa79cfc234c6ecb4d5ec",
+    "semantic_hash": ""
+  },
+  "new caracters/03_druid_blossom_grove_green/frames/run_2.png": {
+    "mtime": 1796978089.9028094,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e7ca4ef9c0ac090022fc6802b7c64fc1",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/04_druid_blossom_grove_sakura_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.9509816,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7e44e8cd58a8238af0e9b438db7ef4c7",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/04_druid_blossom_grove_sakura_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.9595275,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fe2efb7d75ebdd5ee286be4afbea2701",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/attack_0.png": {
+    "mtime": 1796978090.0085785,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f7067f059457bdd4a3f44cef2b7edd92",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/attack_1.png": {
+    "mtime": 1796978090.023139,
+    "seen": 1797200463.3713574,
+    "ast_hash": "208846bbaa4e9fa8f794c612c577fafa",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/attack_2.png": {
+    "mtime": 1796978090.023139,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f28cd1aab961a3390787e599f23fe505",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/attack_3.png": {
+    "mtime": 1796978090.023139,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0f868cb640c6429e037ef7908675c6b4",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/attack_4.png": {
+    "mtime": 1796978090.0389895,
+    "seen": 1797200463.3713574,
+    "ast_hash": "bf73fa5d3c9214063739b936eca04600",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/idle_0.png": {
+    "mtime": 1796978089.9595275,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cbce5f85a96afd8749614561afee058d",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/idle_1.png": {
+    "mtime": 1796978089.9755778,
+    "seen": 1797200463.3713574,
+    "ast_hash": "536d5438fe0e561b036d4d55e6f59ec4",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/idle_2.png": {
+    "mtime": 1796978089.9755778,
+    "seen": 1797200463.3713574,
+    "ast_hash": "beaef09a44cf1511e5bf13c815bfd3ee",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/idle_3.png": {
+    "mtime": 1796978089.9916303,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cbe79c12f31c671fd9d39de9f43aa029",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/run_0.png": {
+    "mtime": 1796978089.9916303,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3f48970ddec96612d02971af5affc867",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/run_1.png": {
+    "mtime": 1796978090.0035815,
+    "seen": 1797200463.3713574,
+    "ast_hash": "94becae2e308be37c5a5be05024f07a6",
+    "semantic_hash": ""
+  },
+  "new caracters/04_druid_blossom_grove_sakura/frames/run_2.png": {
+    "mtime": 1796978090.0085785,
+    "seen": 1797200463.3713574,
+    "ast_hash": "33e433aaa456b22e7a2ef06325dfd027",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/05_druid_wildshape_wolf_white_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.0542693,
+    "seen": 1797200463.3713574,
+    "ast_hash": "04d6b67e5fd145546a0bffd9c20d4633",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/05_druid_wildshape_wolf_white_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.0542693,
+    "seen": 1797200463.3713574,
+    "ast_hash": "eb7a2a66a9302b13e40d5bf85846b1bb",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/attack_0.png": {
+    "mtime": 1796978090.121256,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e3e7116fda97d5e414aaf36042d45a55",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/attack_1.png": {
+    "mtime": 1796978090.121256,
+    "seen": 1797200463.3713574,
+    "ast_hash": "74e0a3526b4d367e442d97b6c69a1591",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/attack_2.png": {
+    "mtime": 1796978090.1336544,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c63d4db4c8dc255de5a474e882ed49d7",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/attack_3.png": {
+    "mtime": 1796978090.1336544,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f3834f284669c0c01768b24a1c115342",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/attack_4.png": {
+    "mtime": 1796978090.1495852,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c2ac3b20ca7025500fa51407c5174607",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/idle_0.png": {
+    "mtime": 1796978090.075116,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2e53d0ffe52600377fceb99aeae5161c",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/idle_1.png": {
+    "mtime": 1796978090.075116,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0bbdc6455f24ac163e0ca105a0a25999",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/idle_2.png": {
+    "mtime": 1796978090.0860553,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f280833059d336fa7a7085e0aaca8223",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/idle_3.png": {
+    "mtime": 1796978090.094965,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3a522710f665f739fc310fa12bdbb1da",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/run_0.png": {
+    "mtime": 1796978090.1029997,
+    "seen": 1797200463.3713574,
+    "ast_hash": "927915f3ad8c9d35d1842d4528b0d5fc",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/run_1.png": {
+    "mtime": 1796978090.1071966,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9a54a1fe3282c6e8d808c4cfeb9d959a",
+    "semantic_hash": ""
+  },
+  "new caracters/05_druid_wildshape_wolf_white/frames/run_2.png": {
+    "mtime": 1796978090.1071966,
+    "seen": 1797200463.3713574,
+    "ast_hash": "71be7a8312ebe1445b031ef2b9ffe734",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/06_druid_wildshape_wolf_dark_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.152095,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7290e07f94a8d26d82d4388f80c92184",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/06_druid_wildshape_wolf_dark_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.1652727,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0684c15fb41c9eb2515583c27137499a",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/attack_0.png": {
+    "mtime": 1796978090.2124083,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d6f27526594ab9e0b1cc7838191998bc",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/attack_1.png": {
+    "mtime": 1796978090.2281816,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cb59697adb22e98b21a1875bda2c113e",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/attack_2.png": {
+    "mtime": 1796978090.2281816,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b42ae75e93f858e9880e317cfd420e9b",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/attack_3.png": {
+    "mtime": 1796978090.2442126,
+    "seen": 1797200463.3713574,
+    "ast_hash": "35e436f5d28302e5d0623543615146b1",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/attack_4.png": {
+    "mtime": 1796978090.2442126,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0fa934f03c44cd2738f97ff0b4bda4d2",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/idle_0.png": {
+    "mtime": 1796978090.1784785,
+    "seen": 1797200463.3713574,
+    "ast_hash": "206d90eb31f6f960f8c3e43799582c68",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/idle_1.png": {
+    "mtime": 1796978090.1810253,
+    "seen": 1797200463.3713574,
+    "ast_hash": "207eec816badc8e35aadb0280c6ff89e",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/idle_2.png": {
+    "mtime": 1796978090.1810253,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f32502e59b9c15b920ce6bd53deb1151",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/idle_3.png": {
+    "mtime": 1796978090.1967406,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7b52c2396517330b91b15aadbe270127",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/run_0.png": {
+    "mtime": 1796978090.1967406,
+    "seen": 1797200463.3713574,
+    "ast_hash": "8986dd9d01c65ae4bf89841c8988520e",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/run_1.png": {
+    "mtime": 1796978090.2124083,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ce77900e569fb815a99bb1367af60f8",
+    "semantic_hash": ""
+  },
+  "new caracters/06_druid_wildshape_wolf_dark/frames/run_2.png": {
+    "mtime": 1796978090.2124083,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ef629ee6981e6f86041472a5ed99dd7",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/07_shaman_fox_mask_white_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.259913,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c98564776c8dda3a40cc6b5543c87387",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/07_shaman_fox_mask_white_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.2720475,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d5a9c9a8cd732335e000e24901774778",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/attack_0.png": {
+    "mtime": 1796978090.3254037,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7c6eadcf4b1041d004bc96855c93540c",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/attack_1.png": {
+    "mtime": 1796978090.3254037,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4805cd9ddb6b27d679fde17fca120ac8",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/attack_2.png": {
+    "mtime": 1796978090.3390377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f5899eb9132bb56ed004cb6d0a6c8c3f",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/attack_3.png": {
+    "mtime": 1796978090.3390377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e8c1f3c8b9c7a9e2c9c307cc1d10e15f",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/attack_4.png": {
+    "mtime": 1796978090.3390377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e872fc6649b03a3832d6e97c6212295f",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/idle_0.png": {
+    "mtime": 1796978090.2807891,
+    "seen": 1797200463.3713574,
+    "ast_hash": "263a90f2834c6c0377a52d1d09e6489a",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/idle_1.png": {
+    "mtime": 1796978090.2807891,
+    "seen": 1797200463.3713574,
+    "ast_hash": "6ad94c559481fa58dd17e3ef39a644a9",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/idle_2.png": {
+    "mtime": 1796978090.2954588,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9d874ba72ace3d3ba1f849fa273fb759",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/idle_3.png": {
+    "mtime": 1796978090.2985702,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e0b73cd4eec7952969027adcd071f62c",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/run_0.png": {
+    "mtime": 1796978090.3072748,
+    "seen": 1797200463.3713574,
+    "ast_hash": "47728b12a7698fed1da0fd4e062da04a",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/run_1.png": {
+    "mtime": 1796978090.3095613,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fa6d83a9816f01ed188a9f963a810068",
+    "semantic_hash": ""
+  },
+  "new caracters/07_shaman_fox_mask_white/frames/run_2.png": {
+    "mtime": 1796978090.3095613,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9a4e18b48b224ab378f6b6e5718bff94",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/08_shaman_fox_mask_black_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.3626144,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2ec7e34affa81bd14c995aabac1b9ce0",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/08_shaman_fox_mask_black_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.3729165,
+    "seen": 1797200463.3713574,
+    "ast_hash": "edf03927cafe4d197ddd00a019b7db3a",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/attack_0.png": {
+    "mtime": 1796978090.4230883,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d25eefc28be7742ab18fe9839468cc7a",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/attack_1.png": {
+    "mtime": 1796978090.4371264,
+    "seen": 1797200463.3713574,
+    "ast_hash": "39350723f3f39b47cd46d6ce481fa580",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/attack_2.png": {
+    "mtime": 1796978090.4371264,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b991ebfd89406bb9ba56ef8caf46308f",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/attack_3.png": {
+    "mtime": 1796978090.4504921,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2972be9f45016aa404caca126f7c5d70",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/attack_4.png": {
+    "mtime": 1796978090.460587,
+    "seen": 1797200463.3713574,
+    "ast_hash": "552a6bf123979e2e90eec00ee042ed6e",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/idle_0.png": {
+    "mtime": 1796978090.3865945,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7966ae56c75cc1e93ec45f3500a89a76",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/idle_1.png": {
+    "mtime": 1796978090.3907495,
+    "seen": 1797200463.3713574,
+    "ast_hash": "258244c1c87e17be7492a519e4b98570",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/idle_2.png": {
+    "mtime": 1796978090.396845,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e6549b3874128cdb8d08be6f74f161dc",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/idle_3.png": {
+    "mtime": 1796978090.4023612,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3bd037c290b964f335dfc1d0a93f526b",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/run_0.png": {
+    "mtime": 1796978090.4023612,
+    "seen": 1797200463.3713574,
+    "ast_hash": "44d79f20b11f0919397999b964f10109",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/run_1.png": {
+    "mtime": 1796978090.415888,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3dba8718c558e525e89381f270bf5529",
+    "semantic_hash": ""
+  },
+  "new caracters/08_shaman_fox_mask_black/frames/run_2.png": {
+    "mtime": 1796978090.4230883,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e4ef4ea71f335341e4551951b99740a4",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/09_shaman_totem_drum_01_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.4675336,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3bcf82a971ee0980f5e53616b19d57ed",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/09_shaman_totem_drum_01_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.4822695,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a6080b8e3ee2372c9bb08cb8714c1f8f",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/attack_0.png": {
+    "mtime": 1796978090.5492544,
+    "seen": 1797200463.3713574,
+    "ast_hash": "04a925409c158559a947b63994df222e",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/attack_1.png": {
+    "mtime": 1796978090.558174,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ce977125f9d22953510e13ac0c995993",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/attack_2.png": {
+    "mtime": 1796978090.5633643,
+    "seen": 1797200463.3713574,
+    "ast_hash": "eff70420f739ef22be7c41751fe9917e",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/attack_3.png": {
+    "mtime": 1796978090.5633643,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9cba5fda9277ec97951e90eee99053a7",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/attack_4.png": {
+    "mtime": 1796978090.5809171,
+    "seen": 1797200463.3713574,
+    "ast_hash": "8f5854f3aebbb7197526d8d223daec59",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/idle_0.png": {
+    "mtime": 1796978090.4822695,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d54dc2750ded6c015aef9f7d96440051",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/idle_1.png": {
+    "mtime": 1796978090.5023067,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d15da855afdedd7bcb78ff3f76b9016e",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/idle_2.png": {
+    "mtime": 1796978090.5033696,
+    "seen": 1797200463.3713574,
+    "ast_hash": "aa634ca4547ead14e155412671bd102d",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/idle_3.png": {
+    "mtime": 1796978090.5143838,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1e2081daf6fb1f9282653be7ad2a020e",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/run_0.png": {
+    "mtime": 1796978090.51617,
+    "seen": 1797200463.3713574,
+    "ast_hash": "793556473f9641769816aa0e343c5f16",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/run_1.png": {
+    "mtime": 1796978090.5267572,
+    "seen": 1797200463.3713574,
+    "ast_hash": "55212a3f02d994a6d633c210c496c5ff",
+    "semantic_hash": ""
+  },
+  "new caracters/09_shaman_totem_drum_01/frames/run_2.png": {
+    "mtime": 1796978090.5412002,
+    "seen": 1797200463.3713574,
+    "ast_hash": "6bbe137f000d9be10b5da0519ebc3616",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/10_shaman_totem_drum_02_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.5928063,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3e12e58ad162485720afff83392a613d",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/10_shaman_totem_drum_02_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.6033494,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3bf38f3ba4e32bc47cbdcc68034846e6",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/attack_0.png": {
+    "mtime": 1796978090.6663072,
+    "seen": 1797200463.3713574,
+    "ast_hash": "bd4fcdca16ff7314ee9764da81c39809",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/attack_1.png": {
+    "mtime": 1796978090.675276,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3d7b190ac1acd44f07cc808ed3c38832",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/attack_2.png": {
+    "mtime": 1796978090.6833339,
+    "seen": 1797200463.3713574,
+    "ast_hash": "609993684dde6029146d5213d6d4e69d",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/attack_3.png": {
+    "mtime": 1796978090.6887493,
+    "seen": 1797200463.3713574,
+    "ast_hash": "189f47f0e1ab4f485d0bd2585d7e7baf",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/attack_4.png": {
+    "mtime": 1796978090.6961112,
+    "seen": 1797200463.3713574,
+    "ast_hash": "191b32579ce207667457f5001e39404a",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/idle_0.png": {
+    "mtime": 1796978090.6088822,
+    "seen": 1797200463.3713574,
+    "ast_hash": "32649961f17a44a5b0626f5e65a7078d",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/idle_1.png": {
+    "mtime": 1796978090.6218283,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e3c19dcb4a707ee59a1b1af3044528f9",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/idle_2.png": {
+    "mtime": 1796978090.6309102,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f6b96cbf9a698f05b15a901877556329",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/idle_3.png": {
+    "mtime": 1796978090.636947,
+    "seen": 1797200463.3713574,
+    "ast_hash": "932cd2f66d76def7ffdce03e27b6b4dc",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/run_0.png": {
+    "mtime": 1796978090.6428149,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ac881ba534e18f24ed78f184c780ac8e",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/run_1.png": {
+    "mtime": 1796978090.6428149,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b2afc6528dcfc8f02ed1a2ca72514463",
+    "semantic_hash": ""
+  },
+  "new caracters/10_shaman_totem_drum_02/frames/run_2.png": {
+    "mtime": 1796978090.6598265,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cecf820dd8458cf0930a97e6d37b81c7",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/11_shaman_spirit_medium_01_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.7085855,
+    "seen": 1797200463.3713574,
+    "ast_hash": "39feafc9e9d29e293630dda079f61a1e",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/11_shaman_spirit_medium_01_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.7203813,
+    "seen": 1797200463.3713574,
+    "ast_hash": "924cd973eecdea00664e46a23c9ffbed",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/attack_0.png": {
+    "mtime": 1796978090.779555,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d268e627e432a7bdaecf9ba2c726166e",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/attack_1.png": {
+    "mtime": 1796978090.7838018,
+    "seen": 1797200463.3713574,
+    "ast_hash": "97236e95d1de79774e0356007c235ee4",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/attack_2.png": {
+    "mtime": 1796978090.7941096,
+    "seen": 1797200463.3713574,
+    "ast_hash": "72ae784d47b0f14831256a070b7eba61",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/attack_3.png": {
+    "mtime": 1796978090.802339,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7de56b2cf8ea0f2cb9e917ee5a1a1efa",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/attack_4.png": {
+    "mtime": 1796978090.8088436,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a0636ef058eec8002b9fedff5771195c",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/idle_0.png": {
+    "mtime": 1796978090.7310536,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fd403223786a0961aae8c037e8b5ade2",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/idle_1.png": {
+    "mtime": 1796978090.7378106,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4aeb47dd7092385b18325dee07ca2992",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/idle_2.png": {
+    "mtime": 1796978090.7444386,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f52dbf4041f47d78acec342787a6d0cc",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/idle_3.png": {
+    "mtime": 1796978090.7515855,
+    "seen": 1797200463.3713574,
+    "ast_hash": "79b36378326446a8edeaa0ded3af3c84",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/run_0.png": {
+    "mtime": 1796978090.7589338,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ef39ecbcb71933f3a3f774ce06f748e",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/run_1.png": {
+    "mtime": 1796978090.7635543,
+    "seen": 1797200463.3713574,
+    "ast_hash": "97b52624a90e381e6a7e2b000f1fb281",
+    "semantic_hash": ""
+  },
+  "new caracters/11_shaman_spirit_medium_01/frames/run_2.png": {
+    "mtime": 1796978090.7668076,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a9ef29eaf71bb7f72cfe50d1ed9beea2",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/12_shaman_spirit_medium_02_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.8214633,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ea1bba2668c33716e22918cdbcd37f8a",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/12_shaman_spirit_medium_02_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.832224,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f0a2bee29a165bc59ecf7922401d3f82",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/attack_0.png": {
+    "mtime": 1796978090.8942192,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c093d87dce7869722d7eada79547e0dc",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/attack_1.png": {
+    "mtime": 1796978090.902723,
+    "seen": 1797200463.3713574,
+    "ast_hash": "296b95ffb68ab1fe61f36986019d4d49",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/attack_2.png": {
+    "mtime": 1796978090.910209,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a54d50d82ecf8318509b83f35f99eae5",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/attack_3.png": {
+    "mtime": 1796978090.9167662,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c16df19ec76d757e705b36ba2f9722ef",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/attack_4.png": {
+    "mtime": 1796978090.921496,
+    "seen": 1797200463.3713574,
+    "ast_hash": "418a49a2c46f5ae2d1946d6f2a371f6f",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/idle_0.png": {
+    "mtime": 1796978090.832224,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5fd6f070f09941abfe0be8b171e4d215",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/idle_1.png": {
+    "mtime": 1796978090.8499005,
+    "seen": 1797200463.3713574,
+    "ast_hash": "49586a80c2e9cc7dd1d314b15807d2fb",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/idle_2.png": {
+    "mtime": 1796978090.8499005,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ffb34edfd822a6c3276f8b0ccb008700",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/idle_3.png": {
+    "mtime": 1796978090.8623078,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9124dbbd197175c4973212c77057298d",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/run_0.png": {
+    "mtime": 1796978090.8623078,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7ef7fb6fb997d962a7cef46c8a7a996e",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/run_1.png": {
+    "mtime": 1796978090.8781571,
+    "seen": 1797200463.3713574,
+    "ast_hash": "37eda77e7670ffc77b4189c29160172a",
+    "semantic_hash": ""
+  },
+  "new caracters/12_shaman_spirit_medium_02/frames/run_2.png": {
+    "mtime": 1796978090.8781571,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5795d79d32592a1fd45f8508204f398c",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/13_evoker_dragon_crest_crimson_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.9260156,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5d88e969b60e4fa3ac4c8e0456d5a5ed",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/13_evoker_dragon_crest_crimson_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.9464715,
+    "seen": 1797200463.3713574,
+    "ast_hash": "14383d65520b0d8e9768ca38d3684170",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/attack_0.png": {
+    "mtime": 1796978091.0046377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cc1b0216e51f3852e669c2a15bfb964f",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/attack_1.png": {
+    "mtime": 1796978091.0046377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a105b79cd4b2ff661e9923e9e1012d3a",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/attack_2.png": {
+    "mtime": 1796978091.0204296,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e636c7b56dae860db5447f0270583a13",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/attack_3.png": {
+    "mtime": 1796978091.0275855,
+    "seen": 1797200463.3713574,
+    "ast_hash": "919cad8e3b770f2b089ee0a45dd4937b",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/attack_4.png": {
+    "mtime": 1796978091.03642,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2fddb27f918231f3f4ef749bd43be9aa",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/idle_0.png": {
+    "mtime": 1796978090.9575436,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3ec064444c147a9767c6a0287bde492d",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/idle_1.png": {
+    "mtime": 1796978090.9651313,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fdbaf7bef4ad3bd83ab85fe47459d9cf",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/idle_2.png": {
+    "mtime": 1796978090.9708164,
+    "seen": 1797200463.3713574,
+    "ast_hash": "da6e0741c8b064e970de3471caaac47b",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/idle_3.png": {
+    "mtime": 1796978090.9745111,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cadb4dbba31a8c9f2f195e18ed80f539",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/run_0.png": {
+    "mtime": 1796978090.9745111,
+    "seen": 1797200463.3713574,
+    "ast_hash": "248e1a7427498aea98c16cec88c37f7d",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/run_1.png": {
+    "mtime": 1796978090.988966,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7868983f78c3ebae56893cc2dbdc1f9f",
+    "semantic_hash": ""
+  },
+  "new caracters/13_evoker_dragon_crest_crimson/frames/run_2.png": {
+    "mtime": 1796978090.995687,
+    "seen": 1797200463.3713574,
+    "ast_hash": "55b7d513302b950a34b9e09244c6631b",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/14_evoker_dragon_crest_obsidian_sheet_4x3_640x480.png": {
+    "mtime": 1796978091.0484362,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1656a5d4c2ed299b863e1b7d42cfeeb6",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/14_evoker_dragon_crest_obsidian_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978091.0521967,
+    "seen": 1797200463.3713574,
+    "ast_hash": "33d397ae8c0aa91719bc0bd8c931c0ac",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/attack_0.png": {
+    "mtime": 1796978091.1160042,
+    "seen": 1797200463.3713574,
+    "ast_hash": "bd33045e02ac892c02bbc8dd74eefe46",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/attack_1.png": {
+    "mtime": 1796978091.1330936,
+    "seen": 1797200463.3713574,
+    "ast_hash": "70bc217f4b932eecdac34bf276c34507",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/attack_2.png": {
+    "mtime": 1796978091.142001,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d6a9ad98fc4eacdca4d5ed189d3a7846",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/attack_3.png": {
+    "mtime": 1796978091.1477244,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5540009a5b33954abe4e82132a3cf0ed",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/attack_4.png": {
+    "mtime": 1796978091.152754,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4a09c6f6f7ef9637f6db697c9988ee43",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/idle_0.png": {
+    "mtime": 1796978091.0691886,
+    "seen": 1797200463.3713574,
+    "ast_hash": "989c0a66ecf1f77ccb41a10cd87f44df",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/idle_1.png": {
+    "mtime": 1796978091.0691886,
+    "seen": 1797200463.3713574,
+    "ast_hash": "bae3af56c82618c5a679d39befceedf2",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/idle_2.png": {
+    "mtime": 1796978091.085356,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3e980a656f12ef3409c0e5305aef7184",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/idle_3.png": {
+    "mtime": 1796978091.085356,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1497430eee649e81374c820362dbcdc3",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/run_0.png": {
+    "mtime": 1796978091.0999827,
+    "seen": 1797200463.3713574,
+    "ast_hash": "aa48477d962c10dedc855e7073ecbd25",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/run_1.png": {
+    "mtime": 1796978091.0999827,
+    "seen": 1797200463.3713574,
+    "ast_hash": "6c5339f7256bce4410208b129e61fb51",
+    "semantic_hash": ""
+  },
+  "new caracters/14_evoker_dragon_crest_obsidian/frames/run_2.png": {
+    "mtime": 1796978091.1160042,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b17f1b0abda5be3921a9db24f93dbce0",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/15_evoker_phoenix_caller_sheet_4x3_640x480.png": {
+    "mtime": 1796978091.1671429,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7851b0c9d3617f7fab4dc0af551088de",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/15_evoker_phoenix_caller_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978091.1798098,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a2ee64be7b4d4740e690caaa76cd85cc",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/attack_0.png": {
+    "mtime": 1796978091.2446327,
+    "seen": 1797200463.3713574,
+    "ast_hash": "07ab58cb3fe8d476418ad8c3e34297bd",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/attack_1.png": {
+    "mtime": 1796978091.2505212,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7752e13f04e2c94a53b4cfa099cc5e88",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/attack_2.png": {
+    "mtime": 1796978091.2582915,
+    "seen": 1797200463.3713574,
+    "ast_hash": "313fb4024bda18a23df1537df9d2fa6c",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/attack_3.png": {
+    "mtime": 1796978091.2582915,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a974a00592e41001e4dcfc5f1a82687f",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/attack_4.png": {
+    "mtime": 1796978091.273129,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1daa773ce613976d23dfb403c0e0da8a",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/idle_0.png": {
+    "mtime": 1796978091.1798098,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1180f31787a488f187c72967a8e7ad52",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/idle_1.png": {
+    "mtime": 1796978091.19781,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ef63b12271d269a1181bf7e5d1bac2a5",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/idle_2.png": {
+    "mtime": 1796978091.2029607,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3022a7cabc6ed5fc2b02561581f4f950",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/idle_3.png": {
+    "mtime": 1796978091.211593,
+    "seen": 1797200463.3713574,
+    "ast_hash": "34b21bf5f6feaf4b0e192a71f8c0fa92",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/run_0.png": {
+    "mtime": 1796978091.211593,
+    "seen": 1797200463.3713574,
+    "ast_hash": "93470726787a86bba6260ffc009258ff",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/run_1.png": {
+    "mtime": 1796978091.228806,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5d72232023cffbca4be5287aa7a1e5f5",
+    "semantic_hash": ""
+  },
+  "new caracters/15_evoker_phoenix_caller/frames/run_2.png": {
+    "mtime": 1796978091.228806,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7d52d399c81480644b54f07888248f5c",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/16_evoker_eidolon_pact_binder_sheet_4x3_640x480.png": {
+    "mtime": 1796978091.282145,
+    "seen": 1797200463.3713574,
+    "ast_hash": "353844cab2e35b738d0ae0a17b2ab075",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/16_evoker_eidolon_pact_binder_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978091.2944822,
+    "seen": 1797200463.3713574,
+    "ast_hash": "086bb5d8db1173774e5b5b65365d579a",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/attack_0.png": {
+    "mtime": 1796978091.3547575,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9a7fa136af537fba4206219bbca6f478",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/attack_1.png": {
+    "mtime": 1796978091.3644958,
+    "seen": 1797200463.3713574,
+    "ast_hash": "39e51a69063a1d8d4504574cad6f71fe",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/attack_2.png": {
+    "mtime": 1796978091.371453,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d40c0536abbd7d2094eb564db6c8ec1d",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/attack_3.png": {
+    "mtime": 1796978091.3790238,
+    "seen": 1797200463.3713574,
+    "ast_hash": "74ae8435a8fbbaf79e383308fbfb1f7e",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/attack_4.png": {
+    "mtime": 1796978091.3855574,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9a68d2e6668a8fd2484e63dd140cfdf1",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/idle_0.png": {
+    "mtime": 1796978091.309065,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ae57f46c577d73e70a05ef26d1565bd1",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/idle_1.png": {
+    "mtime": 1796978091.3131337,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4621a0c3ff9e7027527a487fa06a4fc7",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/idle_2.png": {
+    "mtime": 1796978091.3219788,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b13ef8430592ce6c2489c874b74fb4e0",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/idle_3.png": {
+    "mtime": 1796978091.3300745,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ee22949a9b6cb30dd9b2007e73f3123d",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/run_0.png": {
+    "mtime": 1796978091.3353693,
+    "seen": 1797200463.3713574,
+    "ast_hash": "84ab17d6b534457568882ba635047d54",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/run_1.png": {
+    "mtime": 1796978091.3431761,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f13b3c5e337af6ff79fd26e8a2aaaaa5",
+    "semantic_hash": ""
+  },
+  "new caracters/16_evoker_eidolon_pact_binder/frames/run_2.png": {
+    "mtime": 1796978091.3491857,
+    "seen": 1797200463.3713574,
+    "ast_hash": "71373fc2781fcd17bc4a54661e369946",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (1).png": {
+    "mtime": 1796977808.5083818,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a2ee64be7b4d4740e690caaa76cd85cc",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (10).png": {
+    "mtime": 1796977833.1702836,
+    "seen": 1797200463.3713574,
+    "ast_hash": "39feafc9e9d29e293630dda079f61a1e",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (11).png": {
+    "mtime": 1796977835.8439188,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3bf38f3ba4e32bc47cbdcc68034846e6",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (12).png": {
+    "mtime": 1796977840.8578377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a6080b8e3ee2372c9bb08cb8714c1f8f",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (13).png": {
+    "mtime": 1796977848.0284994,
+    "seen": 1797200463.3713574,
+    "ast_hash": "edf03927cafe4d197ddd00a019b7db3a",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (14).png": {
+    "mtime": 1796977856.1412718,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c98564776c8dda3a40cc6b5543c87387",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (15).png": {
+    "mtime": 1796977865.7689745,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0684c15fb41c9eb2515583c27137499a",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (16).png": {
+    "mtime": 1796977870.3604395,
+    "seen": 1797200463.3713574,
+    "ast_hash": "eb7a2a66a9302b13e40d5bf85846b1bb",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (17).png": {
+    "mtime": 1796977873.6454988,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fe2efb7d75ebdd5ee286be4afbea2701",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (18).png": {
+    "mtime": 1796977876.5092754,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7e44e8cd58a8238af0e9b438db7ef4c7",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (19).png": {
+    "mtime": 1796977877.9982388,
+    "seen": 1797200463.3713574,
+    "ast_hash": "35aa8ffd07b9dcf23568b6298ba4c8f8",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (2).png": {
+    "mtime": 1796977810.5394871,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7851b0c9d3617f7fab4dc0af551088de",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (20).png": {
+    "mtime": 1796977881.3524323,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1764a566642c6aeec2b993970c1eb377",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (21).png": {
+    "mtime": 1796977886.9857607,
+    "seen": 1797200463.3713574,
+    "ast_hash": "284ed5fbfb1b0d6730ec2abc133f01fa",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (3).png": {
+    "mtime": 1796977812.4013176,
+    "seen": 1797200463.3713574,
+    "ast_hash": "33d397ae8c0aa91719bc0bd8c931c0ac",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (4).png": {
+    "mtime": 1796977814.798667,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1656a5d4c2ed299b863e1b7d42cfeeb6",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (5).png": {
+    "mtime": 1796977816.8412068,
+    "seen": 1797200463.3713574,
+    "ast_hash": "14383d65520b0d8e9768ca38d3684170",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (6).png": {
+    "mtime": 1796977823.8347237,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5d88e969b60e4fa3ac4c8e0456d5a5ed",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (7).png": {
+    "mtime": 1796977825.5357878,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f0a2bee29a165bc59ecf7922401d3f82",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (8).png": {
+    "mtime": 1796977827.6426818,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ea1bba2668c33716e22918cdbcd37f8a",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image (9).png": {
+    "mtime": 1796977830.1531408,
+    "seen": 1797200463.3713574,
+    "ast_hash": "924cd973eecdea00664e46a23c9ffbed",
+    "semantic_hash": ""
+  },
+  "new caracters/Code_Generated_Image.png": {
+    "mtime": 1796977805.2262077,
+    "seen": 1797200463.3713574,
+    "ast_hash": "086bb5d8db1173774e5b5b65365d579a",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (1).jpeg": {
+    "mtime": 1796938277.2082932,
+    "seen": 1797200463.3713574,
+    "ast_hash": "32e9d6e5feff357754ebeb74aac612a0",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (10).jpeg": {
+    "mtime": 1796938334.5358996,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4aa9eaa9669d80601e695d68718f7c78",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (11).jpeg": {
+    "mtime": 1796938338.6242266,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5184f0d45df658aa73ab132b2f9f31c3",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (2).jpeg": {
+    "mtime": 1796938284.3850446,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d26a5b1b0a8a3dc90d14e16941d55b1d",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (3).jpeg": {
+    "mtime": 1796938288.1499708,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ba590031df236ccb53683e7a4aeabfe9",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (4).jpeg": {
+    "mtime": 1796938293.5826035,
+    "seen": 1797200463.3713574,
+    "ast_hash": "007968aed46927753da9643228fd92dd",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (5).jpeg": {
+    "mtime": 1796938295.9922335,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d6ee49ec4d7229591eee85c61f56e459",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (6).jpeg": {
+    "mtime": 1796938298.3013635,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7fca14a10c97b62214755ea0d8f5abed",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (7).jpeg": {
+    "mtime": 1796938304.940183,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9b5413a32c7b3fc3abb461180d9a1165",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (8).jpeg": {
+    "mtime": 1796938308.443892,
+    "seen": 1797200463.3713574,
+    "ast_hash": "6f5c191548017d85f7e19683f333e424",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2 (9).jpeg": {
+    "mtime": 1796938311.4372697,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f18eb46715aeec5b1c7fff0fc256b584",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_2o8zs2o8zs2o8zs2.jpeg": {
+    "mtime": 1796938273.0844908,
+    "seen": 1797200463.3713574,
+    "ast_hash": "32fdc565bd9237253128992e6f9bf76a",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_451cyi451cyi451c.jpeg": {
+    "mtime": 1796946307.5261106,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0e3bb38f46acafb65e2e16f329bb56b5",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_j6eg9oj6eg9oj6eg (1).jpeg": {
+    "mtime": 1796937754.3216293,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5d0cc834c0bfa6a559e1dd8d9f5015e1",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_j6eg9oj6eg9oj6eg (2).jpeg": {
+    "mtime": 1796937758.6385727,
+    "seen": 1797200463.3713574,
+    "ast_hash": "156171b67ed8f7e7df519bd203d8a1a1",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_j6eg9oj6eg9oj6eg.jpeg": {
+    "mtime": 1796937750.1041846,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4f130cf5bf6c5f68da5877e931ffe18c",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (1).jpeg": {
+    "mtime": 1796945627.3444095,
+    "seen": 1797200463.3713574,
+    "ast_hash": "315ff6f3787d1b88f22e14e6b53a5d92",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (2).jpeg": {
+    "mtime": 1796945629.483831,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3d8b7810ba0f8e442449ba7a601cec82",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (3).jpeg": {
+    "mtime": 1796945631.6597435,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d10a352efcd1ecb9b110b88c056be97d",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (4).jpeg": {
+    "mtime": 1796945633.569047,
+    "seen": 1797200463.3713574,
+    "ast_hash": "587fbe48a7d8a938c4dd5c6656ef4fae",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (5).jpeg": {
+    "mtime": 1796945635.7238955,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e61ed5e5dbb83178d7301a6843046e55",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (6).jpeg": {
+    "mtime": 1796945637.7400463,
+    "seen": 1797200463.3713574,
+    "ast_hash": "53d8d1b19be67db1c408cd1495ebd797",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (7).jpeg": {
+    "mtime": 1796945639.8471496,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d117f3c6030c833455653724b48e440c",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (8).jpeg": {
+    "mtime": 1796945641.7557564,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d9ffd5357d3a4be6416886e2b9f93c15",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn (9).jpeg": {
+    "mtime": 1796945643.682424,
+    "seen": 1797200463.3713574,
+    "ast_hash": "109c1e23f06c95a52a0adc487eb69875",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_putnx1putnx1putn.jpeg": {
+    "mtime": 1796945621.7475736,
+    "seen": 1797200463.3713574,
+    "ast_hash": "216404f70eaaf225cddd646207534013",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (1).jpeg": {
+    "mtime": 1796978974.5175202,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ac9d274c46d488caa6d1cee614f1dae4",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (10).jpeg": {
+    "mtime": 1796979842.0397887,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ad3591f192d0ff9346a71ac757d05d86",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (11).jpeg": {
+    "mtime": 1796979844.342103,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ac9d274c46d488caa6d1cee614f1dae4",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (12).jpeg": {
+    "mtime": 1796979846.3932621,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3cacbaf7a1b8a5310dd92fd6d7faa7e6",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (13).jpeg": {
+    "mtime": 1796979848.4488688,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9dd124b2565ad8f595d9e88dbed3ca96",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (14).jpeg": {
+    "mtime": 1796979850.4089894,
+    "seen": 1797200463.3713574,
+    "ast_hash": "126cef2c727d30bcd4cd38888abeacf1",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (15).jpeg": {
+    "mtime": 1796979852.390546,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a6ba5d244c2285f1ebaf1ed89390cc74",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (16).jpeg": {
+    "mtime": 1796979854.4521787,
+    "seen": 1797200463.3713574,
+    "ast_hash": "861a146e38f3abdf2ae5ca36414329e6",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (17).jpeg": {
+    "mtime": 1796979856.4151304,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cfc64b4361c00a81866bbac12a3638e7",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (18).jpeg": {
+    "mtime": 1796979858.7948315,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d5ac0bf41043c70f1665b54de9bfe17e",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (19).jpeg": {
+    "mtime": 1796979860.9016411,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2937a49dafc2d9018538114462ef5824",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (2).jpeg": {
+    "mtime": 1796978976.7284977,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3cacbaf7a1b8a5310dd92fd6d7faa7e6",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (3).jpeg": {
+    "mtime": 1796978978.984967,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9dd124b2565ad8f595d9e88dbed3ca96",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (4).jpeg": {
+    "mtime": 1796978983.283714,
+    "seen": 1797200463.3713574,
+    "ast_hash": "126cef2c727d30bcd4cd38888abeacf1",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (5).jpeg": {
+    "mtime": 1796978986.035965,
+    "seen": 1797200463.3713574,
+    "ast_hash": "a6ba5d244c2285f1ebaf1ed89390cc74",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (6).jpeg": {
+    "mtime": 1796978988.4522195,
+    "seen": 1797200463.3713574,
+    "ast_hash": "861a146e38f3abdf2ae5ca36414329e6",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (7).jpeg": {
+    "mtime": 1796978990.3346033,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cfc64b4361c00a81866bbac12a3638e7",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (8).jpeg": {
+    "mtime": 1796979014.2404778,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d5ac0bf41043c70f1665b54de9bfe17e",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j (9).jpeg": {
+    "mtime": 1796979016.4804554,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2937a49dafc2d9018538114462ef5824",
+    "semantic_hash": ""
+  },
+  "new caracters/Gemini_Generated_Image_qs6jzlqs6jzlqs6j.jpeg": {
+    "mtime": 1796978972.1388655,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ad3591f192d0ff9346a71ac757d05d86",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/01_druid_nature_stag_horn_green_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.5878017,
+    "seen": 1797200463.3713574,
+    "ast_hash": "284ed5fbfb1b0d6730ec2abc133f01fa",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/01_druid_nature_stag_horn_green_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.6028323,
+    "seen": 1797200463.3713574,
+    "ast_hash": "32faeec768a3d54d86a3359a55d302c4",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/attack_0.png": {
+    "mtime": 1796978089.677402,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e9130578c84f6333a9be3e695458f49b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/attack_1.png": {
+    "mtime": 1796978089.6850474,
+    "seen": 1797200463.3713574,
+    "ast_hash": "568aa51eb67af91f2f9d9164e2ebdc2c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/attack_2.png": {
+    "mtime": 1796978089.6923363,
+    "seen": 1797200463.3713574,
+    "ast_hash": "308b7804f72a8b8cdbb02b0b1ba5f8b6",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/attack_3.png": {
+    "mtime": 1796978089.695424,
+    "seen": 1797200463.3713574,
+    "ast_hash": "07046e31088f22bef76fb11765197e4d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/attack_4.png": {
+    "mtime": 1796978089.7040937,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fb0896d602ae1fce7f463e43caa76989",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/idle_0.png": {
+    "mtime": 1796978089.620005,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0af84e4c96120a412095febf13525a8c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/idle_1.png": {
+    "mtime": 1796978089.6276853,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e9f3c6ef7e8b0f8ac68e127d38f2c752",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/idle_2.png": {
+    "mtime": 1796978089.6389675,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7462d640ab217d596e791757dac5f18a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/idle_3.png": {
+    "mtime": 1796978089.6452014,
+    "seen": 1797200463.3713574,
+    "ast_hash": "8e85cf9668f6f3a8a5be3bdcb6731ec8",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/run_0.png": {
+    "mtime": 1796978089.6507137,
+    "seen": 1797200463.3713574,
+    "ast_hash": "00cfa22bd72e4aa7d26b38070f5505b2",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/run_1.png": {
+    "mtime": 1796978089.6619873,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b88d5b301d98daab5bf2208e5116bd9f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/01_druid_nature_stag_horn_green/frames/run_2.png": {
+    "mtime": 1796978089.6691988,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b744c70f5c0bbe45692c46ef2d04a2ae",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/02_druid_nature_stag_horn_autumn_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.7197797,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ad9f326c6e11f42fc4aa48a75fc89f3",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/02_druid_nature_stag_horn_autumn_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.7340698,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1764a566642c6aeec2b993970c1eb377",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/attack_0.png": {
+    "mtime": 1796978089.7923381,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c2e08c67012f3900db594744db328091",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/attack_1.png": {
+    "mtime": 1796978089.8010364,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4ac698389d59bec85c2290e665adda7b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/attack_2.png": {
+    "mtime": 1796978089.8112304,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c59ec6717acdd2ae245a6dc6f4c52d23",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/attack_3.png": {
+    "mtime": 1796978089.8177307,
+    "seen": 1797200463.3713574,
+    "ast_hash": "64e57b72e5aff131a2b15b6c3ca823a3",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/attack_4.png": {
+    "mtime": 1796978089.82575,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f8619193ba7dfb9958e7d44c837d7fa9",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/idle_0.png": {
+    "mtime": 1796978089.7437663,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fb4ce9d08803d5e5b4bb14117d58c22c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/idle_1.png": {
+    "mtime": 1796978089.751779,
+    "seen": 1797200463.3713574,
+    "ast_hash": "1fed39f3ff8132460a1c157de99b4b3f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/idle_2.png": {
+    "mtime": 1796978089.759064,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f21f596b04520dbcebf4f50a0db9efa4",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/idle_3.png": {
+    "mtime": 1796978089.7621374,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fa23a1bb7a4028e0110b40d34bdc4ab7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/run_0.png": {
+    "mtime": 1796978089.7732644,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f7fdfe25317baa4ea267fe99acb448ba",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/run_1.png": {
+    "mtime": 1796978089.7799985,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e9449fa4ddeb28e04ebf5717d575f11c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/02_druid_nature_stag_horn_autumn/frames/run_2.png": {
+    "mtime": 1796978089.789049,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c74f1d6077bbdb2644401ed9df6903f9",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/03_druid_blossom_grove_green_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.836735,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f5c03f88e8726f9eec5a2646d625e990",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/03_druid_blossom_grove_green_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.8468847,
+    "seen": 1797200463.3713574,
+    "ast_hash": "35aa8ffd07b9dcf23568b6298ba4c8f8",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/attack_0.png": {
+    "mtime": 1796978089.9121025,
+    "seen": 1797200463.3713574,
+    "ast_hash": "df5bda93c5b891c177f3e6bcd49d454b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/attack_1.png": {
+    "mtime": 1796978089.9191973,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4f96d8ea4600ce108dcb7183f3574f86",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/attack_2.png": {
+    "mtime": 1796978089.9277997,
+    "seen": 1797200463.3713574,
+    "ast_hash": "99791263e1bd58235cc20b8afe8d9370",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/attack_3.png": {
+    "mtime": 1796978089.9341657,
+    "seen": 1797200463.3713574,
+    "ast_hash": "16430d0be1de7facff67244520938ec6",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/attack_4.png": {
+    "mtime": 1796978089.9407704,
+    "seen": 1797200463.3713574,
+    "ast_hash": "93a4809d4bc82cae1cf6664f1e475f85",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/idle_0.png": {
+    "mtime": 1796978089.859502,
+    "seen": 1797200463.3713574,
+    "ast_hash": "79f917560669cdc5c15c04a58e97d6db",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/idle_1.png": {
+    "mtime": 1796978089.8676853,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0d3c2f44f862eef5942575f3f62e991a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/idle_2.png": {
+    "mtime": 1796978089.8738382,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c3b92742ba3fe387488f439e7e5a6270",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/idle_3.png": {
+    "mtime": 1796978089.876732,
+    "seen": 1797200463.3713574,
+    "ast_hash": "ebc153b14134fc1b29ef9c6cadb63a28",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/run_0.png": {
+    "mtime": 1796978089.8883574,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e43e989afb08fcd865379322cbc3fe3a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/run_1.png": {
+    "mtime": 1796978089.897163,
+    "seen": 1797200463.3713574,
+    "ast_hash": "935cb64c21acfa79cfc234c6ecb4d5ec",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/03_druid_blossom_grove_green/frames/run_2.png": {
+    "mtime": 1796978089.9028094,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e7ca4ef9c0ac090022fc6802b7c64fc1",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/04_druid_blossom_grove_sakura_sheet_4x3_640x480.png": {
+    "mtime": 1796978089.9509816,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7e44e8cd58a8238af0e9b438db7ef4c7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/04_druid_blossom_grove_sakura_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978089.9595275,
+    "seen": 1797200463.3713574,
+    "ast_hash": "fe2efb7d75ebdd5ee286be4afbea2701",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/attack_0.png": {
+    "mtime": 1796978090.0085785,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f7067f059457bdd4a3f44cef2b7edd92",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/attack_1.png": {
+    "mtime": 1796978090.023139,
+    "seen": 1797200463.3713574,
+    "ast_hash": "208846bbaa4e9fa8f794c612c577fafa",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/attack_2.png": {
+    "mtime": 1796978090.023139,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f28cd1aab961a3390787e599f23fe505",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/attack_3.png": {
+    "mtime": 1796978090.023139,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0f868cb640c6429e037ef7908675c6b4",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/attack_4.png": {
+    "mtime": 1796978090.0389895,
+    "seen": 1797200463.3713574,
+    "ast_hash": "bf73fa5d3c9214063739b936eca04600",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/idle_0.png": {
+    "mtime": 1796978089.9595275,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cbce5f85a96afd8749614561afee058d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/idle_1.png": {
+    "mtime": 1796978089.9755778,
+    "seen": 1797200463.3713574,
+    "ast_hash": "536d5438fe0e561b036d4d55e6f59ec4",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/idle_2.png": {
+    "mtime": 1796978089.9755778,
+    "seen": 1797200463.3713574,
+    "ast_hash": "beaef09a44cf1511e5bf13c815bfd3ee",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/idle_3.png": {
+    "mtime": 1796978089.9916303,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cbe79c12f31c671fd9d39de9f43aa029",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/run_0.png": {
+    "mtime": 1796978089.9916303,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3f48970ddec96612d02971af5affc867",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/run_1.png": {
+    "mtime": 1796978090.0035815,
+    "seen": 1797200463.3713574,
+    "ast_hash": "94becae2e308be37c5a5be05024f07a6",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/04_druid_blossom_grove_sakura/frames/run_2.png": {
+    "mtime": 1796978090.0085785,
+    "seen": 1797200463.3713574,
+    "ast_hash": "33e433aaa456b22e7a2ef06325dfd027",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/05_druid_wildshape_wolf_white_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.0542693,
+    "seen": 1797200463.3713574,
+    "ast_hash": "04d6b67e5fd145546a0bffd9c20d4633",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/05_druid_wildshape_wolf_white_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.0542693,
+    "seen": 1797200463.3713574,
+    "ast_hash": "eb7a2a66a9302b13e40d5bf85846b1bb",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/attack_0.png": {
+    "mtime": 1796978090.121256,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e3e7116fda97d5e414aaf36042d45a55",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/attack_1.png": {
+    "mtime": 1796978090.121256,
+    "seen": 1797200463.3713574,
+    "ast_hash": "74e0a3526b4d367e442d97b6c69a1591",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/attack_2.png": {
+    "mtime": 1796978090.1336544,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c63d4db4c8dc255de5a474e882ed49d7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/attack_3.png": {
+    "mtime": 1796978090.1336544,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f3834f284669c0c01768b24a1c115342",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/attack_4.png": {
+    "mtime": 1796978090.1495852,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c2ac3b20ca7025500fa51407c5174607",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/idle_0.png": {
+    "mtime": 1796978090.075116,
+    "seen": 1797200463.3713574,
+    "ast_hash": "2e53d0ffe52600377fceb99aeae5161c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/idle_1.png": {
+    "mtime": 1796978090.075116,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0bbdc6455f24ac163e0ca105a0a25999",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/idle_2.png": {
+    "mtime": 1796978090.0860553,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f280833059d336fa7a7085e0aaca8223",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/idle_3.png": {
+    "mtime": 1796978090.094965,
+    "seen": 1797200463.3713574,
+    "ast_hash": "3a522710f665f739fc310fa12bdbb1da",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/run_0.png": {
+    "mtime": 1796978090.1029997,
+    "seen": 1797200463.3713574,
+    "ast_hash": "927915f3ad8c9d35d1842d4528b0d5fc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/run_1.png": {
+    "mtime": 1796978090.1071966,
+    "seen": 1797200463.3713574,
+    "ast_hash": "9a54a1fe3282c6e8d808c4cfeb9d959a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/05_druid_wildshape_wolf_white/frames/run_2.png": {
+    "mtime": 1796978090.1071966,
+    "seen": 1797200463.3713574,
+    "ast_hash": "71be7a8312ebe1445b031ef2b9ffe734",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/06_druid_wildshape_wolf_dark_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.152095,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7290e07f94a8d26d82d4388f80c92184",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/06_druid_wildshape_wolf_dark_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.1652727,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0684c15fb41c9eb2515583c27137499a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/attack_0.png": {
+    "mtime": 1796978090.2124083,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d6f27526594ab9e0b1cc7838191998bc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/attack_1.png": {
+    "mtime": 1796978090.2281816,
+    "seen": 1797200463.3713574,
+    "ast_hash": "cb59697adb22e98b21a1875bda2c113e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/attack_2.png": {
+    "mtime": 1796978090.2281816,
+    "seen": 1797200463.3713574,
+    "ast_hash": "b42ae75e93f858e9880e317cfd420e9b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/attack_3.png": {
+    "mtime": 1796978090.2442126,
+    "seen": 1797200463.3713574,
+    "ast_hash": "35e436f5d28302e5d0623543615146b1",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/attack_4.png": {
+    "mtime": 1796978090.2442126,
+    "seen": 1797200463.3713574,
+    "ast_hash": "0fa934f03c44cd2738f97ff0b4bda4d2",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/idle_0.png": {
+    "mtime": 1796978090.1784785,
+    "seen": 1797200463.3713574,
+    "ast_hash": "206d90eb31f6f960f8c3e43799582c68",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/idle_1.png": {
+    "mtime": 1796978090.1810253,
+    "seen": 1797200463.3713574,
+    "ast_hash": "207eec816badc8e35aadb0280c6ff89e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/idle_2.png": {
+    "mtime": 1796978090.1810253,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f32502e59b9c15b920ce6bd53deb1151",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/idle_3.png": {
+    "mtime": 1796978090.1967406,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7b52c2396517330b91b15aadbe270127",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/run_0.png": {
+    "mtime": 1796978090.1967406,
+    "seen": 1797200463.3713574,
+    "ast_hash": "8986dd9d01c65ae4bf89841c8988520e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/run_1.png": {
+    "mtime": 1796978090.2124083,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ce77900e569fb815a99bb1367af60f8",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/06_druid_wildshape_wolf_dark/frames/run_2.png": {
+    "mtime": 1796978090.2124083,
+    "seen": 1797200463.3713574,
+    "ast_hash": "5ef629ee6981e6f86041472a5ed99dd7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/07_shaman_fox_mask_white_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.259913,
+    "seen": 1797200463.3713574,
+    "ast_hash": "c98564776c8dda3a40cc6b5543c87387",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/07_shaman_fox_mask_white_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.2720475,
+    "seen": 1797200463.3713574,
+    "ast_hash": "d5a9c9a8cd732335e000e24901774778",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/attack_0.png": {
+    "mtime": 1796978090.3254037,
+    "seen": 1797200463.3713574,
+    "ast_hash": "7c6eadcf4b1041d004bc96855c93540c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/attack_1.png": {
+    "mtime": 1796978090.3254037,
+    "seen": 1797200463.3713574,
+    "ast_hash": "4805cd9ddb6b27d679fde17fca120ac8",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/attack_2.png": {
+    "mtime": 1796978090.3390377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "f5899eb9132bb56ed004cb6d0a6c8c3f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/attack_3.png": {
+    "mtime": 1796978090.3390377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e8c1f3c8b9c7a9e2c9c307cc1d10e15f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/attack_4.png": {
+    "mtime": 1796978090.3390377,
+    "seen": 1797200463.3713574,
+    "ast_hash": "e872fc6649b03a3832d6e97c6212295f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/idle_0.png": {
+    "mtime": 1796978090.2807891,
+    "seen": 1797200463.3727946,
+    "ast_hash": "263a90f2834c6c0377a52d1d09e6489a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/idle_1.png": {
+    "mtime": 1796978090.2807891,
+    "seen": 1797200463.3727946,
+    "ast_hash": "6ad94c559481fa58dd17e3ef39a644a9",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/idle_2.png": {
+    "mtime": 1796978090.2954588,
+    "seen": 1797200463.3727946,
+    "ast_hash": "9d874ba72ace3d3ba1f849fa273fb759",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/idle_3.png": {
+    "mtime": 1796978090.2985702,
+    "seen": 1797200463.3727946,
+    "ast_hash": "e0b73cd4eec7952969027adcd071f62c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/run_0.png": {
+    "mtime": 1796978090.3072748,
+    "seen": 1797200463.3727946,
+    "ast_hash": "47728b12a7698fed1da0fd4e062da04a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/run_1.png": {
+    "mtime": 1796978090.3095613,
+    "seen": 1797200463.3727946,
+    "ast_hash": "fa6d83a9816f01ed188a9f963a810068",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/07_shaman_fox_mask_white/frames/run_2.png": {
+    "mtime": 1796978090.3095613,
+    "seen": 1797200463.3727946,
+    "ast_hash": "9a4e18b48b224ab378f6b6e5718bff94",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/08_shaman_fox_mask_black_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.3626144,
+    "seen": 1797200463.3727946,
+    "ast_hash": "2ec7e34affa81bd14c995aabac1b9ce0",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/08_shaman_fox_mask_black_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.3729165,
+    "seen": 1797200463.3727946,
+    "ast_hash": "edf03927cafe4d197ddd00a019b7db3a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/attack_0.png": {
+    "mtime": 1796978090.4230883,
+    "seen": 1797200463.3727946,
+    "ast_hash": "d25eefc28be7742ab18fe9839468cc7a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/attack_1.png": {
+    "mtime": 1796978090.4371264,
+    "seen": 1797200463.3727946,
+    "ast_hash": "39350723f3f39b47cd46d6ce481fa580",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/attack_2.png": {
+    "mtime": 1796978090.4371264,
+    "seen": 1797200463.3727946,
+    "ast_hash": "b991ebfd89406bb9ba56ef8caf46308f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/attack_3.png": {
+    "mtime": 1796978090.4504921,
+    "seen": 1797200463.3727946,
+    "ast_hash": "2972be9f45016aa404caca126f7c5d70",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/attack_4.png": {
+    "mtime": 1796978090.460587,
+    "seen": 1797200463.3727946,
+    "ast_hash": "552a6bf123979e2e90eec00ee042ed6e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/idle_0.png": {
+    "mtime": 1796978090.3865945,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7966ae56c75cc1e93ec45f3500a89a76",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/idle_1.png": {
+    "mtime": 1796978090.3907495,
+    "seen": 1797200463.3727946,
+    "ast_hash": "258244c1c87e17be7492a519e4b98570",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/idle_2.png": {
+    "mtime": 1796978090.396845,
+    "seen": 1797200463.3727946,
+    "ast_hash": "e6549b3874128cdb8d08be6f74f161dc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/idle_3.png": {
+    "mtime": 1796978090.4023612,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3bd037c290b964f335dfc1d0a93f526b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/run_0.png": {
+    "mtime": 1796978090.4023612,
+    "seen": 1797200463.3727946,
+    "ast_hash": "44d79f20b11f0919397999b964f10109",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/run_1.png": {
+    "mtime": 1796978090.415888,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3dba8718c558e525e89381f270bf5529",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/08_shaman_fox_mask_black/frames/run_2.png": {
+    "mtime": 1796978090.4230883,
+    "seen": 1797200463.3727946,
+    "ast_hash": "e4ef4ea71f335341e4551951b99740a4",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/09_shaman_totem_drum_01_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.4675336,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3bcf82a971ee0980f5e53616b19d57ed",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/09_shaman_totem_drum_01_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.4822695,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a6080b8e3ee2372c9bb08cb8714c1f8f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/attack_0.png": {
+    "mtime": 1796978090.5492544,
+    "seen": 1797200463.3727946,
+    "ast_hash": "04a925409c158559a947b63994df222e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/attack_1.png": {
+    "mtime": 1796978090.558174,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ce977125f9d22953510e13ac0c995993",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/attack_2.png": {
+    "mtime": 1796978090.5633643,
+    "seen": 1797200463.3727946,
+    "ast_hash": "eff70420f739ef22be7c41751fe9917e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/attack_3.png": {
+    "mtime": 1796978090.5633643,
+    "seen": 1797200463.3727946,
+    "ast_hash": "9cba5fda9277ec97951e90eee99053a7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/attack_4.png": {
+    "mtime": 1796978090.5809171,
+    "seen": 1797200463.3727946,
+    "ast_hash": "8f5854f3aebbb7197526d8d223daec59",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/idle_0.png": {
+    "mtime": 1796978090.4822695,
+    "seen": 1797200463.3727946,
+    "ast_hash": "d54dc2750ded6c015aef9f7d96440051",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/idle_1.png": {
+    "mtime": 1796978090.5023067,
+    "seen": 1797200463.3727946,
+    "ast_hash": "d15da855afdedd7bcb78ff3f76b9016e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/idle_2.png": {
+    "mtime": 1796978090.5033696,
+    "seen": 1797200463.3727946,
+    "ast_hash": "aa634ca4547ead14e155412671bd102d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/idle_3.png": {
+    "mtime": 1796978090.5143838,
+    "seen": 1797200463.3727946,
+    "ast_hash": "1e2081daf6fb1f9282653be7ad2a020e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/run_0.png": {
+    "mtime": 1796978090.51617,
+    "seen": 1797200463.3727946,
+    "ast_hash": "793556473f9641769816aa0e343c5f16",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/run_1.png": {
+    "mtime": 1796978090.5267572,
+    "seen": 1797200463.3727946,
+    "ast_hash": "55212a3f02d994a6d633c210c496c5ff",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/09_shaman_totem_drum_01/frames/run_2.png": {
+    "mtime": 1796978090.5412002,
+    "seen": 1797200463.3727946,
+    "ast_hash": "6bbe137f000d9be10b5da0519ebc3616",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/10_shaman_totem_drum_02_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.5928063,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3e12e58ad162485720afff83392a613d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/10_shaman_totem_drum_02_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.6033494,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3bf38f3ba4e32bc47cbdcc68034846e6",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/attack_0.png": {
+    "mtime": 1796978090.6663072,
+    "seen": 1797200463.3727946,
+    "ast_hash": "bd4fcdca16ff7314ee9764da81c39809",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/attack_1.png": {
+    "mtime": 1796978090.675276,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3d7b190ac1acd44f07cc808ed3c38832",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/attack_2.png": {
+    "mtime": 1796978090.6833339,
+    "seen": 1797200463.3727946,
+    "ast_hash": "609993684dde6029146d5213d6d4e69d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/attack_3.png": {
+    "mtime": 1796978090.6887493,
+    "seen": 1797200463.3727946,
+    "ast_hash": "189f47f0e1ab4f485d0bd2585d7e7baf",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/attack_4.png": {
+    "mtime": 1796978090.6961112,
+    "seen": 1797200463.3727946,
+    "ast_hash": "191b32579ce207667457f5001e39404a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/idle_0.png": {
+    "mtime": 1796978090.6088822,
+    "seen": 1797200463.3727946,
+    "ast_hash": "32649961f17a44a5b0626f5e65a7078d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/idle_1.png": {
+    "mtime": 1796978090.6218283,
+    "seen": 1797200463.3727946,
+    "ast_hash": "e3c19dcb4a707ee59a1b1af3044528f9",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/idle_2.png": {
+    "mtime": 1796978090.6309102,
+    "seen": 1797200463.3727946,
+    "ast_hash": "f6b96cbf9a698f05b15a901877556329",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/idle_3.png": {
+    "mtime": 1796978090.636947,
+    "seen": 1797200463.3727946,
+    "ast_hash": "932cd2f66d76def7ffdce03e27b6b4dc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/run_0.png": {
+    "mtime": 1796978090.6428149,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ac881ba534e18f24ed78f184c780ac8e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/run_1.png": {
+    "mtime": 1796978090.6428149,
+    "seen": 1797200463.3727946,
+    "ast_hash": "b2afc6528dcfc8f02ed1a2ca72514463",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/10_shaman_totem_drum_02/frames/run_2.png": {
+    "mtime": 1796978090.6598265,
+    "seen": 1797200463.3727946,
+    "ast_hash": "cecf820dd8458cf0930a97e6d37b81c7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/11_shaman_spirit_medium_01_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.7085855,
+    "seen": 1797200463.3727946,
+    "ast_hash": "39feafc9e9d29e293630dda079f61a1e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/11_shaman_spirit_medium_01_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.7203813,
+    "seen": 1797200463.3727946,
+    "ast_hash": "924cd973eecdea00664e46a23c9ffbed",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/attack_0.png": {
+    "mtime": 1796978090.779555,
+    "seen": 1797200463.3727946,
+    "ast_hash": "d268e627e432a7bdaecf9ba2c726166e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/attack_1.png": {
+    "mtime": 1796978090.7838018,
+    "seen": 1797200463.3727946,
+    "ast_hash": "97236e95d1de79774e0356007c235ee4",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/attack_2.png": {
+    "mtime": 1796978090.7941096,
+    "seen": 1797200463.3727946,
+    "ast_hash": "72ae784d47b0f14831256a070b7eba61",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/attack_3.png": {
+    "mtime": 1796978090.802339,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7de56b2cf8ea0f2cb9e917ee5a1a1efa",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/attack_4.png": {
+    "mtime": 1796978090.8088436,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a0636ef058eec8002b9fedff5771195c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/idle_0.png": {
+    "mtime": 1796978090.7310536,
+    "seen": 1797200463.3727946,
+    "ast_hash": "fd403223786a0961aae8c037e8b5ade2",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/idle_1.png": {
+    "mtime": 1796978090.7378106,
+    "seen": 1797200463.3727946,
+    "ast_hash": "4aeb47dd7092385b18325dee07ca2992",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/idle_2.png": {
+    "mtime": 1796978090.7444386,
+    "seen": 1797200463.3727946,
+    "ast_hash": "f52dbf4041f47d78acec342787a6d0cc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/idle_3.png": {
+    "mtime": 1796978090.7515855,
+    "seen": 1797200463.3727946,
+    "ast_hash": "79b36378326446a8edeaa0ded3af3c84",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/run_0.png": {
+    "mtime": 1796978090.7589338,
+    "seen": 1797200463.3727946,
+    "ast_hash": "5ef39ecbcb71933f3a3f774ce06f748e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/run_1.png": {
+    "mtime": 1796978090.7635543,
+    "seen": 1797200463.3727946,
+    "ast_hash": "97b52624a90e381e6a7e2b000f1fb281",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/11_shaman_spirit_medium_01/frames/run_2.png": {
+    "mtime": 1796978090.7668076,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a9ef29eaf71bb7f72cfe50d1ed9beea2",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/12_shaman_spirit_medium_02_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.8214633,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ea1bba2668c33716e22918cdbcd37f8a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/12_shaman_spirit_medium_02_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.832224,
+    "seen": 1797200463.3727946,
+    "ast_hash": "f0a2bee29a165bc59ecf7922401d3f82",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/attack_0.png": {
+    "mtime": 1796978090.8942192,
+    "seen": 1797200463.3727946,
+    "ast_hash": "c093d87dce7869722d7eada79547e0dc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/attack_1.png": {
+    "mtime": 1796978090.902723,
+    "seen": 1797200463.3727946,
+    "ast_hash": "296b95ffb68ab1fe61f36986019d4d49",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/attack_2.png": {
+    "mtime": 1796978090.910209,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a54d50d82ecf8318509b83f35f99eae5",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/attack_3.png": {
+    "mtime": 1796978090.9167662,
+    "seen": 1797200463.3727946,
+    "ast_hash": "c16df19ec76d757e705b36ba2f9722ef",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/attack_4.png": {
+    "mtime": 1796978090.921496,
+    "seen": 1797200463.3727946,
+    "ast_hash": "418a49a2c46f5ae2d1946d6f2a371f6f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/idle_0.png": {
+    "mtime": 1796978090.832224,
+    "seen": 1797200463.3727946,
+    "ast_hash": "5fd6f070f09941abfe0be8b171e4d215",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/idle_1.png": {
+    "mtime": 1796978090.8499005,
+    "seen": 1797200463.3727946,
+    "ast_hash": "49586a80c2e9cc7dd1d314b15807d2fb",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/idle_2.png": {
+    "mtime": 1796978090.8499005,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ffb34edfd822a6c3276f8b0ccb008700",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/idle_3.png": {
+    "mtime": 1796978090.8623078,
+    "seen": 1797200463.3727946,
+    "ast_hash": "9124dbbd197175c4973212c77057298d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/run_0.png": {
+    "mtime": 1796978090.8623078,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7ef7fb6fb997d962a7cef46c8a7a996e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/run_1.png": {
+    "mtime": 1796978090.8781571,
+    "seen": 1797200463.3727946,
+    "ast_hash": "37eda77e7670ffc77b4189c29160172a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/12_shaman_spirit_medium_02/frames/run_2.png": {
+    "mtime": 1796978090.8781571,
+    "seen": 1797200463.3727946,
+    "ast_hash": "5795d79d32592a1fd45f8508204f398c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/13_evoker_dragon_crest_crimson_sheet_4x3_640x480.png": {
+    "mtime": 1796978090.9260156,
+    "seen": 1797200463.3727946,
+    "ast_hash": "5d88e969b60e4fa3ac4c8e0456d5a5ed",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/13_evoker_dragon_crest_crimson_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978090.9464715,
+    "seen": 1797200463.3727946,
+    "ast_hash": "14383d65520b0d8e9768ca38d3684170",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/attack_0.png": {
+    "mtime": 1796978091.0046377,
+    "seen": 1797200463.3727946,
+    "ast_hash": "cc1b0216e51f3852e669c2a15bfb964f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/attack_1.png": {
+    "mtime": 1796978091.0046377,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a105b79cd4b2ff661e9923e9e1012d3a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/attack_2.png": {
+    "mtime": 1796978091.0204296,
+    "seen": 1797200463.3727946,
+    "ast_hash": "e636c7b56dae860db5447f0270583a13",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/attack_3.png": {
+    "mtime": 1796978091.0275855,
+    "seen": 1797200463.3727946,
+    "ast_hash": "919cad8e3b770f2b089ee0a45dd4937b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/attack_4.png": {
+    "mtime": 1796978091.03642,
+    "seen": 1797200463.3727946,
+    "ast_hash": "2fddb27f918231f3f4ef749bd43be9aa",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/idle_0.png": {
+    "mtime": 1796978090.9575436,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3ec064444c147a9767c6a0287bde492d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/idle_1.png": {
+    "mtime": 1796978090.9651313,
+    "seen": 1797200463.3727946,
+    "ast_hash": "fdbaf7bef4ad3bd83ab85fe47459d9cf",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/idle_2.png": {
+    "mtime": 1796978090.9708164,
+    "seen": 1797200463.3727946,
+    "ast_hash": "da6e0741c8b064e970de3471caaac47b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/idle_3.png": {
+    "mtime": 1796978090.9745111,
+    "seen": 1797200463.3727946,
+    "ast_hash": "cadb4dbba31a8c9f2f195e18ed80f539",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/run_0.png": {
+    "mtime": 1796978090.9745111,
+    "seen": 1797200463.3727946,
+    "ast_hash": "248e1a7427498aea98c16cec88c37f7d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/run_1.png": {
+    "mtime": 1796978090.988966,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7868983f78c3ebae56893cc2dbdc1f9f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/13_evoker_dragon_crest_crimson/frames/run_2.png": {
+    "mtime": 1796978090.995687,
+    "seen": 1797200463.3727946,
+    "ast_hash": "55b7d513302b950a34b9e09244c6631b",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/14_evoker_dragon_crest_obsidian_sheet_4x3_640x480.png": {
+    "mtime": 1796978091.0484362,
+    "seen": 1797200463.3727946,
+    "ast_hash": "1656a5d4c2ed299b863e1b7d42cfeeb6",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/14_evoker_dragon_crest_obsidian_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978091.0521967,
+    "seen": 1797200463.3727946,
+    "ast_hash": "33d397ae8c0aa91719bc0bd8c931c0ac",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/attack_0.png": {
+    "mtime": 1796978091.1160042,
+    "seen": 1797200463.3727946,
+    "ast_hash": "bd33045e02ac892c02bbc8dd74eefe46",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/attack_1.png": {
+    "mtime": 1796978091.1330936,
+    "seen": 1797200463.3727946,
+    "ast_hash": "70bc217f4b932eecdac34bf276c34507",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/attack_2.png": {
+    "mtime": 1796978091.142001,
+    "seen": 1797200463.3727946,
+    "ast_hash": "d6a9ad98fc4eacdca4d5ed189d3a7846",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/attack_3.png": {
+    "mtime": 1796978091.1477244,
+    "seen": 1797200463.3727946,
+    "ast_hash": "5540009a5b33954abe4e82132a3cf0ed",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/attack_4.png": {
+    "mtime": 1796978091.152754,
+    "seen": 1797200463.3727946,
+    "ast_hash": "4a09c6f6f7ef9637f6db697c9988ee43",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/idle_0.png": {
+    "mtime": 1796978091.0691886,
+    "seen": 1797200463.3727946,
+    "ast_hash": "989c0a66ecf1f77ccb41a10cd87f44df",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/idle_1.png": {
+    "mtime": 1796978091.0691886,
+    "seen": 1797200463.3727946,
+    "ast_hash": "bae3af56c82618c5a679d39befceedf2",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/idle_2.png": {
+    "mtime": 1796978091.085356,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3e980a656f12ef3409c0e5305aef7184",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/idle_3.png": {
+    "mtime": 1796978091.085356,
+    "seen": 1797200463.3727946,
+    "ast_hash": "1497430eee649e81374c820362dbcdc3",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/run_0.png": {
+    "mtime": 1796978091.0999827,
+    "seen": 1797200463.3727946,
+    "ast_hash": "aa48477d962c10dedc855e7073ecbd25",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/run_1.png": {
+    "mtime": 1796978091.0999827,
+    "seen": 1797200463.3727946,
+    "ast_hash": "6c5339f7256bce4410208b129e61fb51",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/14_evoker_dragon_crest_obsidian/frames/run_2.png": {
+    "mtime": 1796978091.1160042,
+    "seen": 1797200463.3727946,
+    "ast_hash": "b17f1b0abda5be3921a9db24f93dbce0",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/15_evoker_phoenix_caller_sheet_4x3_640x480.png": {
+    "mtime": 1796978091.1671429,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7851b0c9d3617f7fab4dc0af551088de",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/15_evoker_phoenix_caller_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978091.1798098,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a2ee64be7b4d4740e690caaa76cd85cc",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/attack_0.png": {
+    "mtime": 1796978091.2446327,
+    "seen": 1797200463.3727946,
+    "ast_hash": "07ab58cb3fe8d476418ad8c3e34297bd",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/attack_1.png": {
+    "mtime": 1796978091.2505212,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7752e13f04e2c94a53b4cfa099cc5e88",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/attack_2.png": {
+    "mtime": 1796978091.2582915,
+    "seen": 1797200463.3727946,
+    "ast_hash": "313fb4024bda18a23df1537df9d2fa6c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/attack_3.png": {
+    "mtime": 1796978091.2582915,
+    "seen": 1797200463.3727946,
+    "ast_hash": "a974a00592e41001e4dcfc5f1a82687f",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/attack_4.png": {
+    "mtime": 1796978091.273129,
+    "seen": 1797200463.3727946,
+    "ast_hash": "1daa773ce613976d23dfb403c0e0da8a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/idle_0.png": {
+    "mtime": 1796978091.1798098,
+    "seen": 1797200463.3727946,
+    "ast_hash": "1180f31787a488f187c72967a8e7ad52",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/idle_1.png": {
+    "mtime": 1796978091.19781,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ef63b12271d269a1181bf7e5d1bac2a5",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/idle_2.png": {
+    "mtime": 1796978091.2029607,
+    "seen": 1797200463.3727946,
+    "ast_hash": "3022a7cabc6ed5fc2b02561581f4f950",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/idle_3.png": {
+    "mtime": 1796978091.211593,
+    "seen": 1797200463.3727946,
+    "ast_hash": "34b21bf5f6feaf4b0e192a71f8c0fa92",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/run_0.png": {
+    "mtime": 1796978091.211593,
+    "seen": 1797200463.3727946,
+    "ast_hash": "93470726787a86bba6260ffc009258ff",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/run_1.png": {
+    "mtime": 1796978091.228806,
+    "seen": 1797200463.3727946,
+    "ast_hash": "5d72232023cffbca4be5287aa7a1e5f5",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/15_evoker_phoenix_caller/frames/run_2.png": {
+    "mtime": 1796978091.228806,
+    "seen": 1797200463.3727946,
+    "ast_hash": "7d52d399c81480644b54f07888248f5c",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/16_evoker_eidolon_pact_binder_sheet_4x3_640x480.png": {
+    "mtime": 1796978091.282145,
+    "seen": 1797200463.3727946,
+    "ast_hash": "353844cab2e35b738d0ae0a17b2ab075",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/16_evoker_eidolon_pact_binder_sheet_4x3_HD_1280x960.png": {
+    "mtime": 1796978091.2944822,
+    "seen": 1797200463.3727946,
+    "ast_hash": "086bb5d8db1173774e5b5b65365d579a",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/attack_0.png": {
+    "mtime": 1796978091.3547575,
+    "seen": 1797200463.3727946,
+    "ast_hash": "9a7fa136af537fba4206219bbca6f478",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/attack_1.png": {
+    "mtime": 1796978091.3644958,
+    "seen": 1797200463.3727946,
+    "ast_hash": "39e51a69063a1d8d4504574cad6f71fe",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/attack_2.png": {
+    "mtime": 1796978091.371453,
+    "seen": 1797200463.3727946,
+    "ast_hash": "d40c0536abbd7d2094eb564db6c8ec1d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/attack_3.png": {
+    "mtime": 1796978091.3790238,
+    "seen": 1797200463.3727946,
+    "ast_hash": "74ae8435a8fbbaf79e383308fbfb1f7e",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/attack_4.png": {
+    "mtime": 1796978091.3855574,
+    "seen": 1797200463.3727946,
+    "ast_hash": "9a68d2e6668a8fd2484e63dd140cfdf1",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/idle_0.png": {
+    "mtime": 1796978091.309065,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ae57f46c577d73e70a05ef26d1565bd1",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/idle_1.png": {
+    "mtime": 1796978091.3131337,
+    "seen": 1797200463.3727946,
+    "ast_hash": "4621a0c3ff9e7027527a487fa06a4fc7",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/idle_2.png": {
+    "mtime": 1796978091.3219788,
+    "seen": 1797200463.3727946,
+    "ast_hash": "b13ef8430592ce6c2489c874b74fb4e0",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/idle_3.png": {
+    "mtime": 1796978091.3300745,
+    "seen": 1797200463.3727946,
+    "ast_hash": "ee22949a9b6cb30dd9b2007e73f3123d",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/run_0.png": {
+    "mtime": 1796978091.3353693,
+    "seen": 1797200463.3727946,
+    "ast_hash": "84ab17d6b534457568882ba635047d54",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/run_1.png": {
+    "mtime": 1796978091.3431761,
+    "seen": 1797200463.3727946,
+    "ast_hash": "f13b3c5e337af6ff79fd26e8a2aaaaa5",
+    "semantic_hash": ""
+  },
+  "new caracters/pentavow_druid_shaman_evoker_16_characters/16_evoker_eidolon_pact_binder/frames/run_2.png": {
+    "mtime": 1796978091.3491857,
+    "seen": 1797200463.3727946,
+    "ast_hash": "71373fc2781fcd17bc4a54661e369946",
     "semantic_hash": ""
   },
   "package-lock.json": {

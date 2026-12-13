@@ -420,6 +420,29 @@ const listeners = new Set<() => void>();
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let isResettingSave = false;
+let hpRegenAccumulator = 0;
+
+/**
+ * Recomputes maxHp from profile (weapons, Mythic +11..+15, job passives, titles)
+ * and keeps store.currentHp plus any active battle player combatant synchronized.
+ */
+function syncMaxHpAndCombatant(addPositiveDelta = true) {
+  const prevMax = Math.max(100, state.maxHp || 100);
+  const nextMax = calculateMaxHp(state.player);
+  state.maxHp = nextMax;
+  if (addPositiveDelta && nextMax > prevMax) {
+    state.currentHp += nextMax - prevMax;
+  }
+  state.currentHp = Math.max(1, Math.min(nextMax, Math.round(state.currentHp)));
+
+  const activeBattle = state.activeBattleId ? state.battles[state.activeBattleId] : null;
+  const playerPart = activeBattle?.participants?.find(p => p && p.isPlayer);
+  if (playerPart) {
+    playerPart.maxHp = nextMax;
+    playerPart.hp = Math.max(0, Math.min(nextMax, state.currentHp));
+    playerPart.isDead = playerPart.hp <= 0;
+  }
+}
 
 export function flushSaveState() {
   if (isResettingSave) return;
@@ -1426,6 +1449,13 @@ export const gameActions = {
 
   syncPlayerHp(hp: number) {
     const clamped = Math.max(0, Math.min(state.maxHp, Math.round(hp)));
+    const activeBattle = state.activeBattleId ? state.battles[state.activeBattleId] : null;
+    const playerPart = activeBattle?.participants?.find(p => p && p.isPlayer);
+    if (playerPart) {
+      playerPart.maxHp = state.maxHp;
+      playerPart.hp = clamped;
+      playerPart.isDead = clamped <= 0;
+    }
     if (state.currentHp !== clamped) {
       state.currentHp = clamped;
       notify();
@@ -1604,6 +1634,7 @@ export const gameActions = {
     }
 
     state.player.equippedWeaponIds = list.slice(0, 5);
+    syncMaxHpAndCombatant(true);
     notify();
   },
 
@@ -1613,6 +1644,7 @@ export const gameActions = {
     if (slotIndex < 0 || slotIndex >= list.length) return;
     list.splice(slotIndex, 1);
     state.player.equippedWeaponIds = list;
+    syncMaxHpAndCombatant(false);
     notify();
   },
 
@@ -1656,6 +1688,13 @@ export const gameActions = {
       );
     } else {
       state.currentHp = Math.min(state.currentHp + Math.floor(exp * 2), state.maxHp);
+    }
+    const activeBattle = state.activeBattleId ? state.battles[state.activeBattleId] : null;
+    const playerPart = activeBattle?.participants?.find(p => p && p.isPlayer);
+    if (playerPart) {
+      playerPart.maxHp = state.maxHp;
+      playerPart.hp = state.currentHp;
+      playerPart.isDead = state.currentHp <= 0;
     }
     notify();
   },
@@ -2037,6 +2076,7 @@ export const gameActions = {
       nextLevel
     );
     this.syncAchievements(true);
+    syncMaxHpAndCombatant(true);
 
     if (weapon?.isMythic && [3, 5, 7, 10, 12, 15].includes(nextLevel)) {
       const tierMsg =
@@ -3034,10 +3074,18 @@ export const gameActions = {
       }
     });
 
-    const playerPart = battle.participants.find(p => p.isPlayer);
-    if (playerPart) {
-      // Sync remaining HP back to player
-      state.currentHp = Math.max(1, playerPart.hp);
+    const playerPart = battle.participants.find(p => p && p.isPlayer);
+    if (victory) {
+      // Preserve level-up full heal and victory EXP HP recovery applied in claimVictoryLoot -> addRewards
+      const liveCombatHp = playerPart ? Math.round(playerPart.hp) : state.currentHp;
+      state.currentHp = Math.max(1, Math.min(state.maxHp, Math.max(state.currentHp, liveCombatHp)));
+    } else {
+      // On Defeat: retreat hero safely back to Safe Haven courtyard and recover 50% HP
+      const realm = getRealmById(state.currentRealmId);
+      state.player.x = realm.spawnCoords.x;
+      state.player.y = realm.spawnCoords.y;
+      state.isInSafeHaven = true;
+      state.currentHp = Math.max(1, Math.round(state.maxHp * 0.5));
     }
 
     if (state.activeBattleId === battleId) {
@@ -3089,14 +3137,31 @@ export const gameActions = {
 
   fleeBattle() {
     if (!state.activeBattleId) return;
-    const battle = state.battles[state.activeBattleId];
+    const battleId = state.activeBattleId;
+    const battle = state.battles[battleId];
     if (battle) {
-      // Remove player from battle
+      const playerPart = battle.participants.find(p => p && p.isPlayer);
+      if (playerPart) {
+        state.currentHp = Math.max(1, Math.min(state.maxHp, Math.round(playerPart.hp)));
+      }
       battle.participants = battle.participants.filter(p => !p.isPlayer);
       if (battle.participants.length === 0) {
-        this.endBattle(battle.id, false);
+        battle.active = false;
+        const enemy = state.enemies.find(e => e.id === battle.enemyId);
+        if (enemy) {
+          enemy.currentHp = Math.max(1, battle.enemy.hp);
+          enemy.battleInstanceId = undefined;
+        }
+        state.aiHunters.forEach(ai => {
+          if (ai.currentBattleId === battleId) {
+            ai.state = 'WANDERING';
+            ai.currentBattleId = undefined;
+          }
+        });
+        delete state.battles[battleId];
       }
     }
+    state.lastVictoryLoot = null;
     state.activeBattleId = null;
     state.view = 'OVERWORLD';
     notify();
@@ -3254,6 +3319,20 @@ export const gameActions = {
         }
       }
     });
+
+    // Out-of-combat HP regeneration (6%/sec in Safe Haven, 1.5%/sec in the Wild)
+    if (state.view === 'OVERWORLD' && !state.activeBattleId && state.currentHp < state.maxHp) {
+      const regenPerSec = state.isInSafeHaven ? state.maxHp * 0.06 : state.maxHp * 0.015;
+      hpRegenAccumulator += regenPerSec * Math.max(0, deltaSec);
+      const gain = Math.floor(hpRegenAccumulator);
+      if (gain >= 1) {
+        hpRegenAccumulator -= gain;
+        state.currentHp = Math.min(state.maxHp, state.currentHp + gain);
+        changed = true;
+      }
+    } else {
+      hpRegenAccumulator = 0;
+    }
 
     if (changed) {
       notify();

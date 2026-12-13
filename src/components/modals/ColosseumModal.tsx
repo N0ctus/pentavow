@@ -165,6 +165,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
   const oppEnragedRef = useRef<boolean>(false);
   const attackHeatRef = useRef<number>(0);
   const lastStrikeAtRef = useRef<number>(0);
+  const lastTapAtRef = useRef<number>(0);
   const coupBlancLockRef = useRef<boolean>(false);
   const roundEndedRef = useRef<boolean>(false);
   const playerRoundsRef = useRef<number>(0);
@@ -300,6 +301,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     attackHeatRef.current = 0;
     setAttackHeat(0);
     lastStrikeAtRef.current = 0;
+    lastTapAtRef.current = 0;
     coupBlancLockRef.current = false;
     setCoupBlancLock(false);
     setActiveStrikes([]);
@@ -555,20 +557,46 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     });
   }, [waitingChallengeId, addPopup, startRound, handleRoundEnd, finishMatch]);
 
-  // Player strikes opponent (with Attack Slash VFX + Anti-Spam "Coup Blanc" check)
-  const handlePlayerSkill = (weaponId: string) => {
+  // Unified player strike handler (Weapon Skills [1]-[5] + Arena Tap-to-Strike)
+  const executePlayerStrike = (weaponId: string | null, isTap: boolean) => {
     const curOpp = opponentRef.current;
     if (view !== 'DUEL' || roundEndedRef.current || coupBlancLockRef.current || !curOpp || playerHpRef.current <= 0 || oppHpRef.current <= 0) return;
-    if ((playerCds[weaponId] || 0) > 0) return;
-    const weapon = WEAPON_MAP[weaponId];
-    if (!weapon) return;
 
     const now = Date.now();
+    if (isTap) {
+      if (now - lastTapAtRef.current < 420) return;
+      lastTapAtRef.current = now;
+    } else if (!weaponId || (playerCds[weaponId] || 0) > 0) {
+      return;
+    }
+
+    const equippedWeapon = weaponId ? WEAPON_MAP[weaponId] : undefined;
+    if (!isTap && !equippedWeapon) return;
+
+    const weapon = equippedWeapon || {
+      id: 'tap-strike',
+      name: 'Swift Strike',
+      icon: undefined,
+      animatedIcon: undefined,
+      animFrames: undefined,
+      element: 'WIND' as ElementType,
+      baseAtk: 45,
+      baseMatk: 0,
+      activeSkillName: 'Swift Strike',
+      ultimateSkillName: 'Swift Strike',
+      activeMultiplier: 0.65,
+      ultimateMultiplier: 0.65,
+      cooldownSec: 0,
+      etherGain: 10,
+    };
+
     const gapMs = lastStrikeAtRef.current > 0 ? now - lastStrikeAtRef.current : 2000;
     lastStrikeAtRef.current = now;
 
-    // Rapid button-mashing builds Attack Heat quickly; paced timing builds little Heat
-    const heatGain = gapMs < 850 ? 40 : gapMs < 1200 ? 28 : 14;
+    // Rapid button-mashing / tap-spamming builds Attack Heat quickly; paced timing stays steady
+    const heatGain = isTap
+      ? (gapMs < 700 ? 34 : gapMs < 1100 ? 22 : 12)
+      : (gapMs < 850 ? 40 : gapMs < 1200 ? 28 : 14);
     const nextHeat = Math.min(100, attackHeatRef.current + heatGain);
     const triggersCoupBlanc = nextHeat >= 100 || (gapMs < 750 && attackHeatRef.current >= 76);
 
@@ -588,9 +616,11 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         coupBlancLockRef.current = false;
         setCoupBlancLock(false);
       }, 720);
-      setPlayerCds(prev => ({ ...prev, [weaponId]: Math.max(0.8, Number((weapon.cooldownSec * 0.55).toFixed(1))) }));
+      if (!isTap && equippedWeapon && weaponId) {
+        setPlayerCds(prev => ({ ...prev, [weaponId]: Math.max(0.8, Number((equippedWeapon.cooldownSec * 0.55).toFixed(1))) }));
+      }
       setCombatLogs(prev => [
-        `💨 COUP BLANC! Rapid spamming misfired ${weapon.activeSkillName} (0 DMG — enemy counter-attacks)!`,
+        `💨 COUP BLANC! Rapid spamming misfired ${isTap ? 'Tap Strike' : weapon.activeSkillName} (0 DMG — enemy counter-attacks)!`,
         ...prev.slice(0, 5),
       ]);
 
@@ -600,7 +630,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         const mitigation = 100 / (100 + pStats.def * 0.35);
         const frenzyMult = oppEnragedRef.current ? 1.25 : 1;
         const riposteDmg = Math.max(40, Math.floor(curOpp.atk * 1.15 * frenzyMult * mitigation * 0.42));
-        const oppWepId = curOpp.equippedWeaponIds[0] || weaponId;
+        const oppWepId = curOpp.equippedWeaponIds[0] || weaponId || '';
         const oppWep = WEAPON_MAP[oppWepId] || weapon;
         setOppAttacking(true);
         setTimeout(() => setOppAttacking(false), 300);
@@ -618,14 +648,14 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     attackHeatRef.current = nextHeat;
     setAttackHeat(nextHeat);
 
-    const eth = playerEther[weaponId] || 0;
-    const isUlt = eth >= 100;
+    const eth = weaponId ? (playerEther[weaponId] || 0) : 0;
+    const isUlt = !isTap && eth >= 100;
 
     if (isUlt) soundManager.playUltimate();
     else soundManager.playSlash(weapon.element);
 
     const pStats = calculatePlayerStats(store.player);
-    const mult = isUlt ? weapon.ultimateMultiplier : weapon.activeMultiplier;
+    const mult = isTap ? 0.65 : (isUlt ? weapon.ultimateMultiplier : weapon.activeMultiplier);
     const isCrit = Math.random() < pStats.critRate;
     const critMult = isCrit ? 1.45 + (pStats.critDamageBonus || 0) : 1;
     const elemMult = getElementalMultiplier(weapon.element, curOpp.element, store.player.currentJob);
@@ -633,7 +663,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     const oppMit = weapon.baseMatk > weapon.baseAtk ? curOpp.mdef : curOpp.def;
     const mitigation = 100 / (100 + oppMit * 0.4);
     const baseRaw = (rawStat * 0.72 + weapon.baseAtk * 1.25 + weapon.baseMatk * 0.65) * mult;
-    let finalDmg = Math.max(45, Math.floor(baseRaw * critMult * elemMult * mitigation * 0.42));
+    let finalDmg = Math.max(isTap ? 28 : 45, Math.floor(baseRaw * critMult * elemMult * mitigation * 0.42));
 
     spawnStrikeEffect(weapon, 'OPP', isUlt, isCrit || elemMult > 1);
 
@@ -642,7 +672,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
       soundManager.playShield();
       addPopup(`GUARDED! -${finalDmg}`, false, 28, 42, '#38bdf8');
       setOppStamina(prev => {
-        const next = Math.max(0, prev - 36);
+        const next = Math.max(0, prev - (isTap ? 22 : 36));
         if (next <= 0) {
           oppGuardRef.current = false;
           setOppIsGuarding(false);
@@ -682,13 +712,20 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
       setCombatLogs(prev => [`🔥 ${curOpp.name} entered ARENA FRENZY (+25% ATK & Speed)!`, ...prev.slice(0, 5)]);
     }
 
-    setPlayerCds(prev => ({ ...prev, [weaponId]: weapon.cooldownSec }));
-    setPlayerEther(prev => ({
-      ...prev,
-      [weaponId]: isUlt ? 0 : Math.min(100, eth + weapon.etherGain),
-    }));
+    if (!isTap && weaponId) {
+      setPlayerCds(prev => ({ ...prev, [weaponId]: weapon.cooldownSec }));
+      setPlayerEther(prev => ({
+        ...prev,
+        [weaponId]: isUlt ? 0 : Math.min(100, eth + weapon.etherGain),
+      }));
+    } else if (isTap && weaponId) {
+      setPlayerEther(prev => ({
+        ...prev,
+        [weaponId]: Math.min(100, (prev[weaponId] || 0) + 10),
+      }));
+    }
 
-    const skillLabel = isUlt ? weapon.ultimateSkillName : weapon.activeSkillName;
+    const skillLabel = isTap ? `Tap Strike (${weapon.name})` : (isUlt ? weapon.ultimateSkillName : weapon.activeSkillName);
     if (curOpp.livePeerId && liveDuelIdRef.current) {
       broadcastCoopDuel({
         duelId: liveDuelIdRef.current,
@@ -707,11 +744,20 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     }
 
     setCombatLogs(prev => [
-      `⚡ ${skillLabel} dealt ${finalDmg} DMG${elemMult > 1 ? ' (1.5x WEAK!)' : ''}!`,
+      `⚔️ ${skillLabel} dealt ${finalDmg} DMG${elemMult > 1 ? ' (1.5x WEAK!)' : ''}!`,
       ...prev.slice(0, 5),
     ]);
 
     if (nextOppHp <= 0) handleRoundEnd('PLAYER_WIN');
+  };
+
+  const handlePlayerSkill = (weaponId: string) => {
+    executePlayerStrike(weaponId, false);
+  };
+
+  const handleTapToStrike = () => {
+    const mainWeaponId = store.player.equippedWeaponIds[0] || null;
+    executePlayerStrike(mainWeaponId, true);
   };
 
   // Player Guard / Perfect Parry on Ult charge
@@ -1337,7 +1383,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   </span>
                 </div>
 
-                <div className={`relative transition-transform duration-150 ${oppHitFlash ? '-translate-x-1 brightness-150' : ''}`}>
+                <button
+                  type="button"
+                  onClick={handleTapToStrike}
+                  aria-label="Tap to attack opponent"
+                  className={`relative flex flex-col items-center cursor-pointer select-none group active:scale-95 focus:outline-none transition-transform duration-150 ${oppHitFlash ? '-translate-x-1 brightness-150' : ''}`}
+                >
                   {oppIsGuarding && (
                     <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400 text-[8px] font-black uppercase">
                       🛡️ GUARD ({oppStamina}%)
@@ -1348,7 +1399,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       ⚡ STAGGERED (+50%)
                     </span>
                   )}
-                  <div className="w-16 h-4 bg-black/55 rounded-full blur-[2px] absolute -bottom-1 left-1/2 -translate-x-1/2 pointer-events-none" />
+                  <div className="w-16 h-4 bg-black/55 rounded-full blur-[2px] absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none" />
                   <SpriteRenderer
                     job={opponent.job}
                     skin={opponent.skin}
@@ -1357,7 +1408,16 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                     isAttacking={oppAttacking || oppCastingUlt}
                     isDead={oppHp <= 0}
                   />
-                </div>
+                  <span
+                    className={`mt-1 text-[8.5px] font-black px-2 py-0.5 rounded-full border transition-all ${
+                      coupBlancLock
+                        ? 'text-rose-200 bg-rose-950/90 border-rose-400 animate-pulse'
+                        : 'text-amber-200 bg-slate-950/85 border-amber-500/50 group-hover:border-amber-300 group-hover:bg-amber-950/80 shadow-[0_0_8px_rgba(245,158,11,0.3)]'
+                    }`}
+                  >
+                    {coupBlancLock ? '💨 COUP BLANC' : '⚔️ TAP TO STRIKE'}
+                  </span>
+                </button>
               </div>
 
               <div className="flex flex-col items-center justify-center relative z-10">
@@ -1434,7 +1494,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             <div className="bg-slate-950/90 rounded-xl p-2 border border-slate-800 shrink-0">
               <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-[9px] font-bold text-slate-400 hidden sm:inline">Skills [1]-[5] • Guard [SPACE]</span>
+                  <span className="text-[9px] font-bold text-slate-400 hidden sm:inline">Tap Enemy • Skills [1]-[5] • Guard [SPACE]</span>
                   <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full">
                     <span className="text-[8px] font-black uppercase tracking-wider text-slate-400">Rhythm</span>
                     <div className="w-16 h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
