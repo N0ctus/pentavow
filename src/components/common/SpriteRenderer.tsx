@@ -66,6 +66,7 @@ export function useSpriteDriver(
   const frame = useRef(0);
   const accum = useRef(0);
   const lastResetKey = useRef(resetKey);
+  const lastAppliedSrc = useRef('');
   const getSrcRef = useRef(getSrc);
   getSrcRef.current = getSrc;
 
@@ -74,10 +75,24 @@ export function useSpriteDriver(
       frame.current = 0;
       accum.current = 0;
       lastResetKey.current = resetKey;
+      lastAppliedSrc.current = '';
     }
-    if (!active || frameCount <= 0) return undefined;
+    if (!active || frameCount <= 0) {
+      lastAppliedSrc.current = '';
+      return undefined;
+    }
     let acc = accum.current;
     let f = frame.current;
+    const applyFrame = (idx: number) => {
+      const nextSrc = getSrcRef.current(idx);
+      if (nextSrc === lastAppliedSrc.current) return;
+      const el = imgRef.current;
+      if (el) {
+        lastAppliedSrc.current = nextSrc;
+        delete el.dataset.fallbackApplied;
+        el.src = nextSrc;
+      }
+    };
     const cb = (dt: number) => {
       acc += dt;
       while (acc >= intervalMs) {
@@ -86,19 +101,11 @@ export function useSpriteDriver(
       }
       accum.current = acc;
       frame.current = f;
-      const el = imgRef.current;
-      if (el) {
-        delete el.dataset.fallbackApplied;
-        el.src = getSrcRef.current(f);
-      }
+      applyFrame(f);
     };
     tickers.add(cb);
     startTicker();
-    const el = imgRef.current;
-    if (el) {
-      delete el.dataset.fallbackApplied;
-      el.src = getSrcRef.current(f);
-    }
+    applyFrame(f);
     return () => {
       tickers.delete(cb);
       if (tickers.size === 0) stopTicker();
@@ -1147,12 +1154,11 @@ const AnimatedCharacterSprite: React.FC<{
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const isIdle = action === 'idle';
   const frameCount = isAttacking ? 5 : isWalking ? 4 : 1;
-  const intervalMs = isAttacking ? 80 : isWalking ? 110 : 200;
+  const intervalMs = isAttacking ? 80 : isWalking ? (isEcoModeActive() ? 140 : 115) : 200;
   const buildSrc = (f: number) => `./characters/${skinFolder}/${action}_${f}.png`;
 
-  // Preload walk frames once per skin folder without triggering mid-navigation aborts or attack RAM bloat
+  // Always preload the 4 lightweight walk frames once per active skin so mobile & desktop walks never blink or abort mid-stride
   useEffect(() => {
-    if (isEcoModeActive()) return;
     if (preloadedSkinFolders.has(skinFolder)) return;
     preloadedSkinFolders.add(skinFolder);
     for (let i = 0; i < 4; i++) {

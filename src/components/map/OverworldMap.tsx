@@ -1847,7 +1847,7 @@ export const OverworldMap: React.FC = () => {
               style={{
                 left: `${ai.x}px`,
                 top: `${ai.y}px`,
-                transition: 'left 60ms linear, top 60ms linear',
+                transition: perf.ecoActive ? 'left 240ms linear, top 240ms linear' : 'left 60ms linear, top 60ms linear',
               }}
             >
               <div className="mb-1 flex items-center space-x-1 bg-slate-900/90 border border-cyan-500/50 px-2 py-0.5 rounded-full text-[9px] shadow">
