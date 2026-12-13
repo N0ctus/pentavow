@@ -129,17 +129,19 @@ export const App: React.FC = () => {
   const screenMode = store.player.settings?.screenSize || 'EXPANDED';
 
   const getScreenContainerClass = (mode: string) => {
+    const desktopFrame =
+      '[@media(min-width:640px)_and_(min-height:560px)]:max-h-[96dvh] [@media(min-width:640px)_and_(min-height:560px)]:rounded-2xl [@media(min-width:640px)_and_(min-height:560px)]:border [@media(min-width:640px)_and_(min-height:560px)]:border-slate-800 shadow-2xl';
     switch (mode) {
       case 'COMPACT':
-        return 'w-full max-w-[430px] h-full sm:h-[860px] sm:max-h-[96vh] sm:rounded-2xl sm:border sm:border-slate-800 shadow-2xl';
+        return `w-full [@media(min-height:560px)]:max-w-[430px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[860px] ${desktopFrame}`;
       case 'STANDARD':
-        return 'w-full max-w-[680px] h-full sm:h-[900px] sm:max-h-[96vh] sm:rounded-2xl sm:border sm:border-slate-800 shadow-2xl';
+        return `w-full [@media(min-height:560px)]:max-w-[680px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[900px] ${desktopFrame}`;
       case 'EXPANDED':
-        return 'w-full max-w-[980px] h-full sm:h-[940px] sm:max-h-[96vh] sm:rounded-2xl sm:border sm:border-slate-800 shadow-2xl';
+        return `w-full [@media(min-height:560px)]:max-w-[980px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[940px] ${desktopFrame}`;
       case 'FULL':
         return 'w-full max-w-none h-full rounded-none border-0 shadow-none';
       default:
-        return 'w-full max-w-[980px] h-full sm:h-[940px] sm:max-h-[96vh] sm:rounded-2xl sm:border sm:border-slate-800 shadow-2xl';
+        return `w-full [@media(min-height:560px)]:max-w-[980px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[940px] ${desktopFrame}`;
     }
   };
 
@@ -155,7 +157,7 @@ export const App: React.FC = () => {
   }, [showBlockingOnboarding, store.activeTab, store.view]);
 
   return (
-    <div className="w-screen h-screen bg-slate-950 flex items-center justify-center overflow-hidden">
+    <div className="w-full h-[100dvh] safe-area-shell bg-slate-950 flex items-center justify-center overflow-hidden">
       {/* Dynamic Desktop/Mobile Responsive Viewport Frame */}
       <main className={`${getScreenContainerClass(screenMode)} mx-auto overflow-hidden flex flex-col bg-slate-950 relative transition-all duration-300`}>
         {/* Persistent Top HUD (hidden during initial welcome/hero creation to avoid stale placeholder clutter) */}

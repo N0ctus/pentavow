@@ -58,7 +58,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
 
   return (
     <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[400px] max-h-[88vh] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
+      <div className="w-full max-w-[400px] max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
         <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}

@@ -1705,7 +1705,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
 
         {/* Left Side: Boss / Monster Combatant */}
-        <div className="w-[38%] sm:w-[40%] flex flex-col items-center justify-center relative pt-16">
+        <div className="w-[38%] sm:w-[40%] flex flex-col items-center justify-center relative pt-16 [@media(max-height:500px)]:pt-8">
           {/* Interactive Monster Sprite with Direct Tap-to-Strike (Grounded, No Vertical Jump) */}
           <div
             onClick={handleManualBossTap}
@@ -1738,7 +1738,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
 
         {/* Right Side: Player + AI + Live Co-op Allies Formation */}
-        <div className="w-[62%] sm:w-[60%] flex flex-col items-end space-y-2 pr-0.5 sm:pr-1">
+        <div className="w-[62%] sm:w-[60%] flex flex-col items-end space-y-2 [@media(max-height:500px)]:space-y-1 pr-0.5 sm:pr-1">
           {displayParticipants.map((hunter, idx) => {
             if (!hunter) return null;
             const isHighestThreat =

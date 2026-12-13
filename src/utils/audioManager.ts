@@ -112,20 +112,28 @@ class SoundManager {
     // Initialize the Pokémon Chiptune compositions
     this.tracks = this.buildTracks();
 
-    // Attach first-interaction listener to unlock audio on mobile / strict autoplay browsers
+    // Attach interaction listeners to unlock audio cleanly across iOS Safari, Android Chrome, and Desktop
     if (typeof window !== 'undefined') {
+      const cleanup = () => {
+        window.removeEventListener('pointerdown', unlockAudio);
+        window.removeEventListener('touchend', unlockAudio);
+        window.removeEventListener('click', unlockAudio);
+        window.removeEventListener('keydown', unlockAudio);
+      };
       const unlockAudio = () => {
         this.initContext();
         if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+          this.ctx.resume().then(() => {
+            if (this.ctx?.state === 'running') cleanup();
+          }).catch(() => {});
+        } else if (this.ctx?.state === 'running') {
+          cleanup();
         }
-        window.removeEventListener('click', unlockAudio);
-        window.removeEventListener('keydown', unlockAudio);
-        window.removeEventListener('touchstart', unlockAudio);
       };
+      window.addEventListener('pointerdown', unlockAudio, { passive: true });
+      window.addEventListener('touchend', unlockAudio, { passive: true });
       window.addEventListener('click', unlockAudio, { passive: true });
       window.addEventListener('keydown', unlockAudio, { passive: true });
-      window.addEventListener('touchstart', unlockAudio, { passive: true });
     }
   }
 

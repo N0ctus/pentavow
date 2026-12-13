@@ -23,7 +23,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   // If in Overworld: show the 4 Navigation Tabs
   if (!isBattle) {
     return (
-      <nav className="h-20 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800/80 px-2 flex items-center justify-around select-none z-30 shrink-0">
+      <nav className="landscape-compact-nav h-20 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800/80 px-2 flex items-center justify-around select-none z-30 shrink-0">
         <div className="w-full max-w-xl mx-auto flex items-center justify-around">
           <button
             onClick={() => {
@@ -107,7 +107,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   const enemyElement = activeBattle?.enemyElement || activeBattle?.enemy?.element;
 
   return (
-    <div className="h-[166px] sm:h-40 w-full bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex flex-col justify-between select-none z-30 shrink-0">
+    <div className="landscape-compact-battle-dock h-[166px] sm:h-40 w-full bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex flex-col justify-between select-none z-30 shrink-0">
       <div className="w-full max-w-2xl mx-auto flex flex-col justify-between h-full">
         {/* Top Utility Bar: Auto-Battle Toggle & Flee Button */}
         <div className="flex items-center justify-between px-1 sm:px-2 pt-0.5 gap-2">
@@ -150,7 +150,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                 <button
                   key="unarmed-basic-slot"
                   onClick={() => onTriggerSkill && onTriggerSkill('__unarmed__')}
-                  className="relative h-24 self-stretch rounded-lg border-2 border-amber-400/70 bg-slate-900 hover:brightness-110 flex flex-col items-center justify-between p-1 transition-all active:scale-95"
+                  className="landscape-compact-slot relative h-24 self-stretch rounded-lg border-2 border-amber-400/70 bg-slate-900 hover:brightness-110 flex flex-col items-center justify-between p-1 transition-all active:scale-95"
                 >
                   <div className="w-full flex items-center justify-between text-[7px]">
                     <span className="font-black px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
@@ -171,7 +171,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             return (
               <div
                 key={`empty-slot-${slotIdx}`}
-                className="h-24 rounded-lg border-2 border-dashed border-slate-800 bg-slate-900/40 flex flex-col items-center justify-center text-slate-600"
+                className="landscape-compact-slot h-24 rounded-lg border-2 border-dashed border-slate-800 bg-slate-900/40 flex flex-col items-center justify-center text-slate-600"
               >
                 <span className="text-[10px] font-bold">Slot {slotIdx + 1}</span>
                 <span className="text-[8px] text-slate-500">Farm Mobs</span>
@@ -199,7 +199,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               key={weapon.id}
               disabled={isOnCooldown && !isReadyUlt}
               onClick={() => onTriggerSkill && onTriggerSkill(weapon.id)}
-              className={`relative h-24 self-stretch rounded-lg flex flex-col items-center justify-between p-1 transition-all active:scale-95 overflow-hidden ${
+              className={`landscape-compact-slot relative h-24 self-stretch rounded-lg flex flex-col items-center justify-between p-1 transition-all active:scale-95 overflow-hidden ${
                 isReadyUlt
                   ? 'border-2 border-amber-400 bg-gradient-to-t from-amber-950 via-slate-900 to-amber-950 shadow-[0_0_18px_rgba(245,158,11,0.9)] animate-pulse'
                   : isReady

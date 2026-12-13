@@ -997,10 +997,10 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
   const coopPeersList = Object.values(coopState.peers);
 
   return (
-    <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-2.5 sm:p-3 animate-fadeIn select-none">
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden h-[560px] max-h-[92vh]">
+    <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-3 animate-fadeIn select-none">
+      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden h-[560px] max-h-full">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-950/80 shrink-0">
+        <div className="flex items-center justify-between px-4 py-2.5 [@media(max-height:500px)]:py-1.5 border-b border-slate-800 bg-slate-950/80 shrink-0">
           <div className="flex items-center space-x-2.5">
             <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center">
               <Trophy className="w-4 h-4 text-amber-400" />
@@ -1314,7 +1314,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
         {/* DUEL VIEW */}
         {view === 'DUEL' && opponent && (
-          <div className="flex-1 flex flex-col justify-between p-3 overflow-hidden relative">
+          <div className="flex-1 flex flex-col justify-between p-3 [@media(max-height:500px)]:p-1.5 overflow-hidden relative">
             {/* Round & Timer Header */}
             <div className="flex items-center justify-between px-3 py-1 bg-slate-950/80 rounded-lg border border-slate-800 text-xs">
               <div className="flex items-center space-x-1.5 font-black text-amber-300">
@@ -1343,7 +1343,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
             {/* Duel Combat Arena Stage with Colosseum Background & Strike Effects */}
             <div
-              className="flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1.5 rounded-xl overflow-hidden border border-amber-500/30 shadow-inner bg-cover bg-center"
+              className="flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1.5 [@media(max-height:500px)]:my-0.5 rounded-xl overflow-hidden border border-amber-500/30 shadow-inner bg-cover bg-center"
               style={{
                 backgroundImage: `url('./battlegrounds/${currentRound === 3 ? 'FFBE Castle Hein.jpg' : 'FFBE Main Colosseum.jpg'}')`,
               }}
@@ -1358,7 +1358,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               />
 
               {/* Opponent (Left) */}
-              <div className="flex flex-col items-center space-y-1 relative z-10">
+              <div className="flex flex-col items-center space-y-1 [@media(max-height:500px)]:space-y-0.5 [@media(max-height:500px)]:scale-[0.80] relative z-10">
                 <div className="flex items-center gap-1">
                   <span className="text-[8px] font-bold text-amber-300 bg-slate-950/75 px-1 rounded">[{opponent.title}]</span>
                   {oppEnraged && (
@@ -1430,7 +1430,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               </div>
 
               {/* Player (Right) */}
-              <div className="flex flex-col items-center space-y-1 relative z-10">
+              <div className="flex flex-col items-center space-y-1 [@media(max-height:500px)]:space-y-0.5 [@media(max-height:500px)]:scale-[0.80] relative z-10">
                 <span className={`text-[8px] font-black bg-slate-950/75 px-1 rounded ${equippedTitle.textColorClass}`}>
                   [{equippedTitle.label}]
                 </span>
@@ -1485,13 +1485,13 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             </div>
 
             {combatLogs[0] && (
-              <div className="text-[9.5px] text-slate-300 bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1 mb-1.5 truncate">
+              <div className="[@media(max-height:500px)]:hidden text-[9.5px] text-slate-300 bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1 mb-1.5 truncate">
                 {combatLogs[0]}
               </div>
             )}
 
             {/* Bottom Weapon Skills Bar + Anti-Spam Coup Blanc Heat Meter */}
-            <div className="bg-slate-950/90 rounded-xl p-2 border border-slate-800 shrink-0">
+            <div className="bg-slate-950/90 rounded-xl p-2 [@media(max-height:500px)]:p-1.5 border border-slate-800 shrink-0">
               <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="text-[9px] font-bold text-slate-400 hidden sm:inline">Tap Enemy • Skills [1]-[5] • Guard [SPACE]</span>
@@ -1539,7 +1539,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       key={wId}
                       onClick={() => handlePlayerSkill(wId)}
                       disabled={!isReady}
-                      className={`h-16 rounded-lg border p-1 flex flex-col justify-between items-center transition-all ${
+                      className={`h-16 [@media(max-height:500px)]:h-12 [@media(max-height:500px)]:py-0.5 rounded-lg border p-1 flex flex-col justify-between items-center transition-all ${
                         isUlt
                           ? 'bg-amber-950/70 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.6)] animate-pulse'
                           : isReady
@@ -1551,7 +1551,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                         <span className="text-amber-400">[{sIdx + 1}]</span>
                         <span>{isUlt ? '⚡ ULT' : `${Math.floor(eth)}%`}</span>
                       </div>
-                      <AnimatedWeaponIcon weapon={w} className="w-6 h-6" />
+                      <AnimatedWeaponIcon weapon={w} className="w-6 h-6 [@media(max-height:500px)]:w-4 [@media(max-height:500px)]:h-4" />
                       <span className="text-[7.5px] font-black truncate w-full text-center">
                         {cd > 0 ? `${cd.toFixed(1)}s` : isUlt ? w.ultimateSkillName : w.activeSkillName}
                       </span>

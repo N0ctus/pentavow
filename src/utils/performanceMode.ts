@@ -30,7 +30,8 @@ function detectPoorHardware(): boolean {
 
 function detectPhoneViewport(): boolean {
   if (typeof window === 'undefined') return false;
-  const smallViewport = window.innerWidth <= 540;
+  const shortestSide = Math.min(window.innerWidth, window.innerHeight);
+  const smallViewport = shortestSide <= 540 || window.innerHeight <= 500;
   const coarsePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
   const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return smallViewport || coarsePointer || reducedMotion;
@@ -150,11 +151,9 @@ export function usePerformanceProfile(): ResolvedPerformanceProfile {
 
 if (typeof window !== 'undefined') {
   applyDomClasses(cachedProfile);
-  window.addEventListener(
-    'resize',
-    () => {
-      syncPerformanceSettings();
-    },
-    { passive: true }
-  );
+  const handleViewportChange = () => {
+    syncPerformanceSettings();
+  };
+  window.addEventListener('resize', handleViewportChange, { passive: true });
+  window.addEventListener('orientationchange', handleViewportChange, { passive: true });
 }

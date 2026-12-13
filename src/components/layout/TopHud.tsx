@@ -64,9 +64,9 @@ export const TopHud: React.FC = () => {
 
   return (
     <>
-      <header className="w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-2.5 py-1.5 flex flex-col justify-center select-none z-30 shrink-0 shadow-lg">
+      <header className="landscape-compact-header w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-2 sm:px-2.5 py-1.5 flex flex-col justify-center select-none z-30 shrink-0 shadow-lg">
         {/* Row 1: Profile & Currencies */}
-        <div className="w-full flex items-center justify-between">
+        <div className="w-full flex items-center justify-between gap-1 min-w-0">
           {/* Left: Hunter Portrait + Job + Level */}
           <div
             onClick={() => {
@@ -112,7 +112,7 @@ export const TopHud: React.FC = () => {
           </div>
 
           {/* Right: Currencies & Action Buttons */}
-          <div className="flex items-center space-x-1 shrink-0">
+          <div className="flex items-center space-x-0.5 sm:space-x-1 shrink-0">
             <div className="flex items-center space-x-1 mr-0.5">
               <div className="flex items-center space-x-0.5 bg-slate-950/70 border border-amber-500/20 px-1.5 py-0.5 rounded-full">
                 <Coins className="w-2.5 h-2.5 text-amber-400" />
@@ -194,7 +194,7 @@ export const TopHud: React.FC = () => {
                   ? 'Widescreen (980px) - Click for Full Window'
                   : 'Full Window - Click for Compact'
               }`}
-              className="hidden sm:flex p-1.5 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
+              className="hidden [@media(min-width:640px)_and_(min-height:560px)]:flex p-1.5 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
             >
               {store.player.settings?.screenSize === 'COMPACT' ? (
                 <Smartphone className="w-3 h-3 text-slate-400" />
