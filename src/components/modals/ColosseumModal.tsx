@@ -175,13 +175,21 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
   const parriesRef = useRef<number>(0);
   const liveDuelIdRef = useRef<string | null>(null);
   const attackAnimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const oppAttackAnimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const popupIdRef = useRef<number>(0);
+
+  const triggerOppAttackAnim = useCallback((durationMs = 380) => {
+    setOppAttacking(true);
+    if (oppAttackAnimTimerRef.current) clearTimeout(oppAttackAnimTimerRef.current);
+    oppAttackAnimTimerRef.current = setTimeout(() => setOppAttacking(false), durationMs);
+  }, []);
 
   useEffect(() => {
     const unsubCoop = subscribeCoopState(() => setCoopState(getCoopState()));
     return () => {
       unsubCoop();
       if (attackAnimTimerRef.current) clearTimeout(attackAnimTimerRef.current);
+      if (oppAttackAnimTimerRef.current) clearTimeout(oppAttackAnimTimerRef.current);
     };
   }, []);
 
@@ -541,8 +549,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
           soundManager.playSlash();
           addPopup(`-${dmg}`, Boolean(ev.isCrit), 72, 42, ev.isCrit ? '#f59e0b' : '#ef4444');
         }
-        setOppAttacking(true);
-        setTimeout(() => setOppAttacking(false), 350);
+        triggerOppAttackAnim(380);
         const nextHp = Math.max(0, playerHpRef.current - dmg);
         playerHpRef.current = nextHp;
         setPlayerHp(nextHp);
@@ -602,7 +609,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
     setPlayerAttacking(true);
     if (attackAnimTimerRef.current) clearTimeout(attackAnimTimerRef.current);
-    attackAnimTimerRef.current = setTimeout(() => setPlayerAttacking(false), 360);
+    attackAnimTimerRef.current = setTimeout(() => setPlayerAttacking(false), 380);
 
     if (triggersCoupBlanc) {
       soundManager.playDebuff();
@@ -632,8 +639,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         const riposteDmg = Math.max(40, Math.floor(curOpp.atk * 1.15 * frenzyMult * mitigation * 0.42));
         const oppWepId = curOpp.equippedWeaponIds[0] || weaponId || '';
         const oppWep = WEAPON_MAP[oppWepId] || weapon;
-        setOppAttacking(true);
-        setTimeout(() => setOppAttacking(false), 300);
+        triggerOppAttackAnim(380);
         spawnStrikeEffect(oppWep, 'PLAYER', false, true);
         soundManager.playSlash(curOpp.element);
         addPopup(`RIPOSTE -${riposteDmg}`, true, 72, 42, '#f97316');
@@ -884,8 +890,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         if (ultWindupSec <= 0) {
           oppCastingUltRef.current = false;
           setOppCastingUlt(false);
-          setOppAttacking(true);
-          setTimeout(() => setOppAttacking(false), 400);
+          triggerOppAttackAnim(400);
           if (oppWeapon) spawnStrikeEffect(oppWeapon, 'PLAYER', true, true);
 
           const pStats = calculatePlayerStats(store.player);
@@ -954,8 +959,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         const performBotHit = (hitScale: number, tag: string) => {
           if (roundEndedRef.current) return;
           let dmg = Math.max(40, Math.floor(curOpp.atk * 1.62 * frenzyMult * critMult * hitScale * mitigation * 0.42));
-          setOppAttacking(true);
-          setTimeout(() => setOppAttacking(false), 300);
+          triggerOppAttackAnim(380);
           if (oppWeapon) spawnStrikeEffect(oppWeapon, 'PLAYER', false, isAiCrit);
 
           if (playerGuardRef.current) {

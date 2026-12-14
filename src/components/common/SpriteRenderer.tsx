@@ -1157,13 +1157,18 @@ const AnimatedCharacterSprite: React.FC<{
   const intervalMs = isAttacking ? 70 : isWalking ? (isEcoModeActive() ? 140 : 115) : 200;
   const buildSrc = (f: number) => `./characters/${skinFolder}/${action}_${f}.png`;
 
-  // Always preload the 4 lightweight walk frames once per active skin so mobile & desktop walks never blink or abort mid-stride
+  // Preload lightweight run & attack frames once per active skin so combat swings & walks never blink on first playback
   useEffect(() => {
     if (preloadedSkinFolders.has(skinFolder)) return;
     preloadedSkinFolders.add(skinFolder);
-    for (let i = 0; i < 4; i++) {
+    const urls = [
+      ...Array.from({ length: 4 }, (_, i) => `./characters/${skinFolder}/run_${i}.png`),
+      ...Array.from({ length: 5 }, (_, i) => `./characters/${skinFolder}/attack_${i}.png`),
+    ];
+    for (const url of urls) {
       const preload = new Image();
-      preload.src = `./characters/${skinFolder}/run_${i}.png`;
+      preload.src = url;
+      preload.decode?.().catch(() => {});
     }
   }, [skinFolder]);
 
@@ -1215,7 +1220,7 @@ const AnimatedCharacterSprite: React.FC<{
           alt={name || String(job)}
           width={renderW}
           height={renderH}
-          decoding="async"
+          decoding={isIdle ? 'async' : 'sync'}
           className="object-contain object-bottom"
           style={{
             imageRendering: 'pixelated',
