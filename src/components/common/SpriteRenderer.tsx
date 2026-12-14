@@ -1154,7 +1154,7 @@ const AnimatedCharacterSprite: React.FC<{
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const isIdle = action === 'idle';
   const frameCount = isAttacking ? 5 : isWalking ? 4 : 1;
-  const intervalMs = isAttacking ? 80 : isWalking ? (isEcoModeActive() ? 140 : 115) : 200;
+  const intervalMs = isAttacking ? 70 : isWalking ? (isEcoModeActive() ? 140 : 115) : 200;
   const buildSrc = (f: number) => `./characters/${skinFolder}/${action}_${f}.png`;
 
   // Always preload the 4 lightweight walk frames once per active skin so mobile & desktop walks never blink or abort mid-stride
