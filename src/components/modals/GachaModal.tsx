@@ -176,9 +176,9 @@ export const GachaModal: React.FC = () => {
   return (
     <div className="flex-1 w-full h-full flex flex-col bg-slate-950 relative overflow-hidden select-none">
       <ModalSceneBackdrop image="./battlegrounds/FFBE Farplane.jpg" opacityClass="opacity-35" />
-      <div className="relative z-10 flex-1 w-full h-full min-h-0 flex flex-col p-2 sm:p-3 overflow-y-auto dark-scrollbar">
+      <div className="relative z-10 flex-1 w-full h-full min-h-0 flex flex-col p-2 sm:p-3 [@media(max-height:500px)]:py-1.5 overflow-y-auto dark-scrollbar">
       {/* Top Currency Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 px-0.5 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 [@media(max-height:500px)]:mb-1 px-0.5 shrink-0">
         <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
           {/* Shards Currency */}
           <div className="flex items-center space-x-1 bg-slate-900 border border-cyan-500/40 px-2 py-1 rounded-full shadow-sm">
@@ -216,14 +216,14 @@ export const GachaModal: React.FC = () => {
       </div>
 
       {/* Banner Selection Tabs */}
-      <div className="grid grid-cols-2 gap-2 mb-2 shrink-0">
+      <div className="grid grid-cols-2 gap-2 mb-2 [@media(max-height:500px)]:mb-1 shrink-0">
         <button
           onClick={() => {
             soundManager.playClick();
             setActiveBanner('HERO_SKINS');
             setShowFeatherShop(false);
           }}
-          className={`py-1.5 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
+          className={`py-1.5 [@media(max-height:500px)]:py-1 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
             activeBanner === 'HERO_SKINS' && !showFeatherShop
               ? 'bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-amber-400 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
               : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
@@ -239,7 +239,7 @@ export const GachaModal: React.FC = () => {
             setActiveBanner('WEAPONS');
             setShowFeatherShop(false);
           }}
-          className={`py-2 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
+          className={`py-1.5 [@media(max-height:500px)]:py-1 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
             activeBanner === 'WEAPONS' && !showFeatherShop
               ? 'bg-gradient-to-r from-indigo-950 to-slate-900 border-cyan-400 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
               : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
@@ -656,12 +656,12 @@ export const GachaModal: React.FC = () => {
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
           {/* Hero Skin Portal Banner with Animated Astral Altar */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-2 sm:p-2.5 shadow-2xl mb-2 overflow-hidden">
+          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-2 sm:p-2.5 [@media(max-height:500px)]:p-1.5 shadow-2xl mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
             <div className="absolute -top-6 -right-6 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-1 mb-0.5">
+                <div className="flex flex-wrap items-center gap-1 mb-0.5 [@media(max-height:500px)]:hidden">
                   <span className="text-[8.5px] font-black text-amber-300 uppercase tracking-widest bg-amber-500/20 border border-amber-400/50 px-2 py-0.5 rounded-full flex items-center space-x-1">
                     <Sparkles className="w-2.5 h-2.5 text-amber-400" />
                     <span>CELESTIAL PORTAL</span>
@@ -674,12 +674,12 @@ export const GachaModal: React.FC = () => {
                 <h2 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
                   Samurai Hero Skins Summon
                 </h2>
-                <p className="text-[9.5px] sm:text-[10px] text-purple-200/90 mt-0.5 leading-snug">
+                <p className="text-[9.5px] sm:text-[10px] text-purple-200/90 mt-0.5 leading-snug [@media(max-height:500px)]:hidden">
                   204 skins across 17 classes! Duplicates grant Hero Feathers.
                 </p>
 
                 {/* Rates */}
-                <div className="flex flex-wrap gap-1.5 mt-1.5 text-[8.5px] sm:text-[9px] font-bold">
+                <div className="flex flex-wrap gap-1.5 mt-1.5 [@media(max-height:500px)]:mt-1 text-[8.5px] sm:text-[9px] font-bold">
                   <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★: 5%</span>
                   <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★: 25%</span>
                   <span className="text-blue-400 bg-blue-950/50 px-1.5 py-0.5 rounded border border-blue-500/30">3★: 70%</span>
@@ -699,11 +699,11 @@ export const GachaModal: React.FC = () => {
           </div>
 
           {/* Primary Summon Buttons placed ABOVE Spotlight so always reachable above the fold on 320px & short landscape phones! */}
-          <div className="grid grid-cols-2 gap-2 mb-2.5">
+          <div className="grid grid-cols-2 gap-2 mb-2.5 [@media(max-height:500px)]:mb-1.5">
             <button
               disabled={isSummoning || shards < 100}
               onClick={() => handleSummonSkins(1, 100)}
-              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
                 shards >= 100
                   ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
                   : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
@@ -719,7 +719,7 @@ export const GachaModal: React.FC = () => {
             <button
               disabled={isSummoning || shards < 450}
               onClick={() => handleSummonSkins(5, 450)}
-              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
                 shards >= 450
                   ? 'bg-gradient-to-r from-purple-800 via-amber-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
                   : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
@@ -772,16 +772,16 @@ export const GachaModal: React.FC = () => {
         /* VIEW C: WEAPON RELIC SUMMON BANNER                             */
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
-          <div className="relative rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-cyan-500/40 p-2 sm:p-3 shadow-xl mb-2 overflow-hidden">
+          <div className="relative rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-cyan-500/40 p-2 sm:p-3 [@media(max-height:500px)]:p-1.5 shadow-xl mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex-1 min-w-0">
                 <h2 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
                   Celestial Relic Weapon Summon
                 </h2>
-                <p className="text-[9.5px] sm:text-[10px] text-cyan-200/80 mt-0.5 leading-snug">
+                <p className="text-[9.5px] sm:text-[10px] text-cyan-200/80 mt-0.5 leading-snug [@media(max-height:500px)]:hidden">
                   Signature relics with an ultra-rare ✦ 1% Animated Mythic drop alongside endgame Mythic Quests!
                 </p>
-                <div className="flex flex-wrap gap-1 mt-1.5 text-[8.5px] sm:text-[9px] font-bold">
+                <div className="flex flex-wrap gap-1 mt-1.5 [@media(max-height:500px)]:mt-1 text-[8.5px] sm:text-[9px] font-bold">
                   <span className="text-rose-200 bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-400/70">✦ Mythic: 1%</span>
                   <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★: 7%</span>
                   <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★: 20%</span>
@@ -802,11 +802,11 @@ export const GachaModal: React.FC = () => {
           </div>
 
           {/* Weapon Summon Buttons placed ABOVE preview grid so always visible above the fold! */}
-          <div className="grid grid-cols-2 gap-2 mb-2.5">
+          <div className="grid grid-cols-2 gap-2 mb-2.5 [@media(max-height:500px)]:mb-1.5">
             <button
               disabled={isSummoning || shards < 100}
               onClick={() => handleSummonWeapons(1, 100)}
-              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
                 shards >= 100
                   ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
                   : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
@@ -822,7 +822,7 @@ export const GachaModal: React.FC = () => {
             <button
               disabled={isSummoning || shards < 900}
               onClick={() => handleSummonWeapons(10, 900)}
-              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
                 shards >= 900
                   ? 'bg-gradient-to-r from-purple-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
                   : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
