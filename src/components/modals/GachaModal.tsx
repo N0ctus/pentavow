@@ -438,28 +438,40 @@ export const GachaModal: React.FC = () => {
             })}
           </div>
 
-          {/* Bottom Action Footer: Summon Again or Done */}
-          <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          {/* Bottom Action Footer: Done, Summon 1x, Summon 5x */}
+          <div className="mt-3 pt-2 border-t border-slate-800 grid grid-cols-3 gap-1.5 shrink-0">
             <button
               onClick={() => {
                 soundManager.playClick();
                 setSummonSkinResults(null);
               }}
-              className="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer text-center"
+              className="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition-all cursor-pointer text-center"
             >
               Done
             </button>
             <button
-              disabled={shards < 100}
+              disabled={isSummoning || shards < 100}
               onClick={() => handleSummonSkins(1, 100)}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center space-x-1.5 cursor-pointer shadow-lg ${
-                shards >= 100
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 hover:brightness-110 active:scale-95'
-                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+              className={`py-2 px-2 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 cursor-pointer shadow-lg ${
+                shards >= 100 && !isSummoning
+                  ? 'bg-slate-800 border border-amber-400/50 text-amber-200 hover:bg-slate-700 active:scale-95'
+                  : 'bg-slate-800/60 text-slate-500 cursor-not-allowed'
               }`}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Summon Again (100)</span>
+              <RotateCcw className="w-3 h-3 shrink-0" />
+              <span>1x (100)</span>
+            </button>
+            <button
+              disabled={isSummoning || shards < 450}
+              onClick={() => handleSummonSkins(5, 450)}
+              className={`py-2 px-2 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 cursor-pointer shadow-lg relative overflow-hidden ${
+                shards >= 450 && !isSummoning
+                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 hover:brightness-110 active:scale-95'
+                  : 'bg-slate-800/60 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <RotateCcw className="w-3 h-3 shrink-0" />
+              <span>5x (450)</span>
             </button>
           </div>
         </div>
@@ -528,28 +540,52 @@ export const GachaModal: React.FC = () => {
             })}
           </div>
 
-          {/* Bottom Action Footer: Summon Again or Done */}
-          <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          {/* Bottom Action Footer: Done, Summon 1x, Summon 5x, Summon 10x */}
+          <div className="mt-3 pt-2 border-t border-slate-800 grid grid-cols-4 gap-1.5 shrink-0">
             <button
               onClick={() => {
                 soundManager.playClick();
                 setSummonWeaponResults(null);
               }}
-              className="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer text-center"
+              className="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition-all cursor-pointer text-center"
             >
               Done
             </button>
             <button
-              disabled={shards < 100}
+              disabled={isSummoning || shards < 100}
               onClick={() => handleSummonWeapons(1, 100)}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center space-x-1.5 cursor-pointer shadow-lg ${
-                shards >= 100
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 hover:brightness-110 active:scale-95'
-                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+              className={`py-2 px-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 cursor-pointer shadow-lg ${
+                shards >= 100 && !isSummoning
+                  ? 'bg-slate-800 border border-cyan-400/50 text-cyan-200 hover:bg-slate-700 active:scale-95'
+                  : 'bg-slate-800/60 text-slate-500 cursor-not-allowed'
               }`}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Summon Again (100)</span>
+              <RotateCcw className="w-3 h-3 shrink-0" />
+              <span>1x (100)</span>
+            </button>
+            <button
+              disabled={isSummoning || shards < 450}
+              onClick={() => handleSummonWeapons(5, 450)}
+              className={`py-2 px-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 cursor-pointer shadow-lg ${
+                shards >= 450 && !isSummoning
+                  ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 hover:brightness-110 active:scale-95'
+                  : 'bg-slate-800/60 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <RotateCcw className="w-3 h-3 shrink-0" />
+              <span>5x (450)</span>
+            </button>
+            <button
+              disabled={isSummoning || shards < 900}
+              onClick={() => handleSummonWeapons(10, 900)}
+              className={`py-2 px-1.5 rounded-xl text-[11px] font-black transition-all flex items-center justify-center space-x-1 cursor-pointer shadow-lg ${
+                shards >= 900 && !isSummoning
+                  ? 'bg-gradient-to-r from-purple-600 to-amber-500 text-white hover:brightness-110 active:scale-95'
+                  : 'bg-slate-800/60 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <RotateCcw className="w-3 h-3 shrink-0" />
+              <span>10x (900)</span>
             </button>
           </div>
         </div>

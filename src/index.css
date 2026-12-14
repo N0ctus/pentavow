@@ -15,6 +15,13 @@
     -ms-interpolation-mode: nearest-neighbor;
   }
 
+  /* Chinese Sumi-Ink Brush Calligraphy Font for Combat Damage Numbers */
+  .font-brush-damage {
+    font-family: 'Ma Shan Zheng', 'Yuji Boku', 'KaiTi', 'STKaiti', 'DFKai-SB', serif;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
   .dark-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: rgba(100, 116, 139, 0.75) rgba(15, 23, 42, 0.55);

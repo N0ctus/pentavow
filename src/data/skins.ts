@@ -500,15 +500,6 @@ export const ALL_HERO_SKINS: HeroSkin[] = [
     title: 'Thunder Shifter',
     description: 'Channels fierce gale and storm lightning through ancestral tiger claws.'
   },
-  {
-    id: 'skin_shaman_holybeast',
-    name: 'Totemic Earth Walker',
-    classType: 'SHAMAN',
-    folderName: 'shaman_holybeast',
-    rarity: 3,
-    title: 'Spirit Guardian',
-    description: 'Communes with the spirits of the earth to shield all allies.'
-  },
 
   // ==========================================
   // 16. MONK SKINS

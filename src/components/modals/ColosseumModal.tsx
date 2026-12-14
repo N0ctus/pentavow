@@ -1475,12 +1475,13 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               {hitPopups.map(p => (
                 <div
                   key={p.id}
-                  className="absolute z-30 pointer-events-none text-xs font-black animate-bounce font-mono whitespace-nowrap"
+                  className="font-brush-damage absolute z-30 pointer-events-none text-base sm:text-xl font-black animate-bounce whitespace-nowrap"
                   style={{
                     left: `${p.x}%`,
                     top: `${p.y}%`,
                     color: p.color || (p.isCrit ? '#fbbf24' : '#ffffff'),
-                    textShadow: '0 2px 4px rgba(0,0,0,0.95)',
+                    textShadow: '2px 3px 0 rgba(2,6,23,0.95), 0 3px 6px rgba(0,0,0,0.95)',
+                    WebkitTextStroke: '0.8px #020617',
                   }}
                 >
                   {p.text}

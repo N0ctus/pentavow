@@ -73,17 +73,17 @@ export const DamagePopup: React.FC<DamagePopupProps> = ({ popups, damageTextMode
             }}
           >
             <div
-              className={`font-black tracking-wider animate-float-up whitespace-nowrap flex items-center ${
-                isLarge ? 'text-base font-extrabold scale-110' : damageTextMode === 'CONDENSED' ? 'text-xs' : 'text-sm'
+              className={`font-brush-damage font-black animate-float-up whitespace-nowrap flex items-center ${
+                isLarge ? 'text-xl sm:text-2xl scale-110' : damageTextMode === 'CONDENSED' ? 'text-sm sm:text-base' : 'text-lg sm:text-xl'
               }`}
               style={{
                 color: textColor,
-                textShadow: `0 0 10px ${textColor}, 0 2px 5px rgba(0,0,0,0.95)`,
-                WebkitTextStroke: isLarge ? '1px #0f172a' : '0.5px #020617'
+                textShadow: `0 0 8px ${textColor}, 2px 3px 0 rgba(2,6,23,0.95), 0 3px 8px rgba(0,0,0,0.95)`,
+                WebkitTextStroke: isLarge ? '1.1px #020617' : '0.8px #020617'
               }}
             >
               {p.element && (
-                <span className="text-[8px] uppercase mr-1 opacity-90 font-mono">[{p.element}]</span>
+                <span className="text-[8px] font-sans uppercase mr-1 opacity-90 font-bold tracking-wider">[{p.element}]</span>
               )}
               {prefix}{displayValue}
             </div>
