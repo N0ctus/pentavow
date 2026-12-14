@@ -729,6 +729,157 @@ export const ALL_HERO_SKINS: HeroSkin[] = [
     rarity: 4,
     title: 'Azure Dragon General',
     description: 'Draconic Takeda vanguard calling forth roaring cobalt dragon breath.'
+  },
+
+  // ==========================================
+  // 19. VERDANT WILD, KITSUNE ORACLE & DRAGON CALLER EXPANSION SKINS
+  // ==========================================
+  // DRUID (+6)
+  {
+    id: 'skin_druid_stag_green',
+    name: 'Verdant Staghorn Druid',
+    classType: 'DRUID',
+    folderName: 'druid_stag_green',
+    rarity: 4,
+    title: 'Forest Horn Guardian',
+    description: 'Elder grove keeper crowned with ancient stag antlers and a living spirit branch.'
+  },
+  {
+    id: 'skin_druid_stag_autumn',
+    name: 'Autumn Staghorn Sage',
+    classType: 'DRUID',
+    folderName: 'druid_stag_autumn',
+    rarity: 4,
+    title: 'Amber Equinox Warden',
+    description: 'Channels the golden harvest winds of fading forests through twin crimson-leaf antlers.'
+  },
+  {
+    id: 'skin_druid_blossom_green',
+    name: 'Emerald Grove Dancer',
+    classType: 'DRUID',
+    folderName: 'druid_blossom_green',
+    rarity: 3,
+    title: 'Spring Bloom Spirit',
+    description: 'Graceful woodland mystic weaving soothing moss and verdant petal barriers.'
+  },
+  {
+    id: 'skin_druid_blossom_sakura',
+    name: 'Sakura Blossom Mystic',
+    classType: 'DRUID',
+    folderName: 'druid_blossom_sakura',
+    rarity: 5,
+    title: 'Cherry Petal Empress',
+    description: 'Summons radiant Kamigawa cherry blossoms that mend allies and scatter steel.'
+  },
+  {
+    id: 'skin_druid_wolf_white',
+    name: 'Frostfang Moon Shifter',
+    classType: 'DRUID',
+    folderName: 'druid_wolf_white',
+    rarity: 5,
+    title: 'Silver Lupine Alpha',
+    description: 'Assumes the aspect of the sacred pale wolf to tear through winter shadows.'
+  },
+  {
+    id: 'skin_druid_wolf_dark',
+    name: 'Nightfang Dire Shifter',
+    classType: 'DRUID',
+    folderName: 'druid_wolf_dark',
+    rarity: 4,
+    title: 'Obsidian Pack Alpha',
+    description: 'Stalks moonless valleys cloaked in shadowy fur and primal twilight fury.'
+  },
+  // SHAMAN (+6)
+  {
+    id: 'skin_shaman_fox_white',
+    name: 'Hakuro Fox Shrine Maiden',
+    classType: 'SHAMAN',
+    folderName: 'shaman_fox_white',
+    rarity: 5,
+    title: 'Pure Kitsune Oracle',
+    description: 'Sacred masked shrine caller ringing golden kagura bells to awaken ancestral foxfire.'
+  },
+  {
+    id: 'skin_shaman_fox_black',
+    name: 'Kurogitsune Shadow Oracle',
+    classType: 'SHAMAN',
+    folderName: 'shaman_fox_black',
+    rarity: 4,
+    title: 'Midnight Mask Medium',
+    description: 'Hidden temple conduit channeling dark celestial flames beneath an obsidian fox mask.'
+  },
+  {
+    id: 'skin_shaman_totem_dawn',
+    name: 'Dawn Thunder Drummer',
+    classType: 'SHAMAN',
+    folderName: 'shaman_totem_dawn',
+    rarity: 4,
+    title: 'Taiko Storm Caller',
+    description: 'Beats ceremonial war-taiko drums to summon rolling skyfire and fierce ally fervor.'
+  },
+  {
+    id: 'skin_shaman_totem_dusk',
+    name: 'Twilight Totem Chanter',
+    classType: 'SHAMAN',
+    folderName: 'shaman_totem_dusk',
+    rarity: 3,
+    title: 'Abyssal Beat Shaman',
+    description: 'Resonates ancient spirit totems that crush armor and rattle hostile souls.'
+  },
+  {
+    id: 'skin_shaman_spirit_celestial',
+    name: 'Astral Spirit Medium',
+    classType: 'SHAMAN',
+    folderName: 'shaman_spirit_celestial',
+    rarity: 3,
+    title: 'Starlight Exorcist',
+    description: 'Guides wandering astral wisps through consecrated ofuda talismans.'
+  },
+  {
+    id: 'skin_shaman_spirit_crimson',
+    name: 'Crimson Shrine Exorcist',
+    classType: 'SHAMAN',
+    folderName: 'shaman_spirit_crimson',
+    rarity: 4,
+    title: 'Vermilion Ward Seer',
+    description: 'Binds spectral guardians with scarlet prayer seals and radiant spirit lanterns.'
+  },
+  // EVOKER (+4)
+  {
+    id: 'skin_evoker_dragon_crimson',
+    name: 'Crimson Horned Draconist',
+    classType: 'EVOKER',
+    folderName: 'evoker_dragon_crimson',
+    rarity: 5,
+    title: 'Scarlet Wyrm Scion',
+    description: 'Commands scorching solar dragon breath through twin golden draconic horns.'
+  },
+  {
+    id: 'skin_evoker_dragon_obsidian',
+    name: 'Obsidian Dragon Sovereign',
+    classType: 'EVOKER',
+    folderName: 'evoker_dragon_obsidian',
+    rarity: 4,
+    title: 'Abyssal Wyrm Caller',
+    description: 'Wields dark dragonfire pacts forged in the volcanic abyss of the Demon Peaks.'
+  },
+  {
+    id: 'skin_evoker_phoenix_caller',
+    name: 'Suzaku Phoenix Caller',
+    classType: 'EVOKER',
+    folderName: 'evoker_phoenix_caller',
+    rarity: 5,
+    title: 'Immortal Ash Conjurer',
+    description: 'Invokes undying vermilion phoenix wings that bathe the battlefield in rebirth flame.'
+  },
+  {
+    id: 'skin_evoker_eidolon_binder',
+    name: 'Astral Eidolon Binder',
+    classType: 'EVOKER',
+    folderName: 'evoker_eidolon_binder',
+    rarity: 4,
+    title: 'Covenant Summoner',
+    description: 'Seals ancient summon pacts inside starlight grimoires to manifest astral titans.'
   }
 ];
 
