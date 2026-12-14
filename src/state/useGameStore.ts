@@ -26,7 +26,7 @@ import {
   WEAPON_TO_QUEST_ID,
 } from '../data/quests';
 import { CustomizationPart, PartCategory, DEFAULT_UNLOCKED_PARTS } from '../data/customizationParts';
-import { HeroSkin, DEFAULT_UNLOCKED_SKINS, DEFAULT_EQUIPPED_SKINS } from '../data/skins';
+import { HeroSkin, ALL_HERO_SKINS, DEFAULT_UNLOCKED_SKINS, DEFAULT_EQUIPPED_SKINS } from '../data/skins';
 import { REALMS, getRealmById } from '../data/realms';
 import { getBattlegroundForCombat } from '../data/battlegrounds';
 import { getBigMapForRealm } from '../data/bigMaps';
@@ -798,8 +798,16 @@ function loadInitialState(): GameState {
             parsed.player.unlockedSkins[id] = true;
           });
         }
+        const validSkinFolders = new Set(ALL_HERO_SKINS.map(s => s.folderName));
         if (!parsed.player.equippedSkins) {
           parsed.player.equippedSkins = { ...DEFAULT_EQUIPPED_SKINS };
+        } else {
+          (Object.keys(parsed.player.equippedSkins) as JobType[]).forEach(job => {
+            const folder = parsed.player.equippedSkins[job];
+            if (folder && !validSkinFolders.has(folder)) {
+              parsed.player.equippedSkins[job] = DEFAULT_EQUIPPED_SKINS[job];
+            }
+          });
         }
         if (!parsed.player.unlockedParts) {
           parsed.player.unlockedParts = { ...DEFAULT_UNLOCKED_PARTS };
