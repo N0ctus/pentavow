@@ -2,6 +2,7 @@ import { Weapon } from '../types/game';
 import { MYTHIC_CLASS_WEAPONS } from './mythicWeapons';
 import { EXTRA_FIVE_STAR_SWORDS } from './legendarySwords';
 import { SUMMON_NIGHT_WEAPONS } from './summonNightWeapons';
+import { CHROMA_WEAPONS } from './chromaWeapons';
 
 const CORE_WEAPONS: Weapon[] = [
   // --- 17 CLASS ULTIMATE LEGENDARY SIGNATURE WEAPONS ---
@@ -800,7 +801,7 @@ const CORE_WEAPONS: Weapon[] = [
   }
 ];
 
-export const ALL_WEAPONS: Weapon[] = [...MYTHIC_CLASS_WEAPONS, ...CORE_WEAPONS, ...EXTRA_FIVE_STAR_SWORDS, ...SUMMON_NIGHT_WEAPONS];
+export const ALL_WEAPONS: Weapon[] = [...MYTHIC_CLASS_WEAPONS, ...CORE_WEAPONS, ...EXTRA_FIVE_STAR_SWORDS, ...SUMMON_NIGHT_WEAPONS, ...CHROMA_WEAPONS];
 
 export const WEAPON_MAP: Record<string, Weapon> = ALL_WEAPONS.reduce((acc, w) => {
   acc[w.id] = w;
