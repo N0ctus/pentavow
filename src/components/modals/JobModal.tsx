@@ -210,7 +210,7 @@ export const JobModal: React.FC = () => {
                     </span>
                     <span className="text-[8px] text-slate-400">Summon skins in the Gacha Hall</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 sm:max-h-72 [@media(max-height:500px)]:max-h-40 overflow-y-auto dark-scrollbar pr-1">
                     {classSkins.map(skin => {
                       const isUnlocked = !!player.unlockedSkins?.[skin.id];
                       const isEquipped = equippedSkinFolder === skin.folderName;

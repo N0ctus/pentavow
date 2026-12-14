@@ -15,11 +15,13 @@
     -ms-interpolation-mode: nearest-neighbor;
   }
 
-  /* Chinese Sumi-Ink Brush Calligraphy Font for Combat Damage Numbers */
-  .font-brush-damage {
-    font-family: 'Ma Shan Zheng', 'Yuji Boku', 'KaiTi', 'STKaiti', 'DFKai-SB', serif;
-    letter-spacing: 0.04em;
+  /* Street Fighter Arcade Impact Font for Combat Damage Numbers */
+  .font-fighter-damage {
+    font-family: 'Russo One', 'Anton', Impact, 'Arial Black', sans-serif;
+    font-style: italic;
+    letter-spacing: 0.03em;
     font-variant-numeric: tabular-nums;
+    transform: skewX(-6deg);
   }
 
   .dark-scrollbar {

@@ -73,17 +73,21 @@ export const DamagePopup: React.FC<DamagePopupProps> = ({ popups, damageTextMode
             }}
           >
             <div
-              className={`font-brush-damage font-black animate-float-up whitespace-nowrap flex items-center ${
-                isLarge ? 'text-xl sm:text-2xl scale-110' : damageTextMode === 'CONDENSED' ? 'text-sm sm:text-base' : 'text-lg sm:text-xl'
+              className={`font-fighter-damage font-black animate-float-up whitespace-nowrap flex items-center uppercase ${
+                isLarge
+                  ? 'text-[clamp(14px,4vw,22px)] [@media(max-height:500px)]:text-[14px]'
+                  : damageTextMode === 'CONDENSED'
+                  ? 'text-[clamp(10px,2.8vw,14px)] [@media(max-height:500px)]:text-[11px]'
+                  : 'text-[clamp(12px,3.3vw,18px)] [@media(max-height:500px)]:text-[12px]'
               }`}
               style={{
                 color: textColor,
-                textShadow: `0 0 8px ${textColor}, 2px 3px 0 rgba(2,6,23,0.95), 0 3px 8px rgba(0,0,0,0.95)`,
-                WebkitTextStroke: isLarge ? '1.1px #020617' : '0.8px #020617'
+                textShadow: `0 0 6px ${textColor}88, 1.5px 2px 0 #020617, 0 2px 6px rgba(0,0,0,0.95)`,
+                WebkitTextStroke: isLarge ? '0.9px #020617' : '0.65px #020617'
               }}
             >
               {p.element && (
-                <span className="text-[8px] font-sans uppercase mr-1 opacity-90 font-bold tracking-wider">[{p.element}]</span>
+                <span className="text-[8px] sm:text-[9px] font-sans not-italic uppercase mr-1 opacity-90 font-extrabold tracking-wider">[{p.element}]</span>
               )}
               {prefix}{displayValue}
             </div>
