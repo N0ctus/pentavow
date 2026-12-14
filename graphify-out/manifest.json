@@ -5454,21 +5454,21 @@
     "semantic_hash": ""
   },
   "public/characters/lightbearer/attack_2.png": {
-    "mtime": 1795215634.4973311,
-    "seen": 1795737267.771745,
-    "ast_hash": "0df06aafad146b9138e1a14749d970f4",
+    "mtime": 1797237397.071909,
+    "seen": 1797237473.004211,
+    "ast_hash": "8302c1887034ce29e7ca7475579a101c",
     "semantic_hash": ""
   },
   "public/characters/lightbearer/attack_3.png": {
-    "mtime": 1795215634.4985743,
-    "seen": 1795737267.771745,
-    "ast_hash": "3c526e31b0b7992941c6e6d3646e28ba",
+    "mtime": 1797237397.07429,
+    "seen": 1797237473.004211,
+    "ast_hash": "53b7417d6e2e164598a0dca7df3cdf03",
     "semantic_hash": ""
   },
   "public/characters/lightbearer/attack_4.png": {
-    "mtime": 1795215634.5000064,
-    "seen": 1795737267.771745,
-    "ast_hash": "b701fefb53455a5f2eb593331d5bdc9a",
+    "mtime": 1797237397.0769894,
+    "seen": 1797237473.004211,
+    "ast_hash": "e203ec86932ee1dc0cd0a4fd0db674ac",
     "semantic_hash": ""
   },
   "public/characters/lightbearer/idle_0.png": {
@@ -6702,21 +6702,21 @@
     "semantic_hash": ""
   },
   "public/characters/priest/attack_2.png": {
-    "mtime": 1795215634.4973311,
-    "seen": 1795737267.771745,
-    "ast_hash": "0df06aafad146b9138e1a14749d970f4",
+    "mtime": 1797237397.0601063,
+    "seen": 1797237473.004211,
+    "ast_hash": "8302c1887034ce29e7ca7475579a101c",
     "semantic_hash": ""
   },
   "public/characters/priest/attack_3.png": {
-    "mtime": 1795215634.4985743,
-    "seen": 1795737267.771745,
-    "ast_hash": "3c526e31b0b7992941c6e6d3646e28ba",
+    "mtime": 1797237397.062401,
+    "seen": 1797237473.004211,
+    "ast_hash": "53b7417d6e2e164598a0dca7df3cdf03",
     "semantic_hash": ""
   },
   "public/characters/priest/attack_4.png": {
-    "mtime": 1795215634.5000064,
-    "seen": 1795737267.771745,
-    "ast_hash": "b701fefb53455a5f2eb593331d5bdc9a",
+    "mtime": 1797237397.0690308,
+    "seen": 1797237473.004211,
+    "ast_hash": "e203ec86932ee1dc0cd0a4fd0db674ac",
     "semantic_hash": ""
   },
   "public/characters/priest/idle_0.png": {
