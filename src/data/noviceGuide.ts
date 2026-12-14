@@ -44,8 +44,8 @@ export const NOVICE_GUIDE_STEPS: NoviceGuideStep[] = [
   {
     step: 5,
     title: 'Path of Mastery',
-    shortDesc: 'Open the Jobs tab to preview your 17-class evolution tree.',
-    hint: 'Tap the [Jobs] tab to explore Martial, Arcane, and Divine evolution paths and masteries.',
+    shortDesc: 'Open the Classes tab to preview your 17-class evolution tree & skins.',
+    hint: 'Tap the [Classes] tab to explore Martial, Arcane, and Divine evolution paths, masteries, and skins.',
     tabTarget: 'JOBS',
     rewardType: 'FEATHERS',
     rewardAmount: 50,

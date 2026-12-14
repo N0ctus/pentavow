@@ -1064,7 +1064,7 @@ export const OverworldMap: React.FC = () => {
             </div>
 
             <p className="text-[10px] text-emerald-200/90 font-semibold text-center pb-1 drop-shadow">
-              Safe Haven - Heal, Refine Blades, Train Jobs & Travel Across 78 Realms
+              Safe Haven - Heal, Refine Blades, Train Classes & Travel Across 78 Realms
             </p>
           </div>
 

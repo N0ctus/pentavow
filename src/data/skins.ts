@@ -1330,6 +1330,621 @@ export const ALL_HERO_SKINS: HeroSkin[] = [
     rarity: 4,
     title: 'Solar Wing Rider',
     description: 'Vermilion-plumed sky steed streaking blazing comets overhead.'
+  },
+  // ==========================================
+  // 21. PRESTIGE 12-PER-CLASS EXPANSION SKINS
+  // ==========================================
+  {
+    id: 'skin_warrior_musashi_crimson',
+    name: 'Crimson Duelist Musashi',
+    classType: 'WARRIOR',
+    folderName: 'warrior_musashi_crimson',
+    rarity: 5,
+    title: 'Scarlet Twin-Blade',
+    description: 'Dual ruby-flamed katanas burning with Niten fury.'
+  },
+  {
+    id: 'skin_warrior_musashi_azure',
+    name: 'Frostwave Musashi',
+    classType: 'WARRIOR',
+    folderName: 'warrior_musashi_azure',
+    rarity: 4,
+    title: 'Glacial Sword Saint',
+    description: 'Ice-blue double blades cleaving wintry cross-slashes.'
+  },
+  {
+    id: 'skin_warrior_hijikata_emerald',
+    name: 'Jade Demon Hijikata',
+    classType: 'WARRIOR',
+    folderName: 'warrior_hijikata_emerald',
+    rarity: 4,
+    title: 'Emerald Vice-Captain',
+    description: 'Emerald spirit aura circling twin Shinsengumi steel.'
+  },
+  {
+    id: 'skin_warrior_saito_crimson',
+    name: 'Blood-Moon Wolf Saito',
+    classType: 'WARRIOR',
+    folderName: 'warrior_saito_crimson',
+    rarity: 3,
+    title: 'Scarlet Gatotsu Master',
+    description: 'Red lightning arcs bursting across every forward lunge.'
+  },
+  {
+    id: 'skin_guardian_default_crimson',
+    name: 'Crimson Vanguard Titan',
+    classType: 'GUARDIAN',
+    folderName: 'guardian_default_crimson',
+    rarity: 4,
+    title: 'Scarlet Bulwark',
+    description: 'Molten ruby armor standing firm against dragon fire.'
+  },
+  {
+    id: 'skin_guardian_elite_emerald',
+    name: 'Emerald Ironclad Sentinel',
+    classType: 'GUARDIAN',
+    folderName: 'guardian_elite_emerald',
+    rarity: 3,
+    title: 'Moss-Steel Bastion',
+    description: 'Emerald shieldwall guard defending Kamigawa\'s stone gates.'
+  },
+  {
+    id: 'skin_guardian_cavalry_gold',
+    name: 'Golden Sovereign Lancer',
+    classType: 'GUARDIAN',
+    folderName: 'guardian_cavalry_gold',
+    rarity: 5,
+    title: 'Aurelian Horseman',
+    description: 'Solar gold lance barding trampling hostile lines.'
+  },
+  {
+    id: 'skin_guardian_tadakatsu_crimson',
+    name: 'Inferno Dragon Tadakatsu',
+    classType: 'GUARDIAN',
+    folderName: 'guardian_tadakatsu_crimson',
+    rarity: 5,
+    title: 'Crimson Dragonfly Pike',
+    description: 'Scorching crimson gale erupting from Honda\'s legendary pike.'
+  },
+  {
+    id: 'skin_berserker_katsuie_frost',
+    name: 'Glacial Cleaver Katsuie',
+    classType: 'BERSERKER',
+    folderName: 'berserker_katsuie_frost',
+    rarity: 4,
+    title: 'Frostbite Halberdier',
+    description: 'Icy cerulean armor crushing frozen foes underfoot.'
+  },
+  {
+    id: 'skin_berserker_default_emerald',
+    name: 'Emerald Berserk Fang',
+    classType: 'BERSERKER',
+    folderName: 'berserker_default_emerald',
+    rarity: 3,
+    title: 'Jade War-Axe',
+    description: 'Wild jade warpaint & axe aura roaring across frontiers.'
+  },
+  {
+    id: 'skin_berserker_saint_violet',
+    name: 'Amethyst Crusader Fury',
+    classType: 'BERSERKER',
+    folderName: 'berserker_saint_violet',
+    rarity: 4,
+    title: 'Dusk Breaker',
+    description: 'Dark violet war-crest channeling berserk tempest slashes.'
+  },
+  {
+    id: 'skin_berserker_werewolf_frost',
+    name: 'Frostfang Silver Lycan',
+    classType: 'BERSERKER',
+    folderName: 'berserker_werewolf_frost',
+    rarity: 5,
+    title: 'Glacial Lupine Oni',
+    description: 'Rime-chilled silver-blue wolf mauling enemies in blizzards.'
+  },
+  {
+    id: 'skin_rogue_sarutobi_crimson',
+    name: 'Crimson Gale Sarutobi',
+    classType: 'ROGUE',
+    folderName: 'rogue_sarutobi_crimson',
+    rarity: 5,
+    title: 'Blood-Wind Ninja',
+    description: 'Scarlet cyclone jutsu tearing across the battlefield.'
+  },
+  {
+    id: 'skin_rogue_hanzo_emerald',
+    name: 'Verdant Phantom Hanzo',
+    classType: 'ROGUE',
+    folderName: 'rogue_hanzo_emerald',
+    rarity: 4,
+    title: 'Jade Mist Assassin',
+    description: 'Forest-emerald cloak vanishing into bamboo canopies.'
+  },
+  {
+    id: 'skin_rogue_goemon_cobalt',
+    name: 'Sapphire Thief Goemon',
+    classType: 'ROGUE',
+    folderName: 'rogue_goemon_cobalt',
+    rarity: 4,
+    title: 'Cobalt Smoke Outlaw',
+    description: 'Sapphire shinobi leaping with azure smoke bombs.'
+  },
+  {
+    id: 'skin_rogue_default_gold',
+    name: 'Gilded Shadow Bandit',
+    classType: 'ROGUE',
+    folderName: 'rogue_default_gold',
+    rarity: 3,
+    title: 'Solar Blade Trickster',
+    description: 'Sunlit amber tunic darting behind enemy guards.'
+  },
+  {
+    id: 'skin_assassin_gennosuke_emerald',
+    name: 'Venom Eye Gennosuke',
+    classType: 'ASSASSIN',
+    folderName: 'assassin_gennosuke_emerald',
+    rarity: 5,
+    title: 'Jade Koga Master',
+    description: 'Emerald mist slashes radiating deadly Kouga gaze.'
+  },
+  {
+    id: 'skin_assassin_okita_sakura',
+    name: 'Sakura Petal Okita',
+    classType: 'ASSASSIN',
+    folderName: 'assassin_okita_sakura',
+    rarity: 5,
+    title: 'Spring Blade Captain',
+    description: 'Dances inside rosy blossom eddies with blinding iaido.'
+  },
+  {
+    id: 'skin_assassin_default_crimson',
+    name: 'Crimson Viper Ninja',
+    classType: 'ASSASSIN',
+    folderName: 'assassin_default_crimson',
+    rarity: 4,
+    title: 'Ruby Kunai Shadow',
+    description: 'Scarlet shinobi garb trailing blood-red kunai ribbons.'
+  },
+  {
+    id: 'skin_assassin_pirate_crimson',
+    name: 'Crimson Corsair Cutlass',
+    classType: 'ASSASSIN',
+    folderName: 'assassin_pirate_crimson',
+    rarity: 3,
+    title: 'Ruby Sea-Wolf',
+    description: 'Burgundy coat raiding coastal vessels at dusk.'
+  },
+  {
+    id: 'skin_hunter_saika_emerald',
+    name: 'Emerald Sniper Saika',
+    classType: 'HUNTER',
+    folderName: 'hunter_saika_emerald',
+    rarity: 5,
+    title: 'Jade Mercenary Gunner',
+    description: 'Verdant tracer volleys piercing heavily armored foes.'
+  },
+  {
+    id: 'skin_hunter_saika_violet',
+    name: 'Amethyst Volt Saika',
+    classType: 'HUNTER',
+    folderName: 'hunter_saika_violet',
+    rarity: 4,
+    title: 'Nightfire Gunslinger',
+    description: 'Void-amethyst powder bursts illuminating night skies.'
+  },
+  {
+    id: 'skin_hunter_hawkeye_emerald',
+    name: 'Forest Ranger Hawkeye',
+    classType: 'HUNTER',
+    folderName: 'hunter_hawkeye_emerald',
+    rarity: 4,
+    title: 'Emerald Longbowman',
+    description: 'Verdant feathered hat & emerald bowstring aura.'
+  },
+  {
+    id: 'skin_hunter_greenwind_gold',
+    name: 'Solar Gale Archer',
+    classType: 'HUNTER',
+    folderName: 'hunter_greenwind_gold',
+    rarity: 3,
+    title: 'Golden Wind Marksman',
+    description: 'Radiant golden gale-feather cloak speeding arrow volleys.'
+  },
+  {
+    id: 'skin_mage_neptune_emerald',
+    name: 'Emerald Cyber Neptune',
+    classType: 'MAGE',
+    folderName: 'mage_neptune_emerald',
+    rarity: 5,
+    title: 'Jade Processor Mage',
+    description: 'Viridian processor blade glowing with emerald data streams.'
+  },
+  {
+    id: 'skin_mage_neptune_gold',
+    name: 'Solar Gold Neptune',
+    classType: 'MAGE',
+    folderName: 'mage_neptune_gold',
+    rarity: 4,
+    title: 'Aurelian Star Mage',
+    description: 'Golden starlight tunic calling radiant solar cyber-swords.'
+  },
+  {
+    id: 'skin_mage_default_crimson',
+    name: 'Pyromancer High Magus',
+    classType: 'MAGE',
+    folderName: 'mage_default_crimson',
+    rarity: 3,
+    title: 'Ruby Elemental Caster',
+    description: 'Crimson arcane cloak crackling with ember sparks.'
+  },
+  {
+    id: 'skin_mage_warden_emerald',
+    name: 'Verdant Arcane Warden',
+    classType: 'MAGE',
+    folderName: 'mage_warden_emerald',
+    rarity: 4,
+    title: 'Jade Grimoire Keeper',
+    description: 'Emerald mystic wings unleashing verdant ether rings.'
+  },
+  {
+    id: 'skin_archmage_noire_emerald',
+    name: 'Emerald Astral Noire',
+    classType: 'ARCHMAGE',
+    folderName: 'archmage_noire_emerald',
+    rarity: 5,
+    title: 'Jade Star Empress',
+    description: 'Viridian astral blade drawing emerald moon haloes.'
+  },
+  {
+    id: 'skin_archmage_noire_sakura',
+    name: 'Sakura Starlight Noire',
+    classType: 'ARCHMAGE',
+    folderName: 'archmage_noire_sakura',
+    rarity: 5,
+    title: 'Rosy Goddess Archmage',
+    description: 'Blossom-pink magic halo orbiting an ornate sakura saber.'
+  },
+  {
+    id: 'skin_archmage_miko_azure',
+    name: 'Azure Shrine Archmage',
+    classType: 'ARCHMAGE',
+    folderName: 'archmage_miko_azure',
+    rarity: 4,
+    title: 'Celestial Rain Sorceress',
+    description: 'Sky-blue shrine robes chanting tidal arcane hymns.'
+  },
+  {
+    id: 'skin_archmage_default_gold',
+    name: 'Solar Sovereign Magus',
+    classType: 'ARCHMAGE',
+    folderName: 'archmage_default_gold',
+    rarity: 4,
+    title: 'Suncrest High Wizard',
+    description: 'Dazzling gold vestments pouring pure light meteors.'
+  },
+  {
+    id: 'skin_warlock_oichi_frost',
+    name: 'Glacial Shade Oichi',
+    classType: 'WARLOCK',
+    folderName: 'warlock_oichi_frost',
+    rarity: 5,
+    title: 'Frostwraith Medium',
+    description: 'Icy blue spirit fog drifting around dark warlock silks.'
+  },
+  {
+    id: 'skin_warlock_oichi_gold',
+    name: 'Gilded Curse Oichi',
+    classType: 'WARLOCK',
+    folderName: 'warlock_oichi_gold',
+    rarity: 4,
+    title: 'Sunless Gold Hexer',
+    description: 'Cursed amber seals binding ancient phantom hands.'
+  },
+  {
+    id: 'skin_warlock_puppet_crimson',
+    name: 'Crimson Marionette Warlock',
+    classType: 'WARLOCK',
+    folderName: 'warlock_puppet_crimson',
+    rarity: 4,
+    title: 'Blood-String Conjurer',
+    description: 'Scarlet fox mask puppeting bloodfire shikigami.'
+  },
+  {
+    id: 'skin_warlock_karakuri_emerald',
+    name: 'Plague Karakuri Binder',
+    classType: 'WARLOCK',
+    folderName: 'warlock_karakuri_emerald',
+    rarity: 3,
+    title: 'Verdant Dollmaker',
+    description: 'Toxic jade energy pulsing through enchanted puppet strings.'
+  },
+  {
+    id: 'skin_death_knight_kurozonae_crimson',
+    name: 'Bloodfire Kurozonae',
+    classType: 'DEATH_KNIGHT',
+    folderName: 'death_knight_kurozonae_crimson',
+    rarity: 5,
+    title: 'Scarlet Dread Charger',
+    description: 'Crimson demonic cavalry galloping through ember storms.'
+  },
+  {
+    id: 'skin_death_knight_kurozonae_emerald',
+    name: 'Plagueblade Kurozonae',
+    classType: 'DEATH_KNIGHT',
+    folderName: 'death_knight_kurozonae_emerald',
+    rarity: 4,
+    title: 'Blighted Iron Rider',
+    description: 'Emerald unholy aura creeping over obsidian horseplate.'
+  },
+  {
+    id: 'skin_death_knight_horseman_violet',
+    name: 'Void Nightmare Horseman',
+    classType: 'DEATH_KNIGHT',
+    folderName: 'death_knight_horseman_violet',
+    rarity: 5,
+    title: 'Abyssal Dullahan',
+    description: 'Phantom amethyst hellfire surging across dark cavalry.'
+  },
+  {
+    id: 'skin_death_knight_default_gold',
+    name: 'Gilded Fallen Paladin',
+    classType: 'DEATH_KNIGHT',
+    folderName: 'death_knight_default_gold',
+    rarity: 4,
+    title: 'Ashen Crown Knight',
+    description: 'Gold-etched cursed armor swinging heavy runic blades.'
+  },
+  {
+    id: 'skin_demon_hunter_masamune_frost',
+    name: 'Glacier Fang Masamune',
+    classType: 'DEMON_HUNTER',
+    folderName: 'demon_hunter_masamune_frost',
+    rarity: 5,
+    title: 'Frost-Dragon Slayer',
+    description: 'Sapphire six-clawed wyrm arcs tearing icy rifts.'
+  },
+  {
+    id: 'skin_demon_hunter_masamune_gold',
+    name: 'Solar Dragon Masamune',
+    classType: 'DEMON_HUNTER',
+    folderName: 'demon_hunter_masamune_gold',
+    rarity: 5,
+    title: 'Golden One-Eyed Demon',
+    description: 'Blinding golden crescent bursts erupting from six claws.'
+  },
+  {
+    id: 'skin_demon_hunter_default_frost',
+    name: 'Rimeblade Fiend Hunter',
+    classType: 'DEMON_HUNTER',
+    folderName: 'demon_hunter_default_frost',
+    rarity: 4,
+    title: 'Glacial Wing Stalker',
+    description: 'Cryo-blue spirit blades shimmering inside dark wings.'
+  },
+  {
+    id: 'skin_demon_hunter_demon_sakura',
+    name: 'Sakura Abyss Warblade',
+    classType: 'DEMON_HUNTER',
+    folderName: 'demon_hunter_demon_sakura',
+    rarity: 4,
+    title: 'Blossom Fiend',
+    description: 'Sakura-tinted demon hunter cloaked in rose ether mist.'
+  },
+  {
+    id: 'skin_priest_vert_cobalt',
+    name: 'Sapphire Spear Vert',
+    classType: 'PRIEST',
+    folderName: 'priest_vert_cobalt',
+    rarity: 5,
+    title: 'Azure Wind Seraph',
+    description: 'Sky-sapphire lance weaving glowing blue sanctuary barriers.'
+  },
+  {
+    id: 'skin_priest_vert_gold',
+    name: 'Aurelian Goddess Vert',
+    classType: 'PRIEST',
+    folderName: 'priest_vert_gold',
+    rarity: 5,
+    title: 'Dawnlight Oracle',
+    description: 'Radiant golden spear vestments blessing allies with hope.'
+  },
+  {
+    id: 'skin_priest_miko_jade',
+    name: 'Verdant Shrine Miko',
+    classType: 'PRIEST',
+    folderName: 'priest_miko_jade',
+    rarity: 4,
+    title: 'Grove Bow Maiden',
+    description: 'Emerald hakama and celestial jade bow healing vanguard squads.'
+  },
+  {
+    id: 'skin_priest_princess_sakura',
+    name: 'Sakura Blossom Princess',
+    classType: 'PRIEST',
+    folderName: 'priest_princess_sakura',
+    rarity: 4,
+    title: 'Spring Fan Maiden',
+    description: 'Rosy cherry-blossom silks fluttering beside healing lotus seals.'
+  },
+  {
+    id: 'skin_paladin_satake_crimson',
+    name: 'Crimson Thunderbolt Satake',
+    classType: 'PALADIN',
+    folderName: 'paladin_satake_crimson',
+    rarity: 5,
+    title: 'Scarlet Lightning Paladin',
+    description: 'Ignites crimson thunder strikes across righteous battlegrounds.'
+  },
+  {
+    id: 'skin_paladin_satake_emerald',
+    name: 'Emerald Lightning Satake',
+    classType: 'PALADIN',
+    folderName: 'paladin_satake_emerald',
+    rarity: 4,
+    title: 'Jade Judgement Cavalier',
+    description: 'Tempest emerald bolts crackling off sacred blade arcs.'
+  },
+  {
+    id: 'skin_paladin_holybeast_frost',
+    name: 'Glacial Beast Cavalier',
+    classType: 'PALADIN',
+    folderName: 'paladin_holybeast_frost',
+    rarity: 5,
+    title: 'Rimefang Steed',
+    description: 'Rides an ice-flamed divine tiger blazing with glacier fury.'
+  },
+  {
+    id: 'skin_paladin_harada_emerald',
+    name: 'Jade Lance Harada',
+    classType: 'PALADIN',
+    folderName: 'paladin_harada_emerald',
+    rarity: 3,
+    title: 'Verdant Spear Knight',
+    description: 'Emerald flame lance standing resolute beside wounded allies.'
+  },
+  {
+    id: 'skin_druid_jiraiya_cobalt',
+    name: 'Cobalt Toad Sage Jiraiya',
+    classType: 'DRUID',
+    folderName: 'druid_jiraiya_cobalt',
+    rarity: 5,
+    title: 'Azure Wave Hermit',
+    description: 'Sapphire waterfall scrolls surging around frog guardians.'
+  },
+  {
+    id: 'skin_druid_whitetiger_emerald',
+    name: 'Jade Spirit Tiger',
+    classType: 'DRUID',
+    folderName: 'druid_whitetiger_emerald',
+    rarity: 5,
+    title: 'Verdant Byakko Avatar',
+    description: 'Lush emerald tiger stripes blazing with forest sanctuary fire.'
+  },
+  {
+    id: 'skin_druid_whitetiger_crimson',
+    name: 'Crimson Spirit Tiger',
+    classType: 'DRUID',
+    folderName: 'druid_whitetiger_crimson',
+    rarity: 4,
+    title: 'Autumn Fang Byakko',
+    description: 'Fiery vermilion stripes tearing through ancient beast trials.'
+  },
+  {
+    id: 'skin_druid_tiger_violet',
+    name: 'Twilight Panther Druid',
+    classType: 'DRUID',
+    folderName: 'druid_tiger_violet',
+    rarity: 3,
+    title: 'Dusk Stalker Shifter',
+    description: 'Shadow-violet wild tiger bounding through moonlit glades.'
+  },
+  {
+    id: 'skin_shaman_jinrai_emerald',
+    name: 'Jade Storm Jinrai',
+    classType: 'SHAMAN',
+    folderName: 'shaman_jinrai_emerald',
+    rarity: 5,
+    title: 'Verdant Gale Cavalry',
+    description: 'Emerald gale armor tearing cleanly through hostile ranks.'
+  },
+  {
+    id: 'skin_shaman_jinrai_violet',
+    name: 'Abyssal Bolt Jinrai',
+    classType: 'SHAMAN',
+    folderName: 'shaman_jinrai_violet',
+    rarity: 4,
+    title: 'Twilight Storm Rider',
+    description: 'Deep violet thunderbolts arcing off twin storm gauntlets.'
+  },
+  {
+    id: 'skin_shaman_blackclaw_gold',
+    name: 'Golden Claw Shaman',
+    classType: 'SHAMAN',
+    folderName: 'shaman_blackclaw_gold',
+    rarity: 5,
+    title: 'Solar Tiger Medium',
+    description: 'Blazing golden tiger aura shattering dark totemic seals.'
+  },
+  {
+    id: 'skin_shaman_default_cobalt',
+    name: 'Sapphire Fox Shrine',
+    classType: 'SHAMAN',
+    folderName: 'shaman_default_cobalt',
+    rarity: 4,
+    title: 'Azure Kitsune Oracle',
+    description: 'Cobalt foxfire lanterns swirling inside gilded spirit rings.'
+  },
+  {
+    id: 'skin_monk_inshun_gold',
+    name: 'Solar Spear Inshun',
+    classType: 'MONK',
+    folderName: 'monk_inshun_gold',
+    rarity: 5,
+    title: 'Golden Cross-Spear',
+    description: 'Blinding golden lightning bursting from Hozoin lunges.'
+  },
+  {
+    id: 'skin_monk_inshun_emerald',
+    name: 'Jade Thunderbolt Inshun',
+    classType: 'MONK',
+    folderName: 'monk_inshun_emerald',
+    rarity: 4,
+    title: 'Verdant Spear Prodigy',
+    description: 'Emerald lightning arcs flashing across soaring spear combos.'
+  },
+  {
+    id: 'skin_monk_combosaint_crimson',
+    name: 'Blood-Chi Grandmaster',
+    classType: 'MONK',
+    folderName: 'monk_combosaint_crimson',
+    rarity: 5,
+    title: 'Scarlet Palm Saint',
+    description: 'Seismic crimson ki eruptions shattering stone shields.'
+  },
+  {
+    id: 'skin_monk_toudou_cobalt',
+    name: 'Sapphire Captain Toudou',
+    classType: 'MONK',
+    folderName: 'monk_toudou_cobalt',
+    rarity: 3,
+    title: 'Azure Vanguard Spear',
+    description: 'Cobalt haori rushing rapidly beside thunderous spears.'
+  },
+  {
+    id: 'skin_evoker_seiryu_emerald',
+    name: 'Emerald Wyrm Seiryu',
+    classType: 'EVOKER',
+    folderName: 'evoker_seiryu_emerald',
+    rarity: 5,
+    title: 'Jade Dragon General',
+    description: 'Verdant dragon breath roaring from Takeda crests.'
+  },
+  {
+    id: 'skin_evoker_seiryu_gold',
+    name: 'Aurelian Wyrm Seiryu',
+    classType: 'EVOKER',
+    folderName: 'evoker_seiryu_gold',
+    rarity: 5,
+    title: 'Golden Dragon General',
+    description: 'Radiant golden wyrm aura soaring above celestial spires.'
+  },
+  {
+    id: 'skin_evoker_bontenmaru_crimson',
+    name: 'Crimson Wing Bontenmaru',
+    classType: 'EVOKER',
+    folderName: 'evoker_bontenmaru_crimson',
+    rarity: 4,
+    title: 'Scarlet Dragon Prince',
+    description: 'Fiery scarlet dragonwings sweeping wide crescent blasts.'
+  },
+  {
+    id: 'skin_evoker_pegasus_emerald',
+    name: 'Emerald Sky Pegasus',
+    classType: 'EVOKER',
+    folderName: 'evoker_pegasus_emerald',
+    rarity: 3,
+    title: 'Verdant Pegasus Rider',
+    description: 'Emerald wings gliding smoothly above sanctuary clouds.'
   }
 ];
 

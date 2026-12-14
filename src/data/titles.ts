@@ -1,9 +1,10 @@
 import { TitleDefinition } from '../types/game';
+import { SHOGUN_TITLES } from './shogunTitles';
 
 export const STATIC_TITLE_BONUS_PER_UNLOCK = {
-  hpPct: 0.5,
-  atkPct: 0.5,
-  matkPct: 0.5,
+  hpPct: 0.25,
+  atkPct: 0.25,
+  matkPct: 0.25,
 } as const;
 
 export const TITLE_DEFINITIONS: TitleDefinition[] = [
@@ -171,7 +172,7 @@ export const TITLE_DEFINITIONS: TitleDefinition[] = [
     badgeClass: 'bg-gradient-to-r from-amber-950 via-yellow-900/70 to-amber-950 border-yellow-300 text-yellow-200 shadow-[0_0_16px_rgba(253,224,71,0.5)]',
     textColorClass: 'text-yellow-300',
     description: 'Achieved Lv. 60 mastery and Over-Forged a Mythic relic to +15.',
-    requirementLabel: 'Lv. 60 Job + Over-Forge +15 Mythic',
+    requirementLabel: 'Lv. 60 Class + Over-Forge +15 Mythic',
     targetCount: 1,
     stats: { hpPct: 15, atkPct: 15, matkPct: 15, defPct: 15, mdefPct: 15, critPct: 8, dropLuckPct: 10 },
     reward: { shards: 1000, heroFeathers: 20 },
@@ -216,6 +217,7 @@ export const TITLE_DEFINITIONS: TitleDefinition[] = [
     stats: { hpPct: 10, atkPct: 10, matkPct: 10, defPct: 10, mdefPct: 10, critDmgPct: 12, honorBonusPct: 25 },
     reward: { honorCoins: 500, materials: [{ id: 'mat-sovereign-crest', count: 3 }] },
   },
+  ...SHOGUN_TITLES,
 ];
 
 export const TITLE_MAP: Record<string, TitleDefinition> = Object.fromEntries(

@@ -73,7 +73,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             }`}
           >
             <User className="w-5 h-5 mb-1" />
-            <span className="text-[11px]">Jobs</span>
+            <span className="text-[11px]">Classes</span>
           </button>
 
           <button

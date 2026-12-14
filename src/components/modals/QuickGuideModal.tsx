@@ -223,8 +223,8 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
                     <span className="text-slate-400">Forge-refine weapons (+1 to +10) with Gold to multiply base ATK.</span>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-950/80 border border-purple-500/30">
-                    <strong className="text-purple-300 block mb-0.5">👑 [Jobs] Tab</strong>
-                    <span className="text-slate-400">Level up your class and evolve into 17 advanced masteries.</span>
+                    <strong className="text-purple-300 block mb-0.5">👑 [Classes] Tab</strong>
+                    <span className="text-slate-400">Level up your class, switch skins, and evolve into 17 masteries.</span>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-950/80 border border-cyan-500/30">
                     <strong className="text-cyan-300 block mb-0.5">✨ Astral Summon</strong>

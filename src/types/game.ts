@@ -442,6 +442,13 @@ export interface TitleBonusStats {
   honorBonusPct?: number;
 }
 
+export type TitleMetricKey =
+  | 'TOTAL_KILLS'
+  | 'BOSS_AND_CORNER_KILLS'
+  | 'EXPEDITION_SCORE'
+  | 'ARSENAL_SCORE'
+  | 'SHOGUN_PRESTIGE';
+
 export interface TitleDefinition {
   id: string;
   label: string;
@@ -452,6 +459,7 @@ export interface TitleDefinition {
   description: string;
   requirementLabel: string;
   targetCount: number;
+  metricKey?: TitleMetricKey;
   stats: TitleBonusStats;
   shopHonorCost?: number;
   reward: {

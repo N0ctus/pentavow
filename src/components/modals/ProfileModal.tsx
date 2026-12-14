@@ -4,7 +4,7 @@ import { soundManager } from '../../utils/audioManager';
 import { JOB_DEFINITIONS, EXP_TABLE, MAX_JOB_LEVEL } from '../../data/jobs';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { ClassIcon } from '../common/ClassIcon';
-import { User, Edit2, Check, X, Shield, Swords, Sparkles, Heart, Award, Crown, Gift } from 'lucide-react';
+import { User, Edit2, Check, X, Shield, Swords, Sparkles, Heart, Award, Crown, Gift, Search } from 'lucide-react';
 import {
   formatTitleStats,
   getAllTitleProgress,
@@ -32,10 +32,22 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
   const [nameInput, setNameInput] = useState(player.name);
   const [toastMessage, setToastMessage] = useState('');
   const [activeTab, setActiveTab] = useState<'DOSSIER' | 'TITLES'>('DOSSIER');
+  const [titleFilter, setTitleFilter] = useState<'ALL' | 'UNLOCKED' | 'HUNT' | 'BOSS' | 'EXPLORATION' | 'COLLECTION' | 'PVP'>('ALL');
+  const [titleSearch, setTitleSearch] = useState('');
 
   const titleEntries = getAllTitleProgress(player);
   const titleMods = getTitleStatModifiers(player);
   const unclaimedCount = titleEntries.filter(e => e.unlocked && !e.claimed).length;
+  const titleSearchNorm = titleSearch.trim().toLowerCase();
+  const filteredTitleEntries = titleEntries.filter(e => {
+    if (titleFilter === 'UNLOCKED' && !e.unlocked) return false;
+    if (titleFilter !== 'ALL' && titleFilter !== 'UNLOCKED' && e.title.category !== titleFilter) return false;
+    if (!titleSearchNorm) return true;
+    return (
+      e.title.label.toLowerCase().includes(titleSearchNorm) ||
+      e.title.requirementLabel.toLowerCase().includes(titleSearchNorm)
+    );
+  });
 
   const handleSaveName = () => {
     const trimmed = nameInput.trim();
@@ -305,19 +317,60 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             </div>
           </div>
         ) : (
-          <div className="mt-3 flex-1 overflow-y-auto pr-1 space-y-2">
+          <div className="mt-3 flex-1 min-h-0 flex flex-col">
             {/* Collection Static Mastery Banner */}
-            <div className="bg-slate-950/90 border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between text-[10px]">
+            <div className="bg-slate-950/90 border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between text-[10px] shrink-0 mb-2">
               <div>
                 <span className="font-black text-amber-300 block uppercase">Collection Mastery</span>
-                <span className="text-slate-400 text-[9px]">Each unlocked title permanently adds +0.5% HP/ATK/MATK</span>
+                <span className="text-slate-400 text-[9px]">Each unlocked title permanently adds +0.25% HP/ATK/MATK</span>
               </div>
               <span className="font-mono font-black text-emerald-300 bg-emerald-950/70 border border-emerald-500/40 px-2 py-0.5 rounded-lg shrink-0">
                 +{titleMods.staticHpPct}%
               </span>
             </div>
 
-            {titleEntries.map(entry => {
+            {/* Shogun & Achievement Title Search + Filter Pills */}
+            <div className="flex flex-col gap-1.5 mb-2 shrink-0">
+              <div className="relative">
+                <Search className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={titleSearch}
+                  onChange={e => setTitleSearch(e.target.value)}
+                  placeholder={`Search ${titleEntries.length} Shogun & Hero titles...`}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-7 pr-2.5 py-1 text-[10px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                />
+              </div>
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar text-[9px] font-bold">
+                {[
+                  { id: 'ALL', label: `All (${titleEntries.length})` },
+                  { id: 'UNLOCKED', label: `Unlocked (${titleMods.unlockedCount})` },
+                  { id: 'HUNT', label: 'War' },
+                  { id: 'BOSS', label: 'Conquest' },
+                  { id: 'EXPLORATION', label: 'Explore' },
+                  { id: 'COLLECTION', label: 'Arsenal' },
+                  { id: 'PVP', label: 'Shogunate' },
+                ].map(f => (
+                  <button
+                    key={f.id}
+                    onClick={() => {
+                      soundManager.playClick();
+                      setTitleFilter(f.id as typeof titleFilter);
+                    }}
+                    className={`px-2 py-0.5 rounded-md border shrink-0 transition-all cursor-pointer ${
+                      titleFilter === f.id
+                        ? 'bg-amber-500/25 border-amber-400 text-amber-200'
+                        : 'bg-slate-950/80 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto dark-scrollbar pr-1 space-y-2">
+            {filteredTitleEntries.map(entry => {
               const t = entry.title;
               const pct = Math.min(100, Math.round((entry.current / entry.target) * 100));
               const statTags = formatTitleStats(t.stats);
@@ -425,6 +478,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                 </div>
               );
             })}
+            </div>
           </div>
         )}
 

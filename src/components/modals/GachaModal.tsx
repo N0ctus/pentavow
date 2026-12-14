@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { useGameStore, gameActions } from '../../state/useGameStore';
 import { ALL_WEAPONS } from '../../data/weapons';
 import { QUEST_LOCKED_WEAPON_ID_SET } from '../../data/quests';
-import { Weapon, Rarity } from '../../types/game';
+import { Weapon, Rarity, JobType } from '../../types/game';
 import { ALL_HERO_SKINS, HeroSkin } from '../../data/skins';
-import { Sparkles, Gem, Swords, Award, RotateCcw, Feather, Shirt, Shield, Compass, ShoppingBag, Check } from 'lucide-react';
+import { Sparkles, Gem, Swords, Award, RotateCcw, Feather, Shirt, Shield, Compass, ShoppingBag, Check, Search } from 'lucide-react';
 import { getElementBgClass, getElementColor, getRarityBorderClass } from '../../utils/combatUtils';
 import { soundManager } from '../../utils/audioManager';
 import { SpriteRenderer } from '../common/SpriteRenderer';
@@ -24,7 +24,8 @@ export const GachaModal: React.FC = () => {
   const [summonSkinResults, setSummonSkinResults] = useState<{ skin: HeroSkin; isNew: boolean; feathersGranted: number }[] | null>(null);
   const [summonWeaponResults, setSummonWeaponResults] = useState<Weapon[] | null>(null);
   const [showFeatherShop, setShowFeatherShop] = useState(false);
-  const [featherFilterClass, setFeatherFilterClass] = useState<string>('ALL');
+  const [featherFilterClass, setFeatherFilterClass] = useState<'ALL' | JobType>('ALL');
+  const [featherSearch, setFeatherSearch] = useState('');
 
   // -------------------------------------------------------------
   // 1. HERO SKIN SUMMON LOGIC (70% 3-Star, 25% 4-Star, 5% 5-Star FOCUS)
@@ -77,10 +78,17 @@ export const GachaModal: React.FC = () => {
   };
 
   // -------------------------------------------------------------
-  // 2. WEAPON SUMMON LOGIC (Excludes Quest-Locked Mythics & Artifacts)
+  // 2. WEAPON SUMMON LOGIC (1% MYTHIC, 7% 5-Star, 20% 4-Star, 30% 3-Star, 24% 2-Star, 18% 1-Star)
   // -------------------------------------------------------------
   const rollWeapon = (): Weapon => {
     const roll = Math.random() * 100;
+    if (roll < 1) {
+      const mythicPool = ALL_WEAPONS.filter(w => w.isMythic);
+      if (mythicPool.length > 0) {
+        return mythicPool[Math.floor(Math.random() * mythicPool.length)];
+      }
+    }
+
     let targetRarity: Rarity = 1;
     if (roll < 8) {
       targetRarity = 5;
@@ -129,9 +137,13 @@ export const GachaModal: React.FC = () => {
       setIsSummoning(false);
       setSummonWeaponResults(results);
 
+      const hasMythic = results.some(w => w.isMythic);
       const has5Star = results.some(w => w.rarity === 5);
       const has4Star = results.some(w => w.rarity === 4);
-      if (has5Star) {
+      if (hasMythic) {
+        soundManager.playBossBreak();
+        soundManager.playGachaRarity(5);
+      } else if (has5Star) {
         soundManager.playGachaRarity(5);
       } else if (has4Star) {
         soundManager.playGachaRarity(4);
@@ -164,24 +176,25 @@ export const GachaModal: React.FC = () => {
   return (
     <div className="flex-1 w-full h-full flex flex-col bg-slate-950 relative overflow-hidden select-none">
       <ModalSceneBackdrop image="./battlegrounds/FFBE Farplane.jpg" opacityClass="opacity-35" />
-      <div className="relative z-10 flex-1 w-full h-full flex flex-col p-3 overflow-y-auto">
+      <div className="relative z-10 flex-1 w-full h-full min-h-0 flex flex-col p-2 sm:p-3 overflow-y-auto dark-scrollbar">
       {/* Top Currency Status Bar */}
-      <div className="flex items-center justify-between mb-2 px-1">
-        <div className="flex items-center space-x-2">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 px-0.5 shrink-0">
+        <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
           {/* Shards Currency */}
-          <div className="flex items-center space-x-1.5 bg-slate-900 border border-cyan-500/40 px-2.5 py-1 rounded-full shadow-sm">
+          <div className="flex items-center space-x-1 bg-slate-900 border border-cyan-500/40 px-2 py-1 rounded-full shadow-sm">
             <Gem className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-            <span className="text-xs font-black text-cyan-300 font-mono">
+            <span className="text-[11px] sm:text-xs font-black text-cyan-300 font-mono">
               {shards.toLocaleString()}
             </span>
           </div>
 
           {/* Hero Feathers Currency (Astral) */}
-          <div className="flex items-center space-x-1.5 bg-slate-900 border border-amber-500/40 px-2.5 py-1 rounded-full shadow-sm">
+          <div className="flex items-center space-x-1 bg-slate-900 border border-amber-500/40 px-2 py-1 rounded-full shadow-sm">
             <Feather className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-xs font-black text-amber-300 font-mono">
-              {feathers.toLocaleString()} Feathers
+            <span className="text-[11px] sm:text-xs font-black text-amber-300 font-mono">
+              {feathers.toLocaleString()}
             </span>
+            <span className="text-[9px] text-amber-200/80 hidden sm:inline font-bold">Feathers</span>
           </div>
         </div>
 
@@ -191,7 +204,7 @@ export const GachaModal: React.FC = () => {
             soundManager.playClick();
             setShowFeatherShop(!showFeatherShop);
           }}
-          className={`flex items-center space-x-1 text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+          className={`flex items-center space-x-1 text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer shrink-0 ${
             showFeatherShop
               ? 'bg-amber-500 text-slate-950 border-amber-300 font-black'
               : 'bg-slate-900 text-amber-300 border-amber-500/40 hover:bg-slate-800'
@@ -241,55 +254,103 @@ export const GachaModal: React.FC = () => {
       {/* VIEW A: HERO FEATHER EXCHANGE SHOP                            */}
       {/* ============================================================== */}
       {showFeatherShop ? (
-        <div className="flex-1 flex flex-col bg-slate-900/90 rounded-2xl p-3 border border-amber-500/40 shadow-xl overflow-hidden">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-            <div>
+        <div className="flex-1 min-h-0 flex flex-col bg-slate-900/95 rounded-2xl p-2.5 sm:p-3 border border-amber-500/40 shadow-xl overflow-hidden">
+          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800 shrink-0">
+            <div className="min-w-0">
               <h3 className="text-xs font-black text-amber-300 flex items-center space-x-1">
-                <Feather className="w-4 h-4 text-amber-400" />
-                <span>Hero Feather Direct Exchange</span>
+                <Feather className="w-4 h-4 text-amber-400 shrink-0" />
+                <span className="truncate">Hero Feather Direct Exchange</span>
               </h3>
-              <p className="text-[9px] text-slate-400">Unlock any Samurai Hero Skin directly using Hero Feathers!</p>
+              <p className="text-[9px] text-slate-400">Unlock any Hero Skin across all 17 classes ({ALL_HERO_SKINS.length} total).</p>
             </div>
             <button
               onClick={() => setShowFeatherShop(false)}
-              className="text-[10px] text-slate-400 hover:text-white bg-slate-800 px-2 py-0.5 rounded cursor-pointer"
+              className="text-[10px] text-slate-300 hover:text-white bg-slate-800 px-2 py-1 rounded cursor-pointer shrink-0"
             >
               Close
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-            {ALL_HERO_SKINS.map(skin => {
+          <div className="flex flex-col gap-1.5 mb-2 shrink-0">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={featherSearch}
+                onChange={e => setFeatherSearch(e.target.value)}
+                placeholder="Search skin name or class..."
+                className="w-full bg-slate-950/90 border border-slate-700/80 rounded-lg pl-8 pr-3 py-1 text-[11px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+              />
+            </div>
+            <div className="flex items-center gap-1 overflow-x-auto pb-0.5 dark-scrollbar">
+              <button
+                onClick={() => setFeatherFilterClass('ALL')}
+                className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 border cursor-pointer ${
+                  featherFilterClass === 'ALL'
+                    ? 'bg-amber-500 text-slate-950 border-amber-300'
+                    : 'bg-slate-950 text-slate-400 border-slate-800'
+                }`}
+              >
+                ALL
+              </button>
+              {Array.from(new Set(ALL_HERO_SKINS.map(s => s.classType))).map(cls => (
+                <button
+                  key={cls}
+                  onClick={() => setFeatherFilterClass(cls)}
+                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 border cursor-pointer ${
+                    featherFilterClass === cls
+                      ? 'bg-amber-500 text-slate-950 border-amber-300 font-black'
+                      : 'bg-slate-950 text-slate-300 border-slate-800'
+                  }`}
+                >
+                  <ClassIcon job={cls} size="xs" />
+                  <span>{cls.replace(/_/g, ' ')}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex-1 min-h-0 overflow-y-auto dark-scrollbar space-y-2 pr-1">
+            {ALL_HERO_SKINS.filter(skin => {
+              if (featherFilterClass !== 'ALL' && skin.classType !== featherFilterClass) return false;
+              const q = featherSearch.trim().toLowerCase();
+              if (!q) return true;
+              return (
+                skin.name.toLowerCase().includes(q) ||
+                skin.title.toLowerCase().includes(q) ||
+                skin.classType.toLowerCase().replace(/_/g, ' ').includes(q)
+              );
+            }).map(skin => {
               const isUnlocked = !!player.unlockedSkins?.[skin.id];
               const cost = skin.rarity === 5 ? 180 : skin.rarity === 4 ? 80 : 30;
 
               return (
                 <div
                   key={skin.id}
-                  className={`p-2 rounded-xl border flex items-center justify-between transition-all ${
+                  className={`p-2 rounded-xl border flex items-center justify-between gap-2 transition-all ${
                     isUnlocked
-                      ? 'bg-slate-950/60 border-slate-800 opacity-60'
+                      ? 'bg-slate-950/60 border-slate-800 opacity-65'
                       : 'bg-slate-950 border-amber-500/30 hover:border-amber-400'
                   }`}
                 >
-                  <div className="flex items-center space-x-2.5">
-                    <div className="w-16 h-16 bg-slate-900 rounded-lg border border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
-                      <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={0.95} />
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 bg-slate-900 rounded-lg border border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
+                      <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={0.9} />
                     </div>
-                    <div>
-                      <div className="flex items-center space-x-1.5">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start gap-1 flex-wrap">
                         <ClassIcon job={skin.classType} size="xs" />
-                        <span className="text-[11px] font-black text-slate-100">{skin.name}</span>
-                        <span className={`text-[9px] font-bold ${getRarityStarColor(skin.rarity)}`}>
+                        <span className="text-[11px] font-black text-slate-100 leading-snug break-words">{skin.name}</span>
+                        <span className={`text-[9px] font-bold shrink-0 ${getRarityStarColor(skin.rarity)}`}>
                           {skin.rarity}-Star
                         </span>
                       </div>
-                      <span className="text-[9px] text-amber-300 font-semibold">{skin.title}</span>
+                      <span className="text-[9px] text-amber-300 font-semibold block leading-snug break-words">{skin.title}</span>
                       <p className="text-[8px] text-slate-400 line-clamp-1">{skin.description}</p>
                     </div>
                   </div>
 
-                  <div>
+                  <div className="shrink-0">
                     {isUnlocked ? (
                       <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded">
                         Acquired
@@ -298,14 +359,14 @@ export const GachaModal: React.FC = () => {
                       <button
                         disabled={feathers < cost}
                         onClick={() => handleBuySkinWithFeathers(skin, cost)}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center space-x-1 border cursor-pointer ${
+                        className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center space-x-1 border cursor-pointer ${
                           feathers >= cost
                             ? 'bg-amber-500 text-slate-950 border-amber-300 hover:brightness-110 active:scale-95'
                             : 'bg-slate-900 text-slate-500 border-slate-800 cursor-not-allowed'
                         }`}
                       >
                         <Feather className="w-3 h-3" />
-                        <span>{cost} Feathers</span>
+                        <span>{cost}</span>
                       </button>
                     )}
                   </div>
@@ -335,15 +396,15 @@ export const GachaModal: React.FC = () => {
           </span>
         </div>
       ) : summonSkinResults ? (
-        /* VIEW C: HERO SKIN SUMMON RESULTS */
-        <div className="flex-1 flex flex-col bg-slate-900/95 rounded-2xl p-3 border-2 border-amber-400/60 shadow-2xl animate-fadeIn overflow-hidden">
+        /* VIEW C: HERO SKIN SUMMON RESULTS (MOBILE & DESKTOP SAFE) */
+        <div className="flex-1 min-h-0 flex flex-col bg-slate-900/95 rounded-2xl p-2.5 sm:p-3 border-2 border-amber-400/60 shadow-2xl animate-fadeIn overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between mb-2.5 border-b border-slate-800 pb-2 shrink-0">
-            <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-amber-400 animate-spin" />
-              <div>
-                <h3 className="font-black text-sm text-amber-200">Hero Skin Summon Results</h3>
-                <span className="text-[9px] text-purple-300">
+          <div className="flex items-center justify-between gap-2 mb-2 border-b border-slate-800 pb-2 shrink-0">
+            <div className="flex items-center space-x-2 min-w-0">
+              <Sparkles className="w-4 h-4 text-amber-400 animate-spin shrink-0" />
+              <div className="min-w-0">
+                <h3 className="font-black text-xs sm:text-sm text-amber-200 truncate">Hero Skin Summon Results</h3>
+                <span className="text-[9px] text-purple-300 block">
                   {summonSkinResults.length} Samurai Hero Echo{summonSkinResults.length > 1 ? 'es' : ''} Awakened
                 </span>
               </div>
@@ -353,14 +414,14 @@ export const GachaModal: React.FC = () => {
                 soundManager.playClick();
                 setSummonSkinResults(null);
               }}
-              className="text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer"
+              className="text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer shrink-0"
             >
               Done
             </button>
           </div>
 
           {/* Cards Grid */}
-          <div className="flex-1 grid grid-cols-1 gap-2.5 overflow-y-auto pr-1">
+          <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 auto-rows-max gap-2 overflow-y-auto dark-scrollbar pr-1">
             {summonSkinResults.map((item, i) => {
               const skin = item.skin;
               const isEquipped = player.equippedSkins?.[skin.classType] === skin.folderName;
@@ -368,7 +429,7 @@ export const GachaModal: React.FC = () => {
               return (
                 <div
                   key={i}
-                  className={`p-2.5 rounded-xl border bg-slate-950 flex items-center space-x-3 overflow-hidden shadow-md transition-all ${
+                  className={`p-2 sm:p-2.5 rounded-xl border bg-slate-950 flex items-center gap-2.5 shadow-md transition-all ${
                     skin.rarity === 5
                       ? 'border-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.35)] bg-gradient-to-r from-amber-950/40 via-slate-950 to-slate-950'
                       : skin.rarity === 4
@@ -377,30 +438,35 @@ export const GachaModal: React.FC = () => {
                   }`}
                 >
                   {/* Animated Character Sprite */}
-                  <div className="w-20 h-20 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-inner">
-                    <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={1.1} />
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-inner">
+                    <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={1.0} />
                   </div>
 
-                  <div className="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
+                  <div className="flex-1 min-w-0 flex flex-col justify-between gap-1 py-0.5">
                     {/* Row 1: Class + Rarity */}
-                    <div className="flex items-center justify-between text-[8px] mb-0.5">
+                    <div className="flex items-center justify-between gap-1 text-[8px] flex-wrap">
                       <div className="flex items-center space-x-1 shrink-0">
                         <ClassIcon job={skin.classType} size="xs" />
-                        <span className="text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider">{skin.classType}</span>
+                        <span className="text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider">{skin.classType.replace(/_/g, ' ')}</span>
                       </div>
                       <span className={`font-black text-[9px] shrink-0 ${getRarityStarColor(skin.rarity)}`}>
                         {skin.rarity}-Star
                       </span>
                     </div>
 
-                    {/* Row 2: Name */}
-                    <span className="text-xs font-black text-slate-100 truncate block leading-tight">{skin.name}</span>
-                    {/* Row 3: Title */}
-                    <span className="text-[9px] text-amber-300/90 font-medium truncate block leading-tight">{skin.title}</span>
+                    {/* Row 2: Full Unclipped Name & Title */}
+                    <div className="min-w-0">
+                      <span className="text-xs sm:text-[13px] font-black text-slate-100 leading-snug break-words block">
+                        {skin.name}
+                      </span>
+                      <span className="text-[9px] text-amber-300/90 font-medium leading-snug break-words block">
+                        {skin.title}
+                      </span>
+                    </div>
 
                     {/* Row 4: Status + Equip Button (Never overflows!) */}
-                    <div className="mt-1.5 pt-1.5 border-t border-slate-800/80 flex items-center justify-between gap-1.5">
-                      <div className="shrink-0 overflow-hidden">
+                    <div className="pt-1 border-t border-slate-800/80 flex items-center justify-between gap-1.5 flex-wrap">
+                      <div className="shrink-0">
                         {item.isNew ? (
                           <span className="text-[7.5px] font-black text-emerald-300 bg-emerald-950/80 border border-emerald-500/50 px-2 py-0.5 rounded-full flex items-center space-x-1 animate-pulse">
                             <span>NEW UNLOCKED!</span>
@@ -423,9 +489,12 @@ export const GachaModal: React.FC = () => {
                           <button
                             onClick={() => {
                               soundManager.playClick();
+                              if (player.currentJob !== skin.classType) {
+                                gameActions.switchJob(skin.classType);
+                              }
                               gameActions.equipSkin(skin.classType, skin.folderName);
                             }}
-                            className="text-[8px] font-black text-slate-950 bg-amber-400 hover:bg-amber-300 active:scale-95 px-3 py-0.5 rounded-lg transition-all shadow-md cursor-pointer flex items-center space-x-1 shrink-0"
+                            className="text-[8px] font-black text-slate-950 bg-amber-400 hover:bg-amber-300 active:scale-95 px-2.5 py-0.5 rounded-lg transition-all shadow-md cursor-pointer flex items-center space-x-1 shrink-0"
                           >
                             <span>Equip</span>
                           </button>
@@ -476,15 +545,15 @@ export const GachaModal: React.FC = () => {
           </div>
         </div>
       ) : summonWeaponResults ? (
-        /* VIEW D: WEAPON SUMMON RESULTS */
-        <div className="flex-1 flex flex-col bg-slate-900/95 rounded-2xl p-3 border-2 border-cyan-400/60 shadow-2xl animate-fadeIn overflow-hidden">
+        /* VIEW D: WEAPON SUMMON RESULTS (1% MYTHIC + MOBILE SAFE NAMES) */
+        <div className="flex-1 min-h-0 flex flex-col bg-slate-900/95 rounded-2xl p-2.5 sm:p-3 border-2 border-cyan-400/60 shadow-2xl animate-fadeIn overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between mb-2.5 border-b border-slate-800 pb-2 shrink-0">
-            <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-cyan-400 animate-spin" />
-              <div>
-                <h3 className="font-black text-sm text-cyan-200">Relic Weapon Summon Results</h3>
-                <span className="text-[9px] text-slate-400">
+          <div className="flex items-center justify-between gap-2 mb-2 border-b border-slate-800 pb-2 shrink-0">
+            <div className="flex items-center space-x-2 min-w-0">
+              <Sparkles className="w-4 h-4 text-cyan-400 animate-spin shrink-0" />
+              <div className="min-w-0">
+                <h3 className="font-black text-xs sm:text-sm text-cyan-200 truncate">Relic Weapon Summon Results</h3>
+                <span className="text-[9px] text-slate-400 block">
                   {summonWeaponResults.length} Celestial Relic{summonWeaponResults.length > 1 ? 's' : ''} Acquired
                 </span>
               </div>
@@ -494,46 +563,51 @@ export const GachaModal: React.FC = () => {
                 soundManager.playClick();
                 setSummonWeaponResults(null);
               }}
-              className="text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer"
+              className="text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer shrink-0"
             >
               Done
             </button>
           </div>
 
           {/* Cards Grid */}
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto pr-1">
+          <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 auto-rows-max gap-2 overflow-y-auto dark-scrollbar pr-1">
             {summonWeaponResults.map((w, i) => {
               return (
                 <div
                   key={i}
-                  className={`p-2.5 rounded-xl border bg-slate-950 flex flex-col justify-between overflow-hidden shadow-sm ${getRarityBorderClass(
-                    w.rarity,
-                    w.isMythic
-                  )}`}
+                  className={`p-2 sm:p-2.5 rounded-xl border bg-slate-950 flex flex-col justify-between gap-1.5 shadow-sm ${
+                    w.isMythic ? 'mythic-card-glow ' : ''
+                  }${getRarityBorderClass(w.rarity, w.isMythic)}`}
                 >
-                  <div className="flex items-center justify-between text-[8px] mb-1">
-                    <span className={`px-1.5 py-0.2 rounded font-bold ${getElementBgClass(w.element)}`}>
+                  <div className="flex items-center justify-between text-[8px]">
+                    <span className={`px-1.5 py-0.5 rounded font-bold ${getElementBgClass(w.element)}`}>
                       {w.element}
                     </span>
-                    <span className={`font-black text-[9px] ${w.isMythic ? 'text-rose-300 drop-shadow-[0_0_6px_rgba(244,63,94,0.85)]' : getRarityStarColor(w.rarity)}`}>
-                      {w.isMythic ? '✦ MYTHIC' : `${w.rarity}-Star`}
+                    <span className={`font-black text-[9px] ${w.isMythic ? 'text-rose-300 bg-rose-950/90 border border-rose-400/60 px-1.5 py-0.5 rounded drop-shadow-[0_0_6px_rgba(244,63,94,0.85)]' : getRarityStarColor(w.rarity)}`}>
+                      {w.isMythic ? '✦ 1% MYTHIC' : `${w.rarity}-Star`}
                     </span>
                   </div>
 
-                  <div className="flex items-center space-x-2 my-1">
-                    <AnimatedWeaponIcon
-                      weapon={w}
-                      className="w-8 h-8 filter drop-shadow-[0_0_5px_rgba(255,255,255,0.4)] shrink-0"
-                    />
+                  <div className="flex items-center space-x-2 min-w-0">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center shrink-0">
+                      <AnimatedWeaponIcon
+                        weapon={w}
+                        className="w-9 h-9 sm:w-10 sm:h-10 filter drop-shadow-[0_0_5px_rgba(255,255,255,0.4)]"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
-                      <span className="font-bold text-xs text-slate-100 truncate block leading-tight">{w.name}</span>
-                      <span className="text-[8px] text-cyan-300 font-medium truncate block">{w.category}</span>
+                      <span className={`font-black text-xs leading-snug break-words block ${w.isMythic ? 'text-rose-200' : 'text-slate-100'}`}>
+                        {w.name}
+                      </span>
+                      <span className="text-[8.5px] text-cyan-300 font-medium leading-snug break-words block">
+                        {w.category} • +{Math.max(w.baseAtk, w.baseMatk)} {w.baseMatk > w.baseAtk ? 'MATK' : 'ATK'}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="pt-1 border-t border-slate-800/80 flex items-center justify-between text-[8px] text-slate-400">
-                    <span className="truncate">Skill: {w.activeSkillName}</span>
-                    <span className="text-amber-300 font-bold shrink-0">Ult: {w.ultimateSkillName}</span>
+                  <div className="pt-1 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[8px] text-slate-400 flex-wrap">
+                    <span className="break-words">Skill: {w.activeSkillName}</span>
+                    <span className="text-amber-300 font-bold break-words">Ult: {w.ultimateSkillName}</span>
                   </div>
                 </div>
               );
@@ -683,10 +757,10 @@ export const GachaModal: React.FC = () => {
                     <ClassIcon job={item.classType} size="xs" />
                   </div>
                   <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-0.5 shadow-inner">
-                    <SpriteRenderer job={item.classType} skin={item.skin} scale={1.05} />
+                    <SpriteRenderer job={item.classType} skin={item.skin} scale={0.98} />
                   </div>
-                  <span className="text-[9.5px] sm:text-[10px] font-black text-slate-100 truncate w-full">{item.name}</span>
-                  <span className="text-[7.5px] sm:text-[8px] text-amber-300/90 truncate w-full">{item.title}</span>
+                  <span className="text-[9.5px] sm:text-[10px] font-black text-slate-100 leading-tight break-words w-full line-clamp-2">{item.name}</span>
+                  <span className="text-[7.5px] sm:text-[8px] text-amber-300/90 leading-tight break-words w-full line-clamp-1">{item.title}</span>
                 </div>
               ))}
             </div>
@@ -742,11 +816,11 @@ export const GachaModal: React.FC = () => {
                   Celestial Relic Weapon Summon
                 </h2>
                 <p className="text-[10px] text-cyan-200/80 mt-0.5">
-                  Summon signature weapons! (✦ Mythic & Class 5★ Artifacts are earned from Quests)
+                  Summon signature weapons — now featuring an ultra-rare ✦ 1% Animated Mythic drop rate alongside endgame Mythic Quests!
                 </p>
                 <div className="flex flex-wrap gap-1.5 mt-2 text-[9px] font-bold">
-                  <span className="text-rose-300 bg-rose-950/60 px-1.5 py-0.5 rounded border border-rose-400/50">✦ Mythic & Artifacts: Quests</span>
-                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★ Legend: 8%</span>
+                  <span className="text-rose-200 bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-400/70">✦ Mythic: 1%</span>
+                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★ Legend: 7%</span>
                   <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★ Epic: 20%</span>
                   <span className="text-sky-400 bg-sky-950/50 px-1.5 py-0.5 rounded border border-sky-500/30">3★ Rare: 30%</span>
                   <span className="text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-500/30">2★ Unc: 24%</span>
@@ -764,16 +838,17 @@ export const GachaModal: React.FC = () => {
             </div>
           </div>
 
-          {/* Featured 5-Star Summon Weapons */}
-          <div className="grid grid-cols-2 gap-2 mb-3">
-            {ALL_WEAPONS.filter(w => w.rarity === 5 && !w.isMythic && !QUEST_LOCKED_WEAPON_ID_SET.has(w.id))
-              .slice(0, 4)
-              .map(w => {
+          {/* Featured Mythic (1%) & 5-Star Summon Weapons */}
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2 mb-3">
+            {[
+              ...ALL_WEAPONS.filter(w => w.isMythic).slice(0, 1),
+              ...ALL_WEAPONS.filter(w => w.rarity === 5 && !w.isMythic && !QUEST_LOCKED_WEAPON_ID_SET.has(w.id)).slice(0, 3),
+            ].map(w => {
               return (
                 <div
                   key={w.id}
                   className={`bg-slate-900/80 rounded-xl p-2 border shadow-sm flex flex-col justify-between ${
-                    w.isMythic ? 'border-rose-400/70 mythic-card-glow' : 'border-amber-400/40'
+                    w.isMythic ? 'border-rose-400/80 mythic-card-glow' : 'border-amber-400/40'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[8px] mb-1">
@@ -781,17 +856,17 @@ export const GachaModal: React.FC = () => {
                       {w.element}
                     </span>
                     <span className={`font-black ${w.isMythic ? 'text-rose-300' : 'text-amber-400'}`}>
-                      {w.isMythic ? '✦ MYTHIC' : '5-Star'}
+                      {w.isMythic ? '✦ 1% MYTHIC' : '5-Star'}
                     </span>
                   </div>
-                  <div className="flex items-center space-x-1.5 my-0.5">
+                  <div className="flex items-center space-x-1.5 my-0.5 min-w-0">
                     <AnimatedWeaponIcon
                       weapon={w}
-                      className="w-7 h-7 filter drop-shadow-[0_0_4px_rgba(255,255,255,0.4)]"
+                      className="w-8 h-8 shrink-0 filter drop-shadow-[0_0_4px_rgba(255,255,255,0.4)]"
                     />
-                    <span className="text-[10px] font-bold text-slate-100 truncate">{w.name}</span>
+                    <span className="text-[10px] font-bold text-slate-100 leading-tight break-words min-w-0 flex-1">{w.name}</span>
                   </div>
-                  <span className="text-[8px] text-cyan-300 font-semibold truncate">Ult: {w.ultimateSkillName}</span>
+                  <span className="text-[8px] text-cyan-300 font-semibold break-words">Ult: {w.ultimateSkillName}</span>
                 </div>
               );
             })}

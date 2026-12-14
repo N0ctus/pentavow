@@ -90,9 +90,13 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
             const currentSecProg = hasSecondary
               ? Math.min(secTarget, player.questSecondaryProgress?.[q.id] || 0)
               : 0;
+            const reqJob = q.requiredJob || player.currentJob;
+            const currentClassLvl = player.jobs[reqJob]?.level || 1;
+            const levelMet = !q.requiredClassLevel || currentClassLvl >= q.requiredClassLevel;
             const primaryDone = currentProg >= q.requiredCount;
             const secondaryDone = !hasSecondary || currentSecProg >= secTarget;
-            const isReadyToClaim = !isCompleted && primaryDone && secondaryDone;
+            const objectivesDone = primaryDone && secondaryDone;
+            const isReadyToClaim = !isCompleted && objectivesDone && levelMet;
             const rewardWeapon = q.rewardWeaponId ? WEAPON_MAP[q.rewardWeaponId] : null;
             const isMythic = Boolean(q.isMythicQuest || rewardWeapon?.isMythic);
 
@@ -119,7 +123,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                       </span>
                       {isMythic ? (
                         <span className="text-[8px] font-black text-rose-200 bg-rose-950/90 border border-rose-400/60 px-1.5 rounded">
-                          ✦ MYTHIC TRIAL {q.requiredJob ? `• ${q.requiredJob.replace(/_/g, ' ')}` : ''}
+                          ✦ MYTHIC TRIAL {q.requiredJob ? `• ${q.requiredJob.replace(/_/g, ' ')}` : ''}{q.requiredClassLevel ? ` Lv.${q.requiredClassLevel}+` : ''}
                         </span>
                       ) : q.isClassQuest ? (
                         <span className="text-[8px] font-black text-yellow-300 bg-yellow-950/80 border border-yellow-500/50 px-1.5 rounded">
@@ -218,6 +222,24 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                   </div>
                 )}
 
+                {/* Endgame Class Level Gate Bar */}
+                {q.requiredClassLevel && (
+                  <div className="mt-1.5">
+                    <div className="flex justify-between text-[9px] text-slate-400 font-mono mb-0.5">
+                      <span>CLASS MASTERY ({reqJob.replace(/_/g, ' ')})</span>
+                      <span className={levelMet ? 'text-emerald-400 font-bold' : 'text-rose-300 font-bold'}>
+                        Lv. {currentClassLvl} / {q.requiredClassLevel}
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                      <div
+                        className={`h-full transition-all ${levelMet ? 'bg-emerald-400' : 'bg-rose-500/80'}`}
+                        style={{ width: `${Math.min(100, (currentClassLvl / q.requiredClassLevel) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {/* Rewards & Claim Button */}
                 <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between">
                   <div className="flex items-center space-x-2 text-[10px]">
@@ -251,7 +273,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                       })}
                   </div>
 
-                  {isReadyToClaim && (
+                  {isReadyToClaim ? (
                     <button
                       onClick={() => {
                         const ok = gameActions.claimQuestReward(q.id);
@@ -265,7 +287,11 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                     >
                       {isMythic ? 'Awaken Mythic' : 'Claim Reward'}
                     </button>
-                  )}
+                  ) : !isCompleted && objectivesDone && !levelMet && q.requiredClassLevel ? (
+                    <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wide bg-slate-900 border border-rose-500/40 text-rose-300 shrink-0">
+                      Need {reqJob.replace(/_/g, ' ')} Lv.{q.requiredClassLevel}
+                    </span>
+                  ) : null}
                 </div>
               </div>
             );

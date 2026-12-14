@@ -39,6 +39,33 @@ export function getTitleProgressValue(profile: PlayerProfile, titleId: string): 
     Object.keys(profile.defeatedRealmBosses || {}).length
   );
 
+  const totalKillsAll =
+    stats.totalKills ||
+    ((stats.slimeKills || 0) + (stats.wolfKills || 0) + (stats.hawkKills || 0) + (stats.cornerKills || 0) + defeatedBossCount);
+  const dungeonCount = (stats.trueSoloClears || 0) + (stats.farplaneClears || 0);
+  const unlockedSkinCount = Object.values(profile.unlockedSkins || {}).filter(Boolean).length;
+
+  const def = TITLE_MAP[titleId];
+  if (def?.metricKey) {
+    switch (def.metricKey) {
+      case 'TOTAL_KILLS':
+        return totalKillsAll;
+      case 'BOSS_AND_CORNER_KILLS':
+        return defeatedBossCount + (stats.cornerKills || 0);
+      case 'EXPEDITION_SCORE':
+        return (stats.chestsOpened || 0) + dungeonCount * 6 + (stats.cornerKills || 0) * 2;
+      case 'ARSENAL_SCORE':
+        return (profile.inventory?.length || 0) + unlockedSkinCount * 2 + maxUpgradeInSave * 4;
+      case 'SHOGUN_PRESTIGE':
+        return (
+          (profile.pvpStats?.wins || 0) * 6 +
+          (profile.completedQuests?.length || 0) * 10 +
+          maxJobLevel * 3 +
+          Math.max(0, Math.floor(((profile.pvpStats?.elo || 1000) - 1000) / 8))
+        );
+    }
+  }
+
   switch (titleId) {
     case 'title-novice-hunter':
       return 1;

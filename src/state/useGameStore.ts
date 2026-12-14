@@ -1925,15 +1925,26 @@ export const gameActions = {
     const added: Weapon[] = [];
     let dupeGold = 0;
     let dupeShards = 0;
+    let dupeAbyssalCores = 0;
 
     newWeapons.forEach(w => {
       if (existingIds.has(w.id)) {
-        // Duplicate compensation!
-        dupeGold += w.rarity === 5 ? 5000 : w.rarity === 4 ? 1000 : 300;
-        dupeShards += w.rarity === 5 ? 50 : w.rarity === 4 ? 15 : 5;
+        // Duplicate compensation (Mythic duplicates grant endgame Abyssal Cores!)
+        if (w.isMythic) {
+          dupeGold += 15000;
+          dupeShards += 150;
+          dupeAbyssalCores += 3;
+          gameActions.addNotification(`✦ MYTHIC ECHO CONVERTED: ${w.name} (+15k Gold, +150 Shards, +3 Abyssal Cores)`, 3200);
+        } else {
+          dupeGold += w.rarity === 5 ? 5000 : w.rarity === 4 ? 1000 : 300;
+          dupeShards += w.rarity === 5 ? 50 : w.rarity === 4 ? 15 : 5;
+        }
       } else {
         existingIds.add(w.id);
         added.push(w);
+        if (w.isMythic) {
+          gameActions.addNotification(`✦ 1% MYTHIC SUMMONED: ${w.name} unlocked!`, 3600);
+        }
       }
     });
 
@@ -1946,6 +1957,9 @@ export const gameActions = {
     });
     state.player.gold += dupeGold;
     state.player.tesseraShards += dupeShards;
+    if (dupeAbyssalCores > 0) {
+      state.player.materials['mat-abyssal-core'] = (state.player.materials['mat-abyssal-core'] || 0) + dupeAbyssalCores;
+    }
     notify();
   },
 
@@ -3116,6 +3130,11 @@ export const gameActions = {
     const secProg = state.player.questSecondaryProgress?.[questId] || 0;
     if (prog < q.requiredCount) return false;
     if (q.secondaryRequiredCount && secProg < q.secondaryRequiredCount) return false;
+    if (q.requiredClassLevel) {
+      const targetJob = q.requiredJob || state.player.currentJob;
+      const jobLevel = state.player.jobs[targetJob]?.level || 1;
+      if (jobLevel < q.requiredClassLevel) return false;
+    }
 
     // Grant rewards
     state.player.gold += q.rewardGold;
