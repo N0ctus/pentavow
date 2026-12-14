@@ -49,6 +49,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
     );
   });
 
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   const handleSaveName = () => {
     const trimmed = nameInput.trim();
     if (!trimmed) return;
@@ -69,35 +77,48 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
   };
 
   return (
-    <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[400px] max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
+    <div
+      onClick={e => {
+        if (e.target === e.currentTarget) {
+          soundManager.playClick();
+          onClose();
+        }
+      }}
+      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-[400px] max-h-[92dvh] sm:max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col overflow-hidden relative"
+      >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center">
+        <div className="flex items-center justify-between pb-2 sm:pb-3 border-b border-slate-800 shrink-0">
+          <div className="flex items-center space-x-2 min-w-0">
+            <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center shrink-0">
               <User className="w-4 h-4 text-amber-400" />
             </div>
-            <div>
-              <h3 className="font-black text-sm text-slate-100">Hunter Passport</h3>
-              <p className="text-[10px] text-slate-400">Character Identity & Combat Dossier</p>
+            <div className="min-w-0">
+              <h3 className="font-black text-sm text-slate-100 truncate">Hunter Passport</h3>
+              <p className="text-[10px] text-slate-400 truncate">Character Identity &amp; Combat Dossier</p>
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close Hunter Passport"
             onClick={() => {
               soundManager.playClick();
               onClose();
             }}
-            className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800/80 transition-colors"
+            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Character Visual Showcase */}
-        <div className="mt-3 bg-gradient-to-br from-amber-950/30 via-slate-900 to-slate-950 border border-amber-500/30 rounded-xl p-3 flex items-center space-x-3 shadow-inner">
-          <div className="w-24 h-24 bg-slate-950 rounded-xl border border-amber-500/40 flex items-center justify-center overflow-hidden shrink-0 shadow-lg relative">
+        {/* Character Visual Showcase (hidden above tabs on ultra-short <480px landscape where it appears cleanly inside Dossier scroll instead) */}
+        <div className="mt-2 sm:mt-3 bg-gradient-to-br from-amber-950/30 via-slate-900 to-slate-950 border border-amber-500/30 rounded-xl p-2 sm:p-3 flex items-center space-x-2.5 sm:space-x-3 shadow-inner shrink-0 [@media(max-height:500px)]:hidden">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-amber-500/40 flex items-center justify-center overflow-hidden shrink-0 shadow-lg relative">
             <SpriteRenderer
               job={currentJob}
               skin={player.equippedSkins?.[currentJob]}
@@ -156,10 +177,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                     soundManager.playClick();
                     setIsEditingName(true);
                   }}
-                  className="p-1 text-slate-400 hover:text-amber-300 hover:bg-slate-800 rounded transition-colors"
+                  className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-amber-300 hover:bg-slate-800 rounded transition-colors shrink-0"
                   title="Change Name"
                 >
-                  <Edit2 className="w-3 h-3 text-amber-400" />
+                  <Edit2 className="w-3.5 h-3.5 text-amber-400" />
                 </button>
               </div>
             )}
@@ -176,13 +197,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
         </div>
 
         {/* Tab Bar: Combat Dossier vs Titles & Achievements */}
-        <div className="mt-3 grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+        <div className="mt-2 sm:mt-3 grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
           <button
             onClick={() => {
               soundManager.playClick();
               setActiveTab('DOSSIER');
             }}
-            className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all ${
+            className={`min-h-[30px] py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all ${
               activeTab === 'DOSSIER'
                 ? 'bg-amber-500 text-slate-950 shadow'
                 : 'text-slate-400 hover:text-slate-200'
@@ -195,7 +216,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
               soundManager.playClick();
               setActiveTab('TITLES');
             }}
-            className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1 relative ${
+            className={`min-h-[30px] py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1 relative ${
               activeTab === 'TITLES'
                 ? 'bg-amber-500 text-slate-950 shadow'
                 : 'text-slate-400 hover:text-slate-200'
@@ -218,7 +239,21 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
         )}
 
         {activeTab === 'DOSSIER' ? (
-          <div className="mt-3 flex-1 overflow-y-auto pr-0.5 space-y-2.5">
+          <div className="mt-2 sm:mt-3 flex-1 min-h-0 overflow-y-auto dark-scrollbar pr-0.5 space-y-2.5">
+            {/* Compact Showcase copy visible strictly in short landscape (<500px tall) so identity stays accessible without squeezing scroll */}
+            <div className="hidden [@media(max-height:500px)]:flex bg-gradient-to-br from-amber-950/30 via-slate-900 to-slate-950 border border-amber-500/30 rounded-xl p-2 items-center space-x-2.5 shadow-inner">
+              <div className="w-12 h-12 bg-slate-950 rounded-lg border border-amber-500/40 flex items-center justify-center overflow-hidden shrink-0">
+                <SpriteRenderer job={currentJob} skin={player.equippedSkins?.[currentJob]} scale={0.75} isPlayer={true} name={player.name} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className={`text-[9px] font-black uppercase px-1 rounded border ${titleMods.equippedTitle.badgeClass}`}>
+                  [{titleMods.equippedTitle.label}]
+                </span>
+                <div className="text-xs font-black text-slate-100 truncate mt-0.5">
+                  {player.name} <span className="text-[10px] text-amber-300 font-bold">Lv.{jobProgress.level} {jobDef.name}</span>
+                </div>
+              </div>
+            </div>
             {!isEditingName && (
               <button
                 onClick={() => {
@@ -483,8 +518,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
         )}
 
         {/* Close Button */}
-        <div className="mt-3 pt-2 border-t border-slate-800">
+        <div className="mt-2 sm:mt-3 pt-2 border-t border-slate-800 shrink-0">
           <button
+            type="button"
             onClick={() => {
               soundManager.playClick();
               onClose();

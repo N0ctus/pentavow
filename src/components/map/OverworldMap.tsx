@@ -2024,17 +2024,17 @@ export const OverworldMap: React.FC = () => {
       )}
 
       {/* Quick Action Pills */}
-      <div className="absolute top-3 left-3 flex flex-col items-start space-y-1.5 z-20 max-w-[calc(100%-152px)]">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 flex flex-col items-start space-y-1.5 z-20 max-w-[calc(100%-104px)] sm:max-w-[calc(100%-152px)]">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
           <button
             onClick={(e) => {
               e.stopPropagation();
               soundManager.playClick();
               setShowQuestModal(true);
             }}
-            className="min-h-[34px] sm:min-h-0 bg-slate-900/90 border border-amber-500/70 text-amber-300 text-[10px] font-bold px-3 py-1.5 sm:py-1 rounded-full shadow-[0_2px_8px_rgba(245,158,11,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all touch-manipulation"
+            className="min-h-[30px] bg-slate-900/90 border border-amber-500/70 text-amber-300 text-[10px] font-bold px-2.5 sm:px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(245,158,11,0.3)] flex items-center space-x-1 hover:brightness-110 active:scale-95 transition-all touch-manipulation"
           >
-            <Scroll className="w-3.5 h-3.5 text-amber-400" />
+            <Scroll className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span>Quests</span>
           </button>
 
@@ -2045,9 +2045,9 @@ export const OverworldMap: React.FC = () => {
                 soundManager.playClick();
                 setShowDungeonModal(true);
               }}
-              className="min-h-[34px] sm:min-h-0 bg-slate-900/90 border border-purple-500/70 text-purple-300 text-[10px] font-bold px-3 py-1.5 sm:py-1 rounded-full shadow-[0_2px_8px_rgba(168,85,247,0.3)] flex items-center space-x-1.5 hover:brightness-110 active:scale-95 transition-all animate-fadeIn touch-manipulation"
+              className="min-h-[30px] bg-slate-900/90 border border-purple-500/70 text-purple-300 text-[10px] font-bold px-2.5 sm:px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(168,85,247,0.3)] flex items-center space-x-1 hover:brightness-110 active:scale-95 transition-all animate-fadeIn touch-manipulation"
             >
-              <Castle className="w-3.5 h-3.5 text-purple-400" />
+              <Castle className="w-3.5 h-3.5 text-purple-400 shrink-0" />
               <span>Dungeons</span>
             </button>
           )}
@@ -2153,7 +2153,7 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowOverworldEmotes(prev => !prev);
             }}
-            className="min-h-[34px] min-w-[34px] sm:min-h-0 sm:min-w-0 px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-full bg-slate-900/90 border border-amber-400/60 text-amber-200 font-bold text-[10px] shadow hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation flex items-center justify-center"
+            className="min-h-[30px] min-w-[30px] px-2 py-1 rounded-full bg-slate-900/90 border border-amber-400/60 text-amber-200 font-bold text-[10px] shadow hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation flex items-center justify-center"
             title="Send Co-op Emote"
           >
             💬
@@ -2164,7 +2164,7 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowCoopModal(true);
             }}
-            className="min-h-[34px] sm:min-h-0 flex items-center space-x-1 px-2.5 py-1.5 sm:py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
+            className="min-h-[30px] flex items-center space-x-1 px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
             title="Open Co-op Multiplayer Room"
           >
             <Users className="w-3 h-3 text-cyan-300" />

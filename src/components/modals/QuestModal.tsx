@@ -17,6 +17,14 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
   const player = store.player;
   const [filter, setFilter] = useState<'ALL' | 'MYTHIC' | 'ARTIFACTS' | 'DAILY'>('ALL');
 
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   const filteredQuests = QUESTS.filter(q => {
     if (filter === 'MYTHIC') return Boolean(q.isMythicQuest);
     if (filter === 'ARTIFACTS') return Boolean(q.isClassQuest && !q.isMythicQuest);
@@ -25,29 +33,43 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
   });
 
   return (
-    <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[420px] max-h-[92%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-2xl p-4 shadow-[0_0_30px_rgba(245,158,11,0.3)] flex flex-col overflow-hidden relative">
+    <div
+      onClick={e => {
+        if (e.target === e.currentTarget) {
+          soundManager.playClick();
+          onClose();
+        }
+      }}
+      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-[420px] max-h-[94dvh] sm:max-h-[92%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-2xl p-3 sm:p-4 shadow-[0_0_30px_rgba(245,158,11,0.3)] flex flex-col overflow-hidden relative"
+      >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Earth Shrine.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between pb-2 border-b border-slate-800 shrink-0">
-          <div className="flex items-center space-x-2">
-            <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center">
-              <Scroll className="w-5 h-5 text-amber-400" />
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800 shrink-0">
+          <div className="flex items-center space-x-2 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0">
+              <Scroll className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
             </div>
-            <div>
-              <h3 className="font-black text-sm text-slate-100 flex items-center space-x-1.5">
-                <span>Bounty Board, Artifacts & Mythics</span>
+            <div className="min-w-0">
+              <h3 className="font-black text-xs sm:text-sm text-slate-100 leading-tight">
+                Bounty Board, Artifacts &amp; Mythics
               </h3>
-              <p className="text-[10px] text-amber-300">Complete Trials to Unlock 5★ Legendaries & ✦ Mythic Blades</p>
+              <p className="text-[9.5px] sm:text-[10px] text-amber-300 leading-tight">Complete Trials to Unlock 5★ Legendaries &amp; ✦ Mythic Blades</p>
             </div>
           </div>
           <button
-            onClick={() => {
+            type="button"
+            aria-label="Close Quests"
+            onClick={e => {
+              e.stopPropagation();
               soundManager.playClick();
               onClose();
             }}
-            className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800"
+            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -67,7 +89,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                 soundManager.playClick();
                 setFilter(t.id as typeof filter);
               }}
-              className={`py-1 text-[10px] font-black rounded-lg border transition-all ${
+              className={`min-h-[30px] py-1 px-1 text-[9.5px] sm:text-[10px] font-black rounded-lg border transition-all ${
                 filter === t.id
                   ? t.id === 'MYTHIC'
                     ? 'bg-rose-500/25 text-rose-200 border-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.45)]'
@@ -81,7 +103,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
         </div>
 
         {/* Quests List */}
-        <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 pb-2">
+        <div className="flex-1 min-h-0 overflow-y-auto dark-scrollbar space-y-2.5 pr-1 pb-2">
           {filteredQuests.map(q => {
             const isCompleted = player.completedQuests.includes(q.id);
             const currentProg = Math.min(q.requiredCount, player.questProgress[q.id] || 0);

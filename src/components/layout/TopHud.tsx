@@ -65,21 +65,21 @@ export const TopHud: React.FC = () => {
   return (
     <>
       <header className="landscape-compact-header w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-2 sm:px-2.5 py-1.5 flex flex-col justify-center select-none z-30 shrink-0 shadow-lg">
-        {/* Row 1: Profile & Currencies */}
-        <div className="w-full flex items-center justify-between gap-1 min-w-0">
+        {/* Row 1: Profile & Action Buttons (Currencies move to compact sub-strip on <400px phones so name/Lv never collide) */}
+        <div className="w-full flex items-center justify-between gap-1.5 min-w-0">
           {/* Left: Hunter Portrait + Job + Level */}
           <div
             onClick={() => {
               soundManager.playClick();
               setShowProfileModal(true);
             }}
-            className="flex items-center space-x-1.5 group cursor-pointer min-w-0 shrink"
+            className="flex items-center space-x-1.5 group cursor-pointer min-w-0 flex-1 overflow-hidden"
             title="Open Hunter Profile & Change Name"
           >
             <div className="relative shrink-0">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 border-2 border-amber-500/80 p-0.5 shadow-md flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 border-2 border-amber-500/80 p-0.5 shadow-md flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
                 <div
-                  className="w-full h-full rounded-full flex items-center justify-center font-bold text-[11px]"
+                  className="w-full h-full rounded-full flex items-center justify-center font-bold text-[10px] sm:text-[11px]"
                   style={{
                     backgroundColor: player.customization.hairColor || '#ef4444',
                     color: '#ffffff',
@@ -93,17 +93,17 @@ export const TopHud: React.FC = () => {
               )}
             </div>
 
-            <div className="flex flex-col min-w-0">
-              {/* Title */}
-              <span className={`text-[7.5px] font-black truncate max-w-[78px] sm:max-w-[105px] leading-tight ${equippedTitleDef.textColorClass}`}>
+            <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
+              {/* Title (hidden on <400px Row 1 because shown cleanly in sub-strip below) */}
+              <span className={`hidden min-[400px]:block text-[7.5px] font-black truncate max-w-[105px] sm:max-w-[140px] leading-tight ${equippedTitleDef.textColorClass}`}>
                 [{equippedTitleDef.label}]
               </span>
-              <div className="flex items-center space-x-1 min-w-0">
-                <span className="text-[11px] font-bold text-slate-100 truncate max-w-[96px] sm:max-w-[120px]">{player.name}</span>
+              <div className="flex items-center space-x-1 min-w-0 overflow-hidden">
+                <span className="text-[11px] font-bold text-slate-100 truncate min-w-0">{player.name}</span>
                 <span className="text-[8px] font-mono font-bold text-slate-400 bg-slate-950/80 border border-slate-700/60 px-1 py-0.2 rounded shrink-0 hidden sm:inline" title={`Unique Hunter ID: ${player.name}#${player.hunterTag || '1000'}`}>
                   #{player.hunterTag || '1000'}
                 </span>
-                <span className="text-[8px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-0.5 rounded shrink-0">
+                <span className="text-[8px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-1 rounded shrink-0">
                   Lv.{jobProgress.level}
                 </span>
                 <span className="text-[8px] text-amber-300 font-bold ml-0.5 truncate hidden sm:inline">{jobDef.name}</span>
@@ -111,9 +111,9 @@ export const TopHud: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Currencies & Action Buttons */}
-          <div className="flex items-center space-x-0.5 sm:space-x-1 shrink-0">
-            <div className="flex items-center space-x-1 mr-0.5">
+          {/* Right: Currencies (400px+) & Touch-Safe Action Buttons (>=28px everywhere) */}
+          <div className="flex items-center space-x-1 shrink-0">
+            <div className="hidden min-[400px]:flex items-center space-x-1 mr-0.5">
               <div className="flex items-center space-x-0.5 bg-slate-950/70 border border-amber-500/20 px-1.5 py-0.5 rounded-full">
                 <Coins className="w-2.5 h-2.5 text-amber-400" />
                 <span className="text-[8.5px] font-bold text-amber-300 font-mono">
@@ -139,7 +139,7 @@ export const TopHud: React.FC = () => {
                   ? `Account: @${acct.user.username} (Cross-Device Cloud Synced)`
                   : 'Guest Mode (Click to Register or Login)'
               }
-              className={`min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border text-[8px] font-black flex items-center justify-center transition-all active:scale-95 touch-manipulation ${
+              className={`w-7 h-7 sm:w-7 sm:h-7 rounded-full border text-[8px] font-black flex items-center justify-center transition-all active:scale-95 touch-manipulation ${
                 acct.mode === 'account' && acct.user
                   ? acct.syncStatus === 'offline' || acct.syncStatus === 'error'
                     ? 'bg-amber-950/80 border-amber-400/70 text-amber-300'
@@ -148,9 +148,9 @@ export const TopHud: React.FC = () => {
               }`}
             >
               {acct.mode === 'account' && acct.user ? (
-                <Cloud className={`w-3.5 h-3.5 sm:w-3 sm:h-3 ${acct.syncStatus === 'offline' ? 'text-amber-300' : 'text-emerald-400'}`} />
+                <Cloud className={`w-3.5 h-3.5 ${acct.syncStatus === 'offline' ? 'text-amber-300' : 'text-emerald-400'}`} />
               ) : (
-                <User className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-cyan-400" />
+                <User className="w-3.5 h-3.5 text-cyan-400" />
               )}
             </button>
 
@@ -158,13 +158,13 @@ export const TopHud: React.FC = () => {
             <button
               onClick={handleToggleSound}
               title={muted ? 'Unmute Sound' : 'Mute Sound'}
-              className={`min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border flex items-center justify-center transition-all touch-manipulation ${
+              className={`w-7 h-7 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-all touch-manipulation ${
                 muted
                   ? 'bg-slate-900 border-slate-700 text-slate-500 hover:text-slate-300'
                   : 'bg-cyan-950/80 border-cyan-500/50 text-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.4)]'
               }`}
             >
-              {muted ? <VolumeX className="w-3.5 h-3.5 sm:w-3 sm:h-3" /> : <Volume2 className="w-3.5 h-3.5 sm:w-3 sm:h-3" />}
+              {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
 
             {/* Hunter's Quick Guide Button */}
@@ -174,9 +174,9 @@ export const TopHud: React.FC = () => {
                 setShowQuickGuideModal(true);
               }}
               title="Hunter's Quick Guide (How to Play)"
-              className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border bg-amber-950/60 border-amber-500/50 text-amber-300 hover:text-amber-100 hover:bg-amber-900/60 flex items-center justify-center transition-all active:scale-95 shadow-[0_0_8px_rgba(245,158,11,0.3)] touch-manipulation"
+              className="w-7 h-7 sm:w-7 sm:h-7 rounded-full border bg-amber-950/60 border-amber-500/50 text-amber-300 hover:text-amber-100 hover:bg-amber-900/60 flex items-center justify-center transition-all active:scale-95 shadow-[0_0_8px_rgba(245,158,11,0.3)] touch-manipulation"
             >
-              <BookOpen className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+              <BookOpen className="w-3.5 h-3.5" />
             </button>
 
             {/* Desktop Screen Size Cycle Toggle */}
@@ -194,16 +194,16 @@ export const TopHud: React.FC = () => {
                   ? 'Widescreen (980px) - Click for Full Window'
                   : 'Full Window - Click for Compact'
               }`}
-              className="hidden [@media(min-width:640px)_and_(min-height:560px)]:flex p-1.5 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
+              className="hidden [@media(min-width:1024px)_and_(min-height:600px)]:flex w-7 h-7 rounded-full border bg-slate-900 border-slate-700 hover:border-amber-400/80 text-amber-400 hover:text-amber-300 transition-all active:scale-95 items-center justify-center shadow-sm"
             >
               {store.player.settings?.screenSize === 'COMPACT' ? (
-                <Smartphone className="w-3 h-3 text-slate-400" />
+                <Smartphone className="w-3.5 h-3.5 text-slate-400" />
               ) : store.player.settings?.screenSize === 'STANDARD' ? (
-                <Monitor className="w-3 h-3 text-cyan-400" />
+                <Monitor className="w-3.5 h-3.5 text-cyan-400" />
               ) : store.player.settings?.screenSize === 'EXPANDED' ? (
-                <Tv className="w-3 h-3 text-amber-400" />
+                <Tv className="w-3.5 h-3.5 text-amber-400" />
               ) : (
-                <Maximize2 className="w-3 h-3 text-emerald-400" />
+                <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
               )}
             </button>
 
@@ -214,9 +214,9 @@ export const TopHud: React.FC = () => {
                 setShowColosseumModal(true);
               }}
               title="Colosseum of the Five Vows (Ranked 1v1 PvP)"
-              className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border bg-gradient-to-r from-amber-600 to-yellow-500 border-amber-300 text-slate-950 hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(245,158,11,0.6)] flex items-center justify-center animate-pulse touch-manipulation"
+              className="w-7 h-7 sm:w-7 sm:h-7 rounded-full border bg-gradient-to-r from-amber-600 to-yellow-500 border-amber-300 text-slate-950 hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(245,158,11,0.6)] flex items-center justify-center animate-pulse touch-manipulation"
             >
-              <Trophy className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-slate-950" />
+              <Trophy className="w-3.5 h-3.5 text-slate-950" />
             </button>
 
             {/* Settings Button */}
@@ -226,10 +226,31 @@ export const TopHud: React.FC = () => {
                 setShowSettingsModal(true);
               }}
               title="System Preferences"
-              className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 p-1.5 rounded-full border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-all active:scale-95 touch-manipulation"
+              className="w-7 h-7 sm:w-7 sm:h-7 rounded-full border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-all active:scale-95 touch-manipulation"
             >
-              <Settings className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+              <Settings className="w-3.5 h-3.5" />
             </button>
+          </div>
+        </div>
+
+        {/* Ultra-Small Phone (<400px) Sub-Strip: Title + Gold + Shards without squishing Row 1 */}
+        <div className="flex min-[400px]:hidden items-center justify-between gap-2 pt-1">
+          <span className={`text-[8px] font-black truncate min-w-0 leading-tight ${equippedTitleDef.textColorClass}`}>
+            [{equippedTitleDef.label}]
+          </span>
+          <div className="flex items-center space-x-1 shrink-0">
+            <div className="flex items-center space-x-0.5 bg-slate-950/70 border border-amber-500/20 px-1.5 py-0.2 rounded-full">
+              <Coins className="w-2.5 h-2.5 text-amber-400" />
+              <span className="text-[8.5px] font-bold text-amber-300 font-mono">
+                {player.gold >= 1000000 ? `${(player.gold / 1000000).toFixed(1)}M` : player.gold >= 10000 ? `${(player.gold / 1000).toFixed(1)}k` : player.gold.toLocaleString()}
+              </span>
+            </div>
+            <div className="flex items-center space-x-0.5 bg-slate-950/70 border border-cyan-500/20 px-1.5 py-0.2 rounded-full">
+              <Gem className="w-2.5 h-2.5 text-cyan-400" />
+              <span className="text-[8.5px] font-bold text-cyan-300 font-mono">
+                {player.tesseraShards.toLocaleString()}
+              </span>
+            </div>
           </div>
         </div>
 

@@ -139,23 +139,34 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
   };
 
   return (
-    <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[400px] max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden relative">
+    <div
+      onClick={e => {
+        if (e.target === e.currentTarget) {
+          soundManager.playClick();
+          onClose();
+        }
+      }}
+      className="fixed sm:absolute inset-0 safe-area-shell z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-[400px] max-h-[94dvh] sm:max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col overflow-hidden relative"
+      >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Dollet 2.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center">
+        <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-800 shrink-0">
+          <div className="flex items-center space-x-2 min-w-0">
+            <div className="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center shrink-0">
               <Users className="w-4 h-4 text-cyan-300" />
             </div>
-            <div>
-              <h3 className="font-black text-sm text-cyan-200 uppercase tracking-wide">
+            <div className="min-w-0">
+              <h3 className="font-black text-sm text-cyan-200 uppercase tracking-wide truncate">
                 Co-op Party Lobby ($0 P2P)
               </h3>
               <p className="text-[10px] text-slate-400 flex items-center gap-1">
-                <Wifi className="w-3 h-3 text-emerald-400" />
-                <span>
+                <Wifi className="w-3 h-3 text-emerald-400 shrink-0" />
+                <span className="truncate">
                   {coop.transportMode === 'local+p2p'
                     ? 'P2P WebRTC + Multi-Tab Live'
                     : 'Multi-Tab Local Co-op Live'}
@@ -164,11 +175,13 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close Co-op"
             onClick={() => {
               soundManager.playClick();
               onClose();
             }}
-            className="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white"
+            className="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

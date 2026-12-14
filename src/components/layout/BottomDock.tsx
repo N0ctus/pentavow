@@ -23,8 +23,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   // If in Overworld: show the 4 Navigation Tabs
   if (!isBattle) {
     return (
-      <nav className="landscape-compact-nav h-20 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800/80 px-2 flex items-center justify-around select-none z-30 shrink-0">
-        <div className="w-full max-w-xl mx-auto flex items-center justify-around">
+      <nav className="landscape-compact-nav h-[66px] sm:h-20 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800/80 px-1.5 sm:px-2 flex items-center justify-around select-none z-30 shrink-0">
+        <div className="w-full max-w-xl mx-auto flex items-center justify-around gap-1">
           <button
             onClick={() => {
               soundManager.playClick();
@@ -34,14 +34,14 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                 gameActions.setActiveTab('MAP');
               }
             }}
-            className={`flex flex-col items-center justify-center flex-1 py-1.5 rounded-lg transition-all ${
+            className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-1 px-1 rounded-lg transition-all whitespace-nowrap ${
               store.activeTab === 'MAP'
                 ? 'text-cyan-400 bg-cyan-950/40 border border-cyan-500/30 font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <Map className="w-5 h-5 mb-1" />
-            <span className="text-[11px]">{store.activeTab === 'MAP' ? 'Atlas' : 'Map'}</span>
+            <Map className="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 sm:mb-1 shrink-0" />
+            <span className="text-[10.5px] sm:text-[11px] leading-none">{store.activeTab === 'MAP' ? 'Atlas' : 'Map'}</span>
           </button>
 
           <button
@@ -50,14 +50,14 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               gameActions.setActiveTab('EQUIP');
               gameActions.completeNoviceStep(2);
             }}
-            className={`flex flex-col items-center justify-center flex-1 py-1.5 rounded-lg transition-all ${
+            className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-1 px-1 rounded-lg transition-all whitespace-nowrap ${
               store.activeTab === 'EQUIP'
                 ? 'text-amber-400 bg-amber-950/40 border border-amber-500/30 font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <Shield className="w-5 h-5 mb-1" />
-            <span className="text-[11px]">Equip</span>
+            <Shield className="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 sm:mb-1 shrink-0" />
+            <span className="text-[10.5px] sm:text-[11px] leading-none">Equip</span>
           </button>
 
           <button
@@ -66,14 +66,14 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               gameActions.setActiveTab('JOBS');
               gameActions.completeNoviceStep(5);
             }}
-            className={`flex flex-col items-center justify-center flex-1 py-1.5 rounded-lg transition-all ${
+            className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-1 px-1 rounded-lg transition-all whitespace-nowrap ${
               store.activeTab === 'JOBS'
                 ? 'text-purple-400 bg-purple-950/40 border border-purple-500/30 font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <User className="w-5 h-5 mb-1" />
-            <span className="text-[11px]">Classes</span>
+            <User className="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 sm:mb-1 shrink-0" />
+            <span className="text-[10.5px] sm:text-[11px] leading-none">Classes</span>
           </button>
 
           <button
@@ -81,14 +81,15 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               soundManager.playClick();
               gameActions.setActiveTab('SUMMON');
             }}
-            className={`flex flex-col items-center justify-center flex-1 py-1.5 rounded-lg transition-all relative ${
+            className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-1 px-1 rounded-lg transition-all relative whitespace-nowrap ${
               store.activeTab === 'SUMMON'
                 ? 'text-amber-400 bg-amber-950/40 border border-amber-500/30 font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <Sparkles className="w-5 h-5 mb-1 text-amber-400 animate-pulse" />
-            <span className="text-[11px]">Astral Summon</span>
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 sm:mb-1 text-amber-400 animate-pulse shrink-0" />
+            <span className="text-[10.5px] sm:text-[11px] leading-none min-[400px]:hidden">Summon</span>
+            <span className="text-[10.5px] sm:text-[11px] leading-none hidden min-[400px]:inline">Astral Summon</span>
             {store.player.tesseraShards >= 100 && (
               <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-400 animate-ping" />
             )}
@@ -114,7 +115,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
         <div className="flex items-center space-x-2 min-w-0">
           <button
             onClick={() => gameActions.toggleAutoBattle()}
-            className={`min-h-[34px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-md text-[10px] font-bold flex items-center space-x-1.5 border transition-all shrink-0 touch-manipulation ${
+            className={`min-h-[30px] px-3 py-1 rounded-md text-[10px] font-bold flex items-center space-x-1.5 border transition-all shrink-0 touch-manipulation ${
               store.autoBattle
                 ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_8px_rgba(245,158,11,0.4)]'
                 : 'bg-slate-900 text-slate-400 border-slate-700 hover:border-slate-500'
@@ -133,7 +134,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
         <button
           onClick={() => gameActions.fleeBattle()}
-          className="min-h-[34px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-md text-[10px] font-bold bg-rose-950/40 text-rose-300 border border-rose-800/60 hover:bg-rose-900/60 flex items-center space-x-1 active:scale-95 transition-transform shrink-0 touch-manipulation"
+          className="min-h-[30px] px-3 py-1 rounded-md text-[10px] font-bold bg-rose-950/40 text-rose-300 border border-rose-800/60 hover:bg-rose-900/60 flex items-center space-x-1 active:scale-95 transition-transform shrink-0 touch-manipulation"
         >
           <Flag className="w-3 h-3" />
           <span>Flee</span>
@@ -141,7 +142,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       </div>
 
       {/* 5-Slot Weapon Hotbar */}
-      <div className="grid grid-cols-5 gap-1.5 items-stretch pb-1 px-1">
+      <div className="grid grid-cols-5 gap-1 sm:gap-1.5 items-stretch pb-1 px-0.5 sm:px-1">
         {Array.from({ length: 5 }).map((_, slotIdx) => {
           const weapon = equippedWeapons[slotIdx];
           if (!weapon) {

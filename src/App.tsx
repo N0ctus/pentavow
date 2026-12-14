@@ -130,18 +130,18 @@ export const App: React.FC = () => {
 
   const getScreenContainerClass = (mode: string) => {
     const desktopFrame =
-      '[@media(min-width:640px)_and_(min-height:560px)]:max-h-[96dvh] [@media(min-width:640px)_and_(min-height:560px)]:rounded-2xl [@media(min-width:640px)_and_(min-height:560px)]:border [@media(min-width:640px)_and_(min-height:560px)]:border-slate-800 shadow-2xl';
+      '[@media(min-width:1024px)_and_(min-height:600px)]:max-h-[96dvh] [@media(min-width:1024px)_and_(min-height:600px)]:rounded-2xl [@media(min-width:1024px)_and_(min-height:600px)]:border [@media(min-width:1024px)_and_(min-height:600px)]:border-slate-800 shadow-2xl';
     switch (mode) {
       case 'COMPACT':
-        return `w-full [@media(min-height:560px)]:max-w-[430px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[860px] ${desktopFrame}`;
+        return `w-full [@media(min-width:1024px)_and_(min-height:600px)]:max-w-[430px] h-full [@media(min-width:1024px)_and_(min-height:600px)]:h-[860px] ${desktopFrame}`;
       case 'STANDARD':
-        return `w-full [@media(min-height:560px)]:max-w-[680px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[900px] ${desktopFrame}`;
+        return `w-full [@media(min-width:1024px)_and_(min-height:600px)]:max-w-[680px] h-full [@media(min-width:1024px)_and_(min-height:600px)]:h-[900px] ${desktopFrame}`;
       case 'EXPANDED':
-        return `w-full [@media(min-height:560px)]:max-w-[980px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[940px] ${desktopFrame}`;
+        return `w-full [@media(min-width:1024px)_and_(min-height:600px)]:max-w-[980px] h-full [@media(min-width:1024px)_and_(min-height:600px)]:h-[940px] ${desktopFrame}`;
       case 'FULL':
         return 'w-full max-w-none h-full rounded-none border-0 shadow-none';
       default:
-        return `w-full [@media(min-height:560px)]:max-w-[980px] h-full [@media(min-width:640px)_and_(min-height:560px)]:h-[940px] ${desktopFrame}`;
+        return `w-full [@media(min-width:1024px)_and_(min-height:600px)]:max-w-[980px] h-full [@media(min-width:1024px)_and_(min-height:600px)]:h-[940px] ${desktopFrame}`;
     }
   };
 

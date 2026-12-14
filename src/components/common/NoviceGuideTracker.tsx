@@ -107,7 +107,7 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
             </div>
           </div>
 
-          <div className="flex items-center space-x-1.5">
+          <div className="flex items-center space-x-1">
             {/* Quick Open Codex Button */}
             <button
               onClick={e => {
@@ -116,16 +116,16 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
                 onOpenCodex();
               }}
               title="Open Hunter's Codex Guidebook"
-              className="px-1.5 py-0.5 rounded text-[9px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 flex items-center gap-1 transition-colors"
+              className="min-h-[28px] px-2 py-1 rounded-md text-[9.5px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 flex items-center gap-1 transition-colors"
             >
-              <BookOpen className="w-2.5 h-2.5" />
+              <BookOpen className="w-3 h-3" />
               <span>Guide</span>
             </button>
 
             {/* Minimize / Expand Toggle */}
             <button
               onClick={toggleMinimize}
-              className="p-1 text-slate-400 hover:text-slate-200 rounded"
+              className="min-w-[28px] min-h-[28px] p-1 text-slate-300 hover:text-white rounded-md flex items-center justify-center"
               title={isMinimized ? 'Expand Guide' : 'Collapse Guide'}
             >
               {isMinimized ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}

@@ -95,8 +95,8 @@ export const HeroOnboardingModal: React.FC = () => {
   };
 
   return (
-    <div className="absolute inset-0 z-[65] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 select-none animate-fadeIn">
-      <div className="w-full max-w-[430px] max-h-[94%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl p-3.5 sm:p-4 shadow-[0_0_45px_rgba(245,158,11,0.3)] flex flex-col overflow-y-auto dark-scrollbar">
+    <div className="fixed sm:absolute inset-0 safe-area-shell z-[65] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-none animate-fadeIn">
+      <div className="w-full max-w-[430px] max-h-[94dvh] sm:max-h-[94%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl p-3 sm:p-4 shadow-[0_0_45px_rgba(245,158,11,0.3)] flex flex-col overflow-y-auto dark-scrollbar">
         {/* Compact Header */}
         <div className="flex items-center space-x-2.5 pb-2.5 border-b border-slate-800 shrink-0">
           <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">

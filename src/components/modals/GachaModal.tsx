@@ -204,7 +204,7 @@ export const GachaModal: React.FC = () => {
             soundManager.playClick();
             setShowFeatherShop(!showFeatherShop);
           }}
-          className={`flex items-center space-x-1 text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer shrink-0 ${
+          className={`min-h-[30px] flex items-center space-x-1 text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer shrink-0 ${
             showFeatherShop
               ? 'bg-amber-500 text-slate-950 border-amber-300 font-black'
               : 'bg-slate-900 text-amber-300 border-amber-500/40 hover:bg-slate-800'
@@ -271,43 +271,30 @@ export const GachaModal: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex flex-col gap-1.5 mb-2 shrink-0">
-            <div className="relative">
+          <div className="flex flex-col sm:flex-row gap-1.5 mb-2 shrink-0">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={featherSearch}
                 onChange={e => setFeatherSearch(e.target.value)}
                 placeholder="Search skin name or class..."
-                className="w-full bg-slate-950/90 border border-slate-700/80 rounded-lg pl-8 pr-3 py-1 text-[11px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                className="w-full min-h-[30px] bg-slate-950/90 border border-slate-700/80 rounded-lg pl-8 pr-3 py-1 text-[11px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
               />
             </div>
-            <div className="flex items-center gap-1 overflow-x-auto pb-0.5 dark-scrollbar">
-              <button
-                onClick={() => setFeatherFilterClass('ALL')}
-                className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 border cursor-pointer ${
-                  featherFilterClass === 'ALL'
-                    ? 'bg-amber-500 text-slate-950 border-amber-300'
-                    : 'bg-slate-950 text-slate-400 border-slate-800'
-                }`}
-              >
-                ALL
-              </button>
+            <select
+              aria-label="Filter skins by class"
+              value={featherFilterClass}
+              onChange={e => setFeatherFilterClass(e.target.value as 'ALL' | JobType)}
+              className="min-h-[30px] bg-slate-950/90 border border-slate-700/80 rounded-lg px-2 py-1 text-[11px] font-bold text-amber-200 focus:outline-none focus:border-amber-400 shrink-0"
+            >
+              <option value="ALL">All 17 Classes ({ALL_HERO_SKINS.length})</option>
               {Array.from(new Set(ALL_HERO_SKINS.map(s => s.classType))).map(cls => (
-                <button
-                  key={cls}
-                  onClick={() => setFeatherFilterClass(cls)}
-                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 border cursor-pointer ${
-                    featherFilterClass === cls
-                      ? 'bg-amber-500 text-slate-950 border-amber-300 font-black'
-                      : 'bg-slate-950 text-slate-300 border-slate-800'
-                  }`}
-                >
-                  <ClassIcon job={cls} size="xs" />
-                  <span>{cls.replace(/_/g, ' ')}</span>
-                </button>
+                <option key={cls} value={cls}>
+                  {cls.replace(/_/g, ' ')}
+                </option>
               ))}
-            </div>
+            </select>
           </div>
 
           <div className="flex-1 min-h-0 overflow-y-auto dark-scrollbar space-y-2 pr-1">
@@ -669,70 +656,84 @@ export const GachaModal: React.FC = () => {
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
           {/* Hero Skin Portal Banner with Animated Astral Altar */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-2.5 shadow-2xl mb-2 overflow-hidden">
+          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-2 sm:p-2.5 shadow-2xl mb-2 overflow-hidden">
             <div className="absolute -top-6 -right-6 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="relative z-10 flex items-center justify-between">
-              <div className="flex-1 pr-2">
-                <div className="flex items-center space-x-1.5 mb-1">
-                  <span className="text-[9px] font-black text-amber-300 uppercase tracking-widest bg-amber-500/20 border border-amber-400/50 px-2 py-0.5 rounded-full flex items-center space-x-1">
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-1 mb-0.5">
+                  <span className="text-[8.5px] font-black text-amber-300 uppercase tracking-widest bg-amber-500/20 border border-amber-400/50 px-2 py-0.5 rounded-full flex items-center space-x-1">
                     <Sparkles className="w-2.5 h-2.5 text-amber-400" />
-                    <span>CELESTIAL HERO PORTAL</span>
+                    <span>CELESTIAL PORTAL</span>
                   </span>
-                  <span className="text-[10px] font-bold text-cyan-300">
-                    Rate-Up: Focus Heroes
+                  <span className="text-[9.5px] font-bold text-cyan-300">
+                    Focus Heroes
                   </span>
                 </div>
 
-                <h2 className="text-base font-black text-white tracking-wide">
+                <h2 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
                   Samurai Hero Skins Summon
                 </h2>
-                <p className="text-[10px] text-purple-200/90 mt-0.5">
-                  Summon authentic anime samurai skins for all 17 classes! Duplicate pulls grant Hero Feathers.
+                <p className="text-[9.5px] sm:text-[10px] text-purple-200/90 mt-0.5 leading-snug">
+                  204 skins across 17 classes! Duplicates grant Hero Feathers.
                 </p>
 
                 {/* Rates */}
-                <div className="flex flex-wrap gap-2 mt-2 text-[9px] font-bold">
-                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5-Star: 5%</span>
-                  <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4-Star: 25%</span>
-                  <span className="text-blue-400 bg-blue-950/50 px-1.5 py-0.5 rounded border border-blue-500/30">3-Star: 70%</span>
+                <div className="flex flex-wrap gap-1.5 mt-1.5 text-[8.5px] sm:text-[9px] font-bold">
+                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★: 5%</span>
+                  <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★: 25%</span>
+                  <span className="text-blue-400 bg-blue-950/50 px-1.5 py-0.5 rounded border border-blue-500/30">3★: 70%</span>
                 </div>
               </div>
 
-              {/* Animated Astral Summons Altar */}
-              <div className="shrink-0 pl-1 flex flex-col items-center">
+              {/* Animated Astral Summons Altar (hidden only on super-short landscape height so CTAs stay above the fold) */}
+              <div className="shrink-0 hidden min-[370px]:flex [@media(max-height:500px)]:hidden flex-col items-center">
                 <AstralSummonsAltar
-                  size={92}
+                  size={74}
                   interactive={false}
                   showRiftAura={false}
                   showParticles={true}
                 />
               </div>
             </div>
+          </div>
 
-            {/* 5-Element Astral Summoning Circle */}
-            <div className="mt-2 pt-2 border-t border-purple-500/30 flex items-center justify-center space-x-3">
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 rounded-full bg-red-600 border border-red-300 shadow-[0_0_8px_#ef4444] animate-pulse" />
-                <span className="text-[7px] text-red-300 mt-0.5 font-bold">Warrior</span>
+          {/* Primary Summon Buttons placed ABOVE Spotlight so always reachable above the fold on 320px & short landscape phones! */}
+          <div className="grid grid-cols-2 gap-2 mb-2.5">
+            <button
+              disabled={isSummoning || shards < 100}
+              onClick={() => handleSummonSkins(1, 100)}
+              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                shards >= 100
+                  ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
+                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <span className="text-xs leading-tight">Single Summon</span>
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-cyan-300 font-mono">
+                <Gem className="w-3 h-3 text-cyan-400" />
+                <span>100 Shards</span>
               </div>
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 rounded-full bg-blue-600 border border-blue-300 shadow-[0_0_8px_#3b82f6] animate-pulse" />
-                <span className="text-[7px] text-blue-300 mt-0.5 font-bold">Guardian</span>
+            </button>
+
+            <button
+              disabled={isSummoning || shards < 450}
+              onClick={() => handleSummonSkins(5, 450)}
+              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
+                shards >= 450
+                  ? 'bg-gradient-to-r from-purple-800 via-amber-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <span className="absolute top-0 right-1 text-[7px] font-black uppercase text-amber-200 bg-amber-950/80 px-1 rounded-b">
+                10% OFF
+              </span>
+              <span className="text-xs leading-tight">Full Circle (5x)</span>
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-amber-200 font-mono">
+                <Gem className="w-3 h-3 text-cyan-400" />
+                <span>450 Shards</span>
               </div>
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 rounded-full bg-emerald-600 border border-emerald-300 shadow-[0_0_8px_#10b981] animate-pulse" />
-                <span className="text-[7px] text-emerald-300 mt-0.5 font-bold">Hunter</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 rounded-full bg-purple-600 border border-purple-300 shadow-[0_0_8px_#a855f7] animate-pulse" />
-                <span className="text-[7px] text-purple-300 mt-0.5 font-bold">Mage</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 border border-amber-200 shadow-[0_0_12px_#f59e0b] animate-bounce" />
-                <span className="text-[7px] text-amber-300 mt-0.5 font-bold">Priest</span>
-              </div>
-            </div>
+            </button>
           </div>
 
           {/* Featured 5-Star Showcase */}
@@ -742,7 +743,7 @@ export const GachaModal: React.FC = () => {
               <span>5-Star Focus Spotlight</span>
             </h3>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {[
                 { name: 'Musashi Miyamoto', classType: 'WARRIOR' as const, skin: 'warrior_musashi', title: 'Niten Grandmaster', rarity: 5 },
                 { name: 'Neptune', classType: 'MAGE' as const, skin: 'mage_neptune', title: 'Planeptune Star', rarity: 5 },
@@ -753,55 +754,17 @@ export const GachaModal: React.FC = () => {
                   className="bg-slate-900/90 rounded-xl p-1.5 sm:p-2 border border-amber-400/40 shadow-sm flex flex-col items-center text-center justify-between"
                 >
                   <div className="w-full flex items-center justify-between text-[8px] mb-0.5">
-                    <span className="text-amber-400 font-black">5-Star</span>
+                    <span className="text-amber-400 font-black">5★</span>
                     <ClassIcon job={item.classType} size="xs" />
                   </div>
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-0.5 shadow-inner">
-                    <SpriteRenderer job={item.classType} skin={item.skin} scale={0.98} />
+                  <div className="w-14 h-14 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-0.5 shadow-inner">
+                    <SpriteRenderer job={item.classType} skin={item.skin} scale={0.9} />
                   </div>
-                  <span className="text-[9.5px] sm:text-[10px] font-black text-slate-100 leading-tight break-words w-full line-clamp-2">{item.name}</span>
-                  <span className="text-[7.5px] sm:text-[8px] text-amber-300/90 leading-tight break-words w-full line-clamp-1">{item.title}</span>
+                  <span className="text-[9px] sm:text-[10px] font-black text-slate-100 leading-tight break-words w-full line-clamp-2">{item.name}</span>
+                  <span className="text-[7px] sm:text-[8px] text-amber-300/90 leading-tight break-words w-full line-clamp-1">{item.title}</span>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Summon Buttons */}
-          <div className="grid grid-cols-2 gap-2 pb-2">
-            <button
-              disabled={isSummoning || shards < 100}
-              onClick={() => handleSummonSkins(1, 100)}
-              className={`py-2.5 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
-                shards >= 100
-                  ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
-              }`}
-            >
-              <span className="text-xs">Single Summon</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[11px] text-cyan-300 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
-                <span>100 Shards</span>
-              </div>
-            </button>
-
-            <button
-              disabled={isSummoning || shards < 450}
-              onClick={() => handleSummonSkins(5, 450)}
-              className={`py-2.5 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
-                shards >= 450
-                  ? 'bg-gradient-to-r from-purple-800 via-amber-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
-              }`}
-            >
-              <span className="absolute top-0 right-1 text-[7px] font-black uppercase text-amber-200 bg-amber-950/80 px-1 rounded-b">
-                10% OFF
-              </span>
-              <span className="text-xs">Full Circle (5x Summon)</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[11px] text-amber-200 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
-                <span>450 Shards</span>
-              </div>
-            </button>
           </div>
         </div>
       ) : (
@@ -809,33 +772,71 @@ export const GachaModal: React.FC = () => {
         /* VIEW C: WEAPON RELIC SUMMON BANNER                             */
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
-          <div className="relative rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-cyan-500/40 p-3 shadow-xl mb-3 overflow-hidden">
-            <div className="relative z-10 flex items-center justify-between">
-              <div className="flex-1 pr-2">
-                <h2 className="text-base font-black text-white tracking-wide">
+          <div className="relative rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-cyan-500/40 p-2 sm:p-3 shadow-xl mb-2 overflow-hidden">
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="flex-1 min-w-0">
+                <h2 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
                   Celestial Relic Weapon Summon
                 </h2>
-                <p className="text-[10px] text-cyan-200/80 mt-0.5">
-                  Summon signature weapons — now featuring an ultra-rare ✦ 1% Animated Mythic drop rate alongside endgame Mythic Quests!
+                <p className="text-[9.5px] sm:text-[10px] text-cyan-200/80 mt-0.5 leading-snug">
+                  Signature relics with an ultra-rare ✦ 1% Animated Mythic drop alongside endgame Mythic Quests!
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-2 text-[9px] font-bold">
+                <div className="flex flex-wrap gap-1 mt-1.5 text-[8.5px] sm:text-[9px] font-bold">
                   <span className="text-rose-200 bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-400/70">✦ Mythic: 1%</span>
-                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★ Legend: 7%</span>
-                  <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★ Epic: 20%</span>
-                  <span className="text-sky-400 bg-sky-950/50 px-1.5 py-0.5 rounded border border-sky-500/30">3★ Rare: 30%</span>
-                  <span className="text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-500/30">2★ Unc: 24%</span>
-                  <span className="text-slate-300 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-600/40">1★ Com: 18%</span>
+                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★: 7%</span>
+                  <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★: 20%</span>
+                  <span className="text-sky-400 bg-sky-950/50 px-1.5 py-0.5 rounded border border-sky-500/30">3★: 30%</span>
+                  <span className="text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-500/30">2★: 24%</span>
+                  <span className="text-slate-300 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-600/40">1★: 18%</span>
                 </div>
               </div>
-              <div className="shrink-0 pl-1 flex flex-col items-center">
+              <div className="shrink-0 hidden min-[370px]:flex [@media(max-height:500px)]:hidden flex-col items-center">
                 <AstralSummonsAltar
-                  size={92}
+                  size={74}
                   interactive={false}
                   showRiftAura={false}
                   showParticles={true}
                 />
               </div>
             </div>
+          </div>
+
+          {/* Weapon Summon Buttons placed ABOVE preview grid so always visible above the fold! */}
+          <div className="grid grid-cols-2 gap-2 mb-2.5">
+            <button
+              disabled={isSummoning || shards < 100}
+              onClick={() => handleSummonWeapons(1, 100)}
+              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                shards >= 100
+                  ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
+                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <span className="text-xs leading-tight">Single Summon</span>
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-cyan-300 font-mono">
+                <Gem className="w-3 h-3 text-cyan-400" />
+                <span>100 Shards</span>
+              </div>
+            </button>
+
+            <button
+              disabled={isSummoning || shards < 900}
+              onClick={() => handleSummonWeapons(10, 900)}
+              className={`min-h-[48px] py-2 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
+                shards >= 900
+                  ? 'bg-gradient-to-r from-purple-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <span className="absolute top-0 right-1 text-[7px] font-black uppercase text-amber-200 bg-amber-950/80 px-1 rounded-b">
+                10% OFF
+              </span>
+              <span className="text-xs leading-tight">10x Summon</span>
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-amber-200 font-mono">
+                <Gem className="w-3 h-3 text-cyan-400" />
+                <span>900 Shards</span>
+              </div>
+            </button>
           </div>
 
           {/* Featured Mythic (1%) & 5-Star Summon Weapons */}
@@ -870,44 +871,6 @@ export const GachaModal: React.FC = () => {
                 </div>
               );
             })}
-          </div>
-
-          {/* Weapon Summon Buttons */}
-          <div className="grid grid-cols-2 gap-2 mb-3">
-            <button
-              disabled={isSummoning || shards < 100}
-              onClick={() => handleSummonWeapons(1, 100)}
-              className={`py-2.5 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
-                shards >= 100
-                  ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
-              }`}
-            >
-              <span className="text-xs">Single Summon</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[11px] text-cyan-300 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
-                <span>100 Shards</span>
-              </div>
-            </button>
-
-            <button
-              disabled={isSummoning || shards < 900}
-              onClick={() => handleSummonWeapons(10, 900)}
-              className={`py-2.5 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
-                shards >= 900
-                  ? 'bg-gradient-to-r from-purple-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
-              }`}
-            >
-              <span className="absolute top-0 right-1 text-[7px] font-black uppercase text-amber-200 bg-amber-950/80 px-1 rounded-b">
-                10% OFF
-              </span>
-              <span className="text-xs">10x Summon</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[11px] text-amber-200 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
-                <span>900 Shards</span>
-              </div>
-            </button>
           </div>
         </div>
       )}

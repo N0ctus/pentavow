@@ -75,25 +75,38 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
   };
 
   return (
-    <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[400px] max-h-[90%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-slate-700/80 rounded-2xl p-4 shadow-2xl flex flex-col overflow-hidden">
+    <div
+      onClick={e => {
+        if (e.target === e.currentTarget) {
+          soundManager.playClick();
+          onClose();
+        }
+      }}
+      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-[400px] max-h-[94dvh] sm:max-h-[90%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-slate-700/80 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col overflow-hidden"
+      >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
+        <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
               <Settings className="w-4 h-4 text-slate-300" />
             </div>
             <div>
               <h3 className="font-black text-sm text-slate-100">System Preferences</h3>
-              <p className="text-[10px] text-slate-400">Audio, FX, Controls & Save Data</p>
+              <p className="text-[10px] text-slate-400">Audio, FX, Controls &amp; Save Data</p>
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close Settings"
             onClick={() => {
               soundManager.playClick();
               onClose();
             }}
-            className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800"
+            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

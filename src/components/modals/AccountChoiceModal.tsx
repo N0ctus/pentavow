@@ -140,29 +140,42 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({
   };
 
   return (
-    <div className="absolute inset-0 z-[60] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[395px] max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-4 shadow-[0_0_40px_rgba(245,158,11,0.25)] flex flex-col overflow-y-auto">
-        <div className="flex items-start justify-between pb-3 border-b border-slate-800">
-          <div className="flex items-center space-x-2.5">
+    <div
+      onClick={e => {
+        if (e.target === e.currentTarget && onClose && acct.chosen) {
+          soundManager.playClick();
+          onClose();
+        }
+      }}
+      className="fixed sm:absolute inset-0 safe-area-shell z-[60] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-[395px] max-h-[94dvh] sm:max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-3 sm:p-4 shadow-[0_0_40px_rgba(245,158,11,0.25)] flex flex-col overflow-y-auto dark-scrollbar"
+      >
+        <div className="flex items-start justify-between gap-2 pb-2.5 sm:pb-3 border-b border-slate-800 shrink-0">
+          <div className="flex items-center space-x-2.5 min-w-0">
             <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4 text-amber-300" />
             </div>
-            <div>
-              <h2 className="text-sm font-black text-amber-300 tracking-wide uppercase">
+            <div className="min-w-0">
+              <h2 className="text-xs sm:text-sm font-black text-amber-300 tracking-wide uppercase truncate">
                 Hunter Account &amp; Cloud Save
               </h2>
-              <p className="text-[10px] text-slate-400">
+              <p className="text-[9.5px] sm:text-[10px] text-slate-400">
                 Register once ($0) &amp; login from any phone or PC
               </p>
             </div>
           </div>
           {onClose && acct.chosen && (
             <button
+              type="button"
+              aria-label="Close Account Modal"
               onClick={() => {
                 soundManager.playClick();
                 onClose();
               }}
-              className="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white"
+              className="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

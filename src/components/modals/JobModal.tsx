@@ -85,7 +85,7 @@ export const JobModal: React.FC = () => {
                 soundManager.playClick();
                 setViewMode('CLASSES');
               }}
-              className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 ${
+              className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
                 viewMode === 'CLASSES'
                   ? 'bg-amber-500 text-slate-950 shadow'
                   : 'text-slate-400 hover:text-slate-200'
@@ -99,7 +99,7 @@ export const JobModal: React.FC = () => {
                 soundManager.playClick();
                 setViewMode('WARDROBE');
               }}
-              className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 ${
+              className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
                 viewMode === 'WARDROBE'
                   ? 'bg-purple-500 text-white shadow'
                   : 'text-slate-400 hover:text-slate-200'
@@ -374,7 +374,7 @@ export const JobModal: React.FC = () => {
                               <span className="text-[8.5px] text-cyan-400 font-semibold">{jobDef.role}</span>
                               <button
                                 onClick={() => openClassWardrobe(jobType)}
-                                className="flex items-center space-x-1 text-[8.5px] font-black text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-800/80 border border-purple-400/50 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
+                                className="min-h-[28px] flex items-center space-x-1 text-[9px] font-black text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-800/80 border border-purple-400/50 px-2.5 py-1 rounded-md transition-colors cursor-pointer"
                               >
                                 <Shirt className="w-2.5 h-2.5 text-purple-300" />
                                 <span>Skins ({unlockedClassSkins}/{classSkins.length})</span>

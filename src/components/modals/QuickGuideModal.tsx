@@ -43,33 +43,46 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
   };
 
   return (
-    <div className="absolute inset-0 z-[75] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 select-none animate-fadeIn">
-      <div className="w-full max-w-[420px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.35)] flex flex-col overflow-hidden max-h-[92%] relative">
+    <div
+      onClick={e => {
+        if (e.target === e.currentTarget) {
+          soundManager.playClick();
+          onClose();
+        }
+      }}
+      className="fixed sm:absolute inset-0 safe-area-shell z-[75] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-[420px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.35)] flex flex-col overflow-hidden max-h-[94dvh] sm:max-h-[92%] relative"
+      >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives 2.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         
         {/* Header */}
-        <div className="p-3.5 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between shrink-0">
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-amber-300 font-black text-sm">
+        <div className="p-3 sm:p-3.5 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center space-x-2 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-amber-300 font-black text-sm shrink-0">
               ⚡
             </div>
-            <div>
-              <h2 className="text-sm font-black text-amber-300 uppercase tracking-wide flex items-center gap-1.5">
+            <div className="min-w-0">
+              <h2 className="text-xs sm:text-sm font-black text-amber-300 uppercase tracking-wide flex items-center gap-1.5 flex-wrap">
                 <span>Quick Play Guide</span>
                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30 font-bold">
                   3 Minutes
                 </span>
               </h2>
-              <p className="text-[10px] text-slate-400">Everything you need to master Pentavow</p>
+              <p className="text-[10px] text-slate-400 truncate">Everything you need to master Pentavow</p>
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close Guide"
             onClick={() => {
               soundManager.playClick();
               onClose();
             }}
-            className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 transition-colors"
+            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
             title="Close Guide"
           >
             <X className="w-4 h-4" />
