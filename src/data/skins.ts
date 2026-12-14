@@ -720,6 +720,82 @@ export const ALL_HERO_SKINS: HeroSkin[] = [
     rarity: 4,
     title: 'Azure Dragon General',
     description: 'Draconic Takeda vanguard calling forth roaring cobalt dragon breath.'
+  },
+
+  // ==========================================
+  // 19. ELEMENTAL CHROMA & PRESTIGE VARIANTS
+  // ==========================================
+  {
+    id: 'skin_shaman_jinrai_crimson',
+    name: 'Crimson Ashura Jinrai',
+    classType: 'SHAMAN',
+    folderName: 'shaman_jinrai_crimson',
+    rarity: 5,
+    title: 'Scarlet Thunder Sovereign',
+    description: 'Scorching crimson lightning variant of the storm cavalry vanguard Jinrai.'
+  },
+  {
+    id: 'skin_shaman_blackclaw_frost',
+    name: 'Glacier Fang Tempest',
+    classType: 'SHAMAN',
+    folderName: 'shaman_blackclaw_frost',
+    rarity: 4,
+    title: 'Frostbite Tiger Shifter',
+    description: 'Calls down glacial sleet and cerulean spirit fangs across frozen peaks.'
+  },
+  {
+    id: 'skin_shaman_default_sakura',
+    name: 'Jade Spirit Kitsune',
+    classType: 'SHAMAN',
+    folderName: 'shaman_default_sakura',
+    rarity: 4,
+    title: 'Emerald Nine-Tail Oracle',
+    description: 'Veridian spirit-fire avatar weaving emerald kitsune lanterns.'
+  },
+  {
+    id: 'skin_monk_inshun_inferno',
+    name: 'Inferno Crimson Inshun',
+    classType: 'MONK',
+    folderName: 'monk_inshun_inferno',
+    rarity: 5,
+    title: 'Blazing Spear Prodigy',
+    description: 'Channels blistering crimson lightning along the Hozoin cross-spear.'
+  },
+  {
+    id: 'skin_druid_jiraiya_jade',
+    name: 'Jade Sage Jiraiya',
+    classType: 'DRUID',
+    folderName: 'druid_jiraiya_jade',
+    rarity: 5,
+    title: 'Emerald Toad Hermit',
+    description: 'Secret arts variant summoning jade-flame toad spirits and twilight waves.'
+  },
+  {
+    id: 'skin_warrior_musashi_abyss',
+    name: 'Void Blade Musashi',
+    classType: 'WARRIOR',
+    folderName: 'warrior_musashi_abyss',
+    rarity: 5,
+    title: 'Dusk Dual-Sword Saint',
+    description: 'Master of Niten Ichi-ryu wielding twin violet void-forged katanas.'
+  },
+  {
+    id: 'skin_evoker_seiryu_suzaku',
+    name: 'Suzaku Vermilion Seiryu',
+    classType: 'EVOKER',
+    folderName: 'evoker_seiryu_suzaku',
+    rarity: 5,
+    title: 'Phoenix Wyrm General',
+    description: 'Awakened vermilion-flame form commanding solar dragonfire.'
+  },
+  {
+    id: 'skin_priest_miko_celestial',
+    name: 'Celestial Violet Miko',
+    classType: 'PRIEST',
+    folderName: 'priest_miko_celestial',
+    rarity: 5,
+    title: 'Astral Shrine Archer',
+    description: 'Ornate violet shrine hakama and gilded starlight longbow.'
   }
 ];
 
