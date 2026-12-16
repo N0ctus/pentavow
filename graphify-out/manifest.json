@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "src/components/common/SpriteRenderer.tsx": {
-    "mtime": 1797237071.657117,
-    "seen": 1797237118.341019,
-    "ast_hash": "d6f6ed93dc0d0f741e3fdbc3ffb0f510",
+    "mtime": 1797458556.0167754,
+    "seen": 1797458609.6500375,
+    "ast_hash": "645e94e0236298e2b3da9faf7d3c1000",
     "semantic_hash": ""
   },
   "src/components/layout/BottomDock.tsx": {

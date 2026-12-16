@@ -21,11 +21,11 @@ function runTick(now: number) {
     return;
   }
   const elapsed = now - lastTick;
-  if (isEcoModeActive() && elapsed < 140) {
+  if (isEcoModeActive() && elapsed < 95) {
     rafId = requestAnimationFrame(runTick);
     return;
   }
-  const dt = Math.min(isEcoModeActive() ? 180 : 40, elapsed);
+  const dt = Math.min(isEcoModeActive() ? 120 : 40, elapsed);
   lastTick = now;
   for (const cb of tickers) cb(dt);
   rafId = requestAnimationFrame(runTick);
@@ -95,8 +95,8 @@ export function useSpriteDriver(
     };
     const cb = (dt: number) => {
       acc += dt;
-      while (acc >= intervalMs) {
-        acc -= intervalMs;
+      if (acc >= intervalMs) {
+        acc = acc % intervalMs;
         f = (f + 1) % frameCount;
       }
       accum.current = acc;
@@ -1115,6 +1115,19 @@ const AnimatedEnemySprite: React.FC<{
 // Source: FE caracters (Senran no Samurai Kingdom / Hakuoki)
 // -------------------------------------------------------------
 const preloadedSkinFolders = new Set<string>();
+const preloadedImages = new Map<string, HTMLImageElement>();
+
+const retainPreloadedImage = (url: string) => {
+  if (preloadedImages.has(url)) return;
+  if (preloadedImages.size > 400) {
+    const firstKey = preloadedImages.keys().next().value;
+    if (firstKey) preloadedImages.delete(firstKey);
+  }
+  const img = new Image();
+  img.src = url;
+  img.decode?.().catch(() => {});
+  preloadedImages.set(url, img);
+};
 
 const normalizeJobKey = (job?: JobType | string): string => {
   if (!job) return 'warrior';
@@ -1154,10 +1167,10 @@ const AnimatedCharacterSprite: React.FC<{
   const action = isAttacking ? 'attack' : isWalking ? 'run' : 'idle';
   const isIdle = action === 'idle';
   const frameCount = isAttacking ? 5 : isWalking ? 4 : 1;
-  const intervalMs = isAttacking ? 70 : isWalking ? (isEcoModeActive() ? 140 : 115) : 200;
+  const intervalMs = isAttacking ? 70 : isWalking ? (isEcoModeActive() ? 115 : 105) : 200;
   const buildSrc = (f: number) => `./characters/${skinFolder}/${action}_${f}.png`;
 
-  // Preload lightweight run & attack frames once per active skin so combat swings & walks never blink on first playback
+  // Preload & retain lightweight run & attack frames once per active skin so combat swings & walks never blink or abort
   useEffect(() => {
     if (preloadedSkinFolders.has(skinFolder)) return;
     preloadedSkinFolders.add(skinFolder);
@@ -1166,9 +1179,7 @@ const AnimatedCharacterSprite: React.FC<{
       ...Array.from({ length: 5 }, (_, i) => `./characters/${skinFolder}/attack_${i}.png`),
     ];
     for (const url of urls) {
-      const preload = new Image();
-      preload.src = url;
-      preload.decode?.().catch(() => {});
+      retainPreloadedImage(url);
     }
   }, [skinFolder]);
 
