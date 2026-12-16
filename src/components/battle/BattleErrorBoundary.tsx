@@ -44,11 +44,11 @@ export class BattleErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="flex-1 w-full h-full flex flex-col items-center justify-center bg-slate-950 p-6 select-none animate-fadeIn z-50">
-          <div className="w-full max-w-sm bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-rose-500/80 rounded-2xl p-6 shadow-[0_0_35px_rgba(244,63,94,0.4)] flex flex-col items-center text-center">
-            <div className="w-14 h-14 rounded-full bg-rose-950/80 border border-rose-500/60 flex items-center justify-center mb-3">
+          <div className="w-full max-w-sm pixel-panel-rose p-6 flex flex-col items-center text-center">
+            <div className="w-14 h-14 pixel-socket bg-rose-950/90 flex items-center justify-center mb-3">
               <Shield className="w-8 h-8 text-rose-400" />
             </div>
-            <h2 className="text-lg font-black text-rose-300 tracking-wider uppercase mb-1">
+            <h2 className="font-pixel text-lg font-bold text-rose-300 tracking-wider uppercase mb-1">
               Astral Anomaly Mitigated
             </h2>
             <p className="text-xs text-slate-400 mb-4 leading-relaxed">
@@ -58,16 +58,16 @@ export class BattleErrorBoundary extends Component<Props, State> {
             <div className="w-full space-y-2">
               <button
                 onClick={this.handleReturnToSanctuary}
-                className="w-full py-2.5 px-4 rounded-xl font-black text-xs uppercase tracking-wider bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center space-x-1.5"
+                className="w-full py-2.5 px-4 pixel-btn-gold font-pixel font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-1.5"
               >
                 <span>Return to Safe Sanctuary</span>
               </button>
 
               <button
                 onClick={this.handleRetry}
-                className="w-full py-2 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 active:scale-95 transition-all flex items-center justify-center space-x-1.5"
+                className="w-full py-2 px-4 pixel-btn-slate font-pixel font-bold text-xs uppercase tracking-wider text-slate-200 flex items-center justify-center space-x-1.5"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
+                <RotateCcw className="w-3.5 h-3.5 text-slate-300" />
                 <span>Resume Combat</span>
               </button>
             </div>

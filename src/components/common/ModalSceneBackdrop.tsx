@@ -15,8 +15,8 @@ export const ModalSceneBackdrop: React.FC<ModalSceneBackdropProps> = ({
 }) => (
   <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
     <div
-      className={`absolute inset-0 bg-cover bg-center ${opacityClass}`}
-      style={{ backgroundImage: `url('${image}')` }}
+      className={`pixel-art absolute inset-0 bg-cover bg-center ${opacityClass}`}
+      style={{ backgroundImage: `url('${image}')`, imageRendering: 'pixelated' }}
     />
     <div
       className="absolute inset-0"

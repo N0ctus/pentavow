@@ -216,10 +216,10 @@ export const ClassIcon: React.FC<ClassIconProps> = ({
   const config = CLASS_CONFIGS[normKey] || CLASS_CONFIGS.WARRIOR;
 
   const sizeClasses = {
-    xs: { box: 'w-4 h-4 rounded-md', icon: 'w-2.5 h-2.5', text: 'text-[8px]' },
-    sm: { box: 'w-5 h-5 rounded-md', icon: 'w-3 h-3', text: 'text-[9px]' },
-    md: { box: 'w-7 h-7 rounded-lg', icon: 'w-4 h-4', text: 'text-[10px]' },
-    lg: { box: 'w-9 h-9 rounded-xl', icon: 'w-5 h-5', text: 'text-xs' }
+    xs: { box: 'w-4 h-4', icon: 'w-2.5 h-2.5', text: 'text-[8px]' },
+    sm: { box: 'w-5 h-5', icon: 'w-3 h-3', text: 'text-[9px]' },
+    md: { box: 'w-7 h-7', icon: 'w-4 h-4', text: 'text-[10px]' },
+    lg: { box: 'w-9 h-9', icon: 'w-5 h-5', text: 'text-xs' }
   }[size];
 
   return (
@@ -227,13 +227,13 @@ export const ClassIcon: React.FC<ClassIconProps> = ({
       className={`inline-flex items-center space-x-1.5 select-none ${className}`}
       title={showTooltip ? config.label : undefined}
     >
-      {/* High-visibility glowing class badge */}
+      {/* Crisp 16-bit Pixel Socket Class Badge */}
       <div
-        className={`${sizeClasses.box} flex items-center justify-center shrink-0 border transition-all`}
+        className={`${sizeClasses.box} pixel-socket flex items-center justify-center shrink-0 transition-all`}
         style={{
-          borderColor: config.borderColor,
-          background: `radial-gradient(circle at 35% 35%, ${config.bgColor} 0%, rgba(15, 23, 42, 0.95) 100%)`,
-          boxShadow: `0 0 10px ${config.shadowColor}, inset 0 0 6px ${config.bgColor}`,
+          borderColor: '#04070f',
+          background: `linear-gradient(180deg, ${config.bgColor} 0%, rgba(10, 16, 30, 0.98) 100%)`,
+          boxShadow: `inset 0 0 0 1px ${config.borderColor}, 0 2px 0 #02040a`,
           color: config.textColor
         }}
       >
@@ -242,8 +242,8 @@ export const ClassIcon: React.FC<ClassIconProps> = ({
 
       {showLabel && (
         <span
-          className={`font-black tracking-wide uppercase ${sizeClasses.text}`}
-          style={{ color: config.textColor, textShadow: `0 0 8px ${config.shadowColor}` }}
+          className={`font-pixel font-bold tracking-wide uppercase ${sizeClasses.text}`}
+          style={{ color: config.textColor, textShadow: '1px 1px 0 #02040a' }}
         >
           {config.label}
         </span>

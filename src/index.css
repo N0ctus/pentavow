@@ -6,6 +6,7 @@
   /* Universal 16-Bit Pixel-Art Rendering Engine (Chromium, Firefox, Safari, WebKit) */
   .pixel-art,
   .pixelated,
+  img,
   img[style*="pixelated"],
   canvas {
     image-rendering: -webkit-optimize-contrast;

@@ -666,15 +666,15 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1797454907.9928641,
-    "seen": 1797455108.6138132,
-    "ast_hash": "e15fc94673f063739c16118f7d13378b",
+    "mtime": 1797456231.0088203,
+    "seen": 1797456365.6935186,
+    "ast_hash": "5755d8367704bbaa3227d56e43115f09",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
-    "mtime": 1795731461.753139,
-    "seen": 1795737267.7701304,
-    "ast_hash": "8e81d58cd3c7af7d207e5f3e9c862c35",
+    "mtime": 1797456104.2321994,
+    "seen": 1797456365.6935186,
+    "ast_hash": "b18743bc3459ffef5ba9ceba4725b7a3",
     "semantic_hash": ""
   },
   "src/components/battle/BossStrikeVisual.tsx": {
@@ -714,9 +714,9 @@
     "semantic_hash": ""
   },
   "src/components/common/ClassIcon.tsx": {
-    "mtime": 1795217328.881112,
-    "seen": 1795737267.7701304,
-    "ast_hash": "cb1ab231e32e7ed6d1c619c8a60e35fc",
+    "mtime": 1797456103.1248717,
+    "seen": 1797456365.6935186,
+    "ast_hash": "c953adc72e369c7d986d88e47c0d4dc0",
     "semantic_hash": ""
   },
   "src/components/common/NoviceGuideTracker.tsx": {
@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "src/components/map/OverworldMap.tsx": {
-    "mtime": 1797454905.6650352,
-    "seen": 1797455108.6138132,
-    "ast_hash": "3d693cd965f400470c25451037d4c5ee",
+    "mtime": 1797456167.90001,
+    "seen": 1797456365.6935186,
+    "ast_hash": "9a75e70550740470ff620be6c36be4b8",
     "semantic_hash": ""
   },
   "src/components/map/PmdTilemapCanvas.tsx": {
@@ -1050,435 +1050,435 @@
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Argus Plains.jpg": {
-    "mtime": 1795248253.4443223,
-    "seen": 1795737267.7701304,
-    "ast_hash": "83d0fd5efdfd54f7af2f578088eaa555",
+    "mtime": 1797456073.2024238,
+    "seen": 1797456365.694518,
+    "ast_hash": "dab320d450ffc49b03ce0868a713d813",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Battlegrounds.jpg": {
-    "mtime": 1795248269.1822937,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5a14939739e2a58d7c71b9e663fa26bb",
+    "mtime": 1797456073.4190342,
+    "seen": 1797456365.694518,
+    "ast_hash": "9941a014bf13ac962dee844ead673591",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Brown Sands.jpg": {
-    "mtime": 1795248271.063804,
-    "seen": 1795737267.7701304,
-    "ast_hash": "31913da323d0fdf6b79f4897e8b8e761",
+    "mtime": 1797456073.6244917,
+    "seen": 1797456365.694518,
+    "ast_hash": "471ff5867e33e7eca8954e354b1429df",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Carbuncle Grove BG.jpg": {
-    "mtime": 1795248275.8209014,
-    "seen": 1795737267.7701304,
-    "ast_hash": "6f1de25224659128406a7f23c4013fbe",
+    "mtime": 1797456073.9019518,
+    "seen": 1797456365.694518,
+    "ast_hash": "08013e607e7545d896eeb749335b7a4c",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Castle Hein.jpg": {
-    "mtime": 1795248276.847826,
-    "seen": 1795737267.7701304,
-    "ast_hash": "3358c915dac96250abaefb6e70446904",
+    "mtime": 1797456074.0818698,
+    "seen": 1797456365.694518,
+    "ast_hash": "896ff84c20bf4ab940af11d0f9b50541",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE City of Ash Anabeth.jpg": {
-    "mtime": 1795248281.4376721,
-    "seen": 1795737267.7701304,
-    "ast_hash": "3a50ae728790db2699f9bf2bed6e0c93",
+    "mtime": 1797456074.225065,
+    "seen": 1797456365.694518,
+    "ast_hash": "b4d39c61d006f9f8661d7e81d012644f",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Crystal Tower Entrance.jpg": {
-    "mtime": 1795248288.8044403,
-    "seen": 1795737267.7701304,
-    "ast_hash": "d31fe0d8f057051a22cebfefcb28b61e",
+    "mtime": 1797456074.506018,
+    "seen": 1797456365.694518,
+    "ast_hash": "637eab09fdbbd7b794c21b8fbf14c1fa",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Dalnakya Plains.jpg": {
-    "mtime": 1795248292.6850855,
-    "seen": 1795737267.7701304,
-    "ast_hash": "4992783b26c4e81c986c5c9b80105cb1",
+    "mtime": 1797456074.6195626,
+    "seen": 1797456365.694518,
+    "ast_hash": "9dc784098878cde285e650ee98d43214",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Deserted Highroad.jpg": {
-    "mtime": 1795248297.1980896,
-    "seen": 1795737267.7701304,
-    "ast_hash": "bf73ce79d35294ad911e2c601f7b15c3",
+    "mtime": 1797456074.9264126,
+    "seen": 1797456365.694518,
+    "ast_hash": "1d8c0d33387481fd33fe3ff0d7a7b6f6",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Desolate Landing.jpg": {
-    "mtime": 1795248298.283959,
-    "seen": 1795737267.7701304,
-    "ast_hash": "dcbf612cf81968ca9be8e140dd552c3d",
+    "mtime": 1797456075.2357812,
+    "seen": 1797456365.694518,
+    "ast_hash": "104e833026150e944e320dd6fe651e7e",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Dim Wetlands.jpg": {
-    "mtime": 1795248302.1475983,
-    "seen": 1795737267.7701304,
-    "ast_hash": "f62247983917c55e0b1c704440fa0a7d",
+    "mtime": 1797456075.6107607,
+    "seen": 1797456365.694518,
+    "ast_hash": "3dae1c8cbfb6b7b5c4ef7a50a2a96211",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Dollet 2.jpg": {
-    "mtime": 1795248303.0916002,
-    "seen": 1795737267.7701304,
-    "ast_hash": "66e74f00df83f0b16605bdfd092d0bf1",
+    "mtime": 1797456075.7273417,
+    "seen": 1797456365.694518,
+    "ast_hash": "2cbd44bc72fbc585691dd0c9d7f65dc3",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Dome Exploration.jpg": {
-    "mtime": 1795248308.1226625,
-    "seen": 1795737267.7701304,
-    "ast_hash": "34f01664932b938155fe65597df8e52d",
+    "mtime": 1797456075.8631728,
+    "seen": 1797456365.694518,
+    "ast_hash": "b5146cca2f4aaa23c58b882eed7aee23",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Downtown Mysidia.jpg": {
-    "mtime": 1795248309.2293868,
-    "seen": 1795737267.7701304,
-    "ast_hash": "e08d515259f35023c4785c077649b0e5",
+    "mtime": 1797456076.1213026,
+    "seen": 1797456365.694518,
+    "ast_hash": "6701a58259c8034619cee31b088e81c1",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Earth Shrine BG.jpg": {
-    "mtime": 1795248317.117318,
-    "seen": 1795737267.7701304,
-    "ast_hash": "d0e31c81ae8296286a3924085055934b",
+    "mtime": 1797456076.1765003,
+    "seen": 1797456365.694518,
+    "ast_hash": "2f783e83fea8b881f54cd2a13a18b1ea",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Earth Shrine.jpg": {
-    "mtime": 1795248318.1479247,
-    "seen": 1795737267.7701304,
-    "ast_hash": "04a74d9723648e7733fe36582bc8426a",
+    "mtime": 1797456076.2308946,
+    "seen": 1797456365.694518,
+    "ast_hash": "797646f16a7d4bbb06d2dfeff2d9d620",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Elmaul Archives 2.jpg": {
-    "mtime": 1795248320.583446,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c3c1c70f731b8fdf0fefb0b6d15fcb0f",
+    "mtime": 1797456076.2698953,
+    "seen": 1797456365.694518,
+    "ast_hash": "a0bd341152060327ff67ff19ca8abb6d",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Elmaul Archives.jpg": {
-    "mtime": 1795248321.3986135,
-    "seen": 1795737267.7701304,
-    "ast_hash": "f79edb5f3c04e919f5ec803fda25ee6d",
+    "mtime": 1797456076.3383808,
+    "seen": 1797456365.694518,
+    "ast_hash": "5e0130ddb32dc7a2a8b59782ef114939",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Emerald Lake.jpg": {
-    "mtime": 1795248322.6147237,
-    "seen": 1795737267.7701304,
-    "ast_hash": "51ae68c98bb35d95629f72ddb1900d5c",
+    "mtime": 1797456076.6243,
+    "seen": 1797456365.694518,
+    "ast_hash": "b6bc887c418d08addae5a9a49dca5695",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Expedition.jpg": {
-    "mtime": 1795248328.083163,
-    "seen": 1795737267.7701304,
-    "ast_hash": "3f3f2f986e6f151bf983c85f72154740",
+    "mtime": 1797456076.8873832,
+    "seen": 1797456365.694518,
+    "ast_hash": "c7179600b2f33c52fb47a394857d8a5e",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Fabul Castle Guard.jpg": {
-    "mtime": 1795248329.8838766,
-    "seen": 1795737267.7701304,
-    "ast_hash": "4a3370655256b86a05d7a91b6b80b042",
+    "mtime": 1797456077.0196097,
+    "seen": 1797456365.694518,
+    "ast_hash": "e5d1f34ea5c5ee7c421490b0c2d05efb",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Falfa Hill.jpg": {
-    "mtime": 1795248331.0479915,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c4f7511dca83f9b54316ee303c6bd124",
+    "mtime": 1797456077.1901681,
+    "seen": 1797456365.694518,
+    "ast_hash": "a4d3bc2272b78791447da1164e5228d3",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Farplane.jpg": {
-    "mtime": 1795248333.6030843,
-    "seen": 1795737267.7701304,
-    "ast_hash": "876a79649f9dc70cdf4e8e0c7c07ca4d",
+    "mtime": 1797456077.4198067,
+    "seen": 1797456365.694518,
+    "ast_hash": "aae34f08e5e589d6f624a0af654b814e",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Festival of the Autumn Moon.jpg": {
-    "mtime": 1795248334.7718806,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c207ffc85ad6c325996b8606f57fa4ac",
+    "mtime": 1797456077.6310737,
+    "seen": 1797456365.694518,
+    "ast_hash": "3b26600df4554b4c5d1d62a332f323d4",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Fina's Psyche Badlands.jpg": {
-    "mtime": 1795248336.9744298,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c4da1e6cfee6916778c30ec57c61f75a",
+    "mtime": 1797456077.8197277,
+    "seen": 1797456365.694518,
+    "ast_hash": "7ceb39ec9891117342b1d92b64b18f38",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Floating Sands.jpg": {
-    "mtime": 1795248341.4820879,
-    "seen": 1795737267.7701304,
-    "ast_hash": "99c19ce262f3c07759d9ee87dcd357aa",
+    "mtime": 1797456078.0393806,
+    "seen": 1797456365.694518,
+    "ast_hash": "526e1051d68dda97c997739c7ff49853",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Foggy Thicket BG.jpg": {
-    "mtime": 1795248343.1144035,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c55c2273f9903aa3416d97b5abe98316",
+    "mtime": 1797456078.2209408,
+    "seen": 1797456365.694518,
+    "ast_hash": "000f97cd4084dec886660f6ec236ac48",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Forbidden Land.jpg": {
-    "mtime": 1795248344.6255069,
-    "seen": 1795737267.7701304,
-    "ast_hash": "6a3f8d39372d247113d510289f007d6b",
+    "mtime": 1797456078.4324324,
+    "seen": 1797456365.694518,
+    "ast_hash": "adcda9ff3b7c936f214521ddf0b5a3d7",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Forgotten Walls.jpg": {
-    "mtime": 1795248346.310393,
-    "seen": 1795737267.7701304,
-    "ast_hash": "e6bc07a5e08104d6bedee6e129eb0fca",
+    "mtime": 1797456078.7486134,
+    "seen": 1797456365.694518,
+    "ast_hash": "a0fe8a7fdd987f4ba729c51edef5ba65",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Fortress Outlook.jpg": {
-    "mtime": 1795248347.2407973,
-    "seen": 1795737267.7701304,
-    "ast_hash": "37205d566da1c2297fe41848db6e5317",
+    "mtime": 1797456078.9423418,
+    "seen": 1797456365.694518,
+    "ast_hash": "51e31054631d58d63f50588043ec2c35",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Fulan Pass.jpg": {
-    "mtime": 1795248348.574414,
-    "seen": 1795737267.7701304,
-    "ast_hash": "b5d387f18fdd3b17ca68a96a4003658c",
+    "mtime": 1797456079.1612716,
+    "seen": 1797456365.694518,
+    "ast_hash": "6cb1ffcc539fa28122d333b594c07b62",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Fuzzy Flats.jpg": {
-    "mtime": 1795248349.922433,
-    "seen": 1795737267.7701304,
-    "ast_hash": "2556d9889ce1daa081c5c2d0f7e27690",
+    "mtime": 1797456079.2444987,
+    "seen": 1797456365.694518,
+    "ast_hash": "df2343d93a1b6c8c29572c92ee8146fc",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Galebreak.jpg": {
-    "mtime": 1795248353.7401268,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5247ab36bfc870bb11e682219af9e847",
+    "mtime": 1797456079.4908965,
+    "seen": 1797456365.694518,
+    "ast_hash": "3cacd544f4ef09b29654f9e01f415b20",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Georl Garrison Ruins.jpg": {
-    "mtime": 1795248355.1306071,
-    "seen": 1795737267.7701304,
-    "ast_hash": "fb0a31a4e56b3b4e8c64908f4f11c8ac",
+    "mtime": 1797456079.8141842,
+    "seen": 1797456365.694518,
+    "ast_hash": "a16c6c47915ec239723188226b676a4d",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Giant Forest.jpg": {
-    "mtime": 1795248359.022288,
-    "seen": 1795737267.7701304,
-    "ast_hash": "519b2948e8d4a70399a0105724e66efd",
+    "mtime": 1797456080.0534525,
+    "seen": 1797456365.694518,
+    "ast_hash": "40188baedbe1761768b40e7a55919ca2",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Golzas Canyon.jpg": {
-    "mtime": 1795248360.854118,
-    "seen": 1795737267.7701304,
-    "ast_hash": "d3b720a8ecdf6b9fe1e4b33f72e0c3be",
+    "mtime": 1797456080.2011616,
+    "seen": 1797456365.694518,
+    "ast_hash": "20716fb5240bb883a43ce49b1e879552",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Golzas Peak.jpg": {
-    "mtime": 1795248361.853765,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5dd8dfda4c2e44c1449a2b1c510c2c52",
+    "mtime": 1797456080.4632754,
+    "seen": 1797456365.694518,
+    "ast_hash": "8e99cd1b004f50180753800c28efcc1e",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Golzas Wharf.jpg": {
-    "mtime": 1795248363.0736287,
-    "seen": 1795737267.7701304,
-    "ast_hash": "d878f74e6b22e3c17f8aa7b612b15e92",
+    "mtime": 1797456080.607252,
+    "seen": 1797456365.694518,
+    "ast_hash": "f0f1faa2cdb0fc0a5867b64dc284a4e8",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Grassy Road.jpg": {
-    "mtime": 1795248366.581395,
-    "seen": 1795737267.7701304,
-    "ast_hash": "b82c66c7563eba0c56e475a94243947c",
+    "mtime": 1797456080.7245166,
+    "seen": 1797456365.694518,
+    "ast_hash": "4d8e43f7507c8cb623eacf33e84fe280",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Grave of the Warriors.jpg": {
-    "mtime": 1795248367.697124,
-    "seen": 1795737267.7701304,
-    "ast_hash": "bb251f0fbf72338325fad95fca9c1279",
+    "mtime": 1797456080.9224012,
+    "seen": 1797456365.694518,
+    "ast_hash": "198b76c11f5c9fc79a9c3e0d17f117d1",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Heavensplit Peaks.jpg": {
-    "mtime": 1795248371.9558415,
-    "seen": 1795737267.7701304,
-    "ast_hash": "d8384aaac2fb2249970936cc958cbbed",
+    "mtime": 1797456081.1154697,
+    "seen": 1797456365.694518,
+    "ast_hash": "dea4a73eee270223375b666288569eb7",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Helmna Heights.jpg": {
-    "mtime": 1795248372.9164991,
-    "seen": 1795737267.7701304,
-    "ast_hash": "23f1942ad58256ad0a96a5802fabe5fa",
+    "mtime": 1797456081.3446615,
+    "seen": 1797456365.694518,
+    "ast_hash": "8ad0d928247dbc0900e42ef62684a91e",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Hidden Wasteland.jpg": {
-    "mtime": 1795248375.1410048,
-    "seen": 1795737267.7701304,
-    "ast_hash": "6f4dccd964cce61917b88863cbf3a576",
+    "mtime": 1797456081.6032295,
+    "seen": 1797456365.694518,
+    "ast_hash": "aee5f2d5c118c66b8e073aa83975d727",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Howling Mountains.jpg": {
-    "mtime": 1795248376.938892,
-    "seen": 1795737267.7701304,
-    "ast_hash": "a4da70e8603b9cc10523b93fae137ac7",
+    "mtime": 1797456081.761045,
+    "seen": 1797456365.694518,
+    "ast_hash": "3d28974819944eaf09b0013f915cb371",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Klon Palisades.jpg": {
-    "mtime": 1795248384.8477144,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5bed1f3f5b1197b2f43cb6aec52414c5",
+    "mtime": 1797456082.019904,
+    "seen": 1797456365.694518,
+    "ast_hash": "b5ff5d80393fe3a217a4af03b4c536c0",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Kolobos Marsh.jpg": {
-    "mtime": 1795248386.478844,
-    "seen": 1795737267.7701304,
-    "ast_hash": "31576c45c2f272e7fb7f584b71285b70",
+    "mtime": 1797456082.096511,
+    "seen": 1797456365.694518,
+    "ast_hash": "33e4a4c5ff31f9df20a2f6d1493a5e8f",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Kopan Ruins.jpg": {
-    "mtime": 1795248388.393476,
-    "seen": 1795737267.7701304,
-    "ast_hash": "071d2f54d5b731994b87898a1ddba46a",
+    "mtime": 1797456082.3759713,
+    "seen": 1797456365.694518,
+    "ast_hash": "37bd137c286d617860e4aaa2064c4f1f",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Kudalaska Pass.jpg": {
-    "mtime": 1795248390.4240813,
-    "seen": 1795737267.7701304,
-    "ast_hash": "60d976015a345314a3870252bc078bf1",
+    "mtime": 1797456082.6284764,
+    "seen": 1797456365.694518,
+    "ast_hash": "07795e85c9a203bce1177c97a0b2bb74",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lake Dorr 2.jpg": {
-    "mtime": 1795248391.359537,
-    "seen": 1795737267.7701304,
-    "ast_hash": "922322ecaf88f499d5eb7c20c8779a44",
+    "mtime": 1797456082.8895223,
+    "seen": 1797456365.694518,
+    "ast_hash": "abcd4a4f6ca1fb72bad1eee92ff9c05c",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lake Dorr.jpg": {
-    "mtime": 1795248392.473543,
-    "seen": 1795737267.7701304,
-    "ast_hash": "2c7e2318e92923958f6add777c3efbc9",
+    "mtime": 1797456083.1774237,
+    "seen": 1797456365.694518,
+    "ast_hash": "9a782a18338e109dcb12c4ee7f4717c1",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lake Granceno.jpg": {
-    "mtime": 1795248393.435112,
-    "seen": 1795737267.7701304,
-    "ast_hash": "947d6e86f5b5c3fc26edb049385d6fb8",
+    "mtime": 1797456083.4369476,
+    "seen": 1797456365.694518,
+    "ast_hash": "8d449997f5f37618960138c124294e98",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lake Ryusei.jpg": {
-    "mtime": 1795248394.3117104,
-    "seen": 1795737267.7701304,
-    "ast_hash": "b504160129461da7b23edb17e4558200",
+    "mtime": 1797456083.7768543,
+    "seen": 1797456365.694518,
+    "ast_hash": "216e7132933160ded9ca60604943f3e4",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Land of Darkness.jpg": {
-    "mtime": 1795248395.5229282,
-    "seen": 1795737267.7701304,
-    "ast_hash": "e02be339ca2da9e1b1cbc18b9ec865c5",
+    "mtime": 1797456083.8132079,
+    "seen": 1797456365.694518,
+    "ast_hash": "f274a086cf77575b664678da38eaf643",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Land of Fading Memories.jpg": {
-    "mtime": 1795248396.5646079,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5d6a71572b0fff6bc6377f5890814af9",
+    "mtime": 1797456084.0411181,
+    "seen": 1797456365.694518,
+    "ast_hash": "db973f75fba1b45a6db8508ae0a19f8a",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lanzelt Estuary.jpg": {
-    "mtime": 1795248398.2761047,
-    "seen": 1795737267.7701304,
-    "ast_hash": "db581ca5d7497c749239efc9c30e8482",
+    "mtime": 1797456084.1860018,
+    "seen": 1797456365.694518,
+    "ast_hash": "d5093953aa24992bb0e2462742460196",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lanzelt Highlands.jpg": {
-    "mtime": 1795248399.390888,
-    "seen": 1795737267.7701304,
-    "ast_hash": "6ffb45060b41e55b26218b717a34b045",
+    "mtime": 1797456084.4469783,
+    "seen": 1797456365.694518,
+    "ast_hash": "b5d9d068f4d2b3a8bd365d9852b81798",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lanzelt Lowlands.jpg": {
-    "mtime": 1795248400.1907787,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c4417c0e0d5b6c66d601d8aeb56f1d2d",
+    "mtime": 1797456084.7201571,
+    "seen": 1797456365.694518,
+    "ast_hash": "ce6b79a57be955622b1eab54778899d7",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lanzelt Mountains.jpg": {
-    "mtime": 1795248401.065892,
-    "seen": 1795737267.7701304,
-    "ast_hash": "7e31f22bb87f9731bf0098ae34c12cba",
+    "mtime": 1797456085.0449693,
+    "seen": 1797456365.694518,
+    "ast_hash": "a8698baf5b8066d73370598023fd340f",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lanzelt Ruins.jpg": {
-    "mtime": 1795248402.8313327,
-    "seen": 1795737267.7701304,
-    "ast_hash": "c27c17af9c7aac6c4ed40b74db89d485",
+    "mtime": 1797456085.2234855,
+    "seen": 1797456365.694518,
+    "ast_hash": "188c6ce3fe5f3391af5d0d6533d1ae12",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lanzelt Snowfields.jpg": {
-    "mtime": 1795248405.3282313,
-    "seen": 1795737267.7701304,
-    "ast_hash": "d0f4938ee324242c2f4d7c4f90b5debe",
+    "mtime": 1797456085.4144406,
+    "seen": 1797456365.694518,
+    "ast_hash": "ae14af6d5b3c704f49dd314c5b6cf3d4",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Latius Woods.jpg": {
-    "mtime": 1795248405.982609,
-    "seen": 1795737267.7701304,
-    "ast_hash": "3de3a9cc7f99fab66e2d1d7c30aa8b1b",
+    "mtime": 1797456085.6112912,
+    "seen": 1797456365.694518,
+    "ast_hash": "65d778b720271f56da23cf6a2c3c4cb5",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lechios Hills.jpg": {
-    "mtime": 1795248407.6404326,
-    "seen": 1795737267.7701304,
-    "ast_hash": "b814d041c1fcd3738159ca5f6b3b6f4e",
+    "mtime": 1797456085.7735336,
+    "seen": 1797456365.694518,
+    "ast_hash": "4fbc7106d42865e55f176f28a5f89d29",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lightshade Valley.jpg": {
-    "mtime": 1795248408.5231113,
-    "seen": 1795737267.7701304,
-    "ast_hash": "5cf24adde33353f8fe21c58f25bc87c1",
+    "mtime": 1797456086.0446138,
+    "seen": 1797456365.694518,
+    "ast_hash": "88a4e5fd9befb3ca21a34e366430a7c2",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Line Under Construction.jpg": {
-    "mtime": 1795248409.39938,
-    "seen": 1795737267.7701304,
-    "ast_hash": "44a763fe30f2225ec4744d18233b5e75",
+    "mtime": 1797456086.092478,
+    "seen": 1797456365.694518,
+    "ast_hash": "6a84628ebd32a4052dee096849e26f5c",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Londell Road.jpg": {
-    "mtime": 1795248410.8814633,
-    "seen": 1795737267.7701304,
-    "ast_hash": "3129fcbaaf78dd03f8bd15cc05537351",
+    "mtime": 1797456086.2269716,
+    "seen": 1797456365.694518,
+    "ast_hash": "96192a4a364845a3dd14ae6ab013581c",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lordless Castle 2.jpg": {
-    "mtime": 1795248413.8161314,
-    "seen": 1795737267.7701304,
-    "ast_hash": "6af5aaffcdcec67d4f01f003930b5744",
+    "mtime": 1797456086.4204268,
+    "seen": 1797456365.694518,
+    "ast_hash": "7fcb09e5ff9ddfc4289f4654d12b1fa1",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lost City of Dipan.jpg": {
-    "mtime": 1795248416.1770322,
-    "seen": 1795737267.7701304,
-    "ast_hash": "24aeb9718c52bd43c782462fcacf6840",
+    "mtime": 1797456086.628707,
+    "seen": 1797456365.694518,
+    "ast_hash": "74dddfd921bd61a899631e205ab2461c",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lumfa Plains.jpg": {
-    "mtime": 1795248417.1828926,
-    "seen": 1795737267.7701304,
-    "ast_hash": "e1e71c5b7eabc759ec4bcaee76e76a88",
+    "mtime": 1797456086.8447123,
+    "seen": 1797456365.694518,
+    "ast_hash": "5b020e17a612271fdbb0633850570ecb",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Lunar New Year 2019.jpg": {
-    "mtime": 1795248419.3246374,
-    "seen": 1795737267.7701304,
-    "ast_hash": "729f0d546c24355a3fe67dddf81c82d1",
+    "mtime": 1797456087.1227741,
+    "seen": 1797456365.694518,
+    "ast_hash": "b44bb7e8180602b63424d1094fcc3224",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Macalania Woods.jpg": {
-    "mtime": 1795248420.842349,
-    "seen": 1795737267.7701304,
-    "ast_hash": "ac8196eb11e83467bb477cf8f831693f",
+    "mtime": 1797456087.3096824,
+    "seen": 1797456365.694518,
+    "ast_hash": "832693f0f68777ee260d8e39bb92083a",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Magi Training Grounds.jpg": {
-    "mtime": 1795248423.9517734,
-    "seen": 1795737267.7701304,
-    "ast_hash": "8ecac91cea9cd041ac77652a5816ac0f",
+    "mtime": 1797456087.5136635,
+    "seen": 1797456365.694518,
+    "ast_hash": "ab695cb1fc4a2e22ceb5967b14c0e0f4",
     "semantic_hash": ""
   },
   "public/battlegrounds/FFBE Main Colosseum.jpg": {
-    "mtime": 1795248428.8767192,
-    "seen": 1795737267.7701304,
-    "ast_hash": "281b21302def5befda55e1ccb5f7d034",
+    "mtime": 1797456087.8047225,
+    "seen": 1797456365.694518,
+    "ast_hash": "95c02cb53655de87e38432502c3f6618",
     "semantic_hash": ""
   },
   "public/bosses/akazonae_attack_0.png": {
@@ -19518,9 +19518,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/ColosseumModal.tsx": {
-    "mtime": 1797455025.9112825,
-    "seen": 1797455108.6138132,
-    "ast_hash": "28151ccad36dc38c5abe49490f78517d",
+    "mtime": 1797456298.86934,
+    "seen": 1797456365.6935186,
+    "ast_hash": "c243d9bd94d9adadb70c3ed8b20a0b25",
     "semantic_hash": ""
   },
   "src/components/modals/WorldAtlasBigMapModal.tsx": {
@@ -19632,9 +19632,9 @@
     "semantic_hash": ""
   },
   "src/components/common/ModalSceneBackdrop.tsx": {
-    "mtime": 1796921078.6228058,
-    "seen": 1796921242.333482,
-    "ast_hash": "3f69e9b2657b3369d811f441ae74fa43",
+    "mtime": 1797456082.5004766,
+    "seen": 1797456365.6935186,
+    "ast_hash": "80d700b41588c28c44d88458399af322",
     "semantic_hash": ""
   },
   "new caracters/01_druid_nature_stag_horn_green/01_druid_nature_stag_horn_green_sheet_4x3_640x480.png": {

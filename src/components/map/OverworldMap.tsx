@@ -1107,10 +1107,10 @@ export const OverworldMap: React.FC = () => {
             className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
             style={{ left: `${bigMap.dungeonCoords.x}px`, top: `${bigMap.dungeonCoords.y}px` }}
           >
-            <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-2 border-amber-400 text-amber-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_20px_rgba(245,158,11,0.85)] group-hover:scale-105 transition-transform animate-pulse z-30 whitespace-nowrap">
+            <div className="mb-1 flex items-center space-x-1.5 pixel-panel-gold text-amber-200 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform animate-pulse z-30 whitespace-nowrap">
               <Castle className="w-3.5 h-3.5 text-amber-300 pointer-events-none" />
-              <span>⚔️ CELESTIAL TORII DUNGEON</span>
-              <span className="text-[8px] bg-red-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/50">ENTER</span>
+              <span>CELESTIAL TORII DUNGEON</span>
+              <span className="text-[8px] pixel-socket bg-rose-950/80 text-amber-300 px-1.5 py-0.2">ENTER</span>
             </div>
 
             <div className="relative w-[192px] h-[184px] flex items-center justify-center">
@@ -1161,9 +1161,9 @@ export const OverworldMap: React.FC = () => {
             className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 opacity-85 hover:opacity-100 transition-opacity touch-manipulation select-none"
             style={{ left: `${bigMap.dungeonCoords.x}px`, top: `${bigMap.dungeonCoords.y}px` }}
           >
-            <div className="mb-1 flex items-center space-x-1.5 bg-slate-950/95 border-2 border-red-900 text-red-300 px-3 py-0.5 rounded-full text-[9px] font-bold shadow-[0_0_15px_rgba(239,68,68,0.5)] z-30 whitespace-nowrap">
+            <div className="mb-1 flex items-center space-x-1.5 pixel-panel-rose text-red-300 px-2.5 py-0.5 font-pixel text-[9px] font-bold z-30 whitespace-nowrap">
               <Lock className="w-3 h-3 text-red-400 pointer-events-none" />
-              <span>🔒 DUNGEON SEALED (Slay Map Boss)</span>
+              <span>DUNGEON SEALED (Slay Map Boss)</span>
             </div>
 
             <div className="relative w-[192px] h-[184px] flex items-center justify-center">
@@ -1205,10 +1205,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1452px', top: '2565px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 border-2 border-emerald-400 text-emerald-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(16,185,129,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel-cyan border-emerald-400 text-emerald-200 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
             <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-400" />
-            <span>🌸 SANCTUARY MIKO</span>
-            <span className="text-[8px] bg-emerald-500/30 text-emerald-300 px-1.5 py-0.2 rounded-full border border-emerald-400/40">Full Heal</span>
+            <span>SANCTUARY MIKO</span>
+            <span className="text-[8px] pixel-socket bg-emerald-950/80 text-emerald-300 px-1.5 py-0.2">Full Heal</span>
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform pointer-events-none">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(52, 211, 153, 0.9))' }}>
@@ -1228,10 +1228,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1030px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-950 via-amber-950 to-slate-900 border-2 border-amber-400 text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(245,158,11,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel-gold text-amber-200 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Swords className="w-3.5 h-3.5 text-amber-300" />
-            <span>⚔️ TRAIN BUSHIDO</span>
-            <span className="text-[8px] bg-amber-500/30 text-amber-300 px-1.5 py-0.2 rounded-full border border-amber-400/40">Dojo</span>
+            <span>TRAIN BUSHIDO</span>
+            <span className="text-[8px] pixel-socket bg-amber-950/80 text-amber-300 px-1.5 py-0.2">Dojo</span>
           </div>
           <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <img
@@ -1259,10 +1259,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1605px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-cyan-950 via-teal-900 to-slate-900 border-2 border-cyan-400 text-cyan-100 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel-cyan text-cyan-100 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
             <span>SHARD VENDOR</span>
-            <span className="text-[8px] bg-cyan-500/30 text-cyan-200 px-1.5 py-0.2 rounded-full border border-cyan-400/50">Materials</span>
+            <span className="text-[8px] pixel-socket bg-cyan-950/80 text-cyan-200 px-1.5 py-0.2">Materials</span>
           </div>
           <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <img
@@ -1291,10 +1291,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1874px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-orange-950 via-amber-950 to-slate-900 border-2 border-orange-400 text-orange-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(249,115,22,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel-gold text-orange-200 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Hammer className="w-3.5 h-3.5 text-orange-400" />
-            <span>🔨 REFINE KATANAS</span>
-            <span className="text-[8px] bg-orange-500/30 text-orange-300 px-1.5 py-0.2 rounded-full border border-orange-400/40">Forge</span>
+            <span>REFINE KATANAS</span>
+            <span className="text-[8px] pixel-socket bg-orange-950/80 text-orange-300 px-1.5 py-0.2">Forge</span>
           </div>
           <div className="relative flex items-center justify-center space-x-2 group-hover:scale-105 transition-transform">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(249, 115, 22, 0.9))' }}>
@@ -1322,10 +1322,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1295px', top: '2475px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-yellow-500 border-2 border-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(245,158,11,0.9)] group-hover:scale-105 transition-transform animate-bounce whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-btn-gold text-slate-950 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform animate-bounce whitespace-nowrap pointer-events-none">
             <Trophy className="w-3.5 h-3.5 text-slate-950" />
             <span>COLOSSEUM (PvP)</span>
-            <span className="text-[7.5px] bg-slate-950/80 text-amber-300 px-1 py-0.2 rounded border border-amber-400/40">Ranked</span>
+            <span className="text-[7.5px] bg-slate-950/90 text-amber-300 px-1 py-0.2 border border-amber-400/50">Ranked</span>
           </div>
           <div className="relative flex items-center justify-center space-x-1.5 group-hover:scale-105 transition-transform">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.9))' }}>
@@ -1354,10 +1354,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1155px', top: '2385px' }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 border-2 border-purple-400 text-purple-200 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_16px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel text-purple-200 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform whitespace-nowrap pointer-events-none">
             <Award className="w-3.5 h-3.5 text-purple-300" />
-            <span>👑 MASTER CLASSES</span>
-            <span className="text-[8px] bg-purple-500/30 text-purple-300 px-1.5 py-0.2 rounded-full border border-purple-400/40">Evolution</span>
+            <span>MASTER CLASSES</span>
+            <span className="text-[8px] pixel-socket bg-purple-950/80 text-purple-300 px-1.5 py-0.2">Evolution</span>
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
             <div style={{ filter: 'drop-shadow(0 0 14px rgba(168, 85, 247, 0.9))' }}>
@@ -1376,7 +1376,7 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1030px', top: '2725px' }}
         >
-          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-amber-500 to-yellow-400 border border-amber-200 text-slate-950 px-2.5 py-0.5 rounded-full text-[9px] font-black shadow-[0_0_15px_rgba(245,158,11,0.9)] animate-bounce whitespace-nowrap">
+          <div className="mb-1 flex items-center space-x-1 pixel-btn-gold text-slate-950 px-2.5 py-0.5 font-pixel text-[9px] font-bold animate-bounce whitespace-nowrap">
             <Scroll className="w-3 h-3 text-slate-950 pointer-events-none" />
             <span>BOUNTIES (!)</span>
           </div>
@@ -1406,8 +1406,8 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1205px', top: '2725px' }}
         >
-          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-red-600 via-amber-500 to-purple-600 border border-amber-300 text-white px-2.5 py-0.5 rounded-full text-[9px] font-black shadow-[0_0_16px_rgba(245,158,11,0.9)] animate-bounce group-hover:scale-105 transition-transform whitespace-nowrap">
-            <Sparkles className="w-3 h-3 text-amber-200 pointer-events-none" />
+          <div className="mb-1 flex items-center space-x-1 pixel-panel-gold text-amber-200 px-2.5 py-0.5 font-pixel text-[9px] font-bold animate-bounce group-hover:scale-105 transition-transform whitespace-nowrap">
+            <Sparkles className="w-3 h-3 text-amber-300 pointer-events-none" />
             <span>SUMMON ALTAR</span>
           </div>
           <AstralSummonsAltar size={92} interactive={true} showRiftAura={true} showParticles={true} />
@@ -1423,12 +1423,12 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: '1874px', top: '2725px' }}
         >
-          <div className="mb-1 flex items-center space-x-1 bg-gradient-to-r from-purple-900 via-indigo-900 to-amber-900 border-2 border-purple-400 text-amber-200 px-3 py-0.5 rounded-full text-[10px] font-black shadow-[0_0_18px_rgba(168,85,247,0.9)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap">
+          <div className="mb-1 flex items-center space-x-1 pixel-panel-cyan text-amber-200 px-2.5 py-0.5 font-pixel text-[10px] font-bold group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap">
             <Compass className="w-3.5 h-3.5 text-amber-300 animate-spin pointer-events-none" style={{ animationDuration: '10s' }} />
             <span>CONTINENT ATLAS</span>
           </div>
           <RealmPortal size="sm" interactive={true} showRiftAura={true} showParticles={true} showRealmOrbs={true} />
-          <span className="text-[8px] font-black tracking-wider text-amber-300 uppercase bg-slate-950/90 border border-purple-400/80 px-2 py-0.2 rounded-full mt-1 shadow-lg z-10 group-hover:border-amber-400 transition-colors pointer-events-none">
+          <span className="font-pixel text-[8px] font-bold tracking-wider text-amber-300 uppercase pixel-socket px-2 py-0.2 mt-1 z-10 pointer-events-none">
             World Map
           </span>
         </div>
@@ -1442,10 +1442,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: `${chestPos.x}px`, top: `${chestPos.y}px` }}
         >
-          <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border transition-all whitespace-nowrap pointer-events-none ${
+          <div className={`mb-1 flex items-center space-x-1 px-2.5 py-0.5 font-pixel text-[9px] font-bold transition-all whitespace-nowrap pointer-events-none ${
             isRealmChestOpened
-              ? 'bg-slate-900/80 text-slate-400 border-slate-700'
-              : 'bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 border-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.9)] animate-bounce'
+              ? 'pixel-socket text-slate-400'
+              : 'pixel-btn-gold text-slate-950 animate-bounce'
           }`}>
             <Package className="w-3 h-3" />
             <span>
@@ -1481,10 +1481,10 @@ export const OverworldMap: React.FC = () => {
           className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20 touch-manipulation select-none"
           style={{ left: `${shrinePos.x}px`, top: `${shrinePos.y}px` }}
         >
-          <div className="mb-1 flex items-center space-x-1.5 bg-slate-950/90 border-2 border-cyan-400 text-cyan-200 px-3 py-0.5 rounded-full text-[9.5px] font-black shadow-[0_0_16px_rgba(6,182,212,0.85)] group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel-cyan text-cyan-200 px-2.5 py-0.5 font-pixel text-[9.5px] font-bold group-hover:scale-105 transition-transform animate-pulse whitespace-nowrap pointer-events-none">
             <Zap className="w-3.5 h-3.5 text-cyan-300 fill-cyan-400" />
             <span>ANCIENT SHRINE</span>
-            <span className="text-[7.5px] bg-cyan-500/20 text-cyan-200 px-1 py-0.2 rounded border border-cyan-400/50">Full Heal & Empower</span>
+            <span className="text-[7.5px] pixel-socket bg-cyan-950/80 text-cyan-200 px-1 py-0.2">Full Heal &amp; Empower</span>
           </div>
           <div className="relative flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
             <img
@@ -1527,24 +1527,22 @@ export const OverworldMap: React.FC = () => {
             >
               {/* Overhead Gate Nameplate & Travel Prompt */}
               <div
-                className="mb-1 flex flex-col items-center space-y-0.5 px-2.5 py-1 rounded-xl text-white shadow-2xl group-hover:scale-105 transition-transform"
+                className="mb-1 pixel-panel flex flex-col items-center space-y-0.5 px-2.5 py-1 text-white group-hover:scale-105 transition-transform"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.96))',
-                  border: `2px solid ${gateLocked ? '#f43f5e' : gate.accentColor}`,
-                  boxShadow: `0 0 20px ${gateLocked ? 'rgba(244,63,94,0.45)' : `${gate.accentColor}80`}`,
+                  boxShadow: `inset 0 0 0 2px ${gateLocked ? '#f43f5e' : gate.accentColor}, 0 3px 0 #02040a`,
                 }}
               >
                 <div className="flex items-center space-x-1.5 whitespace-nowrap leading-none">
                   <span className="text-[12px]">{gateLocked ? '🔒' : '⛩️'}</span>
-                  <span className={`font-black text-[10px] tracking-wider uppercase ${gateLocked ? 'text-rose-200' : 'text-amber-200'}`}>
+                  <span className={`font-pixel font-bold text-[10px] tracking-wider uppercase ${gateLocked ? 'text-rose-200' : 'text-amber-200'}`}>
                     {gate.name}
                   </span>
                   <span
-                    className="text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase"
+                    className="font-pixel text-[8px] font-bold px-1.5 py-0.5 uppercase"
                     style={{
                       backgroundColor: `${gate.accentColor}33`,
                       color: gate.accentColor,
-                      border: `1px solid ${gate.accentColor}66`,
+                      border: `1px solid ${gate.accentColor}88`,
                     }}
                   >
                     {gate.direction}
@@ -1642,22 +1640,22 @@ export const OverworldMap: React.FC = () => {
               style={{ left: `${enemy.x}px`, top: `${enemy.y}px` }}
             >
               {hasBattle ? (
-                <div className="mb-1 h-5 flex items-center space-x-1 bg-red-600 border-2 border-amber-300 text-white px-2.5 rounded-full shadow-[0_0_15px_rgba(239,68,68,0.9)] z-20">
+                <div className="mb-1 h-5 flex items-center space-x-1 pixel-btn-rose text-white px-2.5 z-20">
                   <Swords className="w-3.5 h-3.5 text-amber-200 fill-amber-200" />
-                  <span className="text-[10px] font-black tracking-wider">
+                  <span className="font-pixel text-[10px] font-bold tracking-wider">
                     JOIN ({store.battles[enemy.battleInstanceId!].participants.length}/5)
                   </span>
                 </div>
               ) : enemy.isBoss ? (
                 revealedBossId === enemy.id ? (
-                  <div className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 bg-slate-950/95 border-2 border-amber-400 px-3 py-1 rounded-full text-[11px] whitespace-nowrap flex-nowrap shrink-0 select-none shadow-[0_0_20px_rgba(245,158,11,0.9)] z-20 animate-fadeIn">
-                    <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
+                  <div className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 pixel-panel-gold px-2.5 py-0.5 font-pixel text-[11px] whitespace-nowrap flex-nowrap shrink-0 select-none z-20 animate-fadeIn">
+                    <span className={`text-[8px] font-bold px-1.5 py-0.5 shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                       {enemy.element}
                     </span>
-                    <span className="text-[9px] font-mono font-bold text-amber-300 shrink-0 leading-none">
+                    <span className="text-[9px] font-bold text-amber-300 shrink-0 leading-none">
                       Lv.{enemyLevel}
                     </span>
-                    <span className="font-black text-amber-200 tracking-wide uppercase whitespace-nowrap leading-none">
+                    <span className="font-bold text-amber-200 tracking-wide uppercase whitespace-nowrap leading-none">
                       {cleanEnemyName}
                     </span>
                   </div>
@@ -1666,19 +1664,19 @@ export const OverworldMap: React.FC = () => {
                 )
               ) : (
                 <div
-                  className={`mb-1 min-h-[20px] h-auto flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] shadow z-10 whitespace-nowrap flex-nowrap shrink-0 select-none ${
+                  className={`mb-1 min-h-[20px] h-auto flex items-center space-x-1.5 px-2 py-0.5 font-pixel text-[10px] z-10 whitespace-nowrap flex-nowrap shrink-0 select-none ${
                     enemy.isCornerGuardian
-                      ? 'bg-gradient-to-r from-amber-950 via-yellow-900 to-amber-950 border-2 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.75)]'
+                      ? 'pixel-panel-gold'
                       : enemy.name.startsWith('Elite ')
-                      ? 'bg-purple-950/95 border border-amber-400/80 shadow-[0_0_10px_rgba(245,158,11,0.35)]'
-                      : 'bg-slate-900/90 border border-slate-700/80'
+                      ? 'pixel-panel border-amber-400'
+                      : 'pixel-panel'
                   }`}
                 >
-                  <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
+                  <span className={`text-[8px] font-bold px-1.5 py-0.5 shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                     {enemy.element}
                   </span>
                   <span
-                    className={`text-[9px] font-mono font-bold shrink-0 leading-none ${
+                    className={`text-[9px] font-bold shrink-0 leading-none ${
                       enemy.isCornerGuardian || enemy.name.startsWith('Elite ')
                         ? 'text-amber-300'
                         : 'text-sky-300'
@@ -1689,7 +1687,7 @@ export const OverworldMap: React.FC = () => {
                   <span
                     className={`font-bold whitespace-nowrap leading-none ${
                       enemy.isCornerGuardian
-                        ? 'text-amber-300 font-black'
+                        ? 'text-amber-300'
                         : enemy.name.startsWith('Elite ')
                         ? 'text-amber-200'
                         : 'text-slate-100'
@@ -1708,9 +1706,9 @@ export const OverworldMap: React.FC = () => {
               />
 
               {!enemy.isBoss && (
-                <div className="w-16 h-1.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden mt-1 shadow">
+                <div className="w-16 h-1.5 pixel-bar-track mt-1">
                   <div
-                    className="h-full bg-gradient-to-r from-red-600 to-rose-400 transition-all duration-300"
+                    className="h-full pixel-bar-fill-low transition-all duration-300"
                     style={{ width: `${(enemy.currentHp / enemy.maxHp) * 100}%` }}
                   />
                 </div>
@@ -1749,7 +1747,7 @@ export const OverworldMap: React.FC = () => {
               >
                 {/* Floating Co-op Quick Emote Speech Bubble */}
                 {peer.lastEmote && (
-                  <div className="mb-1 px-2 py-0.5 rounded-full bg-white text-slate-900 font-black text-[9px] shadow-lg border border-sky-300 animate-bounce whitespace-nowrap pointer-events-none">
+                  <div className="mb-1 px-2 py-0.5 pixel-panel bg-white text-slate-900 font-pixel font-bold text-[9px] animate-bounce whitespace-nowrap pointer-events-none">
                     {peer.lastEmote.text}
                   </div>
                 )}
@@ -1767,7 +1765,7 @@ export const OverworldMap: React.FC = () => {
                       }
                       gameActions.startPlayerBattle(target.id);
                     }}
-                    className="mb-1 bg-rose-600/95 hover:bg-rose-500 border border-amber-300 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase shadow-lg flex items-center gap-1 animate-pulse cursor-pointer"
+                    className="mb-1 pixel-btn-rose text-white px-2 py-0.5 font-pixel text-[8px] font-bold uppercase flex items-center gap-1 animate-pulse cursor-pointer"
                   >
                     <Swords className="w-2.5 h-2.5" />
                     <span>Join Fight</span>
@@ -1778,7 +1776,7 @@ export const OverworldMap: React.FC = () => {
                 {isSelectedPeer && (
                   <div
                     onClick={e => e.stopPropagation()}
-                    className="mb-1 flex items-center gap-1 bg-slate-950/95 border border-cyan-400/80 rounded-xl px-1.5 py-1 shadow-2xl"
+                    className="mb-1 flex items-center gap-1 pixel-panel-cyan px-1.5 py-1"
                   >
                     <button
                       type="button"
@@ -1791,7 +1789,7 @@ export const OverworldMap: React.FC = () => {
                         setSelectedCoopPeerId(null);
                         triggerNotice(`✨ Warped beside ${peer.name}!`);
                       }}
-                      className="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[8px] font-black uppercase"
+                      className="px-1.5 py-0.5 pixel-btn-cyan text-[8px] font-pixel font-bold uppercase"
                     >
                       Follow
                     </button>
@@ -1801,7 +1799,7 @@ export const OverworldMap: React.FC = () => {
                         sendOverworldEmote(`👋 Hey ${peer.name}!`);
                         setSelectedCoopPeerId(null);
                       }}
-                      className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[8px] font-bold"
+                      className="px-1.5 py-0.5 pixel-btn-slate text-amber-300 font-pixel text-[8px] font-bold"
                     >
                       👋 Wave
                     </button>
@@ -1809,24 +1807,24 @@ export const OverworldMap: React.FC = () => {
                 )}
 
                 {peer.title && (
-                  <span className="text-[7px] font-bold text-sky-300 bg-slate-950/80 px-1.5 rounded-full mb-0.5 pointer-events-none">
+                  <span className="font-pixel text-[7px] font-bold text-sky-300 pixel-socket px-1.5 mb-0.5 pointer-events-none">
                     [{peer.title}]
                   </span>
                 )}
-                <div className="mb-0.5 flex items-center space-x-1 bg-sky-950/95 border border-sky-400/70 px-2 py-0.5 rounded-full text-[9px] shadow pointer-events-none">
+                <div className="mb-0.5 flex items-center space-x-1 pixel-panel-cyan px-2 py-0.5 text-[9px] pointer-events-none">
                   <ClassIcon job={peer.job} size="xs" showTooltip={false} />
-                  <span className="text-[7px] font-black text-emerald-300 uppercase">CO-OP</span>
+                  <span className="font-pixel text-[7px] font-bold text-emerald-300 uppercase">CO-OP</span>
                   <span className="text-sky-200 font-bold">{peer.name}</span>
                   {peer.hunterTag && (
-                    <span className="text-[7.5px] font-mono text-cyan-400 font-bold">#{peer.hunterTag}</span>
+                    <span className="font-pixel text-[7.5px] text-cyan-400 font-bold">#{peer.hunterTag}</span>
                   )}
-                  <span className="text-slate-400 text-[8px]">Lv.{peer.level}</span>
+                  <span className="font-pixel text-slate-400 text-[8px]">Lv.{peer.level}</span>
                 </div>
                 {/* Teammate HP Bar */}
-                <div className="w-14 h-1 bg-slate-950 rounded-full border border-sky-500/40 overflow-hidden mb-0.5 pointer-events-none">
+                <div className="w-14 h-1.5 pixel-bar-track mb-0.5 pointer-events-none">
                   <div
                     className={`h-full transition-all duration-300 ${
-                      peerHpPct > 50 ? 'bg-emerald-400' : peerHpPct > 25 ? 'bg-amber-400' : 'bg-rose-500'
+                      peerHpPct > 50 ? 'pixel-bar-fill-hp' : peerHpPct > 25 ? 'pixel-bar-fill-warn' : 'pixel-bar-fill-low'
                     }`}
                     style={{ width: `${peerHpPct}%` }}
                   />
@@ -1924,43 +1922,43 @@ export const OverworldMap: React.FC = () => {
           style={{ left: `${player.x}px`, top: `${player.y}px`, transform: 'translate(-50%, calc(-100% + 10px))' }}
         >
           {isPlayerInWater && (
-            <div className="mb-0.5 bg-blue-950/95 border border-cyan-400 text-cyan-200 px-2 py-0.2 rounded-full text-[8px] font-black tracking-wider flex items-center space-x-1 shadow-[0_0_12px_rgba(6,182,212,0.9)] animate-pulse">
-              <span>{isVolcanic ? '🔥 LAVA WADE' : '🌊 WADING'}</span>
+            <div className="mb-0.5 pixel-panel-cyan text-cyan-200 px-2 py-0.2 font-pixel text-[8px] font-bold tracking-wider flex items-center space-x-1 animate-pulse">
+              <span>{isVolcanic ? 'LAVA WADE' : 'WADING'}</span>
               <span className="text-amber-300">-60% SPD</span>
             </div>
           )}
           {isPlayerOnBridge && (
-            <div className="mb-0.5 bg-red-950/95 border border-amber-400 text-amber-200 px-2 py-0.2 rounded-full text-[8px] font-black tracking-wider flex items-center space-x-1 shadow-[0_0_12px_rgba(245,158,11,0.9)]">
-              <span>⛩️ CAUSEWAY BRIDGE</span>
+            <div className="mb-0.5 pixel-panel-gold text-amber-200 px-2 py-0.2 font-pixel text-[8px] font-bold tracking-wider flex items-center space-x-1">
+              <span>CAUSEWAY BRIDGE</span>
               <span className="text-emerald-300">FAST WAY</span>
             </div>
           )}
 
           {player.customization?.title && (
-            <span className="text-[8px] font-black text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-0.5 tracking-wider bg-slate-950/70 border border-amber-500/40 px-2 py-0.2 rounded-full">
+            <span className="font-pixel text-[8px] font-bold text-amber-300 mb-0.5 tracking-wider pixel-socket px-2 py-0.2">
               [ {player.customization.title} ]
             </span>
           )}
           {dashCooldownRef.current > 0 || dashStaminaRef.current < 100 ? (
-            <div className="mb-0.5 w-16 h-1 bg-slate-950/60 border border-slate-700 rounded-full overflow-hidden shadow-inner relative flex items-center">
+            <div className="mb-0.5 w-16 h-1.5 pixel-bar-track relative flex items-center">
               <div
-                className="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.6)]"
+                className="h-full pixel-bar-fill-warn animate-pulse"
                 style={{
                   width: `${dashCooldownRef.current > 0 ? 0 : dashStaminaRef.current}%`,
                   transition: 'width 0.1s linear',
                 }}
               />
               {dashCooldownRef.current > 0 && (
-                <span className="absolute inset-0 flex items-center justify-center text-[7px] font-black text-slate-950 uppercase tracking-wider">
+                <span className="font-pixel absolute inset-0 flex items-center justify-center text-[7px] font-bold text-amber-200 uppercase tracking-wider">
                   DASH
                 </span>
               )}
             </div>
           ) : null}
-          <div className="mb-1 flex items-center space-x-1.5 bg-gradient-to-r from-amber-950 via-slate-900 to-amber-950 border-2 border-amber-400 px-2.5 py-0.5 rounded-full text-[10px] shadow-[0_0_12px_rgba(245,158,11,0.7)]">
+          <div className="mb-1 flex items-center space-x-1.5 pixel-panel-gold px-2 py-0.5 text-[10px]">
             <ClassIcon job={player.currentJob} size="xs" showTooltip={false} />
-            <span className="font-black text-amber-300">{player.name}</span>
-            <span className="text-[8px] font-black text-slate-950 bg-amber-400 px-1.5 rounded-full">YOU</span>
+            <span className="font-pixel font-bold text-amber-300">{player.name}</span>
+            <span className="font-pixel text-[8px] font-bold text-slate-950 bg-amber-400 px-1">YOU</span>
           </div>
 
           {isPlayerInWater && (
@@ -1994,23 +1992,23 @@ export const OverworldMap: React.FC = () => {
         variant="overworld"
       />
 
-      {/* Compact Non-Blocking Boss Encounter Banner (bottom pill, never blocks Boss/UI/Minimap) */}
+      {/* Compact Non-Blocking Boss Encounter Banner (bottom bar, never blocks Boss/UI/Minimap) */}
       {bossEncounterBanner && (
         <div
-          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 max-w-[90%] bg-slate-950/90 border px-3 py-1 rounded-full shadow-[0_0_14px_rgba(0,0,0,0.75)] flex items-center space-x-2 pointer-events-none animate-fadeIn whitespace-nowrap"
-          style={{ borderColor: bossEncounterBanner.accentColor }}
+          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 max-w-[90%] pixel-panel px-3 py-1 flex items-center space-x-2 pointer-events-none animate-fadeIn whitespace-nowrap"
+          style={{ boxShadow: `inset 0 0 0 2px ${bossEncounterBanner.accentColor}, 0 3px 0 #02040a` }}
         >
           <span
-            className={`text-[8px] font-black uppercase px-1.5 py-0.2 rounded-full shrink-0 ${getElementBgClass(
+            className={`font-pixel text-[8px] font-bold uppercase px-1.5 py-0.2 shrink-0 ${getElementBgClass(
               bossEncounterBanner.element as any
             )}`}
           >
             {bossEncounterBanner.element}
           </span>
-          <span className="text-[9px] font-bold tracking-wider text-red-400 uppercase shrink-0">
+          <span className="font-pixel text-[9px] font-bold tracking-wider text-red-400 uppercase shrink-0">
             Boss:
           </span>
-          <span className="text-[11px] font-black tracking-wide text-amber-200 truncate">
+          <span className="font-pixel text-[11px] font-bold tracking-wide text-amber-200 truncate">
             {bossEncounterBanner.name}
           </span>
         </div>
@@ -2018,7 +2016,7 @@ export const OverworldMap: React.FC = () => {
 
       {/* Floating Sanctuary Notification Banner */}
       {sanctuaryNotice && (
-        <div className="absolute top-14 left-1/2 transform -translate-x-1/2 z-30 max-w-[92%] bg-slate-950/95 border-2 border-emerald-400 text-emerald-200 px-4 py-2 rounded-2xl shadow-[0_0_25px_rgba(16,185,129,0.85)] text-xs font-black animate-bounce flex items-center space-x-2 pointer-events-none">
+        <div className="absolute top-14 left-1/2 transform -translate-x-1/2 z-30 max-w-[92%] pixel-panel-cyan border-emerald-400 text-emerald-200 px-4 py-2 font-pixel text-xs font-bold animate-bounce flex items-center space-x-2 pointer-events-none">
           <Sparkles className="w-4 h-4 text-emerald-300 animate-spin flex-shrink-0" />
           <span>{sanctuaryNotice}</span>
         </div>
@@ -2176,14 +2174,14 @@ export const OverworldMap: React.FC = () => {
         {showOverworldEmotes && (
           <div
             onClick={e => e.stopPropagation()}
-            className="flex flex-wrap justify-end gap-1 max-w-[190px] bg-slate-950/95 border border-cyan-500/50 rounded-xl p-1.5 shadow-2xl"
+            className="flex flex-wrap justify-end gap-1 max-w-[190px] pixel-panel-cyan p-1.5"
           >
             {['👋 Hey!', '⚔️ Boss!', '💚 Heal!', '🔥 GG!'].map(emote => (
               <button
                 key={emote}
                 type="button"
                 onClick={() => sendOverworldEmote(emote)}
-                className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-[9px] font-bold text-slate-100"
+                className="px-2 py-0.5 pixel-btn-slate font-pixel text-[9px] font-bold text-slate-100 hover:brightness-110"
               >
                 {emote}
               </button>
@@ -2192,7 +2190,7 @@ export const OverworldMap: React.FC = () => {
         )}
 
         {localOverworldEmote && (
-          <div className="px-2 py-0.5 rounded-full bg-white text-slate-900 font-black text-[9px] shadow border border-amber-300 animate-bounce pointer-events-none">
+          <div className="px-2 py-0.5 pixel-panel-gold bg-white text-slate-950 font-pixel font-bold text-[9px] animate-bounce pointer-events-none">
             You: {localOverworldEmote}
           </div>
         )}
@@ -2252,7 +2250,7 @@ export const OverworldMap: React.FC = () => {
                   soundManager.playClick();
                   setShowGachaModal(false);
                 }}
-                className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800"
+                className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>

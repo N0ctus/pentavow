@@ -1047,14 +1047,14 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
         {/* Incoming Co-op Live Duel Challenge Banner */}
         {incomingChallenge && view === 'LOBBY' && (
-          <div className="mx-4 mt-2.5 p-2.5 rounded-xl bg-gradient-to-r from-amber-950/90 to-rose-950/80 border border-amber-400 flex items-center justify-between gap-2 shrink-0 animate-pulse">
-            <div className="text-[10.5px] font-black text-amber-200">
+          <div className="mx-4 mt-2.5 p-2.5 pixel-panel-gold flex items-center justify-between gap-2 shrink-0 animate-pulse">
+            <div className="font-pixel text-[10.5px] font-bold text-amber-200">
               ⚔️ {incomingChallenge.fromName} (Lv.{incomingChallenge.fromLevel} {incomingChallenge.fromJob}) challenges you to a Live 1v1 Duel!
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={acceptIncomingChallenge}
-                className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black"
+                className="px-2.5 py-1 pixel-btn-cyan font-pixel text-[10px] font-bold uppercase"
               >
                 Accept
               </button>
@@ -1072,7 +1072,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   });
                   setIncomingChallenge(null);
                 }}
-                className="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold"
+                className="px-2 py-1 pixel-btn-slate font-pixel text-slate-300 text-[10px] font-bold uppercase"
               >
                 Decline
               </button>
@@ -1084,14 +1084,14 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         {view === 'LOBBY' && (
           <div className="flex-1 flex flex-col p-3.5 sm:p-4 overflow-hidden">
             {/* Sub-Tabs */}
-            <div className="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 mb-3 shrink-0">
+            <div className="grid grid-cols-3 gap-1.5 pixel-socket p-1 mb-3 shrink-0">
               <button
                 onClick={() => {
                   soundManager.playClick();
                   setLobbyTab('ARENA');
                 }}
-                className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1 ${
-                  lobbyTab === 'ARENA' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                className={`py-1.5 font-pixel text-[10.5px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 ${
+                  lobbyTab === 'ARENA' ? 'pixel-btn-gold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Swords className="w-3.5 h-3.5" />
@@ -1102,8 +1102,8 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   soundManager.playClick();
                   setLobbyTab('SHOP');
                 }}
-                className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1 ${
-                  lobbyTab === 'SHOP' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                className={`py-1.5 font-pixel text-[10.5px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 ${
+                  lobbyTab === 'SHOP' ? 'pixel-btn-gold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
@@ -1114,8 +1114,8 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   soundManager.playClick();
                   setLobbyTab('LIVE');
                 }}
-                className={`py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1 ${
-                  lobbyTab === 'LIVE' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                className={`py-1.5 font-pixel text-[10.5px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 ${
+                  lobbyTab === 'LIVE' ? 'pixel-btn-gold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Users className="w-3.5 h-3.5" />
@@ -1124,7 +1124,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             </div>
 
             {shopNotice && (
-              <div className="mb-2 px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-400/60 text-emerald-200 text-[10.5px] font-bold flex items-center gap-1.5 shrink-0">
+              <div className="mb-2 px-3 py-1.5 pixel-panel-cyan border-emerald-400 text-emerald-200 font-pixel text-[10.5px] font-bold flex items-center gap-1.5 shrink-0">
                 <Check className="w-3.5 h-3.5" />
                 <span>{shopNotice}</span>
               </div>
@@ -1133,25 +1133,25 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             {lobbyTab === 'ARENA' && (
               <div className="flex-1 flex flex-col justify-between overflow-y-auto space-y-2.5">
                 {/* Rank & Streak Banner */}
-                <div className="bg-slate-950/85 rounded-xl p-3.5 border border-slate-800 flex items-center justify-between gap-2">
+                <div className="pixel-panel p-3.5 flex items-center justify-between gap-2">
                   <div className="flex items-center space-x-3">
-                    <div className={`w-13 h-13 px-2 py-1.5 rounded-xl bg-gradient-to-br ${badge.color} border-2 ${badge.border} flex flex-col items-center justify-center shadow-lg shrink-0`}>
+                    <div className={`w-13 h-13 px-2 py-1.5 pixel-socket bg-gradient-to-br ${badge.color} flex flex-col items-center justify-center shrink-0`}>
                       <Crown className="w-5 h-5 text-white" />
-                      <span className="text-[7px] font-black tracking-wider text-white mt-0.5">{badge.label}</span>
+                      <span className="font-pixel text-[7px] font-bold tracking-wider text-white mt-0.5">{badge.label}</span>
                     </div>
                     <div>
                       <div className="flex items-center space-x-1.5 flex-wrap">
-                        <span className={`text-[9px] font-black px-1.5 py-0.2 rounded border ${equippedTitle.badgeClass}`}>
+                        <span className={`font-pixel text-[9px] font-bold px-1.5 py-0.2 border ${equippedTitle.badgeClass}`}>
                           [{equippedTitle.label}]
                         </span>
-                        <span className="text-sm font-black text-white">{store.player.name}</span>
+                        <span className="font-pixel text-sm font-bold text-white">{store.player.name}</span>
                       </div>
-                      <div className="text-xs font-bold text-amber-400 mt-1 flex items-center gap-2 flex-wrap">
+                      <div className="font-pixel text-xs font-bold text-amber-400 mt-1 flex items-center gap-2 flex-wrap">
                         <span>{pvpStats.elo} ELO</span>
                         <span className="text-slate-600">•</span>
-                        <span className="text-slate-300 font-mono text-[11px]">{pvpStats.wins}W / {pvpStats.losses}L</span>
+                        <span className="text-slate-300 text-[11px]">{pvpStats.wins}W / {pvpStats.losses}L</span>
                         {(pvpStats.winStreak || 0) >= 2 && (
-                          <span className="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-orange-950 border border-orange-400/70 text-orange-300 flex items-center gap-0.5">
+                          <span className="font-pixel text-[9.5px] font-bold px-1.5 py-0.5 pixel-socket border-orange-400/70 text-orange-300 flex items-center gap-0.5">
                             <Flame className="w-2.5 h-2.5" /> {pvpStats.winStreak} Streak
                           </span>
                         )}
@@ -1159,24 +1159,24 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                     </div>
                   </div>
                   <div className="flex flex-col items-end shrink-0">
-                    <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Honor Coins</span>
-                    <span className="text-base font-black text-amber-400 flex items-center gap-1">
+                    <span className="font-pixel text-[9px] uppercase tracking-wider text-slate-400 font-bold">Honor Coins</span>
+                    <span className="font-pixel text-base font-bold text-amber-400 flex items-center gap-1">
                       <Award className="w-4 h-4 text-amber-400" />
                       <span>{pvpStats.honorCoins}</span>
                     </span>
-                    <span className={`text-[8.5px] font-bold mt-0.5 ${firstWinAvailable ? 'text-emerald-400' : 'text-slate-500'}`}>
+                    <span className={`font-pixel text-[8.5px] font-bold mt-0.5 ${firstWinAvailable ? 'text-emerald-400' : 'text-slate-500'}`}>
                       {firstWinAvailable ? '★ +75 Daily 1st Win Ready' : '✓ Daily 1st Win Claimed'}
                     </span>
                   </div>
                 </div>
 
                 {/* Combat Tips + History */}
-                <div className="bg-cyan-950/25 border border-cyan-500/30 rounded-xl px-3 py-2 text-[10px] text-cyan-200 flex items-center justify-between gap-2">
-                  <span>💡 Tip: Press <strong>GUARD [SPACE]</strong> during a red Ultimate telegraph for a <strong>⚡ Perfect Parry</strong> (+35% Ether & Stagger)!</span>
+                <div className="pixel-panel-cyan px-3 py-2 text-[10px] text-cyan-200 flex items-center justify-between gap-2">
+                  <span>💡 Tip: Press <strong className="font-pixel">GUARD [SPACE]</strong> during a red Ultimate telegraph for a <strong className="font-pixel">⚡ Perfect Parry</strong> (+35% Ether &amp; Stagger)!</span>
                 </div>
 
                 <div className="flex-1 min-h-0">
-                  <h3 className="text-[11px] font-black text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                  <h3 className="font-pixel text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                     <span className="flex items-center gap-1">
                       <Swords className="w-3.5 h-3.5 text-slate-400" />
                       <span>Recent Duel Records</span>
@@ -1186,25 +1186,25 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
                     {pvpStats.matchHistory && pvpStats.matchHistory.length > 0 ? (
                       pvpStats.matchHistory.slice(0, 5).map((m, idx) => (
-                        <div key={idx} className="flex items-center justify-between bg-slate-950/60 border border-slate-800/80 rounded-lg px-3 py-1.5 text-xs">
+                        <div key={idx} className="flex items-center justify-between pixel-socket px-3 py-1.5 text-xs">
                           <div className="flex items-center space-x-2">
-                            <span className={`text-[8.5px] font-black px-1.5 py-0.5 rounded ${
+                            <span className={`font-pixel text-[8.5px] font-bold px-1.5 py-0.5 border ${
                               m.result === 'VICTORY'
-                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                                : 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
+                                ? 'bg-emerald-950/70 text-emerald-400 border-emerald-500/60'
+                                : 'bg-rose-950/70 text-rose-400 border-rose-500/60'
                             }`}>
                               {m.result}
                             </span>
                             <span className="font-bold text-slate-200">vs {m.opponentName}</span>
-                            <span className="text-[9px] text-slate-500 uppercase">({m.opponentJob})</span>
+                            <span className="font-pixel text-[9px] text-slate-400 uppercase">({m.opponentJob})</span>
                           </div>
-                          <span className={`font-mono text-xs font-bold ${m.eloChange > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                          <span className={`font-pixel text-xs font-bold ${m.eloChange > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                             {m.eloChange > 0 ? `+${m.eloChange}` : m.eloChange} ELO
                           </span>
                         </div>
                       ))
                     ) : (
-                      <div className="text-center py-5 text-slate-500 text-xs italic bg-slate-950/40 rounded-lg border border-slate-800/40">
+                      <div className="text-center py-5 text-slate-500 text-xs italic pixel-socket">
                         No duels fought yet this season. Step onto the sands of glory!
                       </div>
                     )}
@@ -1213,7 +1213,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
                 <button
                   onClick={launchBotDuel}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-slate-950 font-black text-sm tracking-wider uppercase shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2 shrink-0"
+                  className="w-full py-3 pixel-btn-gold font-pixel font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 shrink-0"
                 >
                   <Swords className="w-4 h-4 text-slate-950 fill-slate-950" />
                   <span>FIND RANKED DUEL (Lv.{playerStatsSnapshot.level} Bracket)</span>
@@ -1223,9 +1223,9 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
             {lobbyTab === 'SHOP' && (
               <div className="flex-1 flex flex-col overflow-hidden">
-                <div className="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 mb-2 shrink-0">
-                  <span className="text-xs font-black text-amber-300 uppercase">Arena Quartermaster</span>
-                  <span className="text-xs font-black text-amber-400 font-mono flex items-center gap-1">
+                <div className="flex items-center justify-between pixel-socket px-3 py-2 mb-2 shrink-0">
+                  <span className="font-pixel text-xs font-bold text-amber-300 uppercase">Arena Quartermaster</span>
+                  <span className="font-pixel text-xs font-bold text-amber-400 flex items-center gap-1">
                     <Award className="w-3.5 h-3.5" /> {pvpStats.honorCoins} Coins
                   </span>
                 </div>
@@ -1235,11 +1235,11 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       item.kind === 'TITLE' && item.titleId && store.player.unlockedTitleIds?.includes(item.titleId);
                     const canAfford = pvpStats.honorCoins >= item.cost;
                     return (
-                      <div key={item.id} className="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                      <div key={item.id} className="pixel-panel p-2.5 flex items-center justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-xs font-black text-slate-100">{item.name}</span>
-                            <span className="text-[8px] font-black px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">
+                            <span className="font-pixel text-xs font-bold text-slate-100">{item.name}</span>
+                            <span className="font-pixel text-[8px] font-bold px-1.5 py-0.2 pixel-socket text-amber-300">
                               {item.tag}
                             </span>
                           </div>
@@ -1253,12 +1253,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                             setShopNotice(res.message);
                             setTimeout(() => setShopNotice(null), 3200);
                           }}
-                          className={`px-3 py-1.5 rounded-lg text-[10px] font-black shrink-0 border transition-all ${
+                          className={`px-3 py-1.5 font-pixel text-[10px] font-bold shrink-0 ${
                             alreadyOwnedTitle
-                              ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
+                              ? 'pixel-btn-cyan opacity-85'
                               : canAfford
-                              ? 'bg-amber-500 hover:bg-amber-400 border-amber-300 text-slate-950'
-                              : 'bg-slate-800 border-slate-700 text-slate-500'
+                              ? 'pixel-btn-gold'
+                              : 'pixel-btn-slate opacity-50'
                           }`}
                         >
                           {alreadyOwnedTitle ? 'OWNED' : `${item.cost} Coins`}
@@ -1272,30 +1272,30 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
             {lobbyTab === 'LIVE' && (
               <div className="flex-1 flex flex-col overflow-hidden">
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 mb-2.5 text-[10.5px] text-slate-300 shrink-0">
-                  <div className="font-black text-amber-300 flex items-center gap-1.5">
+                <div className="pixel-panel-cyan p-3 mb-2.5 text-[10.5px] text-slate-300 shrink-0">
+                  <div className="font-pixel font-bold text-amber-300 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Co-op Room Live 1v1 Arena (Room: {coopState.roomCode})</span>
                   </div>
                   <p className="text-slate-400 mt-0.5">
-                    Challenge allies connected to your Co-op room for real-time P2P Best-of-3 duels (+35 Bonus Honor Coins & +10 Bonus ELO!).
+                    Challenge allies connected to your Co-op room for real-time P2P Best-of-3 duels (+35 Bonus Honor Coins &amp; +10 Bonus ELO!).
                   </p>
                 </div>
                 <div className="flex-1 overflow-y-auto space-y-2 pr-1">
                   {coopPeersList.length > 0 ? (
                     coopPeersList.map(peer => (
-                      <div key={peer.peerId} className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                      <div key={peer.peerId} className="pixel-panel p-3 flex items-center justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[9px] text-amber-400 font-bold">[{peer.title || 'Hunter'}]</span>
-                            <span className="text-xs font-black text-white">{peer.name}</span>
-                            <span className="text-[9px] font-mono text-emerald-400">Lv.{peer.level}</span>
+                            <span className="font-pixel text-[9px] text-amber-400 font-bold">[{peer.title || 'Hunter'}]</span>
+                            <span className="font-pixel text-xs font-bold text-white">{peer.name}</span>
+                            <span className="font-pixel text-[9px] text-emerald-400">Lv.{peer.level}</span>
                           </div>
                           <span className="text-[9.5px] text-slate-400">{JOB_DEFINITIONS[peer.job]?.name || peer.job}</span>
                         </div>
                         <button
                           onClick={() => sendLiveChallenge(peer.peerId)}
-                          className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-black flex items-center gap-1"
+                          className="px-3 py-1.5 pixel-btn-gold font-pixel text-[10px] font-bold flex items-center gap-1"
                         >
                           <Swords className="w-3 h-3" />
                           <span>Challenge 1v1</span>
@@ -1303,8 +1303,8 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       </div>
                     ))
                   ) : (
-                    <div className="text-center py-10 text-slate-500 text-xs bg-slate-950/40 rounded-xl border border-slate-800/50">
-                      No online allies in Co-op Room <strong>{coopState.roomCode}</strong> yet.
+                    <div className="text-center py-10 text-slate-400 text-xs pixel-socket">
+                      No online allies in Co-op Room <strong className="font-pixel text-cyan-300">{coopState.roomCode}</strong> yet.
                       <div className="text-[10px] mt-1">Open Co-op multiplayer or another tab in the same room to duel live!</div>
                     </div>
                   )}
@@ -1317,12 +1317,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         {/* MATCHMAKING VIEW */}
         {view === 'MATCHMAKING' && (
           <div className="flex-1 flex flex-col items-center justify-center p-6 space-y-4">
-            <div className="w-16 h-16 rounded-full border-4 border-amber-400 border-t-transparent animate-spin flex items-center justify-center">
-              <Swords className="w-6 h-6 text-amber-400" />
+            <div className="w-16 h-16 pixel-panel-gold animate-pulse flex items-center justify-center">
+              <Swords className="w-7 h-7 text-amber-300 animate-bounce" />
             </div>
             <div className="text-center">
-              <h3 className="text-base font-black text-white uppercase tracking-wider">MATCHING CHALLENGER...</h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <h3 className="font-pixel text-base font-bold text-white uppercase tracking-wider">MATCHING CHALLENGER...</h3>
+              <p className="font-pixel text-xs text-slate-400 mt-1">
                 Searching Lv.{playerStatsSnapshot.level} • {pvpStats.elo} ELO Division
               </p>
             </div>
@@ -1333,36 +1333,37 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         {view === 'DUEL' && opponent && (
           <div className="flex-1 flex flex-col justify-between p-3 [@media(max-height:500px)]:p-1.5 overflow-hidden relative">
             {/* Round & Timer Header */}
-            <div className="flex items-center justify-between px-3 py-1 bg-slate-950/80 rounded-lg border border-slate-800 text-xs">
-              <div className="flex items-center space-x-1.5 font-black text-amber-300">
+            <div className="flex items-center justify-between px-3 py-1 pixel-panel text-xs">
+              <div className="flex items-center space-x-1.5 font-pixel font-bold text-amber-300">
                 <span>ROUND {currentRound} / 3</span>
                 <span className="text-slate-600">•</span>
-                <span className="font-mono text-white">[{playerRoundsWon} - {opponentRoundsWon}]</span>
+                <span className="text-white">[{playerRoundsWon} - {opponentRoundsWon}]</span>
                 {parriesCount > 0 && (
-                  <span className="text-[9px] text-cyan-300 bg-cyan-950 border border-cyan-500/40 px-1.5 rounded">
+                  <span className="font-pixel text-[9px] text-cyan-300 pixel-socket border-cyan-500/50 px-1.5">
                     ⚡ {parriesCount} Parries
                   </span>
                 )}
               </div>
-              <div className="flex items-center space-x-1.5 font-mono text-slate-300">
+              <div className="flex items-center space-x-1.5 font-pixel text-slate-300">
                 <span className="text-[10px] text-slate-400">TIME:</span>
-                <span className={`font-black ${roundTimer <= 10 ? 'text-rose-400 animate-ping' : 'text-amber-400'}`}>
+                <span className={`font-bold ${roundTimer <= 10 ? 'text-rose-400 animate-ping' : 'text-amber-400'}`}>
                   {Math.ceil(roundTimer)}s
                 </span>
               </div>
             </div>
 
             {oppCastingUlt && (
-              <div className="mt-1.5 px-3 py-1 rounded-lg bg-rose-950/90 border border-rose-400 text-rose-200 text-[10.5px] font-black text-center animate-pulse">
+              <div className="mt-1.5 px-3 py-1 pixel-panel-rose text-rose-200 font-pixel text-[10.5px] font-bold text-center animate-pulse">
                 ⚠️ {opponent.name} CHARGING ULTIMATE! PRESS GUARD [SPACE] FOR PERFECT PARRY!
               </div>
             )}
 
-            {/* Duel Combat Arena Stage with Colosseum Background & Strike Effects */}
+            {/* Duel Combat Arena Stage with Pixelated Colosseum Background & Strike Effects */}
             <div
-              className="flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1.5 [@media(max-height:500px)]:my-0.5 rounded-xl overflow-hidden border border-amber-500/30 shadow-inner bg-cover bg-center"
+              className="pixel-art flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1.5 [@media(max-height:500px)]:my-0.5 pixel-panel-gold overflow-hidden bg-cover bg-center"
               style={{
                 backgroundImage: `url('./battlegrounds/${currentRound === 3 ? 'FFBE Castle Hein.jpg' : 'FFBE Main Colosseum.jpg'}')`,
+                imageRendering: 'pixelated',
               }}
             >
               {/* Atmospheric Arena Vignette */}
@@ -1377,25 +1378,25 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               {/* Opponent (Left) */}
               <div className="flex flex-col items-center space-y-1 [@media(max-height:500px)]:space-y-0.5 [@media(max-height:500px)]:scale-[0.80] relative z-10">
                 <div className="flex items-center gap-1">
-                  <span className="text-[8px] font-bold text-amber-300 bg-slate-950/75 px-1 rounded">[{opponent.title}]</span>
+                  <span className="font-pixel text-[8px] font-bold text-amber-300 pixel-socket px-1">[{opponent.title}]</span>
                   {oppEnraged && (
-                    <span className="text-[8px] font-black text-rose-200 bg-rose-700/90 border border-rose-400 px-1 rounded animate-pulse">
+                    <span className="font-pixel text-[8px] font-bold text-rose-200 pixel-panel-rose px-1 animate-pulse">
                       🔥 FRENZY
                     </span>
                   )}
                 </div>
-                <div className="w-36 flex flex-col items-center bg-slate-950/70 backdrop-blur-[2px] p-1 rounded-lg border border-slate-800/80">
-                  <div className="flex items-center justify-between w-full text-[9px] font-bold text-slate-200 px-0.5">
+                <div className="w-36 flex flex-col items-center pixel-panel p-1.5">
+                  <div className="flex items-center justify-between w-full font-pixel text-[9px] font-bold text-slate-200 px-0.5">
                     <span className="truncate max-w-[85px]">{opponent.name}</span>
-                    <span className="text-amber-400 font-mono">Lv.{opponent.level}</span>
+                    <span className="text-amber-400">Lv.{opponent.level}</span>
                   </div>
-                  <div className="w-full h-2 bg-slate-950 rounded-full border border-slate-700 overflow-hidden mt-0.5">
+                  <div className="w-full h-2 pixel-bar-track overflow-hidden mt-0.5">
                     <div
-                      className="h-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-150"
+                      className="h-full pixel-bar-fill-low transition-all duration-150"
                       style={{ width: `${(oppHp / oppMaxHp) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-slate-300 mt-0.5">
+                  <span className="font-pixel text-[8px] text-slate-300 mt-0.5">
                     {Math.round(oppHp)} / {Math.round(oppMaxHp)} • {opponent.element}
                   </span>
                 </div>
@@ -1407,16 +1408,16 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   className={`relative flex flex-col items-center cursor-pointer select-none group active:scale-95 focus:outline-none transition-transform duration-150 ${oppHitFlash ? '-translate-x-1 brightness-150' : ''}`}
                 >
                   {oppIsGuarding && (
-                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400 text-[8px] font-black uppercase">
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 pixel-panel-cyan text-cyan-200 font-pixel text-[8px] font-bold uppercase">
                       🛡️ GUARD ({oppStamina}%)
                     </span>
                   )}
                   {oppIsStaggered && (
-                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 rounded bg-amber-500/25 text-amber-200 border border-amber-400 text-[8px] font-black uppercase animate-pulse">
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.2 pixel-panel-gold text-amber-200 font-pixel text-[8px] font-bold uppercase animate-pulse">
                       ⚡ STAGGERED (+50%)
                     </span>
                   )}
-                  <div className="w-16 h-4 bg-black/55 rounded-full blur-[2px] absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none" />
+                  <div className="w-16 h-3 bg-black/65 absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none" />
                   <SpriteRenderer
                     job={opponent.job}
                     skin={opponent.skin}
@@ -1426,10 +1427,10 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                     isDead={oppHp <= 0}
                   />
                   <span
-                    className={`mt-1 text-[8.5px] font-black px-2 py-0.5 rounded-full border transition-all ${
+                    className={`mt-1 font-pixel text-[8.5px] font-bold px-2 py-0.5 transition-all ${
                       coupBlancLock
-                        ? 'text-rose-200 bg-rose-950/90 border-rose-400 animate-pulse'
-                        : 'text-amber-200 bg-slate-950/85 border-amber-500/50 group-hover:border-amber-300 group-hover:bg-amber-950/80 shadow-[0_0_8px_rgba(245,158,11,0.3)]'
+                        ? 'pixel-btn-rose text-rose-100 animate-pulse'
+                        : 'pixel-btn-slate border-amber-500/70 text-amber-200'
                     }`}
                   >
                     {coupBlancLock ? '💨 COUP BLANC' : '⚔️ TAP TO STRIKE'}
@@ -1438,9 +1439,9 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               </div>
 
               <div className="flex flex-col items-center justify-center relative z-10">
-                <span className="text-xl font-black text-amber-400 italic drop-shadow-[0_0_10px_rgba(0,0,0,0.95)]">VS</span>
+                <span className="font-fighter-damage text-xl font-black text-amber-400 italic drop-shadow-[2px_2px_0_#000]">VS</span>
                 {playerIsGuarding && (
-                  <span className="text-[8px] font-black uppercase text-cyan-200 bg-cyan-950/90 border border-cyan-400 px-1.5 py-0.5 rounded mt-1 animate-pulse">
+                  <span className="font-pixel text-[8px] font-bold uppercase text-cyan-200 pixel-panel-cyan px-1.5 py-0.5 mt-1 animate-pulse">
                     PARRY READY
                   </span>
                 )}
@@ -1448,27 +1449,27 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
               {/* Player (Right) */}
               <div className="flex flex-col items-center space-y-1 [@media(max-height:500px)]:space-y-0.5 [@media(max-height:500px)]:scale-[0.80] relative z-10">
-                <span className={`text-[8px] font-black bg-slate-950/75 px-1 rounded ${equippedTitle.textColorClass}`}>
+                <span className={`font-pixel text-[8px] font-bold pixel-socket px-1 ${equippedTitle.textColorClass}`}>
                   [{equippedTitle.label}]
                 </span>
-                <div className="w-36 flex flex-col items-center bg-slate-950/70 backdrop-blur-[2px] p-1 rounded-lg border border-slate-800/80">
-                  <div className="flex items-center justify-between w-full text-[9px] font-bold text-slate-200 px-0.5">
+                <div className="w-36 flex flex-col items-center pixel-panel p-1.5">
+                  <div className="flex items-center justify-between w-full font-pixel text-[9px] font-bold text-slate-200 px-0.5">
                     <span className="truncate max-w-[85px]">{store.player.name}</span>
-                    <span className="text-amber-400 font-mono">{pvpStats.elo}</span>
+                    <span className="text-amber-400">{pvpStats.elo}</span>
                   </div>
-                  <div className="w-full h-2 bg-slate-950 rounded-full border border-slate-700 overflow-hidden mt-0.5">
+                  <div className="w-full h-2 pixel-bar-track overflow-hidden mt-0.5">
                     <div
-                      className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-150"
+                      className="h-full pixel-bar-fill-hp transition-all duration-150"
                       style={{ width: `${(playerHp / playerMaxHp) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-slate-300 mt-0.5">
+                  <span className="font-pixel text-[8px] text-slate-300 mt-0.5">
                     {Math.round(playerHp)} / {Math.round(playerMaxHp)}
                   </span>
                 </div>
 
                 <div className={`relative transition-transform duration-150 ${playerHitFlash ? 'translate-x-1 brightness-150' : ''}`}>
-                  <div className="w-16 h-4 bg-black/55 rounded-full blur-[2px] absolute -bottom-1 left-1/2 -translate-x-1/2 pointer-events-none" />
+                  <div className="w-16 h-3 bg-black/65 absolute -bottom-1 left-1/2 -translate-x-1/2 pointer-events-none" />
                   <SpriteRenderer
                     job={store.player.currentJob}
                     skin={store.player.equippedSkins?.[store.player.currentJob]}
@@ -1507,27 +1508,27 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             </div>
 
             {combatLogs[0] && (
-              <div className="[@media(max-height:500px)]:hidden text-[9.5px] text-slate-300 bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1 mb-1.5 truncate">
+              <div className="[@media(max-height:500px)]:hidden font-pixel text-[9.5px] text-slate-300 pixel-socket px-2.5 py-1 mb-1.5 truncate">
                 {combatLogs[0]}
               </div>
             )}
 
             {/* Bottom Weapon Skills Bar + Anti-Spam Coup Blanc Heat Meter */}
-            <div className="bg-slate-950/90 rounded-xl p-2 [@media(max-height:500px)]:p-1.5 border border-slate-800 shrink-0">
+            <div className="pixel-panel p-2 [@media(max-height:500px)]:p-1.5 shrink-0">
               <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-[9px] font-bold text-slate-400 hidden sm:inline">Tap Enemy • Skills [1]-[5] • Guard [SPACE]</span>
-                  <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full">
-                    <span className="text-[8px] font-black uppercase tracking-wider text-slate-400">Rhythm</span>
-                    <div className="w-16 h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                  <span className="font-pixel text-[9px] font-bold text-slate-400 hidden sm:inline">Tap Enemy • Skills [1]-[5] • Guard [SPACE]</span>
+                  <div className="flex items-center gap-1.5 pixel-socket px-2 py-0.5">
+                    <span className="font-pixel text-[8px] font-bold uppercase tracking-wider text-slate-400">Rhythm</span>
+                    <div className="w-16 h-1.5 pixel-bar-track overflow-hidden">
                       <div
                         className={`h-full transition-all duration-150 ${
-                          attackHeat >= 80 ? 'bg-rose-500 animate-pulse' : attackHeat >= 55 ? 'bg-amber-400' : 'bg-emerald-400'
+                          attackHeat >= 80 ? 'pixel-bar-fill-low animate-pulse' : attackHeat >= 55 ? 'pixel-bar-fill-warn' : 'pixel-bar-fill-hp'
                         }`}
                         style={{ width: `${attackHeat}%` }}
                       />
                     </div>
-                    <span className={`text-[8px] font-black ${
+                    <span className={`font-pixel text-[8px] font-bold ${
                       coupBlancLock || attackHeat >= 80 ? 'text-rose-400' : attackHeat >= 55 ? 'text-amber-300' : 'text-emerald-300'
                     }`}>
                       {coupBlancLock ? 'COUP BLANC!' : attackHeat >= 80 ? 'SPAM RISK' : 'STEADY'}
@@ -1537,13 +1538,13 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                 <button
                   onClick={handlePlayerGuard}
                   disabled={playerGuardCooldown > 0}
-                  className={`px-3 py-1 rounded text-[10px] font-black border transition-all flex items-center gap-1 shrink-0 ${
+                  className={`px-3 py-1 font-pixel text-[10px] font-bold flex items-center gap-1 shrink-0 ${
                     playerGuardCooldown > 0
-                      ? 'bg-slate-800 text-slate-500 border-slate-700'
-                      : 'bg-cyan-950/80 text-cyan-300 border-cyan-400 hover:bg-cyan-900 shadow-[0_0_8px_rgba(6,182,212,0.4)]'
+                      ? 'pixel-btn-slate opacity-55'
+                      : 'pixel-btn-cyan'
                   }`}
                 >
-                  <Shield className="w-3 h-3 text-cyan-400" />
+                  <Shield className="w-3 h-3 text-cyan-300" />
                   <span>GUARD {playerGuardCooldown > 0 ? `(${playerGuardCooldown.toFixed(1)}s)` : '[SPACE]'}</span>
                 </button>
               </div>
@@ -1561,20 +1562,20 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       key={wId}
                       onClick={() => handlePlayerSkill(wId)}
                       disabled={!isReady}
-                      className={`h-16 [@media(max-height:500px)]:h-12 [@media(max-height:500px)]:py-0.5 rounded-lg border p-1 flex flex-col justify-between items-center transition-all ${
+                      className={`h-16 [@media(max-height:500px)]:h-12 [@media(max-height:500px)]:py-0.5 p-1 flex flex-col justify-between items-center ${
                         isUlt
-                          ? 'bg-amber-950/70 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.6)] animate-pulse'
+                          ? 'pixel-btn-gold animate-pulse'
                           : isReady
-                          ? 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
-                          : 'bg-slate-950 border-slate-800 text-slate-600'
+                          ? 'pixel-btn-slate text-slate-200'
+                          : 'pixel-socket opacity-60 text-slate-500'
                       }`}
                     >
-                      <div className="w-full flex items-center justify-between text-[7px] font-mono">
-                        <span className="text-amber-400">[{sIdx + 1}]</span>
+                      <div className="w-full flex items-center justify-between font-pixel text-[7px]">
+                        <span className={isUlt ? 'text-slate-950 font-bold' : 'text-amber-400'}>[{sIdx + 1}]</span>
                         <span>{isUlt ? '⚡ ULT' : `${Math.floor(eth)}%`}</span>
                       </div>
                       <AnimatedWeaponIcon weapon={w} className="w-6 h-6 [@media(max-height:500px)]:w-4 [@media(max-height:500px)]:h-4" />
-                      <span className="text-[7.5px] font-black truncate w-full text-center">
+                      <span className="font-pixel text-[7.5px] font-bold truncate w-full text-center">
                         {cd > 0 ? `${cd.toFixed(1)}s` : isUlt ? w.ultimateSkillName : w.activeSkillName}
                       </span>
                     </button>
@@ -1588,43 +1589,43 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
         {/* MATCH END VIEW */}
         {view === 'MATCH_END' && matchResult && opponent && (
           <div className="flex-1 flex flex-col items-center justify-center p-5 space-y-3.5">
-            <div className={`w-18 h-18 p-4 rounded-2xl flex items-center justify-center border-2 ${
+            <div className={`w-18 h-18 p-4 flex items-center justify-center ${
               matchResult === 'VICTORY'
-                ? 'bg-emerald-950/80 border-emerald-400 text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.6)]'
-                : 'bg-rose-950/80 border-rose-500 text-rose-400 shadow-[0_0_30px_rgba(239,68,68,0.6)]'
+                ? 'pixel-panel-cyan border-emerald-400 text-emerald-400'
+                : 'pixel-panel-rose text-rose-400'
             }`}>
               {matchResult === 'VICTORY' ? <Trophy className="w-9 h-9" /> : <Skull className="w-9 h-9" />}
             </div>
 
             <div className="text-center">
-              <h2 className={`text-xl font-black tracking-wider uppercase ${
+              <h2 className={`font-pixel text-xl font-bold tracking-wider uppercase ${
                 matchResult === 'VICTORY' ? 'text-emerald-400' : 'text-rose-400'
               }`}>
                 {matchResult === 'VICTORY' ? 'COLOSSEUM VICTORY!' : 'DUEL DEFEAT'}
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="font-pixel text-xs text-slate-400 mt-0.5">
                 Score {playerRoundsWon} - {opponentRoundsWon} vs {opponent.name}#{opponent.hunterTag}
               </p>
             </div>
 
-            <div className="bg-slate-950/85 rounded-xl p-3 border border-slate-800 w-72 space-y-2 text-center">
+            <div className="pixel-panel p-3 w-72 space-y-2 text-center">
               <div className="flex items-center justify-around">
                 <div>
-                  <span className="text-[9px] text-slate-400 uppercase font-bold block">Rating Change</span>
-                  <span className={`text-sm font-black font-mono ${(matchSummary?.eloDelta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  <span className="font-pixel text-[9px] text-slate-400 uppercase font-bold block">Rating Change</span>
+                  <span className={`font-pixel text-sm font-bold ${(matchSummary?.eloDelta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                     {(matchSummary?.eloDelta ?? 0) >= 0 ? `+${matchSummary?.eloDelta ?? 25}` : matchSummary?.eloDelta} ELO
                   </span>
                 </div>
                 <div className="w-[1px] h-8 bg-slate-800" />
                 <div>
-                  <span className="text-[9px] text-slate-400 uppercase font-bold block">Honor Earned</span>
-                  <span className="text-sm font-black text-amber-400 font-mono">
+                  <span className="font-pixel text-[9px] text-slate-400 uppercase font-bold block">Honor Earned</span>
+                  <span className="font-pixel text-sm font-bold text-amber-400">
                     +{matchSummary?.earnedCoins ?? (matchResult === 'VICTORY' ? 50 : 15)} Coins
                   </span>
                 </div>
               </div>
               {(matchSummary?.streakBonusCoins || matchSummary?.firstWinBonusCoins || matchSummary?.rankUpCoins || parriesCount > 0) && (
-                <div className="text-[9.5px] text-emerald-300 font-bold border-t border-slate-800 pt-1.5 flex flex-wrap justify-center gap-2">
+                <div className="font-pixel text-[9.5px] text-emerald-300 font-bold border-t border-slate-800 pt-1.5 flex flex-wrap justify-center gap-2">
                   {matchSummary && matchSummary.winStreak >= 2 && <span>🔥 {matchSummary.winStreak}x Streak (+{matchSummary.streakBonusCoins})</span>}
                   {matchSummary && matchSummary.firstWinBonusCoins > 0 && <span>★ 1st Win (+{matchSummary.firstWinBonusCoins})</span>}
                   {matchSummary && matchSummary.rankUpCoins > 0 && <span>🎖️ Rank Up (+{matchSummary.rankUpCoins})</span>}
@@ -1636,13 +1637,13 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             <div className="flex items-center space-x-2 w-full max-w-xs">
               <button
                 onClick={launchBotDuel}
-                className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all"
+                className="flex-1 py-2.5 pixel-btn-gold font-pixel font-bold text-xs uppercase tracking-wider"
               >
                 NEXT DUEL
               </button>
               <button
                 onClick={() => setView('LOBBY')}
-                className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase tracking-wider transition-all"
+                className="flex-1 py-2.5 pixel-btn-slate font-pixel font-bold text-xs uppercase tracking-wider text-slate-300"
               >
                 LOBBY
               </button>

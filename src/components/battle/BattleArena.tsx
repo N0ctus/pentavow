@@ -1340,15 +1340,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       {/* ======================================================== */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         
-        {/* LAYER 0: AUTHENTIC HIGH-RES BATTLEGROUND (Final Fantasy Brave Exvius) */}
+        {/* LAYER 0: 16-BIT PIXEL BATTLEGROUND */}
         <div className="absolute inset-0 overflow-hidden">
           <img
             src={battle.background || getBattlegroundForCombat(store.currentRealmId, battle.isBoss, battle.enemyElement)}
             alt={battle.enemyName}
-            className="w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000 ease-out"
+            className="pixel-art w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000 ease-out"
             style={{
               filter: 'brightness(0.82) contrast(1.1) saturate(1.15)',
-              imageRendering: 'auto'
+              imageRendering: 'pixelated'
             }}
           />
           {/* Subtle Dynamic Ambient Lighting Gradient */}
@@ -1417,19 +1417,19 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         damageTextMode={store.player.settings?.damageTextMode}
       />
 
-      {/* Cinematic Anime Ultimate Cut-In Banner */}
+      {/* 16-Bit Pixel Ultimate Cut-In Banner */}
       {ultimateCutIn && (
-        <div className="absolute inset-x-0 top-16 z-40 pointer-events-none flex flex-col items-center animate-fadeIn">
-          <div className="w-full bg-gradient-to-r from-transparent via-slate-950/95 to-transparent py-2.5 px-4 border-y-2 border-amber-400/80 shadow-[0_0_35px_rgba(245,158,11,0.7)] flex flex-col items-center text-center backdrop-blur-sm">
-            <span className="text-[9px] font-black uppercase tracking-widest text-amber-300 animate-pulse flex items-center space-x-1">
+        <div className="absolute inset-x-2 top-14 z-40 pointer-events-none flex flex-col items-center animate-fadeIn">
+          <div className="w-full max-w-lg pixel-panel-gold py-2 px-4 flex flex-col items-center text-center">
+            <span className="font-pixel text-[9px] font-bold uppercase tracking-widest text-amber-300 animate-pulse flex items-center space-x-1">
               <Zap className="w-3 h-3 text-amber-400" />
               <span>{ANIME_ELEMENTS[ultimateCutIn.element]?.breathingStyle || 'ELEMENTAL TECHNIQUE'} - {ultimateCutIn.element}</span>
               <Zap className="w-3 h-3 text-amber-400" />
             </span>
-            <h2 className="text-base font-black text-white tracking-wider drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+            <h2 className="font-pixel text-base font-bold text-white tracking-wider drop-shadow-[1px_1px_0_#000]">
               {ultimateCutIn.skillName}
             </h2>
-            <span className="text-[8px] font-bold text-slate-300">
+            <span className="font-pixel text-[8px] font-bold text-slate-300">
               {ultimateCutIn.weaponName}
             </span>
           </div>
@@ -1479,37 +1479,37 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       {/* Quick In-Battle Tactics Cheat Sheet Modal */}
       {showTacticsSheet && (
-        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 animate-fadeIn">
+        <div className="absolute inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-3 animate-fadeIn">
           <div className="w-full max-w-[340px] pixel-panel-gold p-4 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <span className="text-xs font-black text-amber-300 uppercase flex items-center gap-1.5">
-                <span>⚔️ Combat Tactics Guide</span>
+            <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800">
+              <span className="font-pixel text-xs font-bold text-amber-300 uppercase flex items-center gap-1.5">
+                <span>Combat Tactics Guide</span>
               </span>
               <button
                 onClick={() => {
                   soundManager.playClick();
                   setShowTacticsSheet(false);
                 }}
-                className="p-1 rounded-full text-slate-400 hover:text-white bg-slate-800"
+                className="w-7 h-7 pixel-btn-slate text-slate-300 hover:text-white flex items-center justify-center"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             <div className="space-y-2 text-[10px] text-slate-300">
-              <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                <strong className="text-amber-300 block mb-0.5">1. Tap Cards to Attack</strong>
+              <div className="p-2 pixel-socket">
+                <strong className="font-pixel text-amber-300 block mb-0.5">1. Tap Cards to Attack</strong>
                 <span>Auto-strikes occur every 2s. Tap equipped weapon cards to trigger skills on separate cooldowns.</span>
               </div>
 
-              <div className="p-2 rounded-lg bg-slate-950/70 border border-amber-500/30">
-                <strong className="text-amber-300 block mb-0.5">2. Exploit Weakness (+50% DMG / 1.5x)</strong>
-                <span className="font-mono text-cyan-300 block text-[9px] mb-0.5">Fire &gt; Wind &gt; Earth &gt; Thunder &gt; Water &gt; Fire</span>
-                <span>Current Enemy Weakness: <strong className="text-amber-400 uppercase">{bossWeakness}</strong></span>
+              <div className="p-2 pixel-socket border-amber-500/40">
+                <strong className="font-pixel text-amber-300 block mb-0.5">2. Exploit Weakness (+50% DMG / 1.5x)</strong>
+                <span className="font-pixel text-cyan-300 block text-[9px] mb-0.5">Fire &gt; Wind &gt; Earth &gt; Thunder &gt; Water &gt; Fire</span>
+                <span>Current Enemy Weakness: <strong className="font-pixel text-amber-400 uppercase">{bossWeakness}</strong></span>
               </div>
 
-              <div className="p-2 rounded-lg bg-slate-950/70 border border-cyan-500/30">
-                <strong className="text-cyan-300 block mb-0.5">3. Tap [GUARD] to Parry</strong>
+              <div className="p-2 pixel-socket border-cyan-500/40">
+                <strong className="font-pixel text-cyan-300 block mb-0.5">3. Tap [GUARD] to Parry</strong>
                 <span>Watch the enemy attack timer! Tap GUARD right before incoming strikes to block damage.</span>
               </div>
             </div>
@@ -1519,7 +1519,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 soundManager.playClick();
                 setShowTacticsSheet(false);
               }}
-              className="w-full py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow transition-all active:scale-95"
+              className="w-full py-2 pixel-btn-gold font-pixel font-bold text-xs uppercase tracking-wider"
             >
               Resume Battle
             </button>
@@ -1529,11 +1529,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       {/* First-Time Battle Tip Banner (Floats over top margin so disappearing never shifts arena) */}
       {showCombatTip && (
-        <div className="absolute top-11 inset-x-3 z-30 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-950/95 via-slate-900/95 to-amber-950/95 border border-amber-500/50 shadow-lg flex items-center justify-between animate-fadeIn text-[10px]">
+        <div className="absolute top-11 inset-x-3 z-30 px-2.5 py-1.5 pixel-panel-gold flex items-center justify-between animate-fadeIn text-[10px]">
           <div className="flex items-center space-x-1.5 min-w-0 pr-1">
-            <span className="text-amber-400 font-bold shrink-0">💡 Quick Tip:</span>
+            <span className="font-pixel text-amber-400 font-bold shrink-0">Quick Tip:</span>
             <span className="text-slate-200 truncate">
-              Tap weapon cards below to strike! Match <strong className="text-amber-300">{bossWeakness}</strong> for <strong className="text-emerald-400">+50% DMG (1.5x)</strong>.
+              Tap weapon cards below to strike! Match <strong className="font-pixel text-amber-300">{bossWeakness}</strong> for <strong className="font-pixel text-emerald-400">+50% DMG (1.5x)</strong>.
             </span>
           </div>
           <button
@@ -1544,7 +1544,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 localStorage.setItem('pentavow_combat_tip_dismissed', 'true');
               } catch {}
             }}
-            className="p-0.5 text-slate-400 hover:text-white rounded shrink-0"
+            className="p-0.5 text-slate-400 hover:text-white shrink-0"
             title="Dismiss Tip"
           >
             <X className="w-3 h-3" />
@@ -1555,10 +1555,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       {/* Dynamic Combat Floating Combo Counter (Always docked right across mobile and desktop) */}
       {comboCount > 1 && (
         <div
-          className={`absolute ${showCombatTip ? 'top-[76px]' : 'top-[40px]'} right-3 z-30 pointer-events-none flex items-center space-x-1 bg-slate-950/95 border border-amber-400/90 px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.45)]`}
+          className={`absolute ${showCombatTip ? 'top-[76px]' : 'top-[42px]'} right-3 z-30 pointer-events-none flex items-center space-x-1 pixel-panel-gold px-2 py-0.5`}
         >
           <Zap className="w-3 h-3 text-amber-400" />
-          <span className="text-[10px] font-black text-amber-300 font-mono tracking-wider whitespace-nowrap">
+          <span className="font-pixel text-[10px] font-bold text-amber-300 tracking-wider whitespace-nowrap">
             {comboCount} HITS! (+{Math.min(30, Math.floor(comboCount * 1.5))}%)
           </span>
         </div>
@@ -1566,7 +1566,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       {/* Mid-Battle Wave Clear Notice */}
       {waveClearNotice && (
-        <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-400 text-slate-950 font-black px-4 py-1.5 rounded-xl shadow-2xl z-40 text-xs animate-bounce border-2 border-white">
+        <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pixel-btn-gold font-pixel font-bold px-4 py-1.5 z-40 text-xs animate-bounce">
           {waveClearNotice}
         </div>
       )}
@@ -1577,7 +1577,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
           {store.dropInNotifications.slice(-1).map((msg, i) => (
             <div
               key={i}
-              className="bg-cyan-950/95 border border-cyan-400/80 text-cyan-200 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(6,182,212,0.6)] animate-fadeIn whitespace-normal text-right leading-tight"
+              className="pixel-panel-cyan text-cyan-200 font-pixel text-[10px] font-bold px-2.5 py-1 animate-fadeIn whitespace-normal text-right leading-tight"
             >
               {msg}
             </div>
@@ -1591,23 +1591,23 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         {/* Boss / Monster Floating Status (Pinned cleanly at top-left; dynamic bars float below without shifting layout) */}
         <div className="absolute top-1.5 left-3 z-20 w-full max-w-[148px] sm:max-w-[168px] flex flex-col items-center pointer-events-none">
           {/* Boss Name + Percentage */}
-          <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-300 px-0.5 mb-0.5 pointer-events-auto">
-            <span className="font-bold truncate text-[11px] text-white drop-shadow">{battle.enemy.name}</span>
-            <span className="font-bold text-slate-400">{Math.floor(enemyHpPercent)}%</span>
+          <div className="w-full flex items-center justify-between font-pixel text-[10px] text-slate-300 px-0.5 mb-0.5 pointer-events-auto">
+            <span className="font-bold truncate text-[11px] text-white drop-shadow-[1px_1px_0_#000]">{battle.enemy.name}</span>
+            <span className="font-bold text-slate-300 drop-shadow-[1px_1px_0_#000]">{Math.floor(enemyHpPercent)}%</span>
           </div>
 
           {/* Elemental Affinities & Weakness Clue Badge */}
-          <div className="w-full flex items-center flex-wrap gap-1.5 mb-1 px-0.5 pointer-events-auto">
-            <span className={`text-[8px] font-black px-1.5 py-0.2 rounded-full border shadow-sm ${getElementBgClass(battle.enemy.element)}`}>
+          <div className="w-full flex items-center flex-wrap gap-1 mb-1 px-0.5 pointer-events-auto">
+            <span className={`font-pixel text-[8px] font-bold px-1.5 py-0.2 border ${getElementBgClass(battle.enemy.element)}`}>
               {battle.enemy.element}
             </span>
-            <span className="text-[7.5px] text-slate-400 font-bold uppercase tracking-wider ml-0.5">WEAK:</span>
+            <span className="font-pixel text-[7.5px] text-slate-300 font-bold uppercase tracking-wider ml-0.5">WEAK:</span>
             <span
-              className="text-[8px] font-black px-1.5 py-0.2 rounded-full border shadow-sm animate-pulse flex items-center space-x-1"
+              className="font-pixel text-[8px] font-bold px-1.5 py-0.2 border animate-pulse flex items-center space-x-1"
               style={{
-                backgroundColor: `${getElementColor(bossWeakness)}22`,
+                backgroundColor: `${getElementColor(bossWeakness)}26`,
                 color: getElementColor(bossWeakness),
-                borderColor: `${getElementColor(bossWeakness)}80`
+                borderColor: `${getElementColor(bossWeakness)}99`
               }}
             >
               <span>{bossWeakness}</span>
@@ -1635,23 +1635,23 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             if (!isBoss || lDiff <= 5) return null;
             const penPct = Math.round((1 - Math.pow(0.80, lDiff - 5)) * 100);
             return (
-              <div className="w-full mt-1 flex items-center justify-between bg-red-950/95 border border-red-500/80 px-2 py-0.5 rounded-lg text-[8px] font-black text-red-200 shadow-[0_0_12px_rgba(239,68,68,0.7)] animate-pulse pointer-events-auto">
+              <div className="w-full mt-1 flex items-center justify-between pixel-panel-rose px-2 py-0.5 font-pixel text-[8px] font-bold text-red-200 animate-pulse pointer-events-auto">
                 <div className="flex items-center space-x-1">
                   <span className="text-red-400">💀</span>
                   <span>LETHAL LEVEL GAP (+{lDiff} Lvls)</span>
                 </div>
-                <span className="text-amber-300 font-mono">-{penPct}% Dmg Dealt</span>
+                <span className="text-amber-300">-{penPct}% Dmg Dealt</span>
               </div>
             );
           })()}
 
           {/* Fixed-Height Stagger Gauge (Inline BREAK 2.0x badge — zero height jump when triggered) */}
           <div className="w-full mt-1 flex flex-col pointer-events-auto">
-            <div className="flex items-center justify-between text-[7px] text-slate-400 font-mono px-1">
-              <span className={isBossStaggered ? 'text-cyan-300 font-black' : ''}>
-                {isBossStaggered ? '⚡ BREAK! 2.0x DMG' : 'STAGGER GAUGE'}
+            <div className="flex items-center justify-between text-[7.5px] text-slate-300 font-pixel px-0.5">
+              <span className={isBossStaggered ? 'text-cyan-300 font-bold' : ''}>
+                {isBossStaggered ? 'BREAK! 2.0x DMG' : 'STAGGER GAUGE'}
               </span>
-              <span className={isBossStaggered ? 'text-cyan-300 font-black animate-pulse' : 'text-amber-400 font-bold'}>
+              <span className={isBossStaggered ? 'text-cyan-300 font-bold animate-pulse' : 'text-amber-400 font-bold'}>
                 {isBossStaggered ? 'STAGGERED!' : `${bossStagger}%`}
               </span>
             </div>
@@ -1670,39 +1670,39 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             <div className="absolute top-full left-0 w-full mt-1.5 flex flex-col gap-1 pointer-events-none">
               {elementalAffliction && (
                 <div
-                  className={`w-full text-[7.5px] font-black uppercase px-2 py-0.5 rounded-lg border shadow-md flex items-center justify-between pointer-events-auto ${AFFLICTION_BADGE_MAP[elementalAffliction.type].classes}`}
+                  className={`w-full font-pixel text-[7.5px] font-bold uppercase px-2 py-0.5 border flex items-center justify-between pointer-events-auto ${AFFLICTION_BADGE_MAP[elementalAffliction.type].classes}`}
                 >
                   <span className="truncate">{AFFLICTION_BADGE_MAP[elementalAffliction.type].label}</span>
-                  <span className="font-mono text-[7px] opacity-80 ml-1 shrink-0">{Math.ceil(elementalAffliction.durationSec)}s</span>
+                  <span className="text-[7px] opacity-85 ml-1 shrink-0">{Math.ceil(elementalAffliction.durationSec)}s</span>
                 </div>
               )}
 
               {holyAuraTimer > 0 && (
-                <div className="w-full text-[7.5px] font-black uppercase text-amber-300 bg-slate-950/95 border border-amber-400/80 px-2 py-0.5 rounded-lg shadow-md flex items-center justify-between pointer-events-auto">
+                <div className="w-full font-pixel text-[7.5px] font-bold uppercase text-amber-300 pixel-panel-gold px-2 py-0.5 flex items-center justify-between pointer-events-auto">
                   <span className="flex items-center space-x-1 truncate">
                     <Sparkles className="w-2.5 h-2.5 text-amber-400 shrink-0" />
                     <span className="truncate">HOLY CROSS +25% CRIT</span>
                   </span>
-                  <span className="font-mono text-[7px] opacity-80 ml-1 shrink-0">{Math.ceil(holyAuraTimer)}s</span>
+                  <span className="text-[7px] opacity-85 ml-1 shrink-0">{Math.ceil(holyAuraTimer)}s</span>
                 </div>
               )}
 
               {breakPhaseActive && (
-                <div className="w-full bg-gradient-to-r from-red-950/95 via-rose-900/90 to-amber-950/95 border border-rose-500 rounded-lg p-1.5 shadow-[0_0_15px_rgba(244,63,94,0.7)] animate-pulse pointer-events-auto">
-                  <div className="flex items-center justify-between text-[8px] font-black text-rose-300">
+                <div className="w-full pixel-panel-rose p-1.5 animate-pulse pointer-events-auto">
+                  <div className="flex items-center justify-between font-pixel text-[8px] font-bold text-rose-300">
                     <span className="flex items-center space-x-1">
                       <Flame className="w-2.5 h-2.5 text-rose-400" />
                       <span>STAGGER BREAK</span>
                     </span>
-                    <span className="font-mono text-amber-300">{breakTimeRemaining.toFixed(1)}s</span>
+                    <span className="text-amber-300">{breakTimeRemaining.toFixed(1)}s</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-950 rounded-full border border-rose-500/60 overflow-hidden mt-0.5">
+                  <div className="w-full h-1.5 pixel-bar-track overflow-hidden mt-0.5">
                     <div
-                      className="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-150"
+                      className="h-full pixel-bar-fill-low transition-all duration-150"
                       style={{ width: `${Math.min(100, (breakDamageAccumulated / Math.max(1, breakDamageRequired)) * 100)}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[7px] text-slate-300 font-mono mt-0.5">
+                  <div className="flex justify-between font-pixel text-[7px] text-slate-300 mt-0.5">
                     <span>BREAK GAUGE</span>
                     <span>{breakDamageAccumulated.toLocaleString()} / {breakDamageRequired.toLocaleString()}</span>
                   </div>
@@ -1710,19 +1710,19 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               )}
 
               {battle.enemy.currentCast && (
-                <div className="w-full flex flex-col items-center animate-pulse bg-slate-950/85 border border-amber-500/50 rounded-lg px-1.5 py-1 pointer-events-auto">
-                  <div className="w-full flex items-center justify-between text-[8.5px] text-amber-400 font-bold">
+                <div className="w-full flex flex-col items-center animate-pulse pixel-panel-gold px-1.5 py-1 pointer-events-auto">
+                  <div className="w-full flex items-center justify-between font-pixel text-[8.5px] text-amber-400 font-bold">
                     <div className="flex items-center space-x-1 min-w-0">
                       <AlertTriangle className="w-2.5 h-2.5 text-amber-400 shrink-0" />
                       <span className="truncate">{battle.enemy.currentCast.skillName}</span>
                     </div>
-                    <span className="font-mono shrink-0 ml-1">
+                    <span className="shrink-0 ml-1">
                       {(battle.enemy.currentCast.totalSec - battle.enemy.currentCast.elapsedSec).toFixed(1)}s
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-950 rounded-full border border-amber-500/80 overflow-hidden mt-0.5">
+                  <div className="w-full h-1.5 pixel-bar-track overflow-hidden mt-0.5">
                     <div
-                      className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all"
+                      className="h-full pixel-bar-fill-warn transition-all"
                       style={{
                         width: `${(battle.enemy.currentCast.elapsedSec / battle.enemy.currentCast.totalSec) * 100}%`
                       }}
@@ -1760,7 +1760,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             </div>
 
             {/* Direct Tap Attack Cue */}
-            <div className="mt-1 flex items-center space-x-1 text-[7.5px] font-bold text-slate-400 bg-slate-900/80 border border-slate-700/60 px-2 py-0.5 rounded-full shadow group-hover:text-amber-300 group-hover:border-amber-400/60 transition-colors">
+            <div className="mt-1 flex items-center space-x-1 font-pixel text-[8px] font-bold text-amber-200 pixel-btn-slate px-2 py-0.5 group-hover:text-amber-300 transition-colors">
               <Swords className="w-2.5 h-2.5 text-amber-400" />
               <span>TAP TO STRIKE</span>
             </div>
@@ -1788,9 +1788,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   soundManager.playClick();
                   setSelectedAllyId(prev => prev === hunter.id ? null : hunter.id);
                 }}
-                className={`flex items-center space-x-1.5 sm:space-x-2 transition-all cursor-pointer rounded-lg p-0.5 sm:p-1 ${
+                className={`flex items-center space-x-1.5 sm:space-x-2 transition-all cursor-pointer p-0.5 sm:p-1 ${
                   isTargeted
-                    ? 'bg-cyan-950/70 border border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.6)]'
+                    ? 'pixel-panel-cyan'
                     : 'hover:bg-slate-900/50 border border-transparent'
                 }`}
                 style={{
@@ -1801,12 +1801,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 <div className="flex flex-col items-end w-[78px] sm:w-36 min-w-0 shrink">
                   <div className="h-3 flex items-center justify-end w-full mb-0.5">
                     {isTargeted ? (
-                      <span className="text-[7px] font-black text-cyan-300 bg-cyan-950/95 border border-cyan-400 px-1 rounded flex items-center space-x-0.5 animate-pulse">
+                      <span className="font-pixel text-[7px] font-bold text-cyan-300 pixel-socket border-cyan-400 px-1 flex items-center space-x-0.5 animate-pulse">
                         <Crosshair className="w-2 h-2 text-cyan-400" />
                         <span>PRIORITY TARGET</span>
                       </span>
                     ) : hunter.title ? (
-                      <span className={`text-[7px] font-bold leading-none truncate max-w-[76px] sm:max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
+                      <span className={`font-pixel text-[7px] font-bold leading-none truncate max-w-[76px] sm:max-w-[140px] ${hunter.isCoop ? 'text-sky-300' : 'text-amber-300'}`}>
                         [{hunter.title}]
                       </span>
                     ) : null}
@@ -1814,20 +1814,20 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   <div className="flex items-center space-x-1 justify-end w-full">
                     <ClassIcon job={hunter.job} size="sm" showTooltip={false} />
                     {isHighestThreat && (
-                      <span className="text-[7px] font-black text-rose-300 bg-rose-950 border border-rose-500 px-1 rounded animate-pulse shrink-0">
+                      <span className="font-pixel text-[7px] font-bold text-rose-300 bg-rose-950 border border-rose-500 px-1 animate-pulse shrink-0">
                         AGGRO
                       </span>
                     )}
-                    <span className={`text-[9.5px] sm:text-[10px] font-bold truncate max-w-[44px] sm:max-w-[88px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-200'}`}>
+                    <span className={`font-pixel text-[9.5px] sm:text-[10px] font-bold truncate max-w-[44px] sm:max-w-[88px] ${hunter.isCoop ? 'text-sky-200' : 'text-slate-100'}`}>
                       {hunter.name}
                     </span>
                     {hunter.isPlayer && (
-                      <span className="text-[7px] font-black text-amber-300 bg-amber-950 px-1 rounded shrink-0">
+                      <span className="font-pixel text-[7px] font-bold text-amber-300 bg-amber-950 border border-amber-500/60 px-1 shrink-0">
                         YOU
                       </span>
                     )}
                     {hunter.isCoop && (
-                      <span className="text-[7px] font-black text-emerald-300 bg-sky-950 border border-sky-400/50 px-1 rounded shrink-0">
+                      <span className="font-pixel text-[7px] font-bold text-emerald-300 bg-sky-950 border border-sky-400/60 px-1 shrink-0">
                         CO-OP
                       </span>
                     )}
@@ -1851,7 +1851,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 {/* Hunter Chibi Sprite (shrink-0 preserves full crisp size on mobile) */}
                 <div className="relative shrink-0">
                   {hunter.emote && (
-                    <div className="absolute -top-7 -right-2 bg-white text-slate-900 font-bold text-[9px] px-2 py-0.5 rounded-full shadow-lg border border-slate-300 animate-bounce whitespace-nowrap z-30">
+                    <div className="absolute -top-7 -right-2 pixel-panel bg-white text-slate-900 font-pixel font-bold text-[9px] px-2 py-0.5 animate-bounce whitespace-nowrap z-30">
                       {hunter.emote}
                     </div>
                   )}
@@ -1873,14 +1873,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       </div>
 
       {/* Quick-Chat Emotes Bar */}
-      <div className="relative z-20 w-full px-2 py-1 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-[9px]">
-        <span className="text-[8px] font-bold text-slate-500 uppercase tracking-wider">Chat Emotes:</span>
+      <div className="relative z-20 w-full px-2 py-1 bg-slate-950/95 border-t-2 border-slate-800 flex items-center justify-between text-[9px]">
+        <span className="font-pixel text-[8px] font-bold text-slate-400 uppercase tracking-wider">Chat Emotes:</span>
         <div className="flex items-center space-x-1">
           {['Heal Me!', 'Aggro On Me!', 'Ult Ready!', 'Great Job!'].map(em => (
             <button
               key={em}
               onClick={() => sendEmote(em)}
-              className="bg-slate-950/80 hover:bg-slate-800 text-slate-300 hover:text-white px-2 py-0.5 rounded border border-slate-700/80 transition-all active:scale-95"
+              className="pixel-btn-slate font-pixel text-slate-200 hover:text-white px-2 py-0.5 text-[9px]"
             >
               {em}
             </button>
@@ -1889,7 +1889,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       </div>
 
       {/* Combat Activity Log Marquee */}
-      <div className="relative z-20 w-full bg-slate-950/80 border-t border-slate-800/80 px-2 py-0.5 text-[9px] text-slate-400 font-mono truncate flex items-center space-x-1">
+      <div className="relative z-20 w-full bg-slate-950 border-t border-slate-800 px-2 py-0.5 text-[9px] text-slate-300 font-pixel truncate flex items-center space-x-1">
         <Swords className="w-2.5 h-2.5 text-cyan-400 shrink-0" />
         <span className="truncate">
           {battle.combatLogs[battle.combatLogs.length - 1] || 'Battle in progress...'}
@@ -1933,7 +1933,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                     ? `INCOMING: ${battle.enemy.currentCast.skillName} (${timeRemaining.toFixed(1)}s)`
                     : 'GUARD / PARRY'}
                 </span>
-                <span className="hidden sm:inline-block font-mono text-[8px] font-black bg-slate-950/80 border border-slate-700/80 px-1.5 py-0.2 rounded text-amber-300 ml-1">
+                <span className="hidden sm:inline-block font-pixel text-[8px] font-bold bg-slate-950/90 border border-slate-700 px-1.5 py-0.2 text-amber-300 ml-1">
                   [SPACE]
                 </span>
               </button>
@@ -1968,25 +1968,25 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 const totalExp = loot?.exp ?? victoryRewards.exp;
                 return (
                   <>
-                    <div className="w-full bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex justify-around mb-3">
+                    <div className="w-full pixel-socket p-3 flex justify-around mb-3">
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-slate-400">EXP</span>
-                        <span className="text-xs font-bold text-cyan-400">+{totalExp.toLocaleString()}</span>
+                        <span className="font-pixel text-[10px] text-slate-400">EXP</span>
+                        <span className="font-pixel text-xs font-bold text-cyan-400">+{totalExp.toLocaleString()}</span>
                       </div>
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-slate-400">GOLD</span>
-                        <span className="text-xs font-bold text-amber-400">+{totalGold.toLocaleString()}</span>
+                        <span className="font-pixel text-[10px] text-slate-400">GOLD</span>
+                        <span className="font-pixel text-xs font-bold text-amber-400">+{totalGold.toLocaleString()}</span>
                       </div>
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-slate-400">SHARDS</span>
-                        <span className="text-xs font-bold text-emerald-400">+{totalShards.toLocaleString()}</span>
+                        <span className="font-pixel text-[10px] text-slate-400">SHARDS</span>
+                        <span className="font-pixel text-xs font-bold text-emerald-400">+{totalShards.toLocaleString()}</span>
                       </div>
                     </div>
 
                     {/* Dropped Materials & Weapons Acquired */}
                     {loot && (
-                      <div className="w-full bg-slate-950/85 rounded-xl p-2.5 border border-cyan-500/35 mb-3 text-left space-y-2">
-                        <span className="text-[9.5px] font-black text-cyan-300 uppercase tracking-wider block">
+                      <div className="w-full pixel-panel-cyan p-2.5 mb-3 text-left space-y-2">
+                        <span className="font-pixel text-[9.5px] font-bold text-cyan-300 uppercase tracking-wider block">
                           Loot Obtained
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -1996,7 +1996,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                             return (
                               <div
                                 key={drop.id}
-                                className="flex items-center space-x-1.5 bg-slate-900 border border-slate-700/80 rounded-lg px-2 py-1"
+                                className="flex items-center space-x-1.5 pixel-socket px-2 py-1"
                               >
                                 <img
                                   src={mat.icon}
@@ -2005,8 +2005,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                                   style={{ imageRendering: 'pixelated' }}
                                 />
                                 <div className="leading-tight">
-                                  <span className="text-[10px] font-bold text-slate-100 block">{mat.name}</span>
-                                  <span className="text-[9.5px] font-black text-cyan-300 font-mono">+{drop.count}</span>
+                                  <span className="font-pixel text-[10px] font-bold text-slate-100 block">{mat.name}</span>
+                                  <span className="font-pixel text-[9.5px] font-bold text-cyan-300">+{drop.count}</span>
                                 </div>
                               </div>
                             );
@@ -2015,10 +2015,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
                         {loot.weapon ? (
                           <div
-                            className={`p-2 rounded-lg border flex items-center space-x-2 ${
+                            className={`p-2 flex items-center space-x-2 ${
                               loot.weapon.rarity === 5
-                                ? 'bg-amber-950/50 border-amber-400/80 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
-                                : 'bg-slate-900/90 border-cyan-500/40'
+                                ? 'pixel-panel-gold'
+                                : 'pixel-socket'
                             }`}
                           >
                             {WEAPON_MAP[loot.weapon.id] ? (
@@ -2061,7 +2061,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 );
               })()}
               {(victoryRewards.coopBonusPct > 0 || victoryRewards.soloBonusPct > 0) && (
-                <div className="mb-3 text-[9.5px] font-black text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-full">
+                <div className="mb-3 font-pixel text-[9.5px] font-bold text-emerald-300 pixel-socket border-emerald-500/50 px-2.5 py-1">
                   {victoryRewards.soloBonusPct > 0 ? `+${victoryRewards.soloBonusPct}% EXP/Gold • +20% Shards • +5★/Relic Boost ` : ''}
                   {victoryRewards.coopBonusPct > 0 ? `+${victoryRewards.coopBonusPct}% Co-op Party Bonus` : ''}
                 </div>
@@ -2079,12 +2079,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 const pct = (n: number) => `${Math.round(n * 100)}%`;
                 const prefix = battle.isCornerGuardian ? '👑 Guardian' : battle.isDungeon ? '🏰 Dungeon' : '🏆 Boss';
                 return (
-                  <div className="w-full mb-4 px-3 py-1.5 rounded-xl bg-amber-950/60 border border-amber-400/70 text-[10px] font-black text-amber-200 tracking-wide space-y-0.5">
+                  <div className="w-full mb-4 px-3 py-1.5 pixel-panel-gold font-pixel text-[10px] font-bold text-amber-200 tracking-wide space-y-0.5">
                     <div>
                       {prefix} Drops (100%): 5★ {pct(liveOdds.fiveStar)} • 4★ {pct(liveOdds.fourStar)} • 3★ {pct(liveOdds.threeStar)} • 2★ {pct(liveOdds.twoStar)}
                     </div>
                     {loot?.pityProgress && (
-                      <div className="text-[9px] font-bold text-amber-300/90">
+                      <div className="text-[9px] text-amber-300/90">
                         {loot.pityTriggered
                           ? '✨ 5★ Pity Guarantee Triggered This Clear!'
                           : `5★ Pity Progress: ${loot.pityProgress.current}/${loot.pityProgress.max}`}
@@ -2097,7 +2097,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               {store.lastVictoryLoot?.battleId === battle.id &&
                 store.lastVictoryLoot.newlyUnlockedTitles &&
                 store.lastVictoryLoot.newlyUnlockedTitles.length > 0 && (
-                  <div className="w-full mb-3 px-3 py-1.5 rounded-xl bg-emerald-950/75 border border-emerald-400/70 text-[10px] font-black text-emerald-200 tracking-wide">
+                  <div className="w-full mb-3 px-3 py-1.5 pixel-panel-cyan border-emerald-400 font-pixel text-[10px] font-bold text-emerald-200 tracking-wide">
                     🏅 Unlocked Title: {store.lastVictoryLoot.newlyUnlockedTitles.map(id => `[${TITLE_MAP[id]?.label || id}]`).join(', ')} — Claim in Hunter Passport!
                   </div>
                 )}
