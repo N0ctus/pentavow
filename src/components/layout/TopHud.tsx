@@ -105,25 +105,25 @@ export const TopHud: React.FC = () => {
 
             <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
               {/* Title */}
-              <span className={`hidden min-[400px]:block font-pixel text-[8.5px] font-bold truncate max-w-[115px] sm:max-w-[155px] leading-tight ${equippedTitleDef.textColorClass}`}>
+              <span className={`${store.player.settings?.screenSize === 'COMPACT' ? 'hidden' : 'hidden min-[400px]:block'} font-pixel text-[8.5px] font-bold truncate max-w-[115px] sm:max-w-[155px] leading-tight ${equippedTitleDef.textColorClass}`}>
                 [{equippedTitleDef.label}]
               </span>
               <div className="flex items-center space-x-1 min-w-0 overflow-hidden">
                 <span className="font-pixel text-xs font-bold text-slate-100 truncate min-w-0">{player.name}</span>
-                <span className="text-[8px] font-mono font-bold text-slate-400 bg-slate-950 border border-slate-700/80 px-1 py-0.2 shrink-0 hidden sm:inline" title={`Unique Hunter ID: ${player.name}#${player.hunterTag || '1000'}`}>
+                <span className={`text-[8px] font-mono font-bold text-slate-400 bg-slate-950 border border-slate-700/80 px-1 py-0.2 shrink-0 ${store.player.settings?.screenSize === 'COMPACT' ? 'hidden' : 'hidden sm:inline'}`} title={`Unique Hunter ID: ${player.name}#${player.hunterTag || '1000'}`}>
                   #{player.hunterTag || '1000'}
                 </span>
                 <span className="font-pixel text-[9px] font-bold text-slate-950 bg-amber-400 border border-amber-200 px-1 leading-tight shrink-0">
                   LV.{jobProgress.level}
                 </span>
-                <span className="font-pixel text-[9px] text-amber-300 font-bold ml-0.5 truncate hidden sm:inline">{jobDef.name}</span>
+                <span className={`font-pixel text-[9px] text-amber-300 font-bold ml-0.5 truncate ${store.player.settings?.screenSize === 'COMPACT' ? 'hidden' : 'hidden sm:inline'}`}>{jobDef.name}</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Currencies (400px+) & Touch-Safe Beveled Pixel Buttons (>=28px everywhere) */}
+          {/* Right: Currencies (400px+ non-compact) & Touch-Safe Beveled Pixel Buttons (>=28px everywhere) */}
           <div className="flex items-center space-x-1 shrink-0">
-            <div className="hidden min-[400px]:flex items-center space-x-1 mr-0.5">
+            <div className={`${store.player.settings?.screenSize === 'COMPACT' ? 'hidden' : 'hidden min-[400px]:flex'} items-center space-x-1 mr-0.5`}>
               <div className="flex items-center space-x-1 pixel-socket border-amber-500/40 px-1.5 py-0.5">
                 <PixelUiIcon name="coin" className="w-3 h-3" />
                 <span className="font-pixel text-[10px] font-bold text-amber-300">
@@ -237,8 +237,8 @@ export const TopHud: React.FC = () => {
           </div>
         </div>
 
-        {/* Ultra-Small Phone (<400px) Sub-Strip: Title + Gold + Shards without squishing Row 1 */}
-        <div className="flex min-[400px]:hidden items-center justify-between gap-2 pt-1">
+        {/* Compact / Ultra-Small Phone Sub-Strip: Title + Gold + Shards without squishing Row 1 */}
+        <div className={`${store.player.settings?.screenSize === 'COMPACT' ? 'flex' : 'flex min-[400px]:hidden'} items-center justify-between gap-2 pt-1`}>
           <span className={`font-pixel text-[9px] font-bold truncate min-w-0 leading-tight ${equippedTitleDef.textColorClass}`}>
             [{equippedTitleDef.label}]
           </span>

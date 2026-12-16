@@ -197,7 +197,7 @@ export const JobModal: React.FC = () => {
                   No matching skins found. Adjust filter or summon in Astral Summon!
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                <div className={`grid grid-cols-2 ${store.player.settings?.screenSize === 'COMPACT' ? '' : 'sm:grid-cols-3 md:grid-cols-4'} gap-2`}>
                   {filteredWardrobeSkins.map(skin => {
                     const isUnlocked = Boolean(player.unlockedSkins?.[skin.id]);
                     const equippedFolder = player.equippedSkins?.[skin.classType] || `${skin.classType.toLowerCase()}_default`;
@@ -333,8 +333,8 @@ export const JobModal: React.FC = () => {
               ))}
             </div>
 
-            {/* Responsive Class Grid (1 col on phone, 2 cols on desktop/tablet landscape) */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 pb-6">
+            {/* Responsive Class Grid (1 col on phone/compact frame, 2 cols on wider desktop/tablet) */}
+            <div className={`grid grid-cols-1 ${store.player.settings?.screenSize === 'COMPACT' ? '' : 'lg:grid-cols-2'} gap-2.5 pb-6`}>
               {pathJobs.map(jobType => {
                 const jobDef = JOB_DEFINITIONS[jobType];
                 const progress = player.jobs[jobType] || { level: 1, exp: 0 };
