@@ -82,17 +82,16 @@ export const DamagePopup: React.FC<DamagePopupProps> = ({ popups, damageTextMode
             }}
           >
             <div
-              className={`font-fighter-damage font-black animate-float-up whitespace-nowrap flex items-center uppercase leading-none ${
+              className={`font-fighter-damage font-normal animate-float-up whitespace-nowrap flex items-center uppercase leading-none ${
                 isLarge
-                  ? 'text-[clamp(12px,3.6vw,20px)] [@media(max-height:500px)]:text-[13px]'
+                  ? 'text-[clamp(16px,4.5vw,24px)] [@media(max-height:500px)]:text-[16px]'
                   : damageTextMode === 'CONDENSED'
-                  ? 'text-[clamp(10px,2.8vw,14px)] [@media(max-height:500px)]:text-[11px]'
-                  : 'text-[clamp(11px,3.1vw,17px)] [@media(max-height:500px)]:text-[12px]'
+                  ? 'text-[clamp(13px,3.4vw,18px)] [@media(max-height:500px)]:text-[13px]'
+                  : 'text-[clamp(14px,3.9vw,21px)] [@media(max-height:500px)]:text-[15px]'
               }`}
               style={{
                 color: textColor,
-                textShadow: '1.5px 2px 0 #020617, -1px -1px 0 #020617, 0 2px 5px rgba(0,0,0,0.95)',
-                WebkitTextStroke: isLarge ? '0.8px #020617' : '0.6px #020617'
+                textShadow: '2px 2px 0 #020617, -1px -1px 0 #020617, 1px -1px 0 #020617, -1px 1px 0 #020617',
               }}
             >
               {p.element && (

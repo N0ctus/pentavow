@@ -1,7 +1,7 @@
 # Graph Report - Tessera_legacy  (2026-12-16)
 
 ## Corpus Check
-- 189 files · ~294,770 words
+- 189 files · ~294,763 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fcfa9bf8`
+- Built from commit: `e83e03e4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -166,10 +166,10 @@
   src/components/battle/AnimeElementalSlash.tsx → src/types/game.ts
 - `AnimeElementalSlash()` --calls--> `getElementColor()`  [EXTRACTED]
   src/components/battle/AnimeElementalSlash.tsx → src/utils/combatUtils.ts
-- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
-- `BattleArena()` --calls--> `SpriteRenderer()`  [EXTRACTED]
-  src/components/battle/BattleArena.tsx → src/components/common/SpriteRenderer.tsx
+- `ArenaOpponent` --references--> `ElementType`  [EXTRACTED]
+  src/components/modals/ColosseumModal.tsx → src/types/game.ts
+- `ColosseumModal()` --calls--> `SpriteRenderer()`  [EXTRACTED]
+  src/components/modals/ColosseumModal.tsx → src/components/common/SpriteRenderer.tsx
 
 ## Import Cycles
 - None detected.
@@ -695,15 +695,15 @@ Nodes (3): fs, img, zlib
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `useGameStore.ts`, `accountSyncService.ts`, `WorldAtlasBigMapModal.tsx`, `BattleArena.tsx`, `pmdTileEngine.ts`, `package.json`, `combatUtils.ts`, `useGameStore`, `ProfileModal.tsx`, `useGameStore`, `OverworldMap.tsx`, `performanceMode.ts`, `PmdWeatherOverlay.tsx`, `SpriteRenderer.tsx`?**
-  _High betweenness centrality (0.117) - this node is a cross-community bridge._
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
 - **Should `useGameStore.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.0653061224489796 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07811447811447811 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_tileset_candidates.js`, `split_reg2.js`, `inspect_tileset_full.js`, `test_seamless.js`, `extract_pure_tiles.js`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.09941829719725014 - nodes in this community are weakly interconnected._
 - **Should `bigMaps.ts` be split into smaller, more focused modules?**

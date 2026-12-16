@@ -16,13 +16,11 @@
     -ms-interpolation-mode: nearest-neighbor;
   }
 
-  /* Street Fighter Arcade Impact Font for Combat Damage Numbers */
+  /* 16-Bit JRPG Pixel Typography for Combat Damage & Heal Numbers */
   .font-fighter-damage {
-    font-family: 'Russo One', 'Anton', Impact, 'Arial Black', sans-serif;
-    font-style: italic;
+    font-family: 'Jersey 10', 'Pixelify Sans', ui-monospace, monospace;
     letter-spacing: 0.03em;
     font-variant-numeric: tabular-nums;
-    transform: skewX(-6deg);
   }
 
   /* Crisp 16-Bit Pixel UI Typography (Headings, Stats, Numbers, Tabs) */

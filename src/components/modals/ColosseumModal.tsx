@@ -1496,18 +1496,17 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                 return (
                   <div
                     key={p.id}
-                    className={`font-fighter-damage absolute z-30 pointer-events-none font-black uppercase animate-bounce whitespace-nowrap max-w-[90%] ${
+                    className={`font-fighter-damage font-normal absolute z-30 pointer-events-none uppercase animate-bounce whitespace-nowrap max-w-[90%] leading-none ${
                       p.isCrit
-                        ? 'text-[clamp(12px,3.6vw,19px)] [@media(max-height:500px)]:text-[13px]'
-                        : 'text-[clamp(11px,3vw,16px)] [@media(max-height:500px)]:text-[11px]'
+                        ? 'text-[clamp(16px,4.5vw,23px)] [@media(max-height:500px)]:text-[16px]'
+                        : 'text-[clamp(14px,3.8vw,20px)] [@media(max-height:500px)]:text-[14px]'
                     }`}
                     style={{
                       left: `${cx}%`,
                       top: `${cy}%`,
                       transform: `translate(${tx}%, calc(-50% + ${staggerY}px))`,
                       color: p.color || (p.isCrit ? '#fbbf24' : '#ffffff'),
-                      textShadow: '1.5px 2px 0 #020617, -1px -1px 0 #020617, 0 2px 5px rgba(0,0,0,0.95)',
-                      WebkitTextStroke: p.isCrit ? '0.8px #020617' : '0.6px #020617',
+                      textShadow: '2px 2px 0 #020617, -1px -1px 0 #020617, 1px -1px 0 #020617, -1px 1px 0 #020617',
                     }}
                   >
                     {p.text}
