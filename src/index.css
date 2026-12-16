@@ -184,6 +184,13 @@
     animation: pixelCursorBob 0.65s steps(2) infinite;
   }
 
+  /* 16-Bit Dithered Pixel Scrim (Replaces blurry frosted-glass backdrops) */
+  .pixel-scrim {
+    background-color: rgba(2, 6, 23, 0.86);
+    background-image: radial-gradient(rgba(15, 23, 42, 0.55) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
   .dark-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: rgba(100, 116, 139, 0.75) rgba(15, 23, 42, 0.55);
@@ -262,15 +269,16 @@
     padding-bottom: 0.2rem !important;
   }
   .landscape-compact-nav {
-    height: 3.35rem !important;
+    height: 3.15rem !important;
   }
   .landscape-compact-battle-dock {
-    height: 7.5rem !important;
-    padding-top: 0.2rem !important;
-    padding-bottom: 0.2rem !important;
+    height: 6.1rem !important;
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
   }
   .landscape-compact-slot {
-    height: 4.5rem !important;
+    height: 3.85rem !important;
+    padding: 2px !important;
   }
 }
 

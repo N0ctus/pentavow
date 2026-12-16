@@ -517,8 +517,8 @@ export const LoadoutModal: React.FC = () => {
 
             <div className="flex flex-col space-y-2 pb-6">
               {sortedInventory.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-10 px-4 text-center bg-slate-900/40 rounded-xl border border-dashed border-slate-800">
-                  <div className="w-12 h-12 rounded-full bg-slate-800/80 border border-slate-700/80 flex items-center justify-center mb-3">
+                <div className="flex flex-col items-center justify-center py-10 px-4 text-center pixel-socket">
+                  <div className="w-12 h-12 pixel-socket flex items-center justify-center mb-3">
                     <Swords className="w-6 h-6 text-slate-500" />
                   </div>
                   <h4 className="text-sm font-bold text-slate-300">No Weapons in Armory</h4>
@@ -713,10 +713,10 @@ export const LoadoutModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleBatchDissolve}
-                    className={`min-h-[30px] sm:min-h-0 text-[9.5px] font-black px-2.5 py-1 sm:py-0.5 rounded-full border transition-all active:scale-95 flex items-center space-x-1 touch-manipulation ${
+                    className={`min-h-[30px] sm:min-h-0 font-pixel text-[9.5px] font-bold px-2.5 py-1 sm:py-0.5 flex items-center space-x-1 touch-manipulation ${
                       confirmBatchDissolve
-                        ? 'bg-rose-600 text-white border-rose-300 animate-pulse'
-                        : 'text-rose-200 hover:text-white bg-rose-950/80 border-rose-500/50'
+                        ? 'pixel-btn-rose animate-pulse'
+                        : 'pixel-btn-slate border-rose-500/50 text-rose-200 hover:text-white'
                     }`}
                     title="Dissolve all unequipped 1★ and 2★ weapons for refinement materials & Gold"
                   >
@@ -735,7 +735,7 @@ export const LoadoutModal: React.FC = () => {
                     gameActions.setActiveTab('MAP');
                     setTimeout(() => window.dispatchEvent(new CustomEvent('open-material-vendor')), 60);
                   }}
-                  className="min-h-[30px] sm:min-h-0 text-[9.5px] font-black text-cyan-300 hover:text-cyan-100 bg-cyan-950/80 border border-cyan-500/45 px-2.5 py-1 sm:py-0.5 rounded-full transition-colors active:scale-95 touch-manipulation"
+                  className="min-h-[30px] sm:min-h-0 font-pixel text-[9.5px] font-bold text-cyan-300 hover:text-cyan-100 pixel-btn-slate border-cyan-500/45 px-2.5 py-1 sm:py-0.5 touch-manipulation"
                 >
                   + Buy w/ Shards
                 </button>
@@ -773,16 +773,13 @@ export const LoadoutModal: React.FC = () => {
           {/* Selected Weapon Refinement Anvil */}
           {selectedForgeWeapon && (
             <div
-              className={`rounded-2xl p-3 border shadow-xl relative overflow-hidden transition-all ${
+              className={`p-3 relative overflow-hidden transition-all ${
                 selectedForgeWeapon.isMythic
-                  ? 'bg-gradient-to-br from-rose-950/85 via-slate-950 to-amber-950/60 border-rose-400/75 shadow-[0_0_26px_rgba(244,63,94,0.28)]'
-                  : 'bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 border-cyan-500/40'
-              } ${forgeSuccessAnim ? 'animate-pulse ring-4 ring-amber-400' : ''}`}
+                  ? 'pixel-panel-rose'
+                  : 'pixel-panel-cyan'
+              } ${forgeSuccessAnim ? 'animate-pulse ring-2 ring-amber-400' : ''}`}
             >
-              {/* Subtle Mythic Aura Overlay & Forge Temper Flash */}
-              {selectedForgeWeapon.isMythic && (
-                <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-rose-500/15 blur-2xl" />
-              )}
+              {/* Forge Temper Flash */}
               {forgeSuccessAnim && selectedForgeWeapon.isMythic && (
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-rose-500/20 via-amber-400/25 to-rose-500/20 animate-pulse" />
               )}

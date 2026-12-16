@@ -40,7 +40,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell pixel-scrim z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -156,7 +156,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                     <h4 className="font-black text-xs text-slate-100 mt-0.5">{q.title}</h4>
                   </div>
                   {isCompleted && (
-                    <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950 border border-emerald-500/40 px-2 py-0.5 rounded-full flex items-center space-x-1 shrink-0">
+                    <span className="font-pixel text-[9px] font-bold text-emerald-400 pixel-socket border-emerald-500/50 px-2 py-0.5 flex items-center space-x-1 shrink-0">
                       <Check className="w-2.5 h-2.5" />
                       <span>CLAIMED</span>
                     </span>
@@ -216,10 +216,10 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                     <span>{hasSecondary ? 'OBJECTIVE 1' : 'PROGRESS'}</span>
                     <span>{currentProg} / {q.requiredCount}</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                  <div className="w-full h-2 pixel-bar-track overflow-hidden">
                     <div
                       className={`h-full transition-all ${
-                        primaryDone ? (isMythic ? 'bg-rose-400' : 'bg-amber-400') : 'bg-cyan-400'
+                        primaryDone ? (isMythic ? 'pixel-bar-fill-low' : 'pixel-bar-fill-warn') : 'pixel-bar-fill-ether'
                       }`}
                       style={{ width: `${(currentProg / q.requiredCount) * 100}%` }}
                     />
@@ -233,10 +233,10 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                       <span>{q.secondaryLabel || 'TRIAL OBJECTIVE'}</span>
                       <span>{currentSecProg} / {secTarget}</span>
                     </div>
-                    <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                    <div className="w-full h-2 pixel-bar-track overflow-hidden">
                       <div
                         className={`h-full transition-all ${
-                          secondaryDone ? (isMythic ? 'bg-rose-400' : 'bg-amber-400') : 'bg-purple-400'
+                          secondaryDone ? (isMythic ? 'pixel-bar-fill-low' : 'pixel-bar-fill-warn') : 'pixel-bar-fill-exp'
                         }`}
                         style={{ width: `${(currentSecProg / secTarget) * 100}%` }}
                       />
@@ -253,9 +253,9 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                         Lv. {currentClassLvl} / {q.requiredClassLevel}
                       </span>
                     </div>
-                    <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                    <div className="w-full h-2 pixel-bar-track overflow-hidden">
                       <div
-                        className={`h-full transition-all ${levelMet ? 'bg-emerald-400' : 'bg-rose-500/80'}`}
+                        className={`h-full transition-all ${levelMet ? 'pixel-bar-fill-hp' : 'pixel-bar-fill-low'}`}
                         style={{ width: `${Math.min(100, (currentClassLvl / q.requiredClassLevel) * 100)}%` }}
                       />
                     </div>

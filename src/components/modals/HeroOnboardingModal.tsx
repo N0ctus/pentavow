@@ -95,7 +95,7 @@ export const HeroOnboardingModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed sm:absolute inset-0 safe-area-shell z-[65] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-none animate-fadeIn">
+    <div className="fixed sm:absolute inset-0 safe-area-shell z-[65] pixel-scrim flex items-center justify-center p-2 sm:p-4 select-none animate-fadeIn">
       <div className="w-full max-w-[430px] max-h-[94dvh] sm:max-h-[94%] pixel-panel-gold p-3 sm:p-4 flex flex-col overflow-y-auto dark-scrollbar">
         {/* Compact Header */}
         <div className="flex items-center space-x-2.5 pb-2.5 border-b border-slate-800 shrink-0">
@@ -232,7 +232,7 @@ export const HeroOnboardingModal: React.FC = () => {
                           <span className={`text-[9px] font-bold ${cfg.accentText}`}>{def.role}</span>
                         </div>
                         {isSelected && (
-                          <span className="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shrink-0">
+                          <span className="font-pixel text-[8px] font-bold uppercase px-1.5 py-0.5 pixel-btn-gold shrink-0">
                             Selected
                           </span>
                         )}

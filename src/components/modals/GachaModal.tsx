@@ -255,10 +255,10 @@ export const GachaModal: React.FC = () => {
       {/* VIEW A: HERO FEATHER EXCHANGE SHOP                            */}
       {/* ============================================================== */}
       {showFeatherShop ? (
-        <div className="flex-1 min-h-0 flex flex-col bg-slate-900/95 rounded-2xl p-2.5 sm:p-3 border border-amber-500/40 shadow-xl overflow-hidden">
-          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800 shrink-0">
+        <div className="flex-1 min-h-0 flex flex-col pixel-panel-gold p-2.5 sm:p-3 overflow-hidden">
+          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-slate-800 shrink-0">
             <div className="min-w-0">
-              <h3 className="text-xs font-black text-amber-300 flex items-center space-x-1">
+              <h3 className="font-pixel text-xs font-bold text-amber-300 flex items-center space-x-1">
                 <Feather className="w-4 h-4 text-amber-400 shrink-0" />
                 <span className="truncate">Hero Feather Direct Exchange</span>
               </h3>
@@ -266,7 +266,7 @@ export const GachaModal: React.FC = () => {
             </div>
             <button
               onClick={() => setShowFeatherShop(false)}
-              className="text-[10px] text-slate-300 hover:text-white bg-slate-800 px-2 py-1 rounded cursor-pointer shrink-0"
+              className="font-pixel text-[10px] font-bold text-slate-200 pixel-btn-slate px-2.5 py-1 cursor-pointer shrink-0"
             >
               Close
             </button>
@@ -280,14 +280,14 @@ export const GachaModal: React.FC = () => {
                 value={featherSearch}
                 onChange={e => setFeatherSearch(e.target.value)}
                 placeholder="Search skin name or class..."
-                className="w-full min-h-[30px] bg-slate-950/90 border border-slate-700/80 rounded-lg pl-8 pr-3 py-1 text-[11px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                className="w-full min-h-[30px] pixel-socket pl-8 pr-3 py-1 font-pixel text-[11px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
               />
             </div>
             <select
               aria-label="Filter skins by class"
               value={featherFilterClass}
               onChange={e => setFeatherFilterClass(e.target.value as 'ALL' | JobType)}
-              className="min-h-[30px] bg-slate-950/90 border border-slate-700/80 rounded-lg px-2 py-1 text-[11px] font-bold text-amber-200 focus:outline-none focus:border-amber-400 shrink-0"
+              className="min-h-[30px] pixel-socket px-2 py-1 font-pixel text-[11px] font-bold text-amber-200 focus:outline-none focus:border-amber-400 shrink-0"
             >
               <option value="ALL">All 17 Classes ({ALL_HERO_SKINS.length})</option>
               {Array.from(new Set(ALL_HERO_SKINS.map(s => s.classType))).map(cls => (
@@ -365,7 +365,7 @@ export const GachaModal: React.FC = () => {
         </div>
       ) : isSummoning ? (
         /* VIEW B: SUMMONING OVERDRIVE RITUAL */
-        <div className="flex-1 flex flex-col items-center justify-center py-6 bg-slate-950/95 rounded-2xl border-2 border-amber-400/80 shadow-[0_0_30px_rgba(245,158,11,0.5)] relative overflow-hidden animate-fadeIn">
+        <div className="flex-1 flex flex-col items-center justify-center py-6 pixel-panel-gold relative overflow-hidden animate-fadeIn">
           <div className="relative mb-2">
             <AstralSummonsAltar
               size={180}
@@ -375,24 +375,24 @@ export const GachaModal: React.FC = () => {
               showParticles={true}
             />
           </div>
-          <p className="text-xs font-black text-amber-300 tracking-wider animate-pulse flex items-center space-x-1.5">
+          <p className="font-pixel text-xs font-bold text-amber-300 tracking-wider animate-pulse flex items-center space-x-1.5">
             <Sparkles className="w-4 h-4 text-amber-400 animate-spin" />
             <span>Resonating with the Astral Summon Altar...</span>
           </p>
-          <span className="text-[10px] text-cyan-300 mt-1 font-mono">
+          <span className="font-pixel text-[10px] text-cyan-300 mt-1">
             Opening celestial stargate • Calling forth heroic echoes...
           </span>
         </div>
       ) : summonSkinResults ? (
         /* VIEW C: HERO SKIN SUMMON RESULTS (MOBILE & DESKTOP SAFE) */
-        <div className="flex-1 min-h-0 flex flex-col bg-slate-900/95 rounded-2xl p-2.5 sm:p-3 border-2 border-amber-400/60 shadow-2xl animate-fadeIn overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col pixel-panel-gold p-2.5 sm:p-3 animate-fadeIn overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 mb-2 border-b border-slate-800 pb-2 shrink-0">
+          <div className="flex items-center justify-between gap-2 mb-2 border-b-2 border-slate-800 pb-2 shrink-0">
             <div className="flex items-center space-x-2 min-w-0">
               <Sparkles className="w-4 h-4 text-amber-400 animate-spin shrink-0" />
               <div className="min-w-0">
-                <h3 className="font-black text-xs sm:text-sm text-amber-200 truncate">Hero Skin Summon Results</h3>
-                <span className="text-[9px] text-purple-300 block">
+                <h3 className="font-pixel font-bold text-xs sm:text-sm text-amber-200 truncate">Hero Skin Summon Results</h3>
+                <span className="font-pixel text-[9px] text-purple-300 block">
                   {summonSkinResults.length} Samurai Hero Echo{summonSkinResults.length > 1 ? 'es' : ''} Awakened
                 </span>
               </div>
@@ -402,7 +402,7 @@ export const GachaModal: React.FC = () => {
                 soundManager.playClick();
                 setSummonSkinResults(null);
               }}
-              className="text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer shrink-0"
+              className="font-pixel text-[10px] font-bold text-slate-200 pixel-btn-slate px-2.5 py-1 cursor-pointer shrink-0"
             >
               Done
             </button>
@@ -417,16 +417,16 @@ export const GachaModal: React.FC = () => {
               return (
                 <div
                   key={i}
-                  className={`p-2 sm:p-2.5 rounded-xl border bg-slate-950 flex items-center gap-2.5 shadow-md transition-all ${
+                  className={`p-2 sm:p-2.5 flex items-center gap-2.5 transition-all ${
                     skin.rarity === 5
-                      ? 'border-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.35)] bg-gradient-to-r from-amber-950/40 via-slate-950 to-slate-950'
+                      ? 'pixel-panel-gold'
                       : skin.rarity === 4
-                      ? 'border-purple-400/70 shadow-sm bg-gradient-to-r from-purple-950/30 via-slate-950 to-slate-950'
-                      : 'border-slate-800'
+                      ? 'pixel-panel border-purple-400/70'
+                      : 'pixel-panel'
                   }`}
                 >
                   {/* Animated Character Sprite */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-inner">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 pixel-socket flex items-center justify-center p-0.5 overflow-hidden shrink-0">
                     <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={1.0} />
                   </div>
 
@@ -435,19 +435,19 @@ export const GachaModal: React.FC = () => {
                     <div className="flex items-center justify-between gap-1 text-[8px] flex-wrap">
                       <div className="flex items-center space-x-1 shrink-0">
                         <ClassIcon job={skin.classType} size="xs" />
-                        <span className="text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider">{skin.classType.replace(/_/g, ' ')}</span>
+                        <span className="font-pixel text-[7.5px] text-cyan-300 font-bold uppercase tracking-wider">{skin.classType.replace(/_/g, ' ')}</span>
                       </div>
-                      <span className={`font-black text-[9px] shrink-0 ${getRarityStarColor(skin.rarity)}`}>
+                      <span className={`font-pixel font-bold text-[9px] shrink-0 ${getRarityStarColor(skin.rarity)}`}>
                         {skin.rarity}-Star
                       </span>
                     </div>
 
                     {/* Row 2: Full Unclipped Name & Title */}
                     <div className="min-w-0">
-                      <span className="text-xs sm:text-[13px] font-black text-slate-100 leading-snug break-words block">
+                      <span className="font-pixel text-xs sm:text-[13px] font-bold text-slate-100 leading-snug break-words block">
                         {skin.name}
                       </span>
-                      <span className="text-[9px] text-amber-300/90 font-medium leading-snug break-words block">
+                      <span className="font-pixel text-[9px] text-amber-300/90 leading-snug break-words block">
                         {skin.title}
                       </span>
                     </div>
@@ -456,11 +456,11 @@ export const GachaModal: React.FC = () => {
                     <div className="pt-1 border-t border-slate-800/80 flex items-center justify-between gap-1.5 flex-wrap">
                       <div className="shrink-0">
                         {item.isNew ? (
-                          <span className="text-[7.5px] font-black text-emerald-300 bg-emerald-950/80 border border-emerald-500/50 px-2 py-0.5 rounded-full flex items-center space-x-1 animate-pulse">
+                          <span className="font-pixel text-[7.5px] font-bold text-emerald-300 pixel-socket border-emerald-500/60 px-2 py-0.5 flex items-center space-x-1 animate-pulse">
                             <span>NEW UNLOCKED!</span>
                           </span>
                         ) : (
-                          <span className="text-[7.5px] font-bold text-amber-300 bg-amber-950/70 border border-amber-500/40 px-2 py-0.5 rounded-full flex items-center space-x-1">
+                          <span className="font-pixel text-[7.5px] font-bold text-amber-300 pixel-socket border-amber-500/50 px-2 py-0.5 flex items-center space-x-1">
                             <Feather className="w-2.5 h-2.5 text-amber-400" />
                             <span>+{item.feathersGranted} Feathers</span>
                           </span>
@@ -534,14 +534,14 @@ export const GachaModal: React.FC = () => {
         </div>
       ) : summonWeaponResults ? (
         /* VIEW D: WEAPON SUMMON RESULTS (1% MYTHIC + MOBILE SAFE NAMES) */
-        <div className="flex-1 min-h-0 flex flex-col bg-slate-900/95 rounded-2xl p-2.5 sm:p-3 border-2 border-cyan-400/60 shadow-2xl animate-fadeIn overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col pixel-panel-cyan p-2.5 sm:p-3 animate-fadeIn overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 mb-2 border-b border-slate-800 pb-2 shrink-0">
+          <div className="flex items-center justify-between gap-2 mb-2 border-b-2 border-slate-800 pb-2 shrink-0">
             <div className="flex items-center space-x-2 min-w-0">
               <Sparkles className="w-4 h-4 text-cyan-400 animate-spin shrink-0" />
               <div className="min-w-0">
-                <h3 className="font-black text-xs sm:text-sm text-cyan-200 truncate">Relic Weapon Summon Results</h3>
-                <span className="text-[9px] text-slate-400 block">
+                <h3 className="font-pixel font-bold text-xs sm:text-sm text-cyan-200 truncate">Relic Weapon Summon Results</h3>
+                <span className="font-pixel text-[9px] text-slate-400 block">
                   {summonWeaponResults.length} Celestial Relic{summonWeaponResults.length > 1 ? 's' : ''} Acquired
                 </span>
               </div>
@@ -551,7 +551,7 @@ export const GachaModal: React.FC = () => {
                 soundManager.playClick();
                 setSummonWeaponResults(null);
               }}
-              className="text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer shrink-0"
+              className="font-pixel text-[10px] font-bold text-slate-200 pixel-btn-slate px-2.5 py-1 cursor-pointer shrink-0"
             >
               Done
             </button>
@@ -658,7 +658,6 @@ export const GachaModal: React.FC = () => {
         <div className="flex-1 flex flex-col">
           {/* Hero Skin Portal Banner with Animated Astral Altar */}
           <div className="relative pixel-panel-gold p-2 sm:p-2.5 [@media(max-height:500px)]:p-1.5 mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
-            <div className="absolute -top-6 -right-6 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex-1 min-w-0">

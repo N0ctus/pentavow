@@ -388,14 +388,14 @@ export const JobModal: React.FC = () => {
 
                         <div className="shrink-0">
                           {isSelected ? (
-                            <span className="flex items-center space-x-1 text-[10px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/50 px-2 py-1 rounded-full">
+                            <span className="flex items-center space-x-1 font-pixel text-[10px] font-bold text-amber-300 pixel-socket border-amber-500/60 px-2 py-1">
                               <Check className="w-3 h-3" />
                               <span>ACTIVE</span>
                             </span>
                           ) : !isCurrentMastered ? (
                             <span
                               title={`Master current class at Lv. ${CLASS_MASTERY_LEVEL} first`}
-                              className="text-[9.5px] font-bold px-2 py-1 rounded-lg bg-slate-900 text-slate-500 border border-slate-800 flex items-center space-x-1 opacity-75"
+                              className="font-pixel text-[9.5px] font-bold px-2 py-1 pixel-socket text-slate-500 flex items-center space-x-1 opacity-75"
                             >
                               <Lock className="w-2.5 h-2.5" />
                               <span>Locked</span>
@@ -406,7 +406,7 @@ export const JobModal: React.FC = () => {
                                 soundManager.playLevelUp();
                                 gameActions.switchJob(jobType);
                               }}
-                              className="text-[10.5px] font-black px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-500 hover:to-yellow-400 text-slate-950 border border-amber-300 transition-all shadow active:scale-95 cursor-pointer"
+                              className="font-pixel text-[10.5px] font-bold px-2.5 py-1 pixel-btn-gold cursor-pointer"
                             >
                               Advance
                             </button>
@@ -420,8 +420,8 @@ export const JobModal: React.FC = () => {
                           <span>CLASS EXP</span>
                           <span>{isJobMaxed ? `MAX LV. ${MAX_JOB_LEVEL}` : `${progress.exp} / ${maxExp}`}</span>
                         </div>
-                        <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
-                          <div className="h-full bg-gradient-to-r from-amber-500 to-yellow-300" style={{ width: `${expPercent}%` }} />
+                        <div className="w-full h-2 pixel-bar-track overflow-hidden">
+                          <div className="h-full pixel-bar-fill-warn" style={{ width: `${expPercent}%` }} />
                         </div>
                       </div>
 

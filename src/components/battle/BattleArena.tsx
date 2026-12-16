@@ -1333,7 +1333,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
   });
 
   return (
-    <div className="flex-1 w-full h-full flex flex-col justify-between bg-slate-950 relative overflow-hidden select-none">
+    <div className="flex-1 min-h-0 w-full h-full flex flex-col justify-between bg-slate-950 relative overflow-hidden select-none">
       
       {/* ======================================================== */}
       {/* 2.5D PARALLAX BATTLEFIELD */}
@@ -1437,7 +1437,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       )}
 
       {/* Header: Single-Row Battle Title + Party Counter & Guide */}
-      <div className="relative z-20 px-2.5 sm:px-3 pt-2 flex items-center justify-between gap-2">
+      <div className="relative z-20 px-2.5 sm:px-3 pt-2 [@media(max-height:500px)]:pt-1 flex items-center justify-between gap-2 shrink-0">
         <div className="min-w-0 flex items-center space-x-1.5 pixel-panel px-2.5 py-1 max-w-[calc(100%-86px)]">
           <span className={`shrink-0 font-pixel text-[10px] font-bold px-1.5 ${getElementBgClass(battle.enemy.element)}`}>
             {battle.enemy.element}
@@ -1479,7 +1479,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       {/* Quick In-Battle Tactics Cheat Sheet Modal */}
       {showTacticsSheet && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-3 animate-fadeIn">
+        <div className="absolute inset-0 z-50 pixel-scrim flex items-center justify-center p-3 animate-fadeIn">
           <div className="w-full max-w-[340px] pixel-panel-gold p-4 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800">
               <span className="font-pixel text-xs font-bold text-amber-300 uppercase flex items-center gap-1.5">
@@ -1586,10 +1586,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       )}
 
       {/* Side-View JRPG Battle Field */}
-      <div className="relative flex-1 w-full flex items-center justify-between px-3 z-10">
+      <div className="relative flex-1 min-h-0 w-full flex items-center justify-between px-3 z-10 overflow-hidden">
         
         {/* Boss / Monster Floating Status (Pinned cleanly at top-left; dynamic bars float below without shifting layout) */}
-        <div className="absolute top-1.5 left-3 z-20 w-full max-w-[148px] sm:max-w-[168px] flex flex-col items-center pointer-events-none">
+        <div className="absolute top-1.5 left-3 z-20 w-full max-w-[148px] sm:max-w-[230px] flex flex-col items-center pointer-events-none">
           {/* Boss Name + Percentage */}
           <div className="w-full flex items-center justify-between font-pixel text-[10px] text-slate-300 px-0.5 mb-0.5 pointer-events-auto">
             <span className="font-bold truncate text-[11px] text-white drop-shadow-[1px_1px_0_#000]">{battle.enemy.name}</span>
@@ -1735,7 +1735,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
 
         {/* Left Side: Boss / Monster Combatant */}
-        <div className="w-[38%] sm:w-[40%] flex flex-col items-center justify-center relative pt-16 [@media(max-height:500px)]:pt-8">
+        <div className="w-[38%] sm:w-[40%] flex flex-col items-center justify-center relative pt-16 [@media(max-height:500px)]:pt-10 [@media(max-height:500px)]:scale-[0.80] origin-center">
           {/* Interactive Monster Sprite with Direct Tap-to-Strike (Grounded, No Vertical Jump) */}
           <div
             onClick={handleManualBossTap}
@@ -1768,7 +1768,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
 
         {/* Right Side: Player + AI + Live Co-op Allies Formation */}
-        <div className="w-[62%] sm:w-[60%] flex flex-col items-end space-y-2 [@media(max-height:500px)]:space-y-1 pr-0.5 sm:pr-1">
+        <div className="w-[62%] sm:w-[60%] flex flex-col items-end space-y-2 [@media(max-height:500px)]:space-y-0.5 [@media(max-height:500px)]:scale-[0.84] origin-right pr-0.5 sm:pr-1">
           {displayParticipants.map((hunter, idx) => {
             if (!hunter) return null;
             const isHighestThreat =
@@ -1873,7 +1873,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       </div>
 
       {/* Quick-Chat Emotes Bar */}
-      <div className="relative z-20 w-full px-2 py-1 bg-slate-950/95 border-t-2 border-slate-800 flex items-center justify-between text-[9px]">
+      <div className="relative z-20 w-full px-2 py-1 bg-slate-950/95 border-t-2 border-slate-800 flex [@media(max-height:460px)]:hidden items-center justify-between text-[9px] shrink-0">
         <span className="font-pixel text-[8px] font-bold text-slate-400 uppercase tracking-wider">Chat Emotes:</span>
         <div className="flex items-center space-x-1">
           {['Heal Me!', 'Aggro On Me!', 'Ult Ready!', 'Great Job!'].map(em => (
@@ -1889,7 +1889,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       </div>
 
       {/* Combat Activity Log Marquee */}
-      <div className="relative z-20 w-full bg-slate-950 border-t border-slate-800 px-2 py-0.5 text-[9px] text-slate-300 font-pixel truncate flex items-center space-x-1">
+      <div className="relative z-20 w-full bg-slate-950 border-t border-slate-800 px-2 py-0.5 text-[9px] text-slate-300 font-pixel truncate flex [@media(max-height:420px)]:hidden items-center space-x-1 shrink-0">
         <Swords className="w-2.5 h-2.5 text-cyan-400 shrink-0" />
         <span className="truncate">
           {battle.combatLogs[battle.combatLogs.length - 1] || 'Battle in progress...'}
@@ -1898,7 +1898,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       {/* Active Reaction Counterplay Button (Floating Overlay - Zero Layout Reflow) */}
       {(battle.enemy.currentCast || parryFeedback) && (
-        <div className="absolute bottom-[212px] inset-x-4 z-30 flex items-center justify-center pointer-events-auto animate-fadeIn">
+        <div className="absolute bottom-[212px] [@media(max-height:500px)]:bottom-[112px] inset-x-4 z-30 flex items-center justify-center pointer-events-auto animate-fadeIn">
           {(() => {
             const timeRemaining = battle.enemy.currentCast
               ? battle.enemy.currentCast.totalSec - battle.enemy.currentCast.elapsedSec
@@ -1951,7 +1951,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
       {/* Victory / Defeat Modal Overlay */}
       {battleResult && (
-        <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-6 select-none animate-fadeIn">
+        <div className="absolute inset-0 pixel-scrim z-50 flex flex-col items-center justify-center p-6 select-none animate-fadeIn">
           {battleResult === 'VICTORY' ? (
             <div className="w-full max-w-sm pixel-panel-gold p-5 flex flex-col items-center text-center max-h-[92%] overflow-y-auto dark-scrollbar">
               <Trophy className="w-12 h-12 text-amber-400 mb-2 animate-bounce shrink-0" />

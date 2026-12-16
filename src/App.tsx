@@ -31,8 +31,8 @@ const HeroOnboardingModal = lazy(() =>
 
 const ViewLoadingFallback: React.FC = () => (
   <div className="flex-1 w-full h-full flex flex-col items-center justify-center bg-slate-950 text-slate-400 select-none animate-fadeIn">
-    <div className="w-8 h-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin mb-2" />
-    <span className="text-[10px] font-bold text-amber-300 font-mono tracking-wider">
+    <div className="w-8 h-8 pixel-panel-gold animate-pulse mb-2" />
+    <span className="font-pixel text-[10px] font-bold text-amber-300 tracking-wider uppercase">
       Loading Astral Echoes...
     </span>
   </div>
@@ -163,8 +163,8 @@ export const App: React.FC = () => {
         {/* Persistent Top HUD (hidden during initial welcome/hero creation to avoid stale placeholder clutter) */}
         {!showBlockingOnboarding && <TopHud />}
 
-        {/* Dynamic Main Viewport (flex-1) */}
-        <div className="flex-1 w-full relative overflow-hidden flex flex-col">
+        {/* Dynamic Main Viewport (flex-1 min-h-0 so landscape battle dock never overflows) */}
+        <div className="flex-1 min-h-0 w-full relative overflow-hidden flex flex-col">
           <Suspense fallback={<ViewLoadingFallback />}>
             {isBattle ? (
               <BattleErrorBoundary battleId={store.activeBattleId!}>

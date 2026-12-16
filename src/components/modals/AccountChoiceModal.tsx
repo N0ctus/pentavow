@@ -147,7 +147,7 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell z-[60] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell z-[60] pixel-scrim flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -199,7 +199,7 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({
                 </span>
               </div>
               {acct.mode === 'account' && acct.user && (
-                <span className="text-[9px] font-black text-emerald-300 bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 rounded-full flex items-center gap-1">
+                <span className="font-pixel text-[9px] font-bold text-emerald-300 pixel-socket border-emerald-400/50 px-1.5 py-0.5 flex items-center gap-1">
                   <Check className="w-2.5 h-2.5" />
                   ONLINE
                 </span>
@@ -367,7 +367,7 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({
                 <span className="text-xs font-black text-slate-100">Play as Guest (This Device Only)</span>
               </div>
               {acct.chosen && acct.mode === 'guest' && (
-                <span className="text-[9px] font-black text-cyan-300 bg-cyan-500/20 border border-cyan-400/40 px-1.5 py-0.5 rounded-full">
+                <span className="font-pixel text-[9px] font-bold text-cyan-300 pixel-socket border-cyan-400/50 px-1.5 py-0.5">
                   ACTIVE
                 </span>
               )}

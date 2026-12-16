@@ -71,18 +71,18 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
   }, [searchQuery, categoryFilter, levelSort]);
 
   return (
-    <div className="fixed inset-0 safe-area-shell z-50 flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-md bg-slate-900 border-2 border-amber-500/60 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+    <div className="fixed inset-0 safe-area-shell z-50 flex items-center justify-center p-3 pixel-scrim animate-fadeIn">
+      <div className="w-full max-w-md pixel-panel-gold overflow-hidden flex flex-col max-h-[90dvh]">
         {/* Modal Header */}
-        <div className="relative px-4 py-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-500/30 flex items-center justify-between">
+        <div className="relative px-4 py-3 bg-slate-950/90 border-b-2 border-amber-500/40 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <RealmPortal size={36} interactive={false} showRiftAura={false} showRealmOrbs={false} showParticles={false} />
             <div>
-              <h2 className="text-sm font-black text-amber-300 tracking-wider uppercase">
-                World Atlas & Battleground Maps
+              <h2 className="font-pixel text-sm font-bold text-amber-300 tracking-wider uppercase">
+                World Atlas &amp; Battleground Maps
               </h2>
-              <span className="text-[10px] text-slate-400">
-                Explore 6 Story Realms & 72 Battleground Worlds
+              <span className="font-pixel text-[10px] text-slate-400">
+                Explore 6 Story Realms &amp; 72 Battleground Worlds
               </span>
             </div>
           </div>
@@ -91,7 +91,7 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
               soundManager.playClick();
               onClose();
             }}
-            className="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors"
+            className="w-8 h-8 pixel-btn-slate text-slate-300 hover:text-white flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -174,10 +174,10 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                 <button
                   key={cat}
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase shrink-0 border transition-colors ${
+                  className={`px-2 py-0.5 font-pixel text-[9px] font-bold uppercase shrink-0 ${
                     categoryFilter === cat
-                      ? 'bg-cyan-500 text-slate-950 border-cyan-300'
-                      : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-600'
+                      ? 'pixel-btn-cyan'
+                      : 'pixel-btn-slate text-slate-400'
                   }`}
                 >
                   {cat}
@@ -197,31 +197,31 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
               return (
                 <div
                   key={realm.id}
-                  className={`relative rounded-xl border-2 overflow-hidden transition-all duration-200 ${
+                  className={`relative overflow-hidden transition-all duration-200 ${
                     isCurrent
-                      ? 'border-amber-400 bg-slate-800/90 shadow-[0_0_20px_rgba(245,158,11,0.3)] ring-1 ring-amber-400/50'
-                      : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'
+                      ? 'pixel-panel-gold'
+                      : 'pixel-panel hover:brightness-110'
                   }`}
                 >
                   <div className="relative h-28 w-full overflow-hidden">
                     <img
                       src={realm.battleground}
                       alt={realm.name}
-                      className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
+                      className="pixel-art w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent" />
 
                     <div className="absolute top-2 left-2 flex items-center space-x-1.5">
-                      <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-md ${getElementBgClass(realm.element)}`}>
+                      <span className={`font-pixel text-[9px] font-bold uppercase px-2 py-0.5 border ${getElementBgClass(realm.element)}`}>
                         {realm.element}
                       </span>
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-amber-300">
+                      <span className="font-pixel text-[9px] font-bold px-2 py-0.5 pixel-socket text-amber-300">
                         Rec. Lv.{realm.recommendedLevel}+
                       </span>
                     </div>
 
                     {isCurrent && (
-                      <div className="absolute top-2 right-2 flex items-center space-x-1 bg-amber-500/90 text-slate-950 font-black text-[9px] uppercase px-2 py-0.5 rounded-full shadow-lg animate-pulse">
+                      <div className="absolute top-2 right-2 flex items-center space-x-1 pixel-btn-gold font-pixel text-[9px] font-bold uppercase px-2 py-0.5 animate-pulse">
                         <MapPin className="w-3 h-3" />
                         <span>Current Realm</span>
                       </div>
@@ -229,10 +229,10 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
 
                     <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between">
                       <div>
-                        <h3 className="text-base font-black text-white tracking-wide drop-shadow-md">
+                        <h3 className="font-pixel text-base font-bold text-white tracking-wide drop-shadow-[1px_1px_0_#000]">
                           {realm.name}
                         </h3>
-                        <p className="text-[10px] text-amber-300/90 font-medium">{realm.title}</p>
+                        <p className="font-pixel text-[10px] text-amber-300/90 font-medium">{realm.title}</p>
                       </div>
                     </div>
                   </div>
@@ -241,8 +241,8 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                     <p className="text-[10px] text-slate-300 leading-relaxed">{realm.description}</p>
 
                     {bossTemplate && (
-                      <div className="rounded-lg bg-slate-950/80 border border-slate-800 p-2 flex items-center space-x-3">
-                        <div className="w-14 h-14 bg-slate-900/90 rounded-md border border-slate-700 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                      <div className="pixel-socket p-2 flex items-center space-x-3">
+                        <div className="w-14 h-14 pixel-socket flex items-center justify-center overflow-hidden shrink-0">
                           <SpriteRenderer spriteType={bossTemplate.spriteType} scale={0.45} isAttacking={false} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -293,10 +293,10 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
               return (
                 <div
                   key={bg.id}
-                  className={`rounded-xl border overflow-hidden transition-all ${
+                  className={`overflow-hidden transition-all ${
                     isCurrent
-                      ? 'border-cyan-400 bg-slate-800/90 shadow-[0_0_16px_rgba(34,211,238,0.25)]'
-                      : 'border-slate-800 bg-slate-950/70 hover:border-slate-600'
+                      ? 'pixel-panel-cyan'
+                      : 'pixel-panel hover:brightness-110'
                   }`}
                 >
                   <div className="relative h-24 w-full overflow-hidden">
@@ -304,19 +304,19 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                       src={`./battlegrounds/${bg.filename}`}
                       alt={bg.name}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="pixel-art w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-transparent" />
                     <div className="absolute top-1.5 left-2 flex items-center gap-1">
-                      <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full ${getElementBgClass(bg.element)}`}>
+                      <span className={`font-pixel text-[8px] font-bold uppercase px-1.5 py-0.5 border ${getElementBgClass(bg.element)}`}>
                         {bg.element}
                       </span>
-                      <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-slate-950/85 border border-slate-700 text-amber-300">
+                      <span className="font-pixel text-[8px] font-bold px-1.5 py-0.5 pixel-socket text-amber-300">
                         Rec. Lv.{bg.recommendedLevel}+
                       </span>
                     </div>
                     <div className="absolute bottom-1.5 left-2.5 right-2.5 flex items-end justify-between">
-                      <h3 className="text-sm font-black text-white drop-shadow">{bg.name}</h3>
+                      <h3 className="font-pixel text-sm font-bold text-white drop-shadow-[1px_1px_0_#000]">{bg.name}</h3>
                     </div>
                   </div>
 
@@ -327,12 +327,12 @@ export const RealmTravelModal: React.FC<RealmTravelModalProps> = ({ onClose }) =
                     <button
                       onClick={() => handleTravel(bg.id)}
                       disabled={isCurrent || !isRealmUnlocked(bg.id, playerLevel)}
-                      className={`w-full mt-1 py-1.5 px-3 rounded-lg text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all ${
+                      className={`w-full mt-1 py-1.5 px-3 font-pixel text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 ${
                         isCurrent
-                          ? 'bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 cursor-default'
+                          ? 'pixel-panel-cyan text-cyan-300 cursor-default'
                           : !isRealmUnlocked(bg.id, playerLevel)
-                            ? 'bg-rose-950/60 border border-rose-500/40 text-rose-300 cursor-not-allowed'
-                            : 'bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 active:scale-95'
+                            ? 'pixel-btn-rose opacity-70 cursor-not-allowed'
+                            : 'pixel-btn-cyan'
                       }`}
                     >
                       {!isCurrent && !isRealmUnlocked(bg.id, playerLevel) ? (

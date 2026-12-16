@@ -50,7 +50,7 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell z-[75] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell z-[75] pixel-scrim flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -100,8 +100,8 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
               activeStep === 1 ? 'text-amber-300 scale-105' : 'text-slate-500 hover:text-slate-300'
             }`}
           >
-            <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${
-              activeStep === 1 ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
+            <span className={`w-4 h-4 pixel-socket flex items-center justify-center font-pixel text-[9px] ${
+              activeStep === 1 ? 'bg-amber-400 text-slate-950 font-bold' : 'text-slate-400'
             }`}>1</span>
             <span>Move</span>
           </button>
@@ -117,8 +117,8 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
               activeStep === 2 ? 'text-rose-400 scale-105' : 'text-slate-500 hover:text-slate-300'
             }`}
           >
-            <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${
-              activeStep === 2 ? 'bg-rose-500 text-white font-bold' : 'bg-slate-800 text-slate-400'
+            <span className={`w-4 h-4 pixel-socket flex items-center justify-center font-pixel text-[9px] ${
+              activeStep === 2 ? 'bg-rose-500 text-white font-bold' : 'text-slate-400'
             }`}>2</span>
             <span>Combat</span>
           </button>
@@ -134,8 +134,8 @@ export const QuickGuideModal: React.FC<QuickGuideModalProps> = ({ onClose, onOpe
               activeStep === 3 ? 'text-cyan-300 scale-105' : 'text-slate-500 hover:text-slate-300'
             }`}
           >
-            <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${
-              activeStep === 3 ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
+            <span className={`w-4 h-4 pixel-socket flex items-center justify-center font-pixel text-[9px] ${
+              activeStep === 3 ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-400'
             }`}>3</span>
             <span>Grow</span>
           </button>

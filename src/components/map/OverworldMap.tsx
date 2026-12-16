@@ -1613,7 +1613,7 @@ export const OverworldMap: React.FC = () => {
                 className="absolute text-center transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-[18]"
                 style={{ left: `${enemy.x}px`, top: `${enemy.y}px` }}
               >
-                <div className="px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-[10px] text-slate-400 font-mono shadow">
+                <div className="px-2 py-0.5 pixel-socket font-pixel text-[10px] text-slate-400">
                   Respawning in {Math.ceil(enemy.respawnTimer || 0)}s
                 </div>
               </div>
@@ -1640,7 +1640,10 @@ export const OverworldMap: React.FC = () => {
               style={{ left: `${enemy.x}px`, top: `${enemy.y}px` }}
             >
               {hasBattle ? (
-                <div className="mb-1 h-5 flex items-center space-x-1 pixel-btn-rose text-white px-2.5 z-20">
+                <div
+                  className="mb-1 h-5 flex items-center space-x-1 pixel-btn-rose text-white px-2.5 z-20"
+                  style={{ transform: enemy.x < 110 ? 'translateX(26px)' : enemy.x > 2690 ? 'translateX(-26px)' : undefined }}
+                >
                   <Swords className="w-3.5 h-3.5 text-amber-200 fill-amber-200" />
                   <span className="font-pixel text-[10px] font-bold tracking-wider">
                     JOIN ({store.battles[enemy.battleInstanceId!].participants.length}/5)
@@ -1648,7 +1651,10 @@ export const OverworldMap: React.FC = () => {
                 </div>
               ) : enemy.isBoss ? (
                 revealedBossId === enemy.id ? (
-                  <div className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 pixel-panel-gold px-2.5 py-0.5 font-pixel text-[11px] whitespace-nowrap flex-nowrap shrink-0 select-none z-20 animate-fadeIn">
+                  <div
+                    className="mb-1 min-h-[24px] h-auto flex items-center space-x-1.5 pixel-panel-gold px-2.5 py-0.5 font-pixel text-[11px] whitespace-nowrap flex-nowrap shrink-0 select-none z-20 animate-fadeIn"
+                    style={{ transform: enemy.x < 120 ? 'translateX(32px)' : enemy.x > 2680 ? 'translateX(-32px)' : undefined }}
+                  >
                     <span className={`text-[8px] font-bold px-1.5 py-0.5 shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                       {enemy.element}
                     </span>
@@ -1671,6 +1677,7 @@ export const OverworldMap: React.FC = () => {
                       ? 'pixel-panel border-amber-400'
                       : 'pixel-panel'
                   }`}
+                  style={{ transform: enemy.x < 120 ? 'translateX(32px)' : enemy.x > 2680 ? 'translateX(-32px)' : undefined }}
                 >
                   <span className={`text-[8px] font-bold px-1.5 py-0.5 shrink-0 leading-none ${getElementBgClass(enemy.element)}`}>
                     {enemy.element}
@@ -2243,7 +2250,7 @@ export const OverworldMap: React.FC = () => {
           />
         )}
         {showGachaModal && (
-          <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex flex-col p-2 animate-fadeIn">
+          <div className="absolute inset-0 pixel-scrim z-50 flex flex-col p-2 animate-fadeIn">
             <div className="flex justify-end p-1">
               <button
                 onClick={() => {

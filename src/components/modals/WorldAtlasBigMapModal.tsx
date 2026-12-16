@@ -322,7 +322,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
       onScroll={e => {
         if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
       }}
-      className={`absolute inset-0 w-full max-w-full overflow-clip z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md animate-fadeIn select-none ${
+      className={`absolute inset-0 w-full max-w-full overflow-clip z-50 flex items-center justify-center pixel-scrim animate-fadeIn select-none ${
         isNarrow ? 'p-1.5' : 'p-4'
       }`}
     >
@@ -352,11 +352,11 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   <h2 className={`${isNarrow ? 'text-xs' : 'text-base'} font-pixel font-bold text-amber-300 tracking-wider uppercase truncate`}>
                     Pentavow Continent Map
                   </h2>
-                  <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/40 font-mono">
+                  <span className="font-pixel text-[8.5px] font-bold px-1.5 py-0.5 pixel-socket text-amber-300">
                     Lv. {playerLevel}
                   </span>
                   {!isCurrentBossDefeated && (
-                    <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full bg-rose-950/90 text-rose-300 border border-rose-500/50">
+                    <span className="font-pixel text-[8.5px] font-bold px-1.5 py-0.5 pixel-panel-rose text-rose-300">
                       ⚔️ Slay Map Boss
                     </span>
                   )}
@@ -381,7 +381,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   soundManager.playClick();
                   onClose();
                 }}
-                className="p-1.5 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors touch-manipulation shrink-0"
+                className="w-8 h-8 pixel-btn-slate text-slate-300 hover:text-white flex items-center justify-center touch-manipulation shrink-0"
                 aria-label="Close Map"
               >
                 <X className="w-4 h-4" />
@@ -398,7 +398,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                 placeholder="Search realm or element..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-2 py-1.5 bg-slate-950/90 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                className="w-full pl-8 pr-2 py-1.5 pixel-socket font-pixel text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
               />
             </div>
 
@@ -442,7 +442,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   soundManager.playClick();
                   onClose();
                 }}
-                className="flex p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors shrink-0"
+                className="w-8 h-8 flex items-center justify-center pixel-btn-slate text-slate-300 hover:text-white shrink-0"
                 aria-label="Close Map"
               >
                 <X className="w-4 h-4" />
@@ -506,8 +506,8 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: prov.color }} />
-                  <span>{prov.name}</span>
+                  <span className="w-2 h-2 shrink-0" style={{ backgroundColor: prov.color }} />
+                  <span className="font-pixel">{prov.name}</span>
                 </button>
               ))}
             </div>
@@ -530,25 +530,25 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                           soundManager.playClick();
                           setSelectedRealmId(node.id);
                         }}
-                        className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-all touch-manipulation ${
+                        className={`p-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all touch-manipulation ${
                           isSelected
-                            ? 'bg-amber-950/35 border-amber-400'
-                            : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
+                            ? 'pixel-panel-gold'
+                            : 'pixel-panel hover:brightness-110'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {getElementIcon(node.element, 'w-3.5 h-3.5 shrink-0')}
-                            <span className="text-xs font-black text-slate-100 truncate">
+                            <span className="font-pixel text-xs font-bold text-slate-100 truncate">
                               {node.name}
                             </span>
                             {isCurrent && (
-                              <span className="text-[8px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">
+                              <span className="font-pixel text-[8px] font-bold px-1.5 py-0.5 pixel-socket border-emerald-400/60 text-emerald-300">
                                 HERE
                               </span>
                             )}
                             {isDefeated && (
-                              <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                              <span className="font-pixel text-[8px] font-bold px-1.5 py-0.5 pixel-socket text-emerald-300 border-emerald-500/40">
                                 Slain
                               </span>
                             )}
@@ -1176,22 +1176,22 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                   </div>
                 )}
                 {/* Realm Header */}
-                <div className="relative rounded-2xl overflow-hidden border border-slate-700/80 p-3 bg-slate-950">
+                <div className="relative pixel-panel overflow-hidden p-3">
                   <div
-                    className="absolute inset-0 opacity-25 bg-cover bg-center"
-                    style={{ backgroundImage: `url('${selectedRealm.battleground}')` }}
+                    className="pixel-art absolute inset-0 opacity-25 bg-cover bg-center"
+                    style={{ backgroundImage: `url('${selectedRealm.battleground}')`, imageRendering: 'pixelated' }}
                   />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-1">
-                      <span className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${getElementBgClass(selectedRealm.element)}`}>
+                      <span className={`font-pixel text-[8px] font-bold px-2 py-0.5 border ${getElementBgClass(selectedRealm.element)}`}>
                         {selectedRealm.element} • {selectedNode.isCoreRealm ? 'CORE REALM' : selectedNode.category}
                       </span>
-                      <span className="text-[10px] font-mono text-amber-300 font-bold">
+                      <span className="font-pixel text-[10px] text-amber-300 font-bold">
                         Rec. Lv. {selectedRealm.recommendedLevel}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-black text-slate-100">
+                    <h3 className="font-pixel text-base font-bold text-slate-100">
                       {selectedRealm.name}
                     </h3>
                     <p className="text-[10px] text-amber-200/80 font-serif">
@@ -1205,9 +1205,9 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                 {/* Boss Preview */}
                 {bossTemplate && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 flex items-center justify-between space-x-2">
+                  <div className="pixel-panel p-2.5 flex items-center justify-between space-x-2">
                     <div className="flex items-center space-x-3">
-                      <div className="w-14 h-14 rounded-lg bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="w-14 h-14 pixel-socket border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden">
                         <SpriteRenderer
                           spriteType={bossTemplate.spriteType}
                           element={bossTemplate.element}
@@ -1217,16 +1217,16 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       <div className="flex flex-col">
                         <div className="flex items-center space-x-1">
                           <Skull className="w-3 h-3 text-red-400" />
-                          <span className="text-[9px] font-bold uppercase text-red-400">Realm Apex Warden</span>
+                          <span className="font-pixel text-[9px] font-bold uppercase text-red-400">Realm Apex Warden</span>
                         </div>
-                        <span className="text-xs font-black text-slate-100">{bossTemplate.name}</span>
-                        <span className="text-[9px] text-slate-400 font-mono">
+                        <span className="font-pixel text-xs font-bold text-slate-100">{bossTemplate.name}</span>
+                        <span className="font-pixel text-[9px] text-slate-400">
                           HP: {bossTemplate.maxHp.toLocaleString()} • ATK: {bossTemplate.atk}
                         </span>
                       </div>
                     </div>
                     {isSelectedBossDefeated && (
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 flex items-center space-x-1 shrink-0">
+                      <span className="font-pixel text-[9px] font-bold px-2 py-0.5 pixel-socket border-emerald-500/50 text-emerald-300 flex items-center space-x-1 shrink-0">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Slain</span>
                       </span>
@@ -1236,7 +1236,7 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
 
                 {/* Connected Highway Gates */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[10px] font-bold text-amber-300 uppercase tracking-wider">
+                  <div className="flex items-center justify-between font-pixel text-[10px] font-bold text-amber-300 uppercase tracking-wider">
                     <span>⛩️ Connected Border Gates ({selectedRealmGates.length})</span>
                     <span className="text-slate-400">Click to Warp</span>
                   </div>
@@ -1250,10 +1250,10 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                       return (
                         <div
                           key={gate.id}
-                          className={`w-full text-left p-2 rounded-xl border transition-all group flex items-center justify-between gap-2 ${
+                          className={`w-full text-left p-2 transition-all group flex items-center justify-between gap-2 ${
                             canCrossGate
-                              ? 'border-slate-800 bg-slate-950 hover:border-amber-400 hover:bg-slate-900/90'
-                              : 'border-rose-900/50 bg-slate-950/70 opacity-75'
+                              ? 'pixel-panel hover:brightness-110'
+                              : 'pixel-panel-rose opacity-80'
                           }`}
                         >
                           <div
@@ -1261,10 +1261,10 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
                             className="flex-1 flex flex-col cursor-pointer"
                           >
                             <div className="flex items-center space-x-1.5">
-                              <span className={`text-xs font-black ${canCrossGate ? 'text-amber-300 group-hover:text-amber-200' : 'text-rose-300'}`}>
+                              <span className={`font-pixel text-xs font-bold ${canCrossGate ? 'text-amber-300 group-hover:text-amber-200' : 'text-rose-300'}`}>
                                 {canCrossGate ? gate.name : `🔒 ${gate.name}`}
                               </span>
-                              <span className="text-[8px] font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300">
+                              <span className="font-pixel text-[8px] font-bold px-1.5 py-0.2 pixel-socket text-slate-300">
                                 {gate.direction}
                               </span>
                             </div>

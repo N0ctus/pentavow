@@ -36,7 +36,7 @@ export const HuntersCodexModal: React.FC<HuntersCodexModalProps> = ({ onClose, i
   };
 
   return (
-    <div className="fixed sm:absolute inset-0 safe-area-shell z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-none animate-fadeIn">
+    <div className="fixed sm:absolute inset-0 safe-area-shell z-[70] pixel-scrim flex items-center justify-center p-2 sm:p-4 select-none animate-fadeIn">
       <div className="w-full max-w-[410px] h-[92%] max-h-[760px] pixel-panel-gold flex flex-col overflow-hidden relative">
         <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives 2.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">

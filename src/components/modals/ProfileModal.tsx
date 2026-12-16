@@ -84,7 +84,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell pixel-scrim z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -189,7 +189,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             <div className="flex items-center space-x-1.5 mt-1.5">
               <ClassIcon job={currentJob} size="xs" showTooltip={false} />
               <span className="text-[10px] font-bold text-amber-300 leading-none">{jobDef.name}</span>
-              <span className="text-[9px] font-bold text-slate-950 bg-amber-400 px-1.5 py-0.2 rounded-full leading-none">
+              <span className="font-pixel text-[9px] font-bold text-slate-950 bg-amber-400 border border-slate-950 px-1.5 py-0.2 leading-none">
                 Lv.{jobProgress.level}
               </span>
             </div>
@@ -225,7 +225,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             <Crown className="w-3 h-3" />
             <span>Titles ({titleMods.unlockedCount}/{titleMods.totalCount})</span>
             {unclaimedCount > 0 && (
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+              <span className="w-2 h-2 bg-rose-500 border border-slate-950 animate-ping" />
             )}
           </button>
         </div>
@@ -342,9 +342,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                     {isMaxLevel ? `MAX LEVEL (${MAX_JOB_LEVEL})` : `${jobProgress.exp} / ${maxExpForLevel} EXP (${expPercent}%)`}
                   </span>
                 </div>
-                <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div className="w-full h-2 pixel-bar-track overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300"
+                    className="h-full pixel-bar-fill-warn transition-all duration-300"
                     style={{ width: `${expPercent}%` }}
                   />
                 </div>
@@ -354,7 +354,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
         ) : (
           <div className="mt-3 flex-1 min-h-0 flex flex-col">
             {/* Collection Static Mastery Banner */}
-            <div className="bg-slate-950/90 border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between text-[10px] shrink-0 mb-2">
+            <div className="pixel-panel-gold p-2.5 flex items-center justify-between text-[10px] shrink-0 mb-2">
               <div>
                 <span className="font-black text-amber-300 block uppercase">Collection Mastery</span>
                 <span className="text-slate-400 text-[9px]">Each unlocked title permanently adds +0.25% HP/ATK/MATK</span>
@@ -505,8 +505,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                         <span>Progress</span>
                         <span>{entry.current.toLocaleString()} / {entry.target.toLocaleString()}</span>
                       </div>
-                      <div className="w-full h-1 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
-                        <div className="h-full bg-amber-500" style={{ width: `${pct}%` }} />
+                      <div className="w-full h-1.5 pixel-bar-track overflow-hidden">
+                        <div className="h-full pixel-bar-fill-warn" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   )}

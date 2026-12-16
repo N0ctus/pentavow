@@ -118,9 +118,9 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
             <p className="text-[9px] text-slate-400 truncate">
               {getRealmById(peer.realmId).name} • HP {hpPct}%
             </p>
-            <div className="w-full max-w-[150px] h-1 bg-slate-900 rounded-full overflow-hidden mt-0.5">
+            <div className="w-full max-w-[150px] h-1.5 pixel-bar-track overflow-hidden mt-0.5">
               <div
-                className={`h-full ${hpPct > 50 ? 'bg-emerald-400' : hpPct > 25 ? 'bg-amber-400' : 'bg-rose-500'}`}
+                className={`h-full ${hpPct > 50 ? 'pixel-bar-fill-hp' : hpPct > 25 ? 'pixel-bar-fill-warn' : 'pixel-bar-fill-low'}`}
                 style={{ width: `${hpPct}%` }}
               />
             </div>
@@ -146,7 +146,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell z-50 pixel-scrim flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -221,10 +221,10 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
               key={code}
               type="button"
               onClick={() => handleQuickRoom(code)}
-              className={`px-2 py-0.5 rounded-full text-[8.5px] font-mono font-bold border transition-all ${
+              className={`px-2 py-0.5 font-pixel text-[8.5px] font-bold ${
                 coop.roomCode === code
-                  ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
-                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'pixel-btn-cyan'
+                  : 'pixel-btn-slate text-slate-400'
               }`}
             >
               {code}

@@ -1008,17 +1008,17 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-3 animate-fadeIn select-none"
+      className="fixed sm:absolute inset-0 safe-area-shell pixel-scrim z-50 flex items-center justify-center p-2 [@media(max-height:500px)]:p-1 sm:p-3 animate-fadeIn select-none"
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-2xl pixel-panel-gold flex flex-col overflow-hidden h-[560px] max-h-[94dvh] sm:max-h-full"
+        className="relative w-full max-w-2xl pixel-panel-gold flex flex-col overflow-hidden h-[560px] max-h-[96dvh] sm:max-h-full"
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 [@media(max-height:500px)]:py-1.5 border-b border-slate-800 bg-slate-950/80 shrink-0">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 [@media(max-height:500px)]:py-1 border-b border-slate-800 bg-slate-950/80 shrink-0">
           <div className="flex items-center space-x-2 min-w-0">
-            <div className="w-8 h-8 pixel-socket border-amber-500/50 flex items-center justify-center shrink-0">
-              <Trophy className="w-4 h-4 text-amber-400" />
+            <div className="w-8 h-8 [@media(max-height:500px)]:w-6 [@media(max-height:500px)]:h-6 pixel-socket border-amber-500/50 flex items-center justify-center shrink-0">
+              <Trophy className="w-4 h-4 [@media(max-height:500px)]:w-3.5 [@media(max-height:500px)]:h-3.5 text-amber-400" />
             </div>
             <div className="min-w-0">
               <h2 className="font-pixel text-xs sm:text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
@@ -1027,7 +1027,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                   RANKED + LIVE 1v1
                 </span>
               </h2>
-              <p className="text-[10px] text-slate-400 truncate">
+              <p className="text-[10px] text-slate-400 truncate [@media(max-height:500px)]:hidden">
                 Streak Multipliers • Telegraphed Parries • Honor Quartermaster
               </p>
             </div>
@@ -1331,9 +1331,9 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
         {/* DUEL VIEW */}
         {view === 'DUEL' && opponent && (
-          <div className="flex-1 flex flex-col justify-between p-3 [@media(max-height:500px)]:p-1.5 overflow-hidden relative">
+          <div className="flex-1 min-h-0 flex flex-col justify-between p-2.5 [@media(max-height:500px)]:p-1 overflow-hidden relative">
             {/* Round & Timer Header */}
-            <div className="flex items-center justify-between px-3 py-1 pixel-panel text-xs">
+            <div className="flex items-center justify-between px-3 py-1 [@media(max-height:500px)]:py-0.5 pixel-panel text-xs shrink-0">
               <div className="flex items-center space-x-1.5 font-pixel font-bold text-amber-300">
                 <span>ROUND {currentRound} / 3</span>
                 <span className="text-slate-600">•</span>
@@ -1353,19 +1353,21 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
             </div>
 
             {oppCastingUlt && (
-              <div className="mt-1.5 px-3 py-1 pixel-panel-rose text-rose-200 font-pixel text-[10.5px] font-bold text-center animate-pulse">
+              <div className="mt-1 px-2.5 py-0.5 pixel-panel-rose text-rose-200 font-pixel text-[10px] font-bold text-center animate-pulse shrink-0">
                 ⚠️ {opponent.name} CHARGING ULTIMATE! PRESS GUARD [SPACE] FOR PERFECT PARRY!
               </div>
             )}
 
             {/* Duel Combat Arena Stage with Pixelated Colosseum Background & Strike Effects */}
             <div
-              className="pixel-art flex-1 flex items-center justify-between px-4 sm:px-6 relative my-1.5 [@media(max-height:500px)]:my-0.5 pixel-panel-gold overflow-hidden bg-cover bg-center"
-              style={{
-                backgroundImage: `url('./battlegrounds/${currentRound === 3 ? 'FFBE Castle Hein.jpg' : 'FFBE Main Colosseum.jpg'}')`,
-                imageRendering: 'pixelated',
-              }}
+              className="flex-1 min-h-0 flex items-center justify-between px-4 sm:px-6 relative my-1 [@media(max-height:500px)]:my-0.5 pixel-panel-gold overflow-hidden"
             >
+              <img
+                src={`./battlegrounds/${currentRound === 3 ? 'FFBE Castle Hein.jpg' : 'FFBE Main Colosseum.jpg'}`}
+                alt="Colosseum Stage"
+                className="pixel-art absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+                style={{ imageRendering: 'pixelated' }}
+              />
               {/* Atmospheric Arena Vignette */}
               <div
                 className="absolute inset-0 pointer-events-none"
@@ -1562,7 +1564,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       key={wId}
                       onClick={() => handlePlayerSkill(wId)}
                       disabled={!isReady}
-                      className={`h-16 [@media(max-height:500px)]:h-12 [@media(max-height:500px)]:py-0.5 p-1 flex flex-col justify-between items-center ${
+                      className={`h-16 [@media(max-height:500px)]:h-10 [@media(max-height:500px)]:py-0.5 p-1 flex flex-col justify-between items-center ${
                         isUlt
                           ? 'pixel-btn-gold animate-pulse'
                           : isReady

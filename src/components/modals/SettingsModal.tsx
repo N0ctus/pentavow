@@ -82,7 +82,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell pixel-scrim z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -235,13 +235,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
               </div>
               <button
                 onClick={() => setScreenShake(!screenShake)}
-                className={`w-11 h-6 rounded-full transition-colors relative ${
-                  screenShake ? 'bg-cyan-500' : 'bg-slate-800'
+                className={`w-11 h-6 pixel-socket transition-colors relative ${
+                  screenShake ? 'bg-cyan-700 border-cyan-400' : 'bg-slate-900'
                 }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white transition-transform absolute top-1 ${
-                    screenShake ? 'left-6' : 'left-1'
+                  className={`w-4 h-4 bg-white border border-slate-950 transition-transform absolute top-0.5 ${
+                    screenShake ? 'left-6 bg-cyan-200' : 'left-0.5 bg-slate-400'
                   }`}
                 />
               </button>
@@ -319,17 +319,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
           </div>
 
           {/* Phone / Low-Resource Eco Saver */}
-          <div className="bg-slate-950/70 rounded-xl p-3 border border-emerald-500/30 space-y-2.5">
+          <div className="pixel-panel-cyan border-emerald-500/40 p-3 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider flex items-center space-x-1">
+              <span className="font-pixel text-[10px] font-bold text-emerald-300 uppercase tracking-wider flex items-center space-x-1">
                 <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Phone &amp; Low-RAM Performance</span>
               </span>
               <span
-                className={`text-[8px] font-black px-1.5 py-0.5 rounded-full border ${
+                className={`font-pixel text-[8px] font-bold px-1.5 py-0.5 pixel-socket ${
                   perf.ecoActive
-                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-                    : 'bg-slate-900 border-slate-700 text-slate-400'
+                    ? 'border-emerald-400/60 text-emerald-300'
+                    : 'text-slate-400'
                 }`}
               >
                 {perf.ecoActive ? 'ECO ACTIVE' : 'FULL FX'}
@@ -389,13 +389,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                   setLowDataCoop(nextVal);
                   gameActions.updateSettings({ lowDataCoop: nextVal });
                 }}
-                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
-                  lowDataCoop ? 'bg-emerald-500' : 'bg-slate-800'
+                className={`w-11 h-6 pixel-socket transition-colors relative shrink-0 ${
+                  lowDataCoop ? 'bg-emerald-700 border-emerald-400' : 'bg-slate-900'
                 }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white transition-transform absolute top-1 ${
-                    lowDataCoop ? 'left-6' : 'left-1'
+                  className={`w-4 h-4 border border-slate-950 transition-transform absolute top-0.5 ${
+                    lowDataCoop ? 'left-6 bg-emerald-200' : 'left-0.5 bg-slate-400'
                   }`}
                 />
               </button>
@@ -403,7 +403,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
           </div>
 
           {/* Controls Mode */}
-          <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800 space-y-2">
+          <div className="pixel-panel p-3 space-y-2">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
               <Smartphone className="w-3.5 h-3.5 text-purple-400" />
               <span>Control Scheme</span>

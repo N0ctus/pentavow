@@ -34,7 +34,7 @@ export const DungeonModal: React.FC<DungeonModalProps> = ({ onClose }) => {
           onClose();
         }
       }}
-      className="fixed sm:absolute inset-0 safe-area-shell bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
+      className="fixed sm:absolute inset-0 safe-area-shell pixel-scrim z-50 flex items-center justify-center p-2 sm:p-3 select-none animate-fadeIn"
     >
       <div
         onClick={e => e.stopPropagation()}

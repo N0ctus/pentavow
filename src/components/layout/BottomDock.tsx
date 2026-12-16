@@ -127,11 +127,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
     <div className="landscape-compact-battle-dock h-[166px] sm:h-40 w-full pixel-panel border-x-0 border-b-0 px-2 py-1.5 flex flex-col justify-between select-none z-30 shrink-0">
       <div className="w-full max-w-2xl mx-auto flex flex-col justify-between h-full">
         {/* Top Utility Bar: Auto-Battle Toggle & Flee Button */}
-        <div className="flex items-center justify-between px-1 sm:px-2 pt-0.5 gap-2">
+        <div className="flex items-center justify-between px-1 sm:px-2 pt-0.5 [@media(max-height:500px)]:pt-0 gap-2">
         <div className="flex items-center space-x-2 min-w-0">
           <button
             onClick={() => gameActions.toggleAutoBattle()}
-            className={`min-h-[30px] px-3 py-1 font-pixel text-[10px] font-bold flex items-center space-x-1.5 shrink-0 touch-manipulation ${
+            className={`min-h-[30px] [@media(max-height:500px)]:min-h-[24px] px-3 [@media(max-height:500px)]:px-2 py-1 [@media(max-height:500px)]:py-0.5 font-pixel text-[10px] font-bold flex items-center space-x-1.5 shrink-0 touch-manipulation ${
               store.autoBattle
                 ? 'pixel-btn-gold'
                 : 'pixel-btn-slate text-slate-300'
@@ -150,7 +150,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
         <button
           onClick={() => gameActions.fleeBattle()}
-          className="min-h-[30px] px-3 py-1 font-pixel text-[10px] font-bold pixel-btn-rose flex items-center space-x-1 shrink-0 touch-manipulation"
+          className="min-h-[30px] [@media(max-height:500px)]:min-h-[24px] px-3 [@media(max-height:500px)]:px-2 py-1 [@media(max-height:500px)]:py-0.5 font-pixel text-[10px] font-bold pixel-btn-rose flex items-center space-x-1 shrink-0 touch-manipulation"
         >
           <PixelUiIcon name="flag" className="w-3 h-3" />
           <span>Flee</span>
@@ -232,13 +232,13 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                   : undefined
               }}
             >
-              {/* Cooldown frosted dark overlay */}
+              {/* Cooldown pixel scrim overlay */}
               {isOnCooldown && !isReadyUlt && (
-                <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-[1px] flex flex-col items-center justify-center z-20">
-                  <span className="text-sm font-black text-white font-mono drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                <div className="absolute inset-0 pixel-scrim flex flex-col items-center justify-center z-20">
+                  <span className="font-pixel text-sm font-bold text-white drop-shadow-[1px_1px_0_#000]">
                     {cd.toFixed(1)}s
                   </span>
-                  <span className="text-[7px] text-slate-400 uppercase tracking-widest mt-0.5">COOLDOWN</span>
+                  <span className="font-pixel text-[7px] text-slate-300 uppercase tracking-widest mt-0.5">COOLDOWN</span>
                 </div>
               )}
 
@@ -292,16 +292,16 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                 {weapon.icon || weapon.animatedIcon ? (
                   <AnimatedWeaponIcon
                     weapon={weapon}
-                    className="w-7 h-7 mb-0.5 filter drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
+                    className="w-7 h-7 [@media(max-height:500px)]:w-5 [@media(max-height:500px)]:h-5 mb-0.5 filter drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
                   />
                 ) : (
                   <Swords
-                    className="w-5 h-5 mb-0.5 transition-transform"
+                    className="w-5 h-5 [@media(max-height:500px)]:w-4 [@media(max-height:500px)]:h-4 mb-0.5 transition-transform"
                     style={{ color: isReadyUlt ? '#fbbf24' : elemColor }}
                   />
                 )}
                 <span
-                  className={`text-[8px] font-black w-full leading-[1.1] line-clamp-2 overflow-hidden break-words px-0.5 ${
+                  className={`font-pixel text-[8px] [@media(max-height:500px)]:text-[7px] font-bold w-full leading-[1.05] line-clamp-1 sm:line-clamp-2 overflow-hidden break-words px-0.5 ${
                     isReadyUlt ? 'text-amber-200' : 'text-slate-100'
                   }`}
                 >

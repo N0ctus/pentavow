@@ -57,7 +57,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
   return (
     <div
       onClick={onClose}
-      className="absolute inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-2.5 sm:p-4 animate-fadeIn select-none"
+      className="absolute inset-0 z-50 flex items-center justify-center pixel-scrim p-2.5 sm:p-4 animate-fadeIn select-none"
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -87,9 +87,9 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
           </div>
 
           <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-            <div className="flex items-center space-x-1 bg-slate-950/90 border border-cyan-400/50 px-2.5 py-1 rounded-full">
+            <div className="flex items-center space-x-1 pixel-socket border-cyan-400/50 px-2.5 py-1">
               <Gem className="w-3.5 h-3.5 text-cyan-300" />
-              <span className="text-xs font-black text-cyan-200 font-mono">
+              <span className="font-pixel text-xs font-bold text-cyan-200">
                 {player.tesseraShards.toLocaleString()}
               </span>
             </div>
@@ -99,7 +99,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
                 soundManager.playClick();
                 onClose();
               }}
-              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors touch-manipulation"
+              className="w-9 h-9 flex items-center justify-center pixel-btn-slate text-slate-300 hover:text-white touch-manipulation"
               aria-label="Close Merchant"
             >
               <X className="w-4 h-4" />
