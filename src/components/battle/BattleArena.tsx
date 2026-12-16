@@ -1735,15 +1735,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
 
         {/* Left Side: Boss / Monster Combatant */}
-        <div className="w-[38%] sm:w-[40%] flex flex-col items-center justify-center relative pt-16 [@media(max-height:500px)]:pt-10 [@media(max-height:500px)]:scale-[0.80] origin-center">
+        <div className="w-[42%] sm:w-[40%] max-w-[42%] sm:max-w-[40%] flex flex-col items-center justify-center relative pt-16 [@media(max-height:500px)]:pt-10 [@media(max-height:500px)]:scale-[0.80] origin-center">
           {/* Interactive Monster Sprite with Direct Tap-to-Strike (Grounded, No Vertical Jump) */}
           <div
             onClick={handleManualBossTap}
-            className={`cursor-pointer group relative flex flex-col items-center ${isBossStaggered ? 'opacity-90' : ''}`}
+            className={`w-full max-w-full cursor-pointer group relative flex flex-col items-center ${isBossStaggered ? 'opacity-90' : ''}`}
             title="Tap boss to strike with Main Weapon!"
           >
             {/* Invisible click target wrapper (no red border or reticle) */}
-            <div className="relative flex items-center justify-center">
+            <div className="relative max-w-full flex items-center justify-center">
               <SpriteRenderer
                 spriteType={battle.enemy.spriteType}
                 element={battle.enemy.element}

@@ -152,7 +152,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
     idleCount: 4,
     attackCount: 5,
     width: 116,
-    height: 115,
+    height: 120,
     renderScale: 1.35,
     auraColor: '#f97316',
     enragedAura: '#ef4444',
@@ -164,7 +164,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
     idleCount: 4,
     attackCount: 5,
     width: 116,
-    height: 115,
+    height: 120,
     renderScale: 1.35,
     auraColor: '#a855f7',
     enragedAura: '#dc2626',
@@ -176,7 +176,7 @@ const BOSS_CONFIGS: Record<string, BossConfig> = {
     idleCount: 4,
     attackCount: 5,
     width: 116,
-    height: 115,
+    height: 120,
     renderScale: 1.35,
     auraColor: '#6366f1',
     enragedAura: '#ec4899',
@@ -349,6 +349,17 @@ const AnimatedBossSprite: React.FC<{
 }> = ({ bossType, scale = 1, isDead = false, isAttacking = false, isEnraged = false, className = '' }) => {
   const config = BOSS_CONFIGS[bossType] || BOSS_CONFIGS.boss_seiryu;
 
+  // Retain preloaded boss idle + attack frames so transitions in arena never clip or abort
+  useEffect(() => {
+    const key = `boss:${config.folderPath || config.prefix}`;
+    if (preloadedEnemyFolders.has(key)) return;
+    preloadedEnemyFolders.add(key);
+    const dir = config.folderPath ? config.folderPath : `./bosses/${config.prefix}`;
+    const sep = config.folderPath ? '/' : '_';
+    for (let i = 0; i < config.idleCount; i++) retainPreloadedImage(`${dir}${sep}idle_${i}.png`);
+    for (let i = 0; i < config.attackCount; i++) retainPreloadedImage(`${dir}${sep}attack_${i}.png`);
+  }, [config.folderPath, config.prefix, config.idleCount, config.attackCount]);
+
   const action = isAttacking ? 'attack' : 'idle';
   const frameCount = isAttacking ? config.attackCount : config.idleCount;
   const intervalMs = isAttacking ? 135 : isEnraged ? 130 : 190;
@@ -365,7 +376,7 @@ const AnimatedBossSprite: React.FC<{
 
   return (
     <div
-      className={`relative shrink-0 flex flex-col items-center justify-center select-none ${className} ${
+      className={`relative max-w-full flex flex-col items-center justify-center select-none ${className} ${
         isDead ? 'opacity-30 grayscale filter' : ''
       }`}
       style={{ width: `${renderWidth}px`, height: `${renderHeight}px` }}
@@ -413,7 +424,7 @@ const AnimatedBossSprite: React.FC<{
         width={renderWidth}
         height={renderHeight}
         decoding="async"
-        className="object-contain object-bottom"
+        className="max-w-full max-h-full object-contain object-bottom"
         style={{
           imageRendering: 'pixelated',
           filter: ecoMode
@@ -1023,18 +1034,15 @@ const AnimatedEnemySprite: React.FC<{
 }) => {
   const config = ENEMY_CONFIGS[enemyType] || ENEMY_CONFIGS.enemy_sasquatch;
 
-  // Preload enemy idle and attack frames once per folder (skipped in Eco Mode)
+  // Preload and retain enemy idle and attack frames so arena swaps never abort or flash
   useEffect(() => {
-    if (isEcoModeActive()) return;
     if (preloadedEnemyFolders.has(config.folder)) return;
     preloadedEnemyFolders.add(config.folder);
     for (let i = 0; i < config.idleCount; i++) {
-      const img = new Image();
-      img.src = `./enemies/${config.folder}/idle_${i}.png`;
+      retainPreloadedImage(`./enemies/${config.folder}/idle_${i}.png`);
     }
     for (let i = 0; i < config.attackCount; i++) {
-      const img = new Image();
-      img.src = `./enemies/${config.folder}/attack_${i}.png`;
+      retainPreloadedImage(`./enemies/${config.folder}/attack_${i}.png`);
     }
   }, [config.folder, config.idleCount, config.attackCount]);
 
@@ -1051,7 +1059,7 @@ const AnimatedEnemySprite: React.FC<{
 
   return (
     <div
-      className={`relative shrink-0 flex flex-col items-center justify-center select-none ${className} ${
+      className={`relative max-w-full flex flex-col items-center justify-center select-none ${className} ${
         isDead ? 'opacity-30 grayscale filter' : ''
       }`}
       style={{ width: `${renderWidth}px`, height: `${renderHeight}px` }}
@@ -1086,8 +1094,7 @@ const AnimatedEnemySprite: React.FC<{
         width={renderWidth}
         height={renderHeight}
         decoding="async"
-        loading="lazy"
-        className={`object-contain object-bottom ${
+        className={`max-w-full max-h-full object-contain object-bottom ${
           !isDead && !isAttacking ? 'animate-enemy-bob' : ''
         }`}
         style={{

@@ -1488,25 +1488,32 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                 <WeaponStrikeVisual key={strike.id} strike={strike} centered={false} />
               ))}
 
-              {hitPopups.map(p => (
-                <div
-                  key={p.id}
-                  className={`font-fighter-damage absolute z-30 pointer-events-none font-black uppercase animate-bounce whitespace-nowrap ${
-                    p.isCrit
-                      ? 'text-[clamp(14px,4vw,21px)] [@media(max-height:500px)]:text-[14px]'
-                      : 'text-[clamp(12px,3.2vw,17px)] [@media(max-height:500px)]:text-[12px]'
-                  }`}
-                  style={{
-                    left: `${p.x}%`,
-                    top: `${p.y}%`,
-                    color: p.color || (p.isCrit ? '#fbbf24' : '#ffffff'),
-                    textShadow: '1.5px 2px 0 #020617, 0 2px 6px rgba(0,0,0,0.95)',
-                    WebkitTextStroke: p.isCrit ? '0.85px #020617' : '0.65px #020617',
-                  }}
-                >
-                  {p.text}
-                </div>
-              ))}
+              {hitPopups.map((p, idx) => {
+                const cx = Math.max(6, Math.min(94, p.x));
+                const cy = Math.max(18, Math.min(80, p.y));
+                const tx = -Math.round(((cx - 6) / 88) * 100);
+                const staggerY = (idx % 3) * -12;
+                return (
+                  <div
+                    key={p.id}
+                    className={`font-fighter-damage absolute z-30 pointer-events-none font-black uppercase animate-bounce whitespace-nowrap max-w-[90%] ${
+                      p.isCrit
+                        ? 'text-[clamp(12px,3.6vw,19px)] [@media(max-height:500px)]:text-[13px]'
+                        : 'text-[clamp(11px,3vw,16px)] [@media(max-height:500px)]:text-[11px]'
+                    }`}
+                    style={{
+                      left: `${cx}%`,
+                      top: `${cy}%`,
+                      transform: `translate(${tx}%, calc(-50% + ${staggerY}px))`,
+                      color: p.color || (p.isCrit ? '#fbbf24' : '#ffffff'),
+                      textShadow: '1.5px 2px 0 #020617, -1px -1px 0 #020617, 0 2px 5px rgba(0,0,0,0.95)',
+                      WebkitTextStroke: p.isCrit ? '0.8px #020617' : '0.6px #020617',
+                    }}
+                  >
+                    {p.text}
+                  </div>
+                );
+              })}
             </div>
 
             {combatLogs[0] && (

@@ -17,7 +17,7 @@ export const DamagePopup: React.FC<DamagePopupProps> = ({ popups, damageTextMode
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-40">
-      {filteredPopups.map(p => {
+      {filteredPopups.map((p, idx) => {
         let textColor = '#ffffff';
         let prefix = '';
         let isLarge = false;
@@ -28,7 +28,7 @@ export const DamagePopup: React.FC<DamagePopupProps> = ({ popups, damageTextMode
           isLarge = true;
         } else if (p.type === 'weakness') {
           textColor = '#f59e0b';
-          prefix = 'WEAKNESS! ';
+          prefix = 'WEAK! ';
           isLarge = true;
         } else if (p.type === 'resist') {
           textColor = '#94a3b8';
@@ -55,41 +55,52 @@ export const DamagePopup: React.FC<DamagePopupProps> = ({ popups, damageTextMode
         }
 
         let displayValue = p.value;
-        if (damageTextMode === 'CONDENSED' && typeof p.value === 'number' && p.value >= 1000) {
-          displayValue = `${(p.value / 1000).toFixed(1)}k`;
+        if (typeof p.value === 'number') {
+          if (damageTextMode === 'CONDENSED' && p.value >= 1000) {
+            displayValue = `${(p.value / 1000).toFixed(1)}k`;
+          } else {
+            displayValue = p.value.toLocaleString();
+          }
         }
 
-        // Clamp popup coordinates so text never clips beyond mobile viewport boundaries
-        const clampedX = Math.max(14, Math.min(86, p.x));
-        const clampedY = Math.max(12, Math.min(82, p.y));
+        // Interpolate X anchor from 0% at x=5 (left-aligned) to -100% at x=95 (right-aligned)
+        // so numbers NEVER clip past the left/right edges on 320px-390px phone screens.
+        const clampedX = Math.max(5, Math.min(95, p.x));
+        const clampedY = Math.max(22, Math.min(78, p.y));
+        const translateX = -Math.round(((clampedX - 5) / 90) * 100);
+        // Stagger rapid simultaneous popups vertically so multi-hit numbers remain legible
+        const staggerY = (idx % 4) * -14;
 
         return (
           <div
             key={p.id}
-            className="absolute pointer-events-none transform -translate-x-1/2 -translate-y-1/2 select-none"
+            className="absolute pointer-events-none select-none max-w-[90%]"
             style={{
               left: `${clampedX}%`,
               top: `${clampedY}%`,
+              transform: `translate(${translateX}%, calc(-50% + ${staggerY}px))`,
             }}
           >
             <div
-              className={`font-fighter-damage font-black animate-float-up whitespace-nowrap flex items-center uppercase ${
+              className={`font-fighter-damage font-black animate-float-up whitespace-nowrap flex items-center uppercase leading-none ${
                 isLarge
-                  ? 'text-[clamp(14px,4vw,22px)] [@media(max-height:500px)]:text-[14px]'
+                  ? 'text-[clamp(12px,3.6vw,20px)] [@media(max-height:500px)]:text-[13px]'
                   : damageTextMode === 'CONDENSED'
                   ? 'text-[clamp(10px,2.8vw,14px)] [@media(max-height:500px)]:text-[11px]'
-                  : 'text-[clamp(12px,3.3vw,18px)] [@media(max-height:500px)]:text-[12px]'
+                  : 'text-[clamp(11px,3.1vw,17px)] [@media(max-height:500px)]:text-[12px]'
               }`}
               style={{
                 color: textColor,
-                textShadow: `0 0 6px ${textColor}88, 1.5px 2px 0 #020617, 0 2px 6px rgba(0,0,0,0.95)`,
-                WebkitTextStroke: isLarge ? '0.9px #020617' : '0.65px #020617'
+                textShadow: '1.5px 2px 0 #020617, -1px -1px 0 #020617, 0 2px 5px rgba(0,0,0,0.95)',
+                WebkitTextStroke: isLarge ? '0.8px #020617' : '0.6px #020617'
               }}
             >
               {p.element && (
-                <span className="text-[8px] sm:text-[9px] font-sans not-italic uppercase mr-1 opacity-90 font-extrabold tracking-wider">[{p.element}]</span>
+                <span className="font-pixel text-[7.5px] sm:text-[8.5px] not-italic uppercase mr-1 px-1 py-0.2 bg-slate-950/85 border border-current/45 font-bold tracking-wider">
+                  {p.element}
+                </span>
               )}
-              {prefix}{displayValue}
+              <span>{prefix}{displayValue}</span>
             </div>
           </div>
         );

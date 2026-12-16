@@ -1,17 +1,17 @@
 # Graph Report - Tessera_legacy  (2026-12-16)
 
 ## Corpus Check
-- 189 files · ~294,600 words
+- 189 files · ~294,770 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
 ## Summary
-- 2062 nodes · 3884 edges · 139 communities (128 shown, 11 thin omitted)
+- 2062 nodes · 3886 edges · 139 communities (128 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `16c76658`
+- Built from commit: `fcfa9bf8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,7 +37,7 @@
 - pil
 - darknight-relic
 - murky-cave
-- build_pmd_game_assets.js
+- inspect_palette_grid.cjs
 - generate_enhanced_props.py
 - frosty-forest
 - ref_zlib
@@ -166,10 +166,10 @@
   src/components/battle/AnimeElementalSlash.tsx → src/types/game.ts
 - `AnimeElementalSlash()` --calls--> `getElementColor()`  [EXTRACTED]
   src/components/battle/AnimeElementalSlash.tsx → src/utils/combatUtils.ts
-- `SpriteProps` --references--> `ElementType`  [EXTRACTED]
-  src/components/common/SpriteRenderer.tsx → src/types/game.ts
-- `SpriteProps` --references--> `JobType`  [EXTRACTED]
-  src/components/common/SpriteRenderer.tsx → src/types/game.ts
+- `BattleArena()` --calls--> `ClassIcon()`  [EXTRACTED]
+  src/components/battle/BattleArena.tsx → src/components/common/ClassIcon.tsx
+- `BattleArena()` --calls--> `SpriteRenderer()`  [EXTRACTED]
+  src/components/battle/BattleArena.tsx → src/components/common/SpriteRenderer.tsx
 
 ## Import Cycles
 - None detected.
@@ -225,8 +225,8 @@ Cohesion: 0.50
 Nodes (9): colors, colors, ground, wall, water, colors, colors, colors (+1 more)
 
 ### Community 13 - "ref_fs"
-Cohesion: 0.07
-Nodes (18): pngRefs, searchPngs(), code, lines, content, fs, notFound, content (+10 more)
+Cohesion: 0.08
+Nodes (15): pngRefs, searchPngs(), code, lines, content, fs, notFound, content (+7 more)
 
 ### Community 14 - "game.ts"
 Cohesion: 0.08
@@ -256,9 +256,9 @@ Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id
 Cohesion: 0.12
 Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
 
-### Community 21 - "build_pmd_game_assets.js"
-Cohesion: 0.17
-Nodes (9): grass24, grass48, img, lilyBuf, lotusBuf, reedBuf, water24, water48 (+1 more)
+### Community 21 - "inspect_palette_grid.cjs"
+Cohesion: 0.33
+Nodes (3): fs, img, zlib
 
 ### Community 22 - "generate_enhanced_props.py"
 Cohesion: 0.38
@@ -269,8 +269,8 @@ Cohesion: 0.12
 Nodes (16): atlasUrl, category, colors, groundAlt1Indices, groundAlt2Indices, id, name, sparkleFrames (+8 more)
 
 ### Community 24 - "ref_zlib"
-Cohesion: 0.06
-Nodes (16): img, matchInImage(), readPNG(), target, grass, grassB64, water, waterB64 (+8 more)
+Cohesion: 0.07
+Nodes (16): img, findExact(), readPNG(), target, matchInImage(), readPNG(), target, grass (+8 more)
 
 ### Community 25 - "process_map_assets.cjs"
 Cohesion: 0.11
@@ -441,8 +441,8 @@ Cohesion: 0.08
 Nodes (38): lucide-react, react, Props, State, ModalSceneBackdrop(), ModalSceneBackdropProps, SettingsModal, CoopModal() (+30 more)
 
 ### Community 67 - "verify_canonical_blob.cjs"
-Cohesion: 0.11
-Nodes (15): cobblePalette, cobblePNG, createPNG(), grassPalette, grassPNG, pseudo(), stones, bitmaskSet (+7 more)
+Cohesion: 0.06
+Nodes (24): grass24, grass48, img, lilyBuf, lotusBuf, reedBuf, water24, water48 (+16 more)
 
 ### Community 68 - "crop_endless_zoom.js"
 Cohesion: 0.20
@@ -695,15 +695,15 @@ Nodes (3): fs, img, zlib
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `useGameStore.ts`, `accountSyncService.ts`, `WorldAtlasBigMapModal.tsx`, `BattleArena.tsx`, `pmdTileEngine.ts`, `package.json`, `combatUtils.ts`, `useGameStore`, `ProfileModal.tsx`, `useGameStore`, `OverworldMap.tsx`, `performanceMode.ts`, `PmdWeatherOverlay.tsx`, `SpriteRenderer.tsx`?**
-  _High betweenness centrality (0.126) - this node is a cross-community bridge._
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **Should `useGameStore.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.0653061224489796 - nodes in this community are weakly interconnected._
 - **Why does `omggif` connect `omggif` to `build_portal_spritesheets.js`, `package.json`, `extract_all_portals.js`, `make_progression_preview.js`, `extract_arcane_transparent.js`, `extract_arcane_grid.js`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
 - **Should `BattleArena.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07811447811447811 - nodes in this community are weakly interconnected._
 - **Why does `jpeg-js` connect `jpeg-js` to `extract_assets.js`, `extract_shorelines.cjs`, `package.json`, `extract_tileset_candidates.js`, `split_reg2.js`, `inspect_tileset_full.js`, `test_seamless.js`, `extract_pure_tiles.js`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Should `SoundManager` be split into smaller, more focused modules?**
   _Cohesion score 0.09941829719725014 - nodes in this community are weakly interconnected._
 - **Should `bigMaps.ts` be split into smaller, more focused modules?**
