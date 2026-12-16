@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/components/battle/BattleArena.tsx": {
-    "mtime": 1797459848.3632445,
-    "seen": 1797459893.0904846,
-    "ast_hash": "56ea4f8b395c68fd67663d9350c69c91",
+    "mtime": 1797461426.9045413,
+    "seen": 1797461474.636463,
+    "ast_hash": "9a5b334c34c85cb575b5f8e8fa8446b4",
     "semantic_hash": ""
   },
   "src/components/battle/BattleErrorBoundary.tsx": {
@@ -19518,9 +19518,9 @@
     "semantic_hash": ""
   },
   "src/components/modals/ColosseumModal.tsx": {
-    "mtime": 1797460731.4315832,
-    "seen": 1797460789.0282495,
-    "ast_hash": "64f9de7f5365b94eff061bf10c37cdcd",
+    "mtime": 1797461426.6265182,
+    "seen": 1797461474.636463,
+    "ast_hash": "0c8244114cbfe38ed4c87e8d74af52db",
     "semantic_hash": ""
   },
   "src/components/modals/WorldAtlasBigMapModal.tsx": {

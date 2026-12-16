@@ -1791,7 +1791,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 className={`flex items-center space-x-1.5 sm:space-x-2 transition-all cursor-pointer p-0.5 sm:p-1 ${
                   isTargeted
                     ? 'pixel-panel-cyan'
-                    : 'hover:bg-slate-900/50 border border-transparent'
+                    : 'border border-transparent'
                 }`}
                 style={{
                   transform: `translateX(-${(idx % 2) * 8}px)`

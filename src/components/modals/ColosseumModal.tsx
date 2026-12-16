@@ -1387,7 +1387,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                     </span>
                   )}
                 </div>
-                <div className="w-36 flex flex-col items-center pixel-panel p-1.5">
+                <div className="w-[114px] sm:w-36 flex flex-col items-center pixel-panel p-1.5">
                   <div className="flex items-center justify-between w-full font-pixel text-[9px] font-bold text-slate-200 px-0.5">
                     <span className="truncate max-w-[85px]">{opponent.name}</span>
                     <span className="text-amber-400">Lv.{opponent.level}</span>
@@ -1419,7 +1419,6 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                       ⚡ STAGGERED (+50%)
                     </span>
                   )}
-                  <div className="w-16 h-3 bg-black/65 absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none" />
                   <SpriteRenderer
                     job={opponent.job}
                     skin={opponent.skin}
@@ -1441,7 +1440,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               </div>
 
               <div className="flex flex-col items-center justify-center relative z-10">
-                <span className="font-fighter-damage text-xl font-black text-amber-400 italic drop-shadow-[2px_2px_0_#000]">VS</span>
+                <span className="font-fighter-damage text-2xl text-amber-400 drop-shadow-[2px_2px_0_#000]">VS</span>
                 {playerIsGuarding && (
                   <span className="font-pixel text-[8px] font-bold uppercase text-cyan-200 pixel-panel-cyan px-1.5 py-0.5 mt-1 animate-pulse">
                     PARRY READY
@@ -1454,7 +1453,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                 <span className={`font-pixel text-[8px] font-bold pixel-socket px-1 ${equippedTitle.textColorClass}`}>
                   [{equippedTitle.label}]
                 </span>
-                <div className="w-36 flex flex-col items-center pixel-panel p-1.5">
+                <div className="w-[114px] sm:w-36 flex flex-col items-center pixel-panel p-1.5">
                   <div className="flex items-center justify-between w-full font-pixel text-[9px] font-bold text-slate-200 px-0.5">
                     <span className="truncate max-w-[85px]">{store.player.name}</span>
                     <span className="text-amber-400">{pvpStats.elo}</span>
@@ -1471,7 +1470,6 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
                 </div>
 
                 <div className={`relative transition-transform duration-150 ${playerHitFlash ? 'translate-x-1 brightness-150' : ''}`}>
-                  <div className="w-16 h-3 bg-black/65 absolute -bottom-1 left-1/2 -translate-x-1/2 pointer-events-none" />
                   <SpriteRenderer
                     job={store.player.currentJob}
                     skin={store.player.equippedSkins?.[store.player.currentJob]}
