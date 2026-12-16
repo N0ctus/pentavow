@@ -44,18 +44,18 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-[420px] max-h-[94dvh] sm:max-h-[92%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-2xl p-3 sm:p-4 shadow-[0_0_30px_rgba(245,158,11,0.3)] flex flex-col overflow-hidden relative"
+        className="w-full max-w-[420px] max-h-[94dvh] sm:max-h-[92%] pixel-panel-gold p-3 sm:p-4 flex flex-col overflow-hidden relative"
       >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Earth Shrine.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 pixel-socket border-amber-400 flex items-center justify-center shrink-0">
               <Scroll className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-black text-xs sm:text-sm text-slate-100 leading-tight">
+              <h3 className="font-pixel font-bold text-xs sm:text-sm text-slate-100 leading-tight">
                 Bounty Board, Artifacts &amp; Mythics
               </h3>
               <p className="text-[9.5px] sm:text-[10px] text-amber-300 leading-tight">Complete Trials to Unlock 5★ Legendaries &amp; ✦ Mythic Blades</p>
@@ -69,7 +69,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
               soundManager.playClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -89,12 +89,12 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                 soundManager.playClick();
                 setFilter(t.id as typeof filter);
               }}
-              className={`min-h-[30px] py-1 px-1 text-[9.5px] sm:text-[10px] font-black rounded-lg border transition-all ${
+              className={`min-h-[30px] py-1 px-1 font-pixel text-[9.5px] sm:text-[10px] font-bold cursor-pointer ${
                 filter === t.id
                   ? t.id === 'MYTHIC'
-                    ? 'bg-rose-500/25 text-rose-200 border-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.45)]'
-                    : 'bg-amber-500/20 text-amber-300 border-amber-400 shadow'
-                  : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+                    ? 'pixel-btn-rose'
+                    : 'pixel-btn-gold'
+                  : 'pixel-btn-slate text-slate-300'
               }`}
             >
               {t.label}
@@ -301,16 +301,16 @@ export const QuestModal: React.FC<QuestModalProps> = ({ onClose }) => {
                         const ok = gameActions.claimQuestReward(q.id);
                         if (ok) soundManager.playVictory();
                       }}
-                      className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider hover:brightness-110 active:scale-95 ${
+                      className={`px-3 py-1 font-pixel text-xs font-bold uppercase tracking-wider cursor-pointer ${
                         isMythic
-                          ? 'bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 shadow-[0_0_12px_rgba(244,63,94,0.55)]'
-                          : 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-[0_0_10px_rgba(245,158,11,0.5)]'
+                          ? 'pixel-btn-rose'
+                          : 'pixel-btn-gold'
                       }`}
                     >
                       {isMythic ? 'Awaken Mythic' : 'Claim Reward'}
                     </button>
                   ) : !isCompleted && objectivesDone && !levelMet && q.requiredClassLevel ? (
-                    <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wide bg-slate-900 border border-rose-500/40 text-rose-300 shrink-0">
+                    <span className="px-2.5 py-1 font-pixel text-[10px] font-bold uppercase tracking-wide pixel-socket border-rose-500/50 text-rose-300 shrink-0">
                       Need {reqJob.replace(/_/g, ' ')} Lv.{q.requiredClassLevel}
                     </span>
                   ) : null}

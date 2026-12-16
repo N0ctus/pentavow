@@ -12,6 +12,7 @@ import { AstralSummonsAltar } from '../common/AstralSummonsAltar';
 import { ClassIcon } from '../common/ClassIcon';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
 import { ModalSceneBackdrop } from '../common/ModalSceneBackdrop';
+import { PixelUiIcon } from '../common/PixelUiIcon';
 
 export const GachaModal: React.FC = () => {
   const store = useGameStore();
@@ -181,20 +182,20 @@ export const GachaModal: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 [@media(max-height:500px)]:mb-1 px-0.5 shrink-0">
         <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
           {/* Shards Currency */}
-          <div className="flex items-center space-x-1 bg-slate-900 border border-cyan-500/40 px-2 py-1 rounded-full shadow-sm">
-            <Gem className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-            <span className="text-[11px] sm:text-xs font-black text-cyan-300 font-mono">
+          <div className="flex items-center space-x-1 pixel-socket border-cyan-500/50 px-2 py-1">
+            <PixelUiIcon name="gem" className="w-3.5 h-3.5" />
+            <span className="font-pixel text-[11px] sm:text-xs font-bold text-cyan-300">
               {shards.toLocaleString()}
             </span>
           </div>
 
           {/* Hero Feathers Currency (Astral) */}
-          <div className="flex items-center space-x-1 bg-slate-900 border border-amber-500/40 px-2 py-1 rounded-full shadow-sm">
-            <Feather className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-[11px] sm:text-xs font-black text-amber-300 font-mono">
+          <div className="flex items-center space-x-1 pixel-socket border-amber-500/50 px-2 py-1">
+            <PixelUiIcon name="feather" className="w-3.5 h-3.5" />
+            <span className="font-pixel text-[11px] sm:text-xs font-bold text-amber-300">
               {feathers.toLocaleString()}
             </span>
-            <span className="text-[9px] text-amber-200/80 hidden sm:inline font-bold">Feathers</span>
+            <span className="font-pixel text-[9px] text-amber-200/80 hidden sm:inline font-bold">Feathers</span>
           </div>
         </div>
 
@@ -204,13 +205,13 @@ export const GachaModal: React.FC = () => {
             soundManager.playClick();
             setShowFeatherShop(!showFeatherShop);
           }}
-          className={`min-h-[30px] flex items-center space-x-1 text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer shrink-0 ${
+          className={`min-h-[30px] flex items-center space-x-1.5 font-pixel text-[10.5px] font-bold px-2.5 py-1 cursor-pointer shrink-0 ${
             showFeatherShop
-              ? 'bg-amber-500 text-slate-950 border-amber-300 font-black'
-              : 'bg-slate-900 text-amber-300 border-amber-500/40 hover:bg-slate-800'
+              ? 'pixel-btn-gold'
+              : 'pixel-btn-slate border-amber-500/50 text-amber-300'
           }`}
         >
-          <ShoppingBag className="w-3 h-3" />
+          <PixelUiIcon name="bag" className="w-3.5 h-3.5" />
           <span>Feather Exchange</span>
         </button>
       </div>
@@ -223,13 +224,13 @@ export const GachaModal: React.FC = () => {
             setActiveBanner('HERO_SKINS');
             setShowFeatherShop(false);
           }}
-          className={`py-1.5 [@media(max-height:500px)]:py-1 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
+          className={`py-1.5 [@media(max-height:500px)]:py-1 px-2 font-pixel text-xs font-bold flex items-center justify-center space-x-1.5 cursor-pointer ${
             activeBanner === 'HERO_SKINS' && !showFeatherShop
-              ? 'bg-gradient-to-r from-red-950 via-purple-950 to-indigo-950 border-amber-400 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-              : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+              ? 'pixel-btn-gold'
+              : 'pixel-btn-slate text-slate-300 hover:brightness-110'
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <PixelUiIcon name="sparkle" className="w-3.5 h-3.5" />
           <span>Hero Skin Summon</span>
         </button>
 
@@ -239,13 +240,13 @@ export const GachaModal: React.FC = () => {
             setActiveBanner('WEAPONS');
             setShowFeatherShop(false);
           }}
-          className={`py-1.5 [@media(max-height:500px)]:py-1 px-2 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5 border transition-all cursor-pointer ${
+          className={`py-1.5 [@media(max-height:500px)]:py-1 px-2 font-pixel text-xs font-bold flex items-center justify-center space-x-1.5 cursor-pointer ${
             activeBanner === 'WEAPONS' && !showFeatherShop
-              ? 'bg-gradient-to-r from-indigo-950 to-slate-900 border-cyan-400 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-              : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+              ? 'pixel-btn-cyan'
+              : 'pixel-btn-slate text-slate-300 hover:brightness-110'
           }`}
         >
-          <Swords className="w-3.5 h-3.5 text-cyan-400" />
+          <PixelUiIcon name="sword" className="w-3.5 h-3.5" />
           <span>Celestial Relic Weapons</span>
         </button>
       </div>
@@ -656,22 +657,22 @@ export const GachaModal: React.FC = () => {
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
           {/* Hero Skin Portal Banner with Animated Astral Altar */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-slate-950 border-2 border-amber-400/60 p-2 sm:p-2.5 [@media(max-height:500px)]:p-1.5 shadow-2xl mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
+          <div className="relative pixel-panel-gold p-2 sm:p-2.5 [@media(max-height:500px)]:p-1.5 mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
             <div className="absolute -top-6 -right-6 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-1 mb-0.5 [@media(max-height:500px)]:hidden">
-                  <span className="text-[8.5px] font-black text-amber-300 uppercase tracking-widest bg-amber-500/20 border border-amber-400/50 px-2 py-0.5 rounded-full flex items-center space-x-1">
-                    <Sparkles className="w-2.5 h-2.5 text-amber-400" />
+                  <span className="font-pixel text-[9px] font-bold text-amber-300 uppercase tracking-widest pixel-socket border-amber-400/50 px-2 py-0.5 flex items-center space-x-1">
+                    <PixelUiIcon name="sparkle" className="w-2.5 h-2.5" />
                     <span>CELESTIAL PORTAL</span>
                   </span>
-                  <span className="text-[9.5px] font-bold text-cyan-300">
+                  <span className="font-pixel text-[9.5px] font-bold text-cyan-300">
                     Focus Heroes
                   </span>
                 </div>
 
-                <h2 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
+                <h2 className="font-pixel text-sm sm:text-base font-bold text-white tracking-wide leading-tight">
                   Samurai Hero Skins Summon
                 </h2>
                 <p className="text-[9.5px] sm:text-[10px] text-purple-200/90 mt-0.5 leading-snug [@media(max-height:500px)]:hidden">
@@ -679,10 +680,10 @@ export const GachaModal: React.FC = () => {
                 </p>
 
                 {/* Rates */}
-                <div className="flex flex-wrap gap-1.5 mt-1.5 [@media(max-height:500px)]:mt-1 text-[8.5px] sm:text-[9px] font-bold">
-                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★: 5%</span>
-                  <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★: 25%</span>
-                  <span className="text-blue-400 bg-blue-950/50 px-1.5 py-0.5 rounded border border-blue-500/30">3★: 70%</span>
+                <div className="flex flex-wrap gap-1.5 mt-1.5 [@media(max-height:500px)]:mt-1 font-pixel text-[9px] font-bold">
+                  <span className="text-amber-300 pixel-socket border-amber-500/40 px-1.5 py-0.5">5★: 5%</span>
+                  <span className="text-purple-300 pixel-socket border-purple-500/40 px-1.5 py-0.5">4★: 25%</span>
+                  <span className="text-sky-300 pixel-socket border-sky-500/40 px-1.5 py-0.5">3★: 70%</span>
                 </div>
               </div>
 
@@ -703,15 +704,15 @@ export const GachaModal: React.FC = () => {
             <button
               disabled={isSummoning || shards < 100}
               onClick={() => handleSummonSkins(1, 100)}
-              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 font-pixel font-bold flex flex-col items-center justify-center cursor-pointer ${
                 shards >= 100
-                  ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'pixel-btn-cyan'
+                  : 'pixel-btn-slate opacity-50 cursor-not-allowed'
               }`}
             >
               <span className="text-xs leading-tight">Single Summon</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-cyan-300 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] font-bold">
+                <PixelUiIcon name="gem" className="w-3 h-3" />
                 <span>100 Shards</span>
               </div>
             </button>
@@ -719,18 +720,18 @@ export const GachaModal: React.FC = () => {
             <button
               disabled={isSummoning || shards < 450}
               onClick={() => handleSummonSkins(5, 450)}
-              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 font-pixel font-bold flex flex-col items-center justify-center relative overflow-hidden cursor-pointer ${
                 shards >= 450
-                  ? 'bg-gradient-to-r from-purple-800 via-amber-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'pixel-btn-gold'
+                  : 'pixel-btn-slate opacity-50 cursor-not-allowed'
               }`}
             >
-              <span className="absolute top-0 right-1 text-[7px] font-black uppercase text-amber-200 bg-amber-950/80 px-1 rounded-b">
+              <span className="absolute top-0 right-1 text-[7.5px] font-bold uppercase text-amber-200 bg-amber-950/90 px-1 border-b border-l border-amber-500/40">
                 10% OFF
               </span>
               <span className="text-xs leading-tight">Full Circle (5x)</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-amber-200 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] font-bold">
+                <PixelUiIcon name="gem" className="w-3 h-3" />
                 <span>450 Shards</span>
               </div>
             </button>
@@ -772,22 +773,22 @@ export const GachaModal: React.FC = () => {
         /* VIEW C: WEAPON RELIC SUMMON BANNER                             */
         /* ============================================================== */
         <div className="flex-1 flex flex-col">
-          <div className="relative rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-cyan-500/40 p-2 sm:p-3 [@media(max-height:500px)]:p-1.5 shadow-xl mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
+          <div className="relative pixel-panel-cyan p-2 sm:p-3 [@media(max-height:500px)]:p-1.5 mb-2 [@media(max-height:500px)]:mb-1.5 overflow-hidden">
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex-1 min-w-0">
-                <h2 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
+                <h2 className="font-pixel text-sm sm:text-base font-bold text-white tracking-wide leading-tight">
                   Celestial Relic Weapon Summon
                 </h2>
                 <p className="text-[9.5px] sm:text-[10px] text-cyan-200/80 mt-0.5 leading-snug [@media(max-height:500px)]:hidden">
                   Signature relics with an ultra-rare ✦ 1% Animated Mythic drop alongside endgame Mythic Quests!
                 </p>
-                <div className="flex flex-wrap gap-1 mt-1.5 [@media(max-height:500px)]:mt-1 text-[8.5px] sm:text-[9px] font-bold">
-                  <span className="text-rose-200 bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-400/70">✦ Mythic: 1%</span>
-                  <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-500/30">5★: 7%</span>
-                  <span className="text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded border border-purple-500/30">4★: 20%</span>
-                  <span className="text-sky-400 bg-sky-950/50 px-1.5 py-0.5 rounded border border-sky-500/30">3★: 30%</span>
-                  <span className="text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-500/30">2★: 24%</span>
-                  <span className="text-slate-300 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-600/40">1★: 18%</span>
+                <div className="flex flex-wrap gap-1 mt-1.5 [@media(max-height:500px)]:mt-1 font-pixel text-[9px] font-bold">
+                  <span className="text-rose-200 pixel-socket border-rose-400/70 px-1.5 py-0.5">✦ Mythic: 1%</span>
+                  <span className="text-amber-300 pixel-socket border-amber-500/40 px-1.5 py-0.5">5★: 7%</span>
+                  <span className="text-purple-300 pixel-socket border-purple-500/40 px-1.5 py-0.5">4★: 20%</span>
+                  <span className="text-sky-300 pixel-socket border-sky-500/40 px-1.5 py-0.5">3★: 30%</span>
+                  <span className="text-emerald-300 pixel-socket border-emerald-500/40 px-1.5 py-0.5">2★: 24%</span>
+                  <span className="text-slate-300 pixel-socket border-slate-600/40 px-1.5 py-0.5">1★: 18%</span>
                 </div>
               </div>
               <div className="shrink-0 hidden min-[370px]:flex [@media(max-height:500px)]:hidden flex-col items-center">
@@ -806,15 +807,15 @@ export const GachaModal: React.FC = () => {
             <button
               disabled={isSummoning || shards < 100}
               onClick={() => handleSummonWeapons(1, 100)}
-              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 font-pixel font-bold flex flex-col items-center justify-center cursor-pointer ${
                 shards >= 100
-                  ? 'bg-gradient-to-r from-slate-900 to-indigo-950 border-purple-500/60 text-white hover:brightness-110 active:scale-95 shadow-md'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'pixel-btn-cyan'
+                  : 'pixel-btn-slate opacity-50 cursor-not-allowed'
               }`}
             >
               <span className="text-xs leading-tight">Single Summon</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-cyan-300 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] font-bold">
+                <PixelUiIcon name="gem" className="w-3 h-3" />
                 <span>100 Shards</span>
               </div>
             </button>
@@ -822,18 +823,18 @@ export const GachaModal: React.FC = () => {
             <button
               disabled={isSummoning || shards < 900}
               onClick={() => handleSummonWeapons(10, 900)}
-              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 rounded-xl font-bold flex flex-col items-center justify-center border transition-all relative overflow-hidden cursor-pointer ${
+              className={`min-h-[48px] [@media(max-height:500px)]:min-h-[40px] py-2 [@media(max-height:500px)]:py-1 px-2 font-pixel font-bold flex flex-col items-center justify-center relative overflow-hidden cursor-pointer ${
                 shards >= 900
-                  ? 'bg-gradient-to-r from-purple-700 to-amber-600 border-amber-400 text-white hover:brightness-110 active:scale-95 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'pixel-btn-gold'
+                  : 'pixel-btn-slate opacity-50 cursor-not-allowed'
               }`}
             >
-              <span className="absolute top-0 right-1 text-[7px] font-black uppercase text-amber-200 bg-amber-950/80 px-1 rounded-b">
+              <span className="absolute top-0 right-1 text-[7.5px] font-bold uppercase text-amber-200 bg-amber-950/90 px-1 border-b border-l border-amber-500/40">
                 10% OFF
               </span>
               <span className="text-xs leading-tight">10x Summon</span>
-              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] text-amber-200 font-mono">
-                <Gem className="w-3 h-3 text-cyan-400" />
+              <div className="flex items-center space-x-1 mt-0.5 text-[10.5px] font-bold">
+                <PixelUiIcon name="gem" className="w-3 h-3" />
                 <span>900 Shards</span>
               </div>
             </button>

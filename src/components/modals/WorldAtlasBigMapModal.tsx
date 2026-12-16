@@ -330,10 +330,10 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
         onScroll={e => {
           if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
         }}
-        className={`w-full max-w-full min-w-0 bg-slate-900 border-2 border-amber-500/70 shadow-2xl overflow-clip flex flex-col ${
+        className={`w-full max-w-full min-w-0 pixel-panel-gold overflow-clip flex flex-col ${
           isNarrow
-            ? 'rounded-2xl h-[96%] max-h-[96%]'
-            : 'max-w-6xl rounded-3xl max-h-[95%]'
+            ? 'h-[96%] max-h-[96%]'
+            : 'max-w-6xl max-h-[95%]'
         }`}
       >
         {/* Grand Header */}
@@ -344,12 +344,12 @@ export const WorldAtlasBigMapModal: React.FC<WorldAtlasBigMapModalProps> = ({
         >
           <div className={`flex items-center gap-2 min-w-0 ${isNarrow ? 'justify-between' : 'justify-start'}`}>
             <div className="flex items-center space-x-2 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)] shrink-0">
+              <div className="w-8 h-8 pixel-socket border-amber-400/50 flex items-center justify-center text-amber-300 shrink-0">
                 <Compass className="w-4 h-4 animate-spin-slow" />
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <h2 className={`${isNarrow ? 'text-xs' : 'text-base'} font-black text-amber-300 tracking-wider uppercase font-mono truncate`}>
+                  <h2 className={`${isNarrow ? 'text-xs' : 'text-base'} font-pixel font-bold text-amber-300 tracking-wider uppercase truncate`}>
                     Pentavow Continent Map
                   </h2>
                   <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/40 font-mono">

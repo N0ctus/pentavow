@@ -14,6 +14,7 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
+import { PixelUiIcon } from './PixelUiIcon';
 
 interface NoviceGuideTrackerProps {
   onOpenCodex: () => void;
@@ -71,10 +72,10 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
       className="w-full px-2 sm:px-2.5 pt-1.5 z-30 pointer-events-auto select-none animate-fadeIn"
     >
       <div
-        className={`w-full rounded-xl border transition-all duration-300 shadow-2xl backdrop-blur-md ${
+        className={`w-full transition-all duration-300 ${
           isCurrentCompleted && !isCurrentClaimed
-            ? 'bg-gradient-to-r from-amber-950/[0.97] via-slate-950/[0.98] to-amber-950/[0.97] border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)]'
-            : 'bg-slate-950/[0.96] border-slate-700/90 hover:border-slate-600'
+            ? 'pixel-panel-gold'
+            : 'pixel-panel'
         }`}
       >
         {/* Top Header Row */}
@@ -116,16 +117,16 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
                 onOpenCodex();
               }}
               title="Open Hunter's Codex Guidebook"
-              className="min-h-[28px] px-2 py-1 rounded-md text-[9.5px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 flex items-center gap-1 transition-colors"
+              className="min-h-[28px] px-2 py-1 pixel-btn-slate border-amber-500/40 font-pixel text-[9.5px] font-bold text-amber-300 flex items-center gap-1"
             >
-              <BookOpen className="w-3 h-3" />
+              <PixelUiIcon name="book" className="w-3 h-3" />
               <span>Guide</span>
             </button>
 
             {/* Minimize / Expand Toggle */}
             <button
               onClick={toggleMinimize}
-              className="min-w-[28px] min-h-[28px] p-1 text-slate-300 hover:text-white rounded-md flex items-center justify-center"
+              className="min-w-[28px] min-h-[28px] p-1 pixel-btn-slate text-slate-300 hover:text-white flex items-center justify-center"
               title={isMinimized ? 'Expand Guide' : 'Collapse Guide'}
             >
               {isMinimized ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
@@ -158,7 +159,7 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
                 {isCurrentCompleted && !isCurrentClaimed ? (
                   <button
                     onClick={handleClaim}
-                    className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-400 hover:brightness-110 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md animate-pulse active:scale-95 transition-transform flex items-center gap-1"
+                    className="px-2.5 py-1 pixel-btn-gold font-pixel text-[10px] font-bold uppercase tracking-wider animate-pulse flex items-center gap-1"
                   >
                     <Gift className="w-3 h-3" />
                     <span>Claim</span>
@@ -166,13 +167,13 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
                 ) : currentStepDef.tabTarget && currentStepDef.tabTarget !== store.activeTab ? (
                   <button
                     onClick={handleActionClick}
-                    className="px-2 py-0.5 rounded-md bg-cyan-950/70 border border-cyan-500/40 hover:bg-cyan-900/60 text-cyan-300 text-[9px] font-bold flex items-center gap-1 transition-colors active:scale-95"
+                    className="px-2 py-1 pixel-btn-cyan font-pixel text-[9px] font-bold flex items-center gap-1"
                   >
                     <span>Go to {currentStepDef.tabTarget}</span>
                     <ArrowRight className="w-2.5 h-2.5" />
                   </button>
                 ) : (
-                  <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-500/30 px-1.5 py-0.5 rounded">
+                  <span className="font-pixel text-[9px] font-bold text-emerald-300 pixel-socket border-emerald-500/40 px-1.5 py-0.5">
                     Reward: {currentStepDef.rewardLabel}
                   </span>
                 )}
@@ -181,9 +182,9 @@ export const NoviceGuideTracker: React.FC<NoviceGuideTrackerProps> = ({ onOpenCo
 
             {/* Overall Progress Bar */}
             <div className="w-full flex items-center space-x-1.5 pt-0.5">
-              <div className="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-800/80">
+              <div className="flex-1 pixel-bar-track h-2 overflow-hidden">
                 <div
-                  className="bg-gradient-to-r from-amber-500 to-yellow-300 h-full transition-all duration-500 rounded-full"
+                  className="pixel-bar-fill-warn h-full transition-all duration-500"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>

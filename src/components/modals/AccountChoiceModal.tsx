@@ -151,15 +151,15 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-[395px] max-h-[94dvh] sm:max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-3 sm:p-4 shadow-[0_0_40px_rgba(245,158,11,0.25)] flex flex-col overflow-y-auto dark-scrollbar"
+        className="w-full max-w-[395px] max-h-[94dvh] sm:max-h-[92%] pixel-panel-gold p-3 sm:p-4 flex flex-col overflow-y-auto dark-scrollbar"
       >
         <div className="flex items-start justify-between gap-2 pb-2.5 sm:pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 pixel-socket border-amber-400/60 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4 text-amber-300" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-xs sm:text-sm font-black text-amber-300 tracking-wide uppercase truncate">
+              <h2 className="font-pixel text-xs sm:text-sm font-bold text-amber-300 tracking-wide uppercase truncate">
                 Hunter Account &amp; Cloud Save
               </h2>
               <p className="text-[9.5px] sm:text-[10px] text-slate-400">
@@ -175,7 +175,7 @@ export const AccountChoiceModal: React.FC<AccountChoiceModalProps> = ({
                 soundManager.playClick();
                 onClose();
               }}
-              className="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

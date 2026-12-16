@@ -1012,18 +1012,18 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden h-[560px] max-h-[94dvh] sm:max-h-full"
+        className="relative w-full max-w-2xl pixel-panel-gold flex flex-col overflow-hidden h-[560px] max-h-[94dvh] sm:max-h-full"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 [@media(max-height:500px)]:py-1.5 border-b border-slate-800 bg-slate-950/80 shrink-0">
           <div className="flex items-center space-x-2 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 pixel-socket border-amber-500/50 flex items-center justify-center shrink-0">
               <Trophy className="w-4 h-4 text-amber-400" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-xs sm:text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
+              <h2 className="font-pixel text-xs sm:text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
                 <span className="truncate">COLOSSEUM OF THE FIVE VOWS</span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+                <span className="text-[9px] px-1.5 py-0.2 pixel-socket border-amber-500/40 text-amber-300 shrink-0">
                   RANKED + LIVE 1v1
                 </span>
               </h2>
@@ -1039,7 +1039,7 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
               soundManager.playClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+            className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

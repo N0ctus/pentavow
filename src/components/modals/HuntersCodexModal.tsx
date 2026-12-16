@@ -36,20 +36,20 @@ export const HuntersCodexModal: React.FC<HuntersCodexModalProps> = ({ onClose, i
   };
 
   return (
-    <div className="absolute inset-0 z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 select-none animate-fadeIn">
-      <div className="w-full max-w-[410px] h-[92%] max-h-[760px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/70 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.25)] flex flex-col overflow-hidden relative">
+    <div className="fixed sm:absolute inset-0 safe-area-shell z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-none animate-fadeIn">
+      <div className="w-full max-w-[410px] h-[92%] max-h-[760px] pixel-panel-gold flex flex-col overflow-hidden relative">
         <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives 2.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
-        <div className="p-3.5 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between shrink-0">
+        <div className="p-3 sm:p-3.5 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shadow-inner">
+            <div className="w-9 h-9 pixel-socket border-amber-400/60 flex items-center justify-center">
               <BookOpen className="w-5 h-5 text-amber-300" />
             </div>
             <div>
-              <h2 className="text-sm font-black text-amber-300 uppercase tracking-wide flex items-center gap-1.5">
+              <h2 className="font-pixel text-sm font-bold text-amber-300 uppercase tracking-wide flex items-center gap-1.5">
                 <span>Hunter&apos;s Codex</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30">
+                <span className="text-[10px] px-1.5 py-0.2 pixel-socket border-amber-500/40 text-amber-200">
                   Guide
                 </span>
               </h2>
@@ -61,7 +61,7 @@ export const HuntersCodexModal: React.FC<HuntersCodexModalProps> = ({ onClose, i
               soundManager.playClick();
               onClose();
             }}
-            className="p-1.5 rounded-full text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 transition-colors"
+            className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
             title="Close Guide"
           >
             <X className="w-4 h-4" />

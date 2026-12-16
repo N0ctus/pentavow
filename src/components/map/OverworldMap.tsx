@@ -26,6 +26,7 @@ import {
   TILE_WATER,
 } from '../../utils/pmdTileEngine';
 import { Swords, Compass, Sparkles, Scroll, Castle, X, Hammer, Award, Heart, Lock, Map as MapIcon, Users, Package, Zap, Trophy, ShoppingBag } from 'lucide-react';
+import { PixelUiIcon } from '../common/PixelUiIcon';
 import { getElementBgClass } from '../../utils/combatUtils';
 import { getRealmChestRewards } from '../../utils/lootUtils';
 import { CRAFTING_MATERIALS } from '../../data/materials';
@@ -2023,7 +2024,7 @@ export const OverworldMap: React.FC = () => {
         </div>
       )}
 
-      {/* Quick Action Pills */}
+      {/* Quick Action Pills (16-Bit Beveled Arcade Controls) */}
       <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 flex flex-col items-start space-y-1.5 z-20 max-w-[calc(100%-104px)] sm:max-w-[calc(100%-152px)]">
         <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
           <button
@@ -2032,9 +2033,9 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowQuestModal(true);
             }}
-            className="min-h-[30px] bg-slate-900/90 border border-amber-500/70 text-amber-300 text-[10px] font-bold px-2.5 sm:px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(245,158,11,0.3)] flex items-center space-x-1 hover:brightness-110 active:scale-95 transition-all touch-manipulation"
+            className="min-h-[30px] pixel-btn-slate border-amber-500/70 text-amber-300 font-pixel text-[10.5px] font-bold px-2.5 sm:px-3 py-1 flex items-center space-x-1 hover:brightness-110 touch-manipulation"
           >
-            <Scroll className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <PixelUiIcon name="scroll" className="w-3.5 h-3.5" />
             <span>Quests</span>
           </button>
 
@@ -2045,37 +2046,37 @@ export const OverworldMap: React.FC = () => {
                 soundManager.playClick();
                 setShowDungeonModal(true);
               }}
-              className="min-h-[30px] bg-slate-900/90 border border-purple-500/70 text-purple-300 text-[10px] font-bold px-2.5 sm:px-3 py-1 rounded-full shadow-[0_2px_8px_rgba(168,85,247,0.3)] flex items-center space-x-1 hover:brightness-110 active:scale-95 transition-all animate-fadeIn touch-manipulation"
+              className="min-h-[30px] pixel-btn-slate border-purple-500/70 text-purple-300 font-pixel text-[10.5px] font-bold px-2.5 sm:px-3 py-1 flex items-center space-x-1 hover:brightness-110 animate-fadeIn touch-manipulation"
             >
-              <Castle className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+              <PixelUiIcon name="castle" className="w-3.5 h-3.5" />
               <span>Dungeons</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Live Pixel Tilemap Radar Minimap (Click to Open World Atlas Big Map) */}
+      {/* Live Pixel Tilemap Radar Minimap (16-Bit Compass Frame) */}
       <div
         onClick={(e) => {
           e.stopPropagation();
           soundManager.playSample('map_2.wav', { volume: 0.5 });
           setShowRealmModal(true);
         }}
-        className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-20 sm:w-32 bg-slate-950/95 backdrop-blur-md border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-1 sm:p-1.5 shadow-2xl z-20 flex flex-col items-center select-none cursor-pointer hover:scale-105 active:scale-95 transition-all group pointer-events-auto touch-manipulation"
+        className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-20 sm:w-32 pixel-panel-gold p-1.5 sm:p-2 z-20 flex flex-col items-center select-none cursor-pointer hover:brightness-110 active:translate-y-[1px] transition-all group pointer-events-auto touch-manipulation"
       >
         <div className="w-full flex items-center justify-between text-[8px] text-amber-300 px-0.5 mb-0.5 font-bold">
           <div className="flex items-center space-x-1">
-            <Compass className="w-2.5 h-2.5 text-amber-400" />
+            <PixelUiIcon name="compass" className="w-2.5 h-2.5" />
             <span className="font-mono text-[7px] text-amber-200 hidden sm:inline">
               {Math.round(player.x)},{Math.round(player.y)}
             </span>
           </div>
-          <span className="text-[7px] text-cyan-400 group-hover:text-amber-300 font-extrabold uppercase">
+          <span className="font-pixel text-[8px] text-cyan-300 group-hover:text-amber-300 font-bold uppercase">
             Map [M]
           </span>
         </div>
 
-        <div className="relative w-full h-[60px] sm:h-24 bg-slate-950 rounded-xl border border-emerald-900/80 overflow-hidden shadow-inner pointer-events-none">
+        <div className="relative w-full h-[60px] sm:h-24 pixel-socket overflow-hidden pointer-events-none">
           <canvas
             ref={radarCanvasRef}
             width={MAP_GRID_COLS}
@@ -2136,8 +2137,8 @@ export const OverworldMap: React.FC = () => {
           />
         </div>
 
-        <div className="mt-1 flex items-center space-x-1 text-[8px] font-black text-amber-300 uppercase tracking-wider group-hover:text-amber-200 pointer-events-none whitespace-nowrap">
-          <MapIcon className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+        <div className="mt-1 flex items-center space-x-1 font-pixel text-[9px] font-bold text-amber-300 uppercase tracking-wider group-hover:text-amber-200 pointer-events-none whitespace-nowrap">
+          <PixelUiIcon name="map" className="w-2.5 h-2.5" />
           <span className="sm:hidden">Atlas</span>
           <span className="hidden sm:inline">World Atlas</span>
         </div>
@@ -2153,7 +2154,7 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowOverworldEmotes(prev => !prev);
             }}
-            className="min-h-[30px] min-w-[30px] px-2 py-1 rounded-full bg-slate-900/90 border border-amber-400/60 text-amber-200 font-bold text-[10px] shadow hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation flex items-center justify-center"
+            className="min-h-[30px] min-w-[30px] px-2 py-1 pixel-btn-slate border-amber-400/60 text-amber-200 font-bold text-[10px] hover:brightness-110 touch-manipulation flex items-center justify-center"
             title="Send Co-op Emote"
           >
             💬
@@ -2164,10 +2165,10 @@ export const OverworldMap: React.FC = () => {
               soundManager.playClick();
               setShowCoopModal(true);
             }}
-            className="min-h-[30px] flex items-center space-x-1 px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/75 text-cyan-200 font-bold text-[10px] sm:text-[11px] shadow-[0_0_12px_rgba(34,211,238,0.3)] hover:bg-slate-800 active:scale-95 transition-all backdrop-blur-sm touch-manipulation"
+            className="min-h-[30px] flex items-center space-x-1 px-2.5 py-1 pixel-btn-slate border-cyan-400/75 text-cyan-200 font-pixel font-bold text-[10.5px] sm:text-[11px] hover:brightness-110 touch-manipulation"
             title="Open Co-op Multiplayer Room"
           >
-            <Users className="w-3 h-3 text-cyan-300" />
+            <PixelUiIcon name="users" className="w-3 h-3" />
             <span>Co-op ({Object.keys(coopState.peers).length + 1})</span>
           </button>
         </div>

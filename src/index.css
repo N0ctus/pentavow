@@ -24,6 +24,165 @@
     transform: skewX(-6deg);
   }
 
+  /* Crisp 16-Bit Pixel UI Typography (Headings, Stats, Numbers, Tabs) */
+  .font-pixel {
+    font-family: 'Pixelify Sans', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Stepped 16-Bit JRPG Dialog Windows & Recessed Sockets */
+  .pixel-panel {
+    background: linear-gradient(180deg, rgba(19, 28, 49, 0.98) 0%, rgba(10, 16, 30, 0.99) 100%);
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 0 0 0 2px #475569,
+      inset 0 0 0 3px #0f172a,
+      0 3px 0 #02040a;
+    border-radius: 2px;
+  }
+
+  .pixel-panel-gold {
+    background: linear-gradient(180deg, rgba(24, 32, 56, 0.98) 0%, rgba(11, 17, 32, 0.99) 100%);
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 0 0 0 2px #d97706,
+      inset 0 0 0 4px #1e293b,
+      0 4px 0 #02040a;
+    border-radius: 2px;
+  }
+
+  .pixel-panel-cyan {
+    background: linear-gradient(180deg, rgba(16, 30, 54, 0.98) 0%, rgba(9, 16, 32, 0.99) 100%);
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 0 0 0 2px #0284c7,
+      inset 0 0 0 4px #172542,
+      0 4px 0 #02040a;
+    border-radius: 2px;
+  }
+
+  .pixel-panel-rose {
+    background: linear-gradient(180deg, rgba(44, 15, 32, 0.98) 0%, rgba(15, 11, 24, 0.99) 100%);
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 0 0 0 2px #e11d48,
+      inset 0 0 0 4px #311026,
+      0 4px 0 #02040a;
+    border-radius: 2px;
+  }
+
+  .pixel-socket {
+    background: #060a14;
+    border: 2px solid #03060c;
+    box-shadow:
+      inset 2px 2px 0 rgba(0, 0, 0, 0.75),
+      inset -1px -1px 0 rgba(71, 85, 105, 0.45);
+    border-radius: 2px;
+  }
+
+  /* Tactile Beveled Arcade / JRPG Buttons */
+  .pixel-btn-gold {
+    background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    color: #090d16;
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 2px 2px 0 #fef3c7,
+      inset -2px -2px 0 #92400e,
+      0 2px 0 #02040a;
+    border-radius: 2px;
+    transition: transform 60ms steps(2), filter 80ms linear;
+  }
+  .pixel-btn-gold:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px 0 #b45309, inset -2px -2px 0 #fef3c7, 0 0 0 #02040a;
+  }
+
+  .pixel-btn-cyan {
+    background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%);
+    color: #04101f;
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 2px 2px 0 #cffafe,
+      inset -2px -2px 0 #075985,
+      0 2px 0 #02040a;
+    border-radius: 2px;
+    transition: transform 60ms steps(2), filter 80ms linear;
+  }
+  .pixel-btn-cyan:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px 0 #0369a1, inset -2px -2px 0 #cffafe, 0 0 0 #02040a;
+  }
+
+  .pixel-btn-rose {
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+    color: #fff1f2;
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 2px 2px 0 #fecdd3,
+      inset -2px -2px 0 #881337,
+      0 2px 0 #02040a;
+    border-radius: 2px;
+    transition: transform 60ms steps(2), filter 80ms linear;
+  }
+  .pixel-btn-rose:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px 0 #9f1239, inset -2px -2px 0 #fecdd3, 0 0 0 #02040a;
+  }
+
+  .pixel-btn-slate {
+    background: #172033;
+    color: #e2e8f0;
+    border: 2px solid #04070f;
+    box-shadow:
+      inset 2px 2px 0 #334155,
+      inset -2px -2px 0 #0b1120,
+      0 2px 0 #02040a;
+    border-radius: 2px;
+    transition: transform 60ms steps(2), filter 80ms linear;
+  }
+  .pixel-btn-slate:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px 0 #0b1120, inset -2px -2px 0 #334155, 0 0 0 #02040a;
+  }
+
+  /* Segmented 16-Bit Pixel HP / EXP / Ether Gauges */
+  .pixel-bar-track {
+    background: #050811;
+    border: 2px solid #03060c;
+    box-shadow: inset 0 0 0 1px #334155;
+    border-radius: 0;
+  }
+  .pixel-bar-fill-hp {
+    background: repeating-linear-gradient(90deg, #10b981 0px, #10b981 8px, #059669 8px, #059669 10px);
+    box-shadow: inset 0 2px 0 #6ee7b7;
+  }
+  .pixel-bar-fill-warn {
+    background: repeating-linear-gradient(90deg, #f59e0b 0px, #f59e0b 8px, #d97706 8px, #d97706 10px);
+    box-shadow: inset 0 2px 0 #fde68a;
+  }
+  .pixel-bar-fill-low {
+    background: repeating-linear-gradient(90deg, #ef4444 0px, #ef4444 8px, #b91c1c 8px, #b91c1c 10px);
+    box-shadow: inset 0 2px 0 #fca5a5;
+  }
+  .pixel-bar-fill-exp {
+    background: repeating-linear-gradient(90deg, #38bdf8 0px, #38bdf8 8px, #0284c7 8px, #0284c7 10px);
+    box-shadow: inset 0 2px 0 #bae6fd;
+  }
+  .pixel-bar-fill-ether {
+    background: repeating-linear-gradient(90deg, #22d3ee 0px, #22d3ee 6px, #0891b2 6px, #0891b2 8px);
+    box-shadow: inset 0 1px 0 #a5f3fc;
+  }
+
+  @keyframes pixelCursorBob {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(2px); }
+  }
+  .pixel-cursor {
+    display: inline-block;
+    animation: pixelCursorBob 0.65s steps(2) infinite;
+  }
+
   .dark-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: rgba(100, 116, 139, 0.75) rgba(15, 23, 42, 0.55);
@@ -845,7 +1004,8 @@ body.eco-mode .animate-portal-crest-glint,
 body.eco-mode .animate-realm-orb,
 body.eco-mode .animate-realm-spark,
 body.eco-mode .animate-realm-rift,
-body.eco-mode .mythic-card-glow {
+body.eco-mode .mythic-card-glow,
+body.eco-mode .pixel-cursor {
   animation: none !important;
 }
 

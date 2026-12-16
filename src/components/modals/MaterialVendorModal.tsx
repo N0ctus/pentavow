@@ -61,13 +61,13 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[94%] bg-slate-900 border-2 border-cyan-400/70 rounded-2xl shadow-[0_0_40px_rgba(6,182,212,0.28)] flex flex-col overflow-clip relative"
+        className="w-full max-w-2xl max-h-[94%] pixel-panel-cyan flex flex-col overflow-clip relative"
       >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Downtown Mysidia.jpg" opacityClass="opacity-30" />
         {/* Header */}
         <div className="relative z-10 bg-gradient-to-r from-slate-950/90 via-cyan-950/80 to-slate-950/90 border-b border-cyan-500/40 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center space-x-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="w-10 h-10 pixel-socket border-cyan-400/50 flex items-center justify-center shrink-0 overflow-hidden">
               <img
                 src="./map/prop_merchant_stall.png"
                 alt="Shard Bazaar"
@@ -76,7 +76,7 @@ export const MaterialVendorModal: React.FC<MaterialVendorModalProps> = ({ onClos
               />
             </div>
             <div className="min-w-0">
-              <h2 className="text-xs sm:text-base font-black text-cyan-200 tracking-wide uppercase flex items-center gap-1.5 leading-tight">
+              <h2 className="font-pixel text-xs sm:text-base font-bold text-cyan-200 tracking-wide uppercase flex items-center gap-1.5 leading-tight">
                 <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
                 <span>Goemon&apos;s Shard Bazaar</span>
               </h2>

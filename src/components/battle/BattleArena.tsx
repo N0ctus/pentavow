@@ -1436,19 +1436,19 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
         </div>
       )}
 
-      {/* Header: Single-Row Battle Title + Party Counter & Guide (Clean Solid Dark Pill) */}
-      <div className="relative z-20 px-3 pt-2 flex items-center justify-between gap-2">
-        <div className="min-w-0 flex items-center space-x-1.5 bg-slate-950/95 border border-slate-700/80 px-2.5 py-0.5 rounded-full shadow-md max-w-[calc(100%-82px)]">
-          <span className={`shrink-0 text-[10px] font-bold px-1.5 rounded ${getElementBgClass(battle.enemy.element)}`}>
+      {/* Header: Single-Row Battle Title + Party Counter & Guide */}
+      <div className="relative z-20 px-2.5 sm:px-3 pt-2 flex items-center justify-between gap-2">
+        <div className="min-w-0 flex items-center space-x-1.5 pixel-panel px-2.5 py-1 max-w-[calc(100%-86px)]">
+          <span className={`shrink-0 font-pixel text-[10px] font-bold px-1.5 ${getElementBgClass(battle.enemy.element)}`}>
             {battle.enemy.element}
           </span>
-          <span className="text-xs font-bold text-slate-100 truncate">{battle.enemy.name}</span>
+          <span className="font-pixel text-xs font-bold text-slate-100 truncate">{battle.enemy.name}</span>
           {battle.isDungeon ? (
-            <span className="shrink-0 whitespace-nowrap text-[9px] font-black uppercase text-purple-300 bg-slate-950/95 border border-purple-500/60 px-1.5 rounded">
+            <span className="shrink-0 whitespace-nowrap font-pixel text-[9px] font-bold uppercase text-purple-300 pixel-socket border-purple-500/60 px-1.5">
               WAVE {battle.currentWave}/{battle.totalWaves}
             </span>
           ) : battle.isBoss ? (
-            <span className="shrink-0 whitespace-nowrap text-[9px] font-black uppercase text-amber-300 bg-slate-950/95 border border-amber-500/60 px-1.5 rounded flex items-center space-x-0.5">
+            <span className="shrink-0 whitespace-nowrap font-pixel text-[9px] font-bold uppercase text-amber-300 pixel-socket border-amber-500/60 px-1.5 flex items-center space-x-0.5">
               <Flame className="w-2.5 h-2.5 text-amber-400" />
               <span>BOSS</span>
             </span>
@@ -1457,9 +1457,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
         {/* Right: Hunter Party Counter & Quick Tactics Button */}
         <div className="shrink-0 flex items-center space-x-1.5">
-          <div className="flex items-center space-x-1 bg-slate-950/95 border border-blue-500/40 px-2 py-0.5 rounded-full shadow">
+          <div className="flex items-center space-x-1 pixel-socket border-cyan-500/40 px-2 py-1">
             <UserPlus className="w-3 h-3 text-cyan-400" />
-            <span className="text-[10px] font-bold text-cyan-300">
+            <span className="font-pixel text-[10px] font-bold text-cyan-300">
               {displayParticipants.length}/5
             </span>
           </div>
@@ -1470,9 +1470,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               setShowTacticsSheet(true);
             }}
             title="Combat Quick Guide"
-            className="p-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:text-amber-100 hover:bg-amber-500/30 transition-all active:scale-95 shadow-sm"
+            className="w-7 h-7 pixel-btn-slate border-amber-500/50 text-amber-300 flex items-center justify-center"
           >
-            <HelpCircle className="w-3 h-3" />
+            <HelpCircle className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -1480,7 +1480,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       {/* Quick In-Battle Tactics Cheat Sheet Modal */}
       {showTacticsSheet && (
         <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 animate-fadeIn">
-          <div className="w-full max-w-[340px] bg-slate-900 border-2 border-amber-500/80 rounded-2xl p-4 shadow-2xl space-y-3">
+          <div className="w-full max-w-[340px] pixel-panel-gold p-4 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <span className="text-xs font-black text-amber-300 uppercase flex items-center gap-1.5">
                 <span>⚔️ Combat Tactics Guide</span>
@@ -1615,13 +1615,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
             </span>
           </div>
 
-          {/* Boss HP Bar */}
-          <div className="w-full h-3 sm:h-3.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner relative pointer-events-auto">
+          {/* Segmented Pixel Boss HP Bar */}
+          <div className="w-full h-3.5 sm:h-4 pixel-bar-track overflow-hidden relative pointer-events-auto">
             <div
-              className="h-full bg-gradient-to-r from-rose-600 via-red-500 to-rose-600 transition-all duration-300"
+              className="h-full pixel-bar-fill-low transition-all duration-300"
               style={{ width: `${enemyHpPercent}%` }}
             />
-            <span className="absolute inset-0 flex items-center justify-center text-[8px] font-black text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+            <span className="absolute inset-0 flex items-center justify-center font-pixel text-[9px] font-bold text-white drop-shadow-[1px_1px_0_#000]">
               {battle.enemy.hp.toLocaleString()} / {battle.enemy.maxHp.toLocaleString()}
             </span>
           </div>
@@ -1655,10 +1655,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                 {isBossStaggered ? 'STAGGERED!' : `${bossStagger}%`}
               </span>
             </div>
-            <div className="w-full h-1.5 bg-slate-950 rounded-full border border-slate-800 overflow-hidden mt-0.5">
+            <div className="w-full h-2 pixel-bar-track overflow-hidden mt-0.5">
               <div
                 className={`h-full transition-all duration-200 ${
-                  isBossStaggered ? 'bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]' : 'bg-gradient-to-r from-amber-600 to-amber-400'
+                  isBossStaggered ? 'pixel-bar-fill-exp animate-pulse' : 'pixel-bar-fill-warn'
                 }`}
                 style={{ width: `${isBossStaggered ? 100 : bossStagger}%` }}
               />
@@ -1833,15 +1833,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                     )}
                   </div>
 
-                  {/* Slimmer HP Bar */}
-                  <div className="w-full h-1 sm:h-1.5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner mt-0.5">
+                  {/* Segmented Slim Pixel HP Bar */}
+                  <div className="w-full h-1.5 sm:h-2 pixel-bar-track overflow-hidden mt-0.5">
                     <div
                       className={`h-full transition-all duration-300 ${
                         hpPct > 50
-                           ? 'bg-emerald-500'
+                           ? 'pixel-bar-fill-hp'
                            : hpPct > 20
-                           ? 'bg-amber-500'
-                           : 'bg-rose-500'
+                           ? 'pixel-bar-fill-warn'
+                           : 'pixel-bar-fill-low'
                       }`}
                       style={{ width: `${hpPct}%` }}
                     />
@@ -1911,16 +1911,16 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
               <button
                 onClick={executeReactionCounter}
                 disabled={guardCooldown > 0 && !isTimingWindow}
-                className={`w-full max-w-sm py-2 px-3 rounded-xl border-2 font-black text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow-xl active:scale-95 ${
+                className={`w-full max-w-sm py-2 px-3 font-pixel font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 ${
                   isParrySuccess
-                    ? 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 text-slate-950 border-emerald-300 shadow-[0_0_25px_rgba(16,185,129,0.9)] animate-pulse'
+                    ? 'pixel-btn-cyan animate-pulse'
                     : isParryFail
-                    ? 'bg-rose-950 text-rose-300 border-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.6)]'
+                    ? 'pixel-btn-rose'
                     : isTimingWindow
-                    ? 'bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 border-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.9)] animate-bounce'
+                    ? 'pixel-btn-gold animate-bounce'
                     : guardCooldown > 0
-                    ? 'bg-slate-900 text-slate-600 border-slate-800'
-                    : 'bg-slate-900/95 text-amber-400 border-amber-500/60 hover:border-amber-400 backdrop-blur-md shadow-2xl'
+                    ? 'pixel-btn-slate opacity-60'
+                    : 'pixel-btn-slate border-amber-400/80 text-amber-300 hover:brightness-110'
                 }`}
               >
                 <Shield className={`w-4 h-4 ${isTimingWindow ? 'text-slate-950 animate-spin' : isParrySuccess ? 'text-slate-950' : 'text-amber-400'}`} />
@@ -1953,9 +1953,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
       {battleResult && (
         <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-6 select-none animate-fadeIn">
           {battleResult === 'VICTORY' ? (
-            <div className="w-full max-w-sm bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-2xl p-5 shadow-[0_0_30px_rgba(245,158,11,0.5)] flex flex-col items-center text-center max-h-[92%] overflow-y-auto dark-scrollbar">
+            <div className="w-full max-w-sm pixel-panel-gold p-5 flex flex-col items-center text-center max-h-[92%] overflow-y-auto dark-scrollbar">
               <Trophy className="w-12 h-12 text-amber-400 mb-2 animate-bounce shrink-0" />
-              <h2 className="text-xl font-black text-amber-300 tracking-wider uppercase mb-1">
+              <h2 className="font-pixel text-xl font-bold text-amber-300 tracking-wider uppercase mb-1">
                 VICTORY!
               </h2>
               <p className="text-xs text-slate-400 mb-3">{battle.enemy.name} has been vanquished!</p>
@@ -2104,15 +2104,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
 
               <button
                 onClick={() => gameActions.endBattle(battle.id, true)}
-                className="w-full py-2.5 rounded-xl font-black text-xs uppercase tracking-wider bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-lg hover:brightness-110 active:scale-95 transition-all"
+                className="w-full py-2.5 pixel-btn-gold font-pixel font-bold text-xs uppercase tracking-wider cursor-pointer"
               >
-                Claim Rewards & Continue
+                Claim Rewards &amp; Continue
               </button>
             </div>
           ) : (
-            <div className="w-full max-w-xs bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-rose-600 rounded-2xl p-5 shadow-[0_0_30px_rgba(239,68,68,0.5)] flex flex-col items-center text-center">
+            <div className="w-full max-w-xs pixel-panel-rose p-5 flex flex-col items-center text-center">
               <Shield className="w-14 h-14 text-rose-500 mb-2" />
-              <h2 className="text-xl font-black text-rose-400 tracking-wider uppercase mb-1">
+              <h2 className="font-pixel text-xl font-bold text-rose-400 tracking-wider uppercase mb-1">
                 DEFEATED
               </h2>
               <p className="text-xs text-slate-400 mb-5">
@@ -2124,7 +2124,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({ battleId }) => {
                   gameActions.endBattle(battle.id, false);
                   gameActions.setPlayerPosition(1452, 2628);
                 }}
-                className="w-full py-2.5 rounded-xl font-black text-xs uppercase tracking-wider bg-rose-600 hover:bg-rose-500 text-white shadow-lg active:scale-95 transition-all"
+                className="w-full py-2.5 pixel-btn-rose font-pixel font-bold text-xs uppercase tracking-wider cursor-pointer"
               >
                 Return to Sanctuary
               </button>

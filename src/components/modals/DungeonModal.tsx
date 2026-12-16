@@ -38,18 +38,18 @@ export const DungeonModal: React.FC<DungeonModalProps> = ({ onClose }) => {
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-[410px] max-h-[94dvh] sm:max-h-[90%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-purple-500/50 rounded-2xl p-3 sm:p-4 shadow-[0_0_30px_rgba(139,92,246,0.35)] flex flex-col overflow-hidden relative"
+        className="w-full max-w-[410px] max-h-[94dvh] sm:max-h-[90%] pixel-panel-gold p-3 sm:p-4 flex flex-col overflow-hidden relative"
       >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Crystal Tower Entrance.jpg" opacityClass="opacity-35" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-purple-500/20 border border-purple-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 pixel-socket border-purple-400 flex items-center justify-center shrink-0">
               <Castle className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-black text-sm text-slate-100 truncate">Elemental Dungeon Trials</h3>
+              <h3 className="font-pixel font-bold text-sm text-slate-100 truncate">Elemental Dungeon Trials</h3>
               <p className="text-[10px] text-purple-300">
                 Your {store.player.currentJob.replace(/_/g, ' ')} Level: <strong className="text-amber-300">Lv.{currentJobLv}</strong>
               </p>
@@ -62,7 +62,7 @@ export const DungeonModal: React.FC<DungeonModalProps> = ({ onClose }) => {
               soundManager.playClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

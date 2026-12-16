@@ -70,7 +70,7 @@ export const JobModal: React.FC = () => {
         {/* Top Header + Mode Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2 border-b border-slate-800 pb-2 shrink-0">
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-black text-slate-100 flex items-center space-x-1.5">
+            <h2 className="font-pixel text-sm sm:text-base font-bold text-slate-100 flex items-center space-x-1.5">
               <Award className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 shrink-0" />
               <span className="truncate">Classes &amp; Hero Wardrobe</span>
             </h2>
@@ -79,16 +79,16 @@ export const JobModal: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 shrink-0">
+          <div className="grid grid-cols-2 gap-1.5 pixel-socket p-1 shrink-0">
             <button
               onClick={() => {
                 soundManager.playClick();
                 setViewMode('CLASSES');
               }}
-              className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`min-h-[30px] px-2.5 py-1 font-pixel text-[10.5px] font-bold cursor-pointer flex items-center justify-center gap-1 ${
                 viewMode === 'CLASSES'
-                  ? 'bg-amber-500 text-slate-950 shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'pixel-btn-gold'
+                  : 'pixel-btn-slate text-slate-300'
               }`}
             >
               <Crown className="w-3 h-3" />
@@ -99,10 +99,10 @@ export const JobModal: React.FC = () => {
                 soundManager.playClick();
                 setViewMode('WARDROBE');
               }}
-              className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`min-h-[30px] px-2.5 py-1 font-pixel text-[10.5px] font-bold cursor-pointer flex items-center justify-center gap-1 ${
                 viewMode === 'WARDROBE'
-                  ? 'bg-purple-500 text-white shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'pixel-btn-cyan'
+                  : 'pixel-btn-slate text-slate-300'
               }`}
             >
               <Shirt className="w-3 h-3" />
@@ -205,12 +205,12 @@ export const JobModal: React.FC = () => {
                     return (
                       <div
                         key={skin.id}
-                        className={`p-2 rounded-xl border flex flex-col items-center text-center justify-between transition-all ${
+                        className={`p-2 flex flex-col items-center text-center justify-between transition-all ${
                           isEquipped
-                            ? 'bg-amber-950/45 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.3)]'
+                            ? 'pixel-panel-gold'
                             : isUnlocked
-                            ? 'bg-slate-900/90 border-slate-700 hover:border-slate-500'
-                            : 'bg-slate-950/85 border-slate-800/80 opacity-75'
+                            ? 'pixel-panel hover:brightness-110'
+                            : 'pixel-socket opacity-75'
                         }`}
                       >
                         <div className="w-full flex items-center justify-between text-[8px] mb-1">
@@ -219,7 +219,7 @@ export const JobModal: React.FC = () => {
                             <span className="truncate">{JOB_DEFINITIONS[skin.classType]?.name}</span>
                           </span>
                           <span
-                            className={`font-black shrink-0 ${
+                            className={`font-pixel font-bold shrink-0 ${
                               skin.rarity === 5 ? 'text-amber-300' : skin.rarity === 4 ? 'text-purple-300' : 'text-sky-300'
                             }`}
                           >
@@ -227,12 +227,12 @@ export const JobModal: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden my-0.5">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 pixel-socket flex items-center justify-center overflow-hidden my-0.5">
                           <SpriteRenderer job={skin.classType} skin={skin.folderName} scale={0.95} />
                         </div>
 
                         <div className="w-full mt-1">
-                          <div className="text-[10px] sm:text-[11px] font-black text-slate-100 leading-tight break-words line-clamp-2 min-h-[24px] flex items-center justify-center">
+                          <div className="font-pixel text-[10.5px] sm:text-[11px] font-bold text-slate-100 leading-tight break-words line-clamp-2 min-h-[24px] flex items-center justify-center">
                             {skin.name}
                           </div>
                           <div className="text-[8px] text-amber-300/85 font-semibold truncate mt-0.5">{skin.title}</div>
@@ -240,7 +240,7 @@ export const JobModal: React.FC = () => {
 
                         <div className="w-full mt-1.5 pt-1.5 border-t border-slate-800/80">
                           {isEquipped ? (
-                            <span className="w-full py-1 rounded-lg text-[9px] font-black text-emerald-300 bg-emerald-950/80 border border-emerald-500/50 flex items-center justify-center gap-1">
+                            <span className="w-full py-1 font-pixel text-[9px] font-bold text-emerald-300 pixel-socket border-emerald-500/50 flex items-center justify-center gap-1">
                               <Check className="w-2.5 h-2.5" />
                               <span>Equipped</span>
                             </span>
@@ -250,12 +250,12 @@ export const JobModal: React.FC = () => {
                                 soundManager.playClick();
                                 gameActions.equipSkin(skin.classType, skin.folderName);
                               }}
-                              className="w-full py-1 rounded-lg text-[9px] font-black text-slate-950 bg-amber-400 hover:bg-amber-300 active:scale-95 transition-all cursor-pointer"
+                              className="w-full py-1 pixel-btn-gold font-pixel text-[9.5px] font-bold cursor-pointer"
                             >
                               Equip Skin
                             </button>
                           ) : (
-                            <span className="w-full py-1 rounded-lg text-[8.5px] font-bold text-slate-500 bg-slate-900 border border-slate-800 flex items-center justify-center gap-1">
+                            <span className="w-full py-1 font-pixel text-[8.5px] font-bold text-slate-500 pixel-socket flex items-center justify-center gap-1">
                               <Lock className="w-2.5 h-2.5" />
                               <span>Astral / Feathers</span>
                             </span>
@@ -273,25 +273,25 @@ export const JobModal: React.FC = () => {
           <div className="flex-1 min-h-0 overflow-y-auto dark-scrollbar pr-0.5">
             {/* Class Mastery Notice Banner */}
             <div
-              className={`p-2 sm:p-2.5 rounded-xl border mb-2.5 flex items-start space-x-2 shadow ${
+              className={`p-2 sm:p-2.5 mb-2.5 flex items-start space-x-2 ${
                 isCurrentMastered
-                  ? 'bg-gradient-to-r from-amber-950/80 via-yellow-950/40 to-slate-900 border-amber-500/60 text-amber-200'
-                  : 'bg-gradient-to-r from-slate-900 via-rose-950/40 to-slate-900 border-rose-500/40 text-rose-200'
+                  ? 'pixel-panel-gold text-amber-200'
+                  : 'pixel-panel-rose text-rose-200'
               }`}
             >
-              <div className={`p-1.5 rounded-lg shrink-0 ${isCurrentMastered ? 'bg-amber-500/20 text-amber-400' : 'bg-rose-500/20 text-rose-400'}`}>
+              <div className={`p-1.5 pixel-socket shrink-0 ${isCurrentMastered ? 'text-amber-400' : 'text-rose-400'}`}>
                 {isCurrentMastered ? <Crown className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
               </div>
               <div className="flex-1 min-w-0 text-[10.5px]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-black truncate">
+                  <span className="font-pixel font-bold truncate">
                     Current: {currentJobDef.name} ({currentJobDef.jpName})
                   </span>
                   <span
-                    className={`text-[9px] font-black px-2 py-0.5 rounded-full shrink-0 ${
+                    className={`font-pixel text-[9px] font-bold px-2 py-0.5 shrink-0 ${
                       isCurrentMastered
-                        ? 'bg-amber-500 text-slate-950 shadow-[0_0_8px_#f59e0b]'
-                        : 'bg-rose-600 text-white'
+                        ? 'bg-amber-400 text-slate-950 border border-amber-200'
+                        : 'bg-rose-600 text-white border border-rose-300'
                     }`}
                   >
                     {isCurrentMastered ? `MASTERED (LV. ${currentProg.level})` : `LV. ${currentProg.level}/${CLASS_MASTERY_LEVEL}`}
@@ -318,13 +318,16 @@ export const JobModal: React.FC = () => {
                     soundManager.playClick();
                     setSelectedPath(tab.id as ClassPath);
                   }}
-                  className={`py-1.5 px-1 rounded-xl border text-center transition-all flex flex-col items-center justify-center cursor-pointer ${
+                  className={`py-1.5 px-1 text-center flex flex-col items-center justify-center cursor-pointer ${
                     selectedPath === tab.id
-                      ? 'bg-gradient-to-b from-amber-500/20 to-slate-900 border-amber-400 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.3)]'
-                      : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                      ? 'pixel-btn-gold'
+                      : 'pixel-btn-slate text-slate-300 hover:brightness-110'
                   }`}
                 >
-                  <span className="text-[11px] font-black">{tab.label}</span>
+                  <span className="font-pixel text-[11px] font-bold flex items-center gap-0.5">
+                    {selectedPath === tab.id && <span className="pixel-cursor text-[9px]">▶</span>}
+                    <span>{tab.label}</span>
+                  </span>
                   <span className="text-[8px] opacity-80 truncate max-w-full">{tab.sub}</span>
                 </button>
               ))}
@@ -348,16 +351,16 @@ export const JobModal: React.FC = () => {
                 return (
                   <div
                     key={jobType}
-                    className={`rounded-xl border p-2.5 sm:p-3 transition-all flex flex-col justify-between ${
+                    className={`p-2.5 sm:p-3 transition-all flex flex-col justify-between ${
                       isSelected
-                        ? 'border-amber-500 bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-950 shadow-[0_0_15px_rgba(245,158,11,0.25)]'
-                        : 'border-slate-800 bg-slate-900/70 hover:border-slate-700'
+                        ? 'pixel-panel-gold'
+                        : 'pixel-panel hover:brightness-105'
                     }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center space-x-2.5 min-w-0">
-                          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                          <div className="w-16 h-16 sm:w-20 sm:h-20 pixel-socket flex items-center justify-center overflow-hidden shrink-0">
                             <SpriteRenderer job={jobType} skin={player.equippedSkins?.[jobType]} scale={1.0} />
                           </div>
 

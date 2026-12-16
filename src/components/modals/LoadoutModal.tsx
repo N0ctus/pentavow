@@ -217,7 +217,7 @@ export const LoadoutModal: React.FC = () => {
       {/* Header & Sub-Tab Switcher */}
       <div className="flex items-center justify-between mb-3 border-b border-slate-800 pb-2 gap-2">
         <div className="min-w-0">
-          <h2 className="text-base font-black text-slate-100 flex items-center space-x-1.5">
+          <h2 className="font-pixel text-base font-bold text-slate-100 flex items-center space-x-1.5">
             {activeSubTab === 'EQUIP' ? (
               <Swords className="w-4 h-4 text-amber-400" />
             ) : (
@@ -239,13 +239,13 @@ export const LoadoutModal: React.FC = () => {
               type="button"
               onClick={() => goToForgeWithWeapon(selectedForgeWeapon.id)}
               title={`Open ${selectedForgeWeapon.name} directly in Blacksmith Forge`}
-              className="hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-200 text-[10px] font-black transition-all active:scale-95"
+              className="hidden sm:flex items-center space-x-1 px-2.5 py-1 pixel-btn-cyan font-pixel text-[10px] font-bold"
             >
               <Hammer className="w-3 h-3 text-cyan-300" />
               <span className="truncate max-w-[110px]">Forge: {selectedForgeWeapon.name}</span>
             </button>
           )}
-          <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5">
+          <div className="flex pixel-socket p-1 gap-1">
             <button
               onClick={() => {
                 soundManager.playClick();
@@ -253,10 +253,10 @@ export const LoadoutModal: React.FC = () => {
                 setActiveSubTab('EQUIP');
                 gameActions.setEquipSubTab('EQUIP');
               }}
-              className={`min-h-[32px] sm:min-h-0 px-3 py-1 rounded-md text-[10px] font-bold transition-all touch-manipulation ${
+              className={`min-h-[30px] px-3 py-1 font-pixel text-[10.5px] font-bold touch-manipulation ${
                 activeSubTab === 'EQUIP'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'pixel-btn-gold'
+                  : 'pixel-btn-slate text-slate-300'
               }`}
             >
               Equip
@@ -268,10 +268,10 @@ export const LoadoutModal: React.FC = () => {
                 setActiveSubTab('FORGE');
                 gameActions.setEquipSubTab('FORGE');
               }}
-              className={`min-h-[32px] sm:min-h-0 px-3 py-1 rounded-md text-[10px] font-bold transition-all touch-manipulation ${
+              className={`min-h-[30px] px-3 py-1 font-pixel text-[10.5px] font-bold touch-manipulation ${
                 activeSubTab === 'FORGE'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'pixel-btn-cyan'
+                  : 'pixel-btn-slate text-slate-300'
               }`}
             >
               Forge

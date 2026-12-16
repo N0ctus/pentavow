@@ -88,18 +88,18 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-[400px] max-h-[92dvh] sm:max-h-[92%] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-500/60 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col overflow-hidden relative"
+        className="w-full max-w-[400px] max-h-[92dvh] sm:max-h-[92%] pixel-panel-gold p-3 sm:p-4 flex flex-col overflow-hidden relative"
       >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Elmaul Archives.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-2 sm:pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 pixel-socket border-amber-500/60 flex items-center justify-center shrink-0">
               <User className="w-4 h-4 text-amber-400" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-black text-sm text-slate-100 truncate">Hunter Passport</h3>
+              <h3 className="font-pixel font-bold text-sm text-slate-100 truncate">Hunter Passport</h3>
               <p className="text-[10px] text-slate-400 truncate">Character Identity &amp; Combat Dossier</p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
               soundManager.playClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-full text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -197,16 +197,16 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
         </div>
 
         {/* Tab Bar: Combat Dossier vs Titles & Achievements */}
-        <div className="mt-2 sm:mt-3 grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+        <div className="mt-2 sm:mt-3 grid grid-cols-2 gap-1.5 pixel-socket p-1 shrink-0">
           <button
             onClick={() => {
               soundManager.playClick();
               setActiveTab('DOSSIER');
             }}
-            className={`min-h-[30px] py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all ${
+            className={`min-h-[30px] py-1.5 font-pixel text-[10.5px] font-bold uppercase tracking-wider cursor-pointer ${
               activeTab === 'DOSSIER'
-                ? 'bg-amber-500 text-slate-950 shadow'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'pixel-btn-gold'
+                : 'pixel-btn-slate text-slate-300'
             }`}
           >
             Combat Dossier
@@ -216,10 +216,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
               soundManager.playClick();
               setActiveTab('TITLES');
             }}
-            className={`min-h-[30px] py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1 relative ${
+            className={`min-h-[30px] py-1.5 font-pixel text-[10.5px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 relative cursor-pointer ${
               activeTab === 'TITLES'
-                ? 'bg-amber-500 text-slate-950 shadow'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'pixel-btn-gold'
+                : 'pixel-btn-slate text-slate-300'
             }`}
           >
             <Crown className="w-3 h-3" />
@@ -525,7 +525,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
               soundManager.playClick();
               onClose();
             }}
-            className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all shadow active:scale-98"
+            className="w-full py-2 pixel-btn-slate font-pixel text-xs font-bold uppercase cursor-pointer"
           >
             Close
           </button>

@@ -150,18 +150,18 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-[400px] max-h-[94dvh] sm:max-h-[88%] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/60 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col overflow-hidden relative"
+        className="w-full max-w-[400px] max-h-[94dvh] sm:max-h-[88%] pixel-panel-cyan p-3 sm:p-4 flex flex-col overflow-hidden relative"
       >
         <ModalSceneBackdrop image="./battlegrounds/FFBE Dollet 2.jpg" opacityClass="opacity-30" />
         <div className="relative z-10 flex flex-col flex-1 min-h-0 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 pixel-socket border-cyan-400/50 flex items-center justify-center shrink-0">
               <Users className="w-4 h-4 text-cyan-300" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-black text-sm text-cyan-200 uppercase tracking-wide truncate">
+              <h3 className="font-pixel font-bold text-sm text-cyan-200 uppercase tracking-wide truncate">
                 Co-op Party Lobby ($0 P2P)
               </h3>
               <p className="text-[10px] text-slate-400 flex items-center gap-1">
@@ -181,7 +181,7 @@ export const CoopModal: React.FC<CoopModalProps> = ({ onClose, onOpenAccount }) 
               soundManager.playClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-8 h-8 pixel-btn-slate text-slate-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
