@@ -6,6 +6,9 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Jersey 10"', '"Pixelify Sans"', 'ui-monospace', 'monospace'],
+      },
       colors: {
         elem: {
           fire: '#ef4444',

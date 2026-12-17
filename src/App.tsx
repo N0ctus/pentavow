@@ -8,6 +8,7 @@ import { broadcastPresence, getLocalMotion } from './services/coopMultiplayer';
 import { checkLoggedAccountStartupSync, getAccountState, subscribeAccountState } from './services/accountSyncService';
 import { soundManager } from './utils/audioManager';
 import { usePerformanceProfile } from './utils/performanceMode';
+import { PixelLoadingIcon } from './components/common/PixelLoadingIcon';
 
 // Code-split heavy view branches and modal screens
 const BattleArena = lazy(() =>
@@ -31,10 +32,7 @@ const HeroOnboardingModal = lazy(() =>
 
 const ViewLoadingFallback: React.FC = () => (
   <div className="flex-1 w-full h-full flex flex-col items-center justify-center bg-slate-950 text-slate-400 select-none animate-fadeIn">
-    <div className="w-8 h-8 pixel-panel-gold animate-pulse mb-2" />
-    <span className="font-pixel text-[10px] font-bold text-amber-300 tracking-wider uppercase">
-      Loading Astral Echoes...
-    </span>
+    <PixelLoadingIcon size={60} label="Loading Astral Echoes..." />
   </div>
 );
 

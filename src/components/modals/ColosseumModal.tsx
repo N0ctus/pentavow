@@ -7,6 +7,7 @@ import { HONOR_SHOP_ITEMS } from '../../data/pvpShop';
 import { soundManager } from '../../utils/audioManager';
 import { SpriteRenderer } from '../common/SpriteRenderer';
 import { AnimatedWeaponIcon } from '../common/AnimatedWeaponIcon';
+import { PixelLoadingIcon } from '../common/PixelLoadingIcon';
 import { WeaponStrikeVisual, WeaponStrikeData } from '../battle/WeaponStrikeVisual';
 import { getElementColor, getElementalMultiplier } from '../../utils/combatUtils';
 import { resolveEquippedTitle } from '../../utils/achievementUtils';
@@ -1316,16 +1317,12 @@ export const ColosseumModal: React.FC<ColosseumModalProps> = ({ onClose }) => {
 
         {/* MATCHMAKING VIEW */}
         {view === 'MATCHMAKING' && (
-          <div className="flex-1 flex flex-col items-center justify-center p-6 space-y-4">
-            <div className="w-16 h-16 pixel-panel-gold animate-pulse flex items-center justify-center">
-              <Swords className="w-7 h-7 text-amber-300 animate-bounce" />
-            </div>
-            <div className="text-center">
-              <h3 className="font-pixel text-base font-bold text-white uppercase tracking-wider">MATCHING CHALLENGER...</h3>
-              <p className="font-pixel text-xs text-slate-400 mt-1">
-                Searching Lv.{playerStatsSnapshot.level} • {pvpStats.elo} ELO Division
-              </p>
-            </div>
+          <div className="flex-1 flex flex-col items-center justify-center p-6">
+            <PixelLoadingIcon
+              size={64}
+              label="MATCHING CHALLENGER..."
+              sublabel={`Searching Lv.${playerStatsSnapshot.level} • ${pvpStats.elo} ELO Division`}
+            />
           </div>
         )}
 

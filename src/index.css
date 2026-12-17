@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html,
+  body {
+    font-family: 'Jersey 10', 'Pixelify Sans', ui-monospace, monospace;
+    font-synthesis: none;
+  }
+}
+
 @layer utilities {
   /* Universal 16-Bit Pixel-Art Rendering Engine (Chromium, Firefox, Safari, WebKit) */
   .pixel-art,
@@ -23,11 +31,12 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Crisp 16-Bit Pixel UI Typography (Headings, Stats, Numbers, Tabs) */
+  /* Official Game UI Pixel Typography (Jersey 10 + Tabular Numerals) */
   .font-pixel {
-    font-family: 'Pixelify Sans', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    letter-spacing: 0.02em;
+    font-family: 'Jersey 10', 'Pixelify Sans', ui-monospace, monospace;
+    letter-spacing: 0.03em;
     font-variant-numeric: tabular-nums;
+    font-synthesis: none;
   }
 
   /* Stepped 16-Bit JRPG Dialog Windows & Recessed Sockets */
@@ -180,6 +189,22 @@
   .pixel-cursor {
     display: inline-block;
     animation: pixelCursorBob 0.65s steps(2) infinite;
+  }
+
+  @keyframes pixelLoadBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+  .animate-pixel-bob {
+    animation: pixelLoadBob 0.72s steps(2) infinite;
+  }
+
+  @keyframes pixelLoadOrbit {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .animate-pixel-orbit {
+    animation: pixelLoadOrbit 2.4s steps(8) infinite;
   }
 
   /* 16-Bit Dithered Pixel Scrim (Replaces blurry frosted-glass backdrops) */

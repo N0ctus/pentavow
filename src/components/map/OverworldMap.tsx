@@ -4,6 +4,7 @@ import { SpriteRenderer } from '../common/SpriteRenderer';
 import { AstralSummonsAltar } from '../common/AstralSummonsAltar';
 import { RealmPortal } from '../common/RealmPortal';
 import { ClassIcon } from '../common/ClassIcon';
+import { PixelLoadingIcon } from '../common/PixelLoadingIcon';
 import { PmdTilemapCanvas } from './PmdTilemapCanvas';
 import { PmdWeatherOverlay } from './PmdWeatherOverlay';
 import { getRealmById } from '../../data/realms';
@@ -2216,7 +2217,13 @@ export const OverworldMap: React.FC = () => {
       )}
 
       {/* Modals */}
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          <div className="fixed inset-0 z-50 flex items-center justify-center pixel-scrim">
+            <PixelLoadingIcon size={56} label="LOADING..." />
+          </div>
+        }
+      >
         {showQuestModal && <QuestModal onClose={() => setShowQuestModal(false)} />}
         {showDungeonModal && <DungeonModal onClose={() => setShowDungeonModal(false)} />}
         {showRealmModal && <WorldAtlasBigMapModal onClose={() => setShowRealmModal(false)} />}
